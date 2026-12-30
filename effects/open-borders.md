@@ -31,6 +31,13 @@ Raster interrupt line where `$D011` is changed, measured with the first example:
 - A sprite with Y = `n` is shown on raster lines `n+1` to `n+21`: Y = 20 gives lines 21–41, and Y = 253 gives lines 254–274.
 - Sprite Y has 8 bits, and a PAL frame has 312 lines. A sprite with a low Y in the top border therefore comes again at the bottom: Y = 20 also starts on line 277. Switch it off or move it before line 256.
 
+## pictures
+| top and bottom open | side borders open too, on the sprite lines |
+|---|---|
+| ![A white sprite in the top border and a yellow one in the bottom border](../images/open-borders-top-bottom.png) | ![Eight colored sprites form a band across the full width, below the screen](../images/open-borders-sides.png) |
+
+In the left picture the white sprite can be seen again at the bottom edge. That is the second match of its Y value.
+
 ## examples
 Top and bottom border:
 
@@ -100,6 +107,7 @@ irq:                            //! pal: line=249 hits>=100
     sta $d011
 finished:                       //! pal: line=252 hits>=100
                                 //! image: pal=bf90c2cb8520f599
+                                //! picture: images/open-borders-top-bottom.png
     jmp $ea81
 ```
 
@@ -221,6 +229,7 @@ open:
     asl $d019
 finished:                       //! pal: line=275 hits>=100
                                 //! image: pal=fac88532747533fd
+                                //! picture: images/open-borders-sides.png
     pla
     tax
     pla

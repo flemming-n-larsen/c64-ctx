@@ -11,7 +11,7 @@ source: codebase64.net
 | Pseudo-random number generator | [rng.md](rng.md) | LFSR, xorshift, tinyrand; X-ABC detail → [../effects/rng.md](../effects/rng.md) |
 | Convert between hex and decimal | [number-conversion.md](number-conversion.md) | Hex↔decimal, int→string, sign extension, bit reversal |
 | Compress or decompress data | [compression.md](compression.md) | RLE, LZW, LZ77/LZMPI, dictionary; benchmark summary |
-| 3D rotation, perspective, backface culling | [3d-math.md](3d-math.md) | Matrix math; cross-reference [../effects/vectors.md](../effects/vectors.md) for rendering |
+| 3D rotation, perspective, backface culling | [3d-math.md](3d-math.md) | Matrix math |
 
 ## pages
 <!-- GENERATED:routes -->

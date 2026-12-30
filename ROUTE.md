@@ -85,24 +85,19 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [display-modes/trifli.md](display-modes/trifli.md) | Tri-Interlaced FLI: three rotating frames for roughly 200-300 perceived colors. | TRIFLI, tri interlace, three frame rotation |
 | [display-modes/ufli.md](display-modes/ufli.md) | Underlayed FLI: hires sprites behind the FLI bitmap add independent colors. | UFLI, UIFLI, underlayed FLI, sprite underlay, sprite stretch |
 | [display-modes/xfli.md](display-modes/xfli.md) | Extended FLI: FLI plus per-line background register writes for a wider per-line palette. | XFLI, XIFLI, extended FLI, per-line background |
-| [effects/2nd-line-fli.md](effects/2nd-line-fli.md) | Forcing a bad line every second raster line, freeing cycles for twisters and rotators. | 2nd line FLI, twister, X-rotator, waving carpet, Bresenham segments |
-| [effects/blending.md](effects/blending.md) | Fade one charset into another pixel by pixel, plus color RAM palette fades. | blending, fade in, fade out, charset blend, palette cycle |
-| [effects/dot-scroll.md](effects/dot-scroll.md) | A field of dots flying toward the viewer from a precomputed perspective table. | dot scroll, 3D dots, perspective table, speedcode generation |
+| [effects/blending.md](effects/blending.md) | Fade text in pixel by pixel through the character set, with tested code. | fade in, dissolve, charset blend, pixel fade, scattered order, blending |
 | [effects/dycp.md](effects/dycp.md) | DYCP scroller: every character of the text has its own height, drawn into a charset. | DYCP, different Y character position, sine scroller, wobble scroller, character graphics |
-| [effects/dysp.md](effects/dysp.md) | Reposition sprites mid-frame for extra vertical positions, and stretch them. | DYSP, sprite stretching, sprite repositioning, mid-frame update |
-| [effects/fire.md](effects/fire.md) | Fire effect using a 4x4 intensity charset and a neighbour-average algorithm. | fire effect, flame, neighbour average, intensity charset, fire |
+| [effects/dysp.md](effects/dysp.md) | Different Y Sprite Position: eight sprites at different heights in open side borders. | DYSP, sprite stretching, D017, side border sprites, different y sprite position |
+| [effects/fire.md](effects/fire.md) | Fire in multicolor text mode: each cell is the mean of four cells below it, tested code. | fire, flames, heat, neighbour mean, multicolor characters, dithering |
 | [effects/fld.md](effects/fld.md) | Flexible Line Distance: push the screen down by delaying the next bad line. | FLD, flexible line distance, vertical movement, bad line delay, bounce |
-| [effects/fractals.md](effects/fractals.md) | Render Julia and Mandelbrot sets with fixed-point iteration and lookup tables. | fractals, Julia set, Mandelbrot, fixed point iteration |
-| [effects/misc.md](effects/misc.md) | Colour flashing via background register cycling, and charset page-flip animation. | colour flashing, notewriter, cracktro, frame animation, page flipping, misc |
 | [effects/open-borders.md](effects/open-borders.md) | Open the top, bottom and side borders and show sprites there, with tested code. | open borders, border removal, side border, sprites in border, 24 rows, 38 columns |
-| [effects/plasma.md](effects/plasma.md) | Flowing color patterns from summed sine waves, in character mode or as rasterbars. | plasma, sine sum, color cycling, FLI plasma |
+| [effects/plasma.md](effects/plasma.md) | Full-screen plasma in text mode, 50 updates per second, with tested code. | plasma, sine sum, dither characters, text mode effect, double buffer |
 | [effects/rasterbars.md](effects/rasterbars.md) | Color bars: a new border and background color on every raster line, with tested code. | rasterbars, color bars, copper bars, raster splits, border color |
 | [effects/rng.md](effects/rng.md) | The X ABC random number generator: 38 cycles, 28 bytes, 8 or 16 bits, tested code. | RNG, PRNG, X-ABC, random numbers, fast random |
 | [effects/scrolltext.md](effects/scrolltext.md) | One-line text scroller: smooth x-scroll in $D016 plus moving the text, tested code. | scroller, scrolltext, fine scroll, smooth scroll, 38 columns, greetings |
-| [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) | Show more than 8 sprites by recycling the hardware sprites down the raster. | sprite multiplexer, more than 8 sprites, sprite recycling, Y sort |
-| [effects/starfield.md](effects/starfield.md) | Depth illusion from dots moving at tiered speeds, character- or sprite-based. | starfield, stars, parallax, depth illusion, ROL starfield |
+| [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) | More than eight sprites: use each hardware sprite again further down, with tested code. | sprite multiplexer, more than 8 sprites, sprite reuse, y sort, 24 sprites |
+| [effects/starfield.md](effects/starfield.md) | Starfield with ROL: stars at four speeds move inside a few characters, with tested code. | starfield, stars, ROL starfield, parallax, character animation |
 | [effects/swing.md](effects/swing.md) | Tech-tech: each raster line of a picture has its own x position, 0-63 pixels, tested code. | tech-tech, techtech, swing, horizontal sine, wide wave, character set switch |
-| [effects/vectors.md](effects/vectors.md) | 3D wireframe and filled polygons: projection, depth sort, scanline fill. | vectors, 3D polygons, wireframe, painter's algorithm, scanline fill |
 | [examples/64tass-hello.md](examples/64tass-hello.md) | Minimal buildable 64tass program that prints HELLO and returns to BASIC. | 64tass example, hello world, minimal prg, buildable, 64tass hello |
 | [examples/acme-hello.md](examples/acme-hello.md) | Minimal buildable ACME program that prints HELLO and returns to BASIC. | ACME example, hello world, minimal prg, buildable, acme hello |
 | [examples/basic-border-background.md](examples/basic-border-background.md) | Complete BASIC program that changes the border and background colors. | BASIC example, border color, background color, POKE colors, basic border background |

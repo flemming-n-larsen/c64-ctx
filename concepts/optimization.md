@@ -99,7 +99,6 @@ Use zero-page indirect `(ptr),Y` to address arbitrary memory. Store the destinat
 - concepts: [memory-banking.md](memory-banking.md)
 - concepts: [zero-page.md](zero-page.md)
 - effects: [../effects/plasma.md](../effects/plasma.md)
-- effects: [../effects/vectors.md](../effects/vectors.md)
 - asm: [../asm/INDEX.md](../asm/INDEX.md)
 
 ## sources

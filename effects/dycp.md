@@ -36,6 +36,11 @@ keywords: [DYCP, different Y character position, sine scroller, wobble scroller,
 
 - Drawing 40 columns this way takes most of a PAL frame. For music and more effects, unroll the copy loop or use fewer columns.
 
+## pictures
+| one moment | later |
+|---|---|
+| ![White text shaped like a wave](../images/dycp-1.png) | ![The text moved to the left, on the same kind of wave](../images/dycp-2.png) |
+
 ## examples
 ```kickass
 // DYCP scroller: every character has its own height.
@@ -111,6 +116,8 @@ main:                           // irregular load, so jitter is not hidden
     jmp main
 
 irq:                            //! pal: line=116 hits>=200
+                                //! picture: images/dycp-1.png cycles=8000000
+                                //! picture: images/dycp-2.png cycles=8250000
     asl $d019
     dec fine                    // move left one pixel per frame
     bpl !+

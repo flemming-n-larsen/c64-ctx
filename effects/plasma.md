@@ -1,66 +1,180 @@
 ---
 type: reference
 domain: effects
-granularity: atomic
-summary: "Flowing color patterns from summed sine waves, in character mode or as rasterbars."
-keywords: [plasma, sine sum, color cycling, FLI plasma]
+granularity: recipe
+verified: vice
+summary: "Full-screen plasma in text mode, 50 updates per second, with tested code."
+keywords: [plasma, sine sum, dither characters, text mode effect, double buffer]
 ---
 
 ## facts
-- A plasma effect produces smoothly flowing color patterns by computing a color index for each cell from the sum of two or more sine waves with different spatial frequencies and phase offsets.
-- On the C64, the computation is done on a pre-built sine table; the result indexes a color palette written to color RAM or `$D020`/`$D021` via raster IRQ.
-- FLI plasma (Flexible Line Interlace) produces finer vertical resolution by combining FLI screen mode with per-line color updates.
+- A plasma is the sum of sine waves. Here every character cell gets one wave value for its column plus one for its row.
+- The sum is written straight to screen RAM as a character code. The character set turns the number into brightness: character `n` is a dither pattern.
+- The patterns go from dark to bright and back to dark, so there is no visible edge where the numbers wrap.
+- Both waves stay below 128, so the sum never sets carry and one `CLC` per column is enough.
+- Two screens are used: one is shown while the other is drawn, so a half-drawn picture is never seen.
 
-## sequence — character-mode plasma
+## lookup — time
+| event in the example | raster line (PAL) |
+|---|---:|
+| drawing starts | 252 |
+| drawing is finished | 189, in the next frame |
 
-1. Pre-compute a 256-byte sine table (values 0–15 or 0–255 scaled to color range).
-2. Maintain two phase accumulators: `phase_x` (horizontal wave), `phase_y` (vertical wave).
-3. Each frame:
-   - For each screen row (0–24): compute `row_val = sine[phase_y + row * freq_y]`.
-   - For each cell in the row (0–39): compute `color = (sine[phase_x + col * freq_x] + row_val) & 0x0F`.
-   - Write `color` to color RAM: `$D800 + row*40 + col`.
-4. Increment `phase_x` and `phase_y` by their respective speed values each frame.
-5. Optionally write a solid character (e.g., `$A0` = filled block in screen codes) to screen RAM for a pure color field.
+One cell takes 13 cycles in the unrolled loop. All 1000 cells and the waves take about four fifths of a frame.
 
-## sequence — rasterbar plasma (color RAM + $D020)
-
-1. Use a raster IRQ per line across the display area; see [../irq/raster-interrupt.md](../irq/raster-interrupt.md).
-2. Each line: write `sine[(phase + line * freq) & 0xFF]` to `$D020` (border) and/or `$D021` (background).
-3. Also write the computed color to color RAM for the cells on that line.
-4. Increment phase each frame.
-
-## lookup
-| parameter | typical value | effect |
-|---|---|---|
-| Sine table size | 256 bytes | One full cycle |
-| `freq_x` | 2–8 | Horizontal wave frequency |
-| `freq_y` | 2–8 | Vertical wave frequency |
-| Speed (phase increment) | 1–4 per frame | Animation speed |
-| Color range | 0–15 | C64 palette |
-
-| address | purpose |
+## pictures
+| one moment | later |
 |---|---|
-| `$D800`–`$DBE7` | Color RAM (one nibble per cell) |
-| `$D020` | Border color |
-| `$D021` | Background color 0 |
+| ![Blue diagonal bands with dithered edges](../images/plasma-1.png) | ![The bands in another shape](../images/plasma-2.png) |
+
+## examples
+```kickass
+// Plasma: the sum of two sine waves in every character, 40 x 25, one update per frame.
+BasicUpstart2(start)
+//! run: cycles=8000000
+
+.const CHARS = $3000            // character n is a dither pattern with brightness n
+.const waveX = $c000            // 40 values
+.const waveY = $c030            // 25 values
+
+* = $0810
+start:
+    sei
+    ldx #0
+    stx $d020
+    stx $d021
+    lda #14                     // one color; the pattern makes the shades
+!:  sta $d800,x
+    sta $d900,x
+    sta $da00,x
+    sta $dae8,x
+    inx
+    bne !-
+    lda #$7f
+    sta $dc0d
+    lda $dc0d
+    lda #<irq
+    sta $0314
+    lda #>irq
+    sta $0315
+    lda #251
+    sta $d012
+    lda #$1b
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+    jmp *
+
+irq:
+    asl $d019
+    lda screens                 // show the screen that is ready
+    eor #1
+    sta screens
+    tax
+    lda pointer,x
+    sta $d018
+finished:                       //! pal: line=252 hits>=100
+                                //! picture: images/plasma-1.png cycles=8000000
+                                //! picture: images/plasma-2.png cycles=8900000
+    inc phase1                  // move the waves
+    dec phase2
+    dec phase2
+    ldy phase1
+    ldx #0
+!:  lda sine,y
+    sta waveX,x
+    tya
+    clc
+    adc #5
+    tay
+    inx
+    cpx #40
+    bne !-
+    ldy phase2
+    ldx #0
+!:  lda sine,y
+    sta waveY,x
+    tya
+    clc
+    adc #7
+    tay
+    inx
+    cpx #25
+    bne !-
+    lda screens                 // draw into the hidden screen
+    beq !+
+    jmp low
+!:
+    fill($2400)
+low:
+    fill($0400)
+
+.macro fill(screen) {
+    ldx #39
+column:
+    lda waveX,x                 // row 0
+    clc                         // both waves are below 128: no carry later
+    adc waveY
+    sta screen,x
+    .for (var r = 1; r < 25; r++) {
+        lda waveX,x             // 4 cycles
+        adc waveY + r           // 4
+        sta screen + r*40,x     // 5
+    }
+    dex
+    bmi ready
+    jmp column
+ready:
+    jmp done
+}
+done:                           //! pal: line=189 hits>=100
+    jmp $ea81
+
+screens: .byte 0
+pointer: .byte $1c, $9c         // screens $0400 and $2400, characters $3000
+phase1: .byte 0
+phase2: .byte 0
+    .align $100
+sine:   .fill 256, round(63.5 + 63.5*sin(toRadians(i*360/256)))
+
+* = CHARS "Dither characters"
+.var bayer = List()
+.for (var y = 0; y < 8; y++) .for (var x = 0; x < 8; x++) {
+    .var v = 0
+    .for (var b = 0; b < 3; b++) {
+        .var p = (x >> b) & 1
+        .var q = (y >> b) & 1
+        .eval v = v + ((((p ^ q) << 1) | q) << (4 - 2*b))
+    }
+    .eval bayer.add(v)
+}
+.for (var n = 0; n < 256; n++) {
+    .var level = n < 128 ? n/2 : (255 - n)/2       // dark, bright, dark again
+    .for (var y = 0; y < 8; y++) {
+        .var v = 0
+        .for (var x = 0; x < 8; x++) .eval v = v*2 + (bayer.get(y*8 + x) < level ? 1 : 0)
+        .byte v
+    }
+}
+```
 
 ## constraints
-- Computing 1000 cells per frame (40×25 × ~10 cycles/cell) costs ~10 000 cycles — over 50% of the PAL frame budget; optimize with lookup tables and unrolled loops.
-- Color RAM only stores 4 bits per cell; the plasma color MUST be masked to 0–15.
-- FLI plasma requires per-line `$D018` bank switching and is significantly more complex; see [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md) for bad-line cycle impact.
-- For rasterbar plasma, use [../irq/stable-timing.md](../irq/stable-timing.md) to keep color transitions from jittering.
+- Change the numbers added in the two wave loops (5 and 7) for longer or shorter waves, and the `INC`/`DEC` lines for speed.
+- Color RAM can hold a second pattern, but there is little time left to change it in the same frame.
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` assembles and runs the example, and checks the lines where drawing starts and ends. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The picture was compared with a separate model of the waves and patterns: 0 wrong pixels of 64,000 in 6 frames. The test does not repeat this, because the picture changes every frame.
+- The test was seen to fail on a copy that starts one line later.
 
 ## links
-
-- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
-- effects: [rasterbars.md](rasterbars.md)
-- effects: [fld.md](fld.md)
-- effects: [rng.md](rng.md)
-- tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- io: [../io/vic-ii.md](../io/vic-ii.md)
-- colors: [../colors/INDEX.md](../colors/INDEX.md)
-- concepts: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
+- fire in the same style: [fire.md](fire.md)
+- custom characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
+- faster loops: [../concepts/optimization.md](../concepts/optimization.md)
 
 ## sources
-
-- codebase64.net: [Demo Programming — Plasma](https://codebase64.net/doku.php?id=vic:demo_programming) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- other plasma methods: codebase64.net, [Demo Programming](https://codebase64.net/doku.php?id=vic:demo_programming) — CC BY-NC-SA 4.0

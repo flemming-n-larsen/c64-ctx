@@ -14,6 +14,11 @@ keywords: [RNG, PRNG, X-ABC, random numbers, fast random]
 - For 16 bits, use `b` as the high byte and A as the low byte.
 - The same start values always give the same numbers. Change the state from a timer or from the time until a key is pressed to get another sequence.
 
+## pictures
+![A full screen of random characters](../images/rng.png)
+
+The first 1000 numbers, shown as characters.
+
 ## examples
 ```kickass
 // Fill the screen with the first 1000 numbers from the generator.
@@ -56,6 +61,7 @@ wait:
     bne !-
 finished:                       //! pal: line=100 hits>=100
                                 //! image: pal=f20f1f088583e6d5
+                                //! picture: images/rng.png
     lda $d012
 !:  cmp $d012
     beq !-

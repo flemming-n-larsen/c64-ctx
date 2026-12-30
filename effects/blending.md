@@ -1,67 +1,158 @@
 ---
 type: reference
 domain: effects
-granularity: atomic
-summary: "Fade one charset into another pixel by pixel, plus color RAM palette fades."
-keywords: [blending, fade in, fade out, charset blend, palette cycle]
+granularity: recipe
+verified: vice
+summary: "Fade text in pixel by pixel through the character set, with tested code."
+keywords: [fade in, dissolve, charset blend, pixel fade, scattered order]
 ---
 
 ## facts
-- Charset blending fades one character set into another pixel by pixel; each frame, a subset of bit positions across all characters is copied from the source charset to the destination charset.
-- The blend order is randomized: a 64-entry lookup table of unique bit positions (0–63) is shuffled using a PRNG seeded from CIA timer `$DC04` and `$D012`.
-- The effect operates only on the first 64 characters (512 bytes); after 64 frames, all pixels have been transferred and the fade is complete.
-- Color RAM fading (palette cycling) is a simpler variant: write a sequence of colors to `$D020`/`$D021`/`$D022`–`$D025` each frame via raster IRQ, cycling through a pre-built gradient table.
+- The text on the screen does not change. The character set starts empty, and each step copies one pixel position into all 64 characters.
+- After 64 steps every pixel has been copied, and the text is complete.
+- The pixels must come in a scattered order, and each one exactly once. `next = (5 × pixel + 17) mod 64` does this without a table.
+- To fade out, clear the pixels in the same order instead of copying them.
 
-## sequence — charset pixel blend-in
+## pictures
+| after 24 steps | after 49 steps | complete |
+|---|---|---|
+| ![Text made of a few scattered dots](../images/fade-1.png) | ![Text with holes, almost readable](../images/fade-2.png) | ![Complete text](../images/fade-3.png) |
 
-1. Copy source charset from ROM (`$2000`–`$20FF`) to a working buffer.
-2. Build a randomized list of 64 unique pixel positions (0–63):
-   - Use `$DC04` (CIA timer) XORed with `$D012` as a PRNG seed.
-   - Fill a 64-byte table at `$03C0`–`$03FF` with each value 0–63 exactly once (Fisher-Yates shuffle variant).
-3. For `i = 0` to 63 (one step per frame):
-   - `bit_pos = random_list[i]`
-   - For each of the 64 characters (chars 0–63):
-     - `byte_index = bit_pos / 8`; `bit_mask = 1 << (bit_pos mod 8)`.
-     - Read source bit from ROM charset; if set, `OR` it into the destination charset in RAM.
-4. Point VIC-II `$D018` to the destination charset location throughout.
+## examples
+```kickass
+// Fade: the 64 pixels of every character appear one after another in a scattered order.
+BasicUpstart2(start)
+//! run: cycles=8000000
 
-## sequence — color RAM fade-out (palette cycle)
+.const FONT  = $3000            // copy of the first 64 ROM characters
+.const SHOWN = $3800            // the set on the screen
+.const step  = $c000
 
-1. Build a 16-step gradient table in RAM (e.g., from full color to black by stepping through darker shades).
-2. Each frame, write the next table entry to the relevant color register (`$D020`, `$D021`, or color RAM cells).
-3. After 16 frames, the fade is complete.
+* = $0810
+start:
+    sei
+    lda #$33                    // character ROM visible
+    sta $01
+    ldx #0
+!:  lda $d000,x
+    sta FONT,x
+    lda $d100,x
+    sta FONT+$100,x
+    inx
+    bne !-
+    lda #$37
+    sta $01
+    lda #$1e                    // screen $0400, characters $3800
+    sta $d018
+    ldx #0                      // text on the screen
+!:  txa
+    and #63
+    sta $0400,x
+    sta $0500,x
+    sta $0600,x
+    sta $06e8,x
+    inx
+    bne !-
+    jsr clear
+    lda #$7f
+    sta $dc0d
+    lda $dc0d
+    lda #<irq
+    sta $0314
+    lda #>irq
+    sta $0315
+    lda #251
+    sta $d012
+    lda #$1b
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+    jmp *
 
-## lookup
+irq:
+    asl $d019
+finished:                       //! pal: line=251 hits>=100
+                                //! picture: images/fade-1.png cycles=7319656
+                                //! picture: images/fade-2.png cycles=7791400
+                                //! picture: images/fade-3.png cycles=8675920
+    lda step
+    cmp #64
+    bcc more
+    inc wait                    // complete: wait 128 frames, then start again
+    bpl done
+    lda #0
+    sta wait
+    jsr clear
+    jmp done
+more:
+    lda pixel                   // next pixel = 5 * pixel + 17, modulo 64
+    asl
+    asl
+    clc
+    adc pixel
+    clc
+    adc #17
+    and #63
+    sta pixel
+    and #7                      // column in the character
+    tay
+    lda bit,y
+    sta mask
+    lda pixel
+    lsr
+    lsr
+    lsr
+    tax                         // line in the character
+!:  lda FONT,x                  // copy this pixel in all 64 characters
+    and mask
+    ora SHOWN,x
+    sta SHOWN,x
+    lda FONT+$100,x
+    and mask
+    ora SHOWN+$100,x
+    sta SHOWN+$100,x
+    txa
+    clc
+    adc #8
+    tax
+    bcc !-
+    inc step
+done:
+    jmp $ea81
 
-| address | purpose |
-|---|---|
-| `$2000`–`$20FF` | Source charset (ROM copy) |
-| `$2800`–`$28FF` | Destination charset (RAM, 512 bytes for 64 chars) |
-| `$03C0`–`$03FF` | Randomized pixel position list (64 bytes) |
-| `$DC04` | CIA timer low byte — PRNG seed |
-| `$D012` | Raster register — PRNG entropy |
+clear:
+    lda #0
+    tax
+!:  sta SHOWN,x
+    sta SHOWN+$100,x
+    inx
+    bne !-
+    sta step
+    rts
 
-| zero-page | purpose |
-|---|---|
-| `$57`, `$58` | Frame counter / step pointer |
-| `$FA`–`$FD` | Indirect addressing pointers |
+wait:   .byte 0
+pixel:  .byte 0
+mask:   .byte 0
+bit:    .fill 8, $80 >> i
+```
 
 ## constraints
-- The blend loop processes all 64 characters per pixel step; at ~6 cycles/character × 64 = ~384 cycles per bit position per frame — well within budget.
-- Source charset must be copied from ROM before the effect begins; ROM is not writable.
-- VIC-II must point to the destination charset in RAM throughout the effect (`$D018` charset bits); ensure VIC bank alignment.
-- For color RAM fading, writes must occur outside the display area or use raster IRQ to avoid tearing; see [../irq/raster-interrupt.md](../irq/raster-interrupt.md).
+- The scattered order needs all numbers 0–63 exactly once. With `next = (a × pixel + c) mod 64` this is true when `c` is odd and `a - 1` can be divided by 4.
+- `5 × pixel` can pass 255 and set carry. The second `CLC` in the example is needed: without it some pixels never came.
+- All text on the screen with these characters fades at the same time.
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` assembles and runs the example. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The picture was compared with a separate model of the order and the ROM characters: 0 wrong pixels of 64,000 at steps 0, 15, 47 and 64. The test does not repeat this.
+- The test was seen to fail on a copy that starts one line later.
 
 ## links
-
-- effects: [rng.md](rng.md)
-- effects: [plasma.md](plasma.md)
-- tasks: [../tasks/custom-charset.md](../tasks/custom-charset.md)
-- tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- io: [../io/vic-ii.md](../io/vic-ii.md)
-- colors: [../colors/INDEX.md](../colors/INDEX.md)
+- random numbers: [rng.md](rng.md)
+- custom characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 
 ## sources
-
-- codebase64.net: [Blend Charsets](https://codebase64.net/doku.php?id=base:8x8_charset_pixel-blend-in) — CC BY-NC-SA 4.0
-- codebase64.net: [Demo Programming — Blending and Fading](https://codebase64.net/doku.php?id=vic:demo_programming) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- technique: Monte Carlos, [Blend charsets](https://codebase64.net/doku.php?id=base:8x8_charset_pixel-blend-in) — CC BY-NC-SA 4.0

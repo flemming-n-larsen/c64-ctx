@@ -14,6 +14,11 @@ keywords: [FLD, flexible line distance, vertical movement, bad line delay, bounc
 - In the gap the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0) in black on the background color. Set it to 0 for an empty gap.
 - The gap has no bad lines, so the CPU has all 63 cycles on each of its lines when no sprites are shown.
 
+## pictures
+![Black stripes in a gap of 20 lines, with the normal text screen below it](../images/fld.png)
+
+The gap is 20 lines high. The stripes are the byte `$3F` from `$3FFF`: two background pixels and six black ones.
+
 ## examples
 ```kickass
 // FLD: push the screen down by any number of lines.
@@ -69,6 +74,7 @@ wait:
     bne wait
 finished:                       //! pal: line=65 hits>=100
                                 //! image: pal=b4dabc9b7229e2f6
+                                //! picture: images/fld.png
     jmp $ea81
 ```
 

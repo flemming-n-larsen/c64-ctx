@@ -22,6 +22,13 @@ keywords: [scroller, scrolltext, fine scroll, smooth scroll, 38 columns, greetin
 
 For vertical scrolling, `$D011` bits 0–2 (YSCROLL) and bit 3 (25 or 24 rows) do the same job.
 
+## pictures
+| one moment | 80,000 cycles later |
+|---|---|
+| ![Scroller row with the text entering from the right](../images/scrolltext-1.png) | ![The same row a few pixels further to the left](../images/scrolltext-2.png) |
+
+The light blue blocks at both ends of the row are the wider border of the 38-column mode.
+
 ## examples
 ```kickass
 // One-row text scroller, one pixel per frame, rest of the screen stands still.
@@ -77,6 +84,8 @@ irq:                            //! pal: line=145 hits>=100
     lda #$c8                    // 40 columns, x-scroll 0
     sta $d016
 finished:                       //! pal: line=155 hits>=100
+                                //! picture: images/scrolltext-1.png cycles=8000000
+                                //! picture: images/scrolltext-2.png cycles=8080000
     dec fine
     bpl done
     lda #7                      // 8 pixels done: move the text one column

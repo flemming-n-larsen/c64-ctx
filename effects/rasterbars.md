@@ -13,6 +13,15 @@ keywords: [rasterbars, color bars, copper bars, raster splits, border color]
 - To keep the edges clean, both colors must be written while the beam is outside the visible picture.
 - A normal PAL line has 63 cycles for the CPU. On a bad line the code below has only 20, so the two kinds of line need different loops. The example unrolls all lines.
 
+## pictures
+![Gray bars across screen and border](../images/rasterbars.png)
+
+| line | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| color | ![black](../images/color-0.png) 0 | ![dark gray](../images/color-b.png) 11 | ![medium gray](../images/color-c.png) 12 | ![light gray](../images/color-f.png) 15 | ![white](../images/color-1.png) 1 | ![light gray](../images/color-f.png) 15 | ![medium gray](../images/color-c.png) 12 | ![dark gray](../images/color-b.png) 11 |
+
+The table repeats every 8 lines.
+
 ## examples
 ```kickass
 // Raster bars: one colour per raster line, in border and screen.
@@ -116,6 +125,7 @@ stable:                         //! pal: line=43 cycle=3 hits>=100
     asl $d019
 finished:                       //! pal: line=108 hits>=100
                                 //! image: pal=22d8469d2620dcbc
+                                //! picture: images/rasterbars.png
     pla
     tay
     pla

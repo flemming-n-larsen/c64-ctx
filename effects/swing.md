@@ -17,6 +17,21 @@ keywords: [tech-tech, techtech, swing, horizontal sine, wide wave, character set
 ## facts — the other method
 - Screen RAM addresses are read only on bad lines. If the copies are screens instead of character sets, every line must be made a bad line, as in [../display-modes/fli.md](../display-modes/fli.md). The leftmost 3 columns then show the FLI bug, and most of the CPU time is gone.
 
+## pictures
+| one moment | later |
+|---|---|
+| ![Three rows of text bent sideways like a wave](../images/swing-1.png) | ![The same text with the wave moved](../images/swing-2.png) |
+
+Four times larger. Every line is a normal line of the text, only moved:
+
+![Enlarged text where each pixel line has its own offset](../images/swing-zoom.png)
+
+| wanted position | character set | XSCROLL | `$D018` | `$D016` |
+|---:|---:|---:|---|---|
+| 3 | 0 | 3 | `$10` | `$0B` |
+| 21 | 2 | 5 | `$14` | `$0D` |
+| 63 | 7 | 7 | `$1E` | `$0F` |
+
 ## examples
 ```kickass
 // Tech-tech: every line of a picture has its own x position, 0-63 pixels.
@@ -82,7 +97,7 @@ start:
 main:                           // instructions of different length, so jitter shows
     inc $fb
     bne main
-    inc $5000,x
+    inc $0600,x                 // unused memory, not the character sets
     jmp main
 
     .align $100
@@ -136,6 +151,9 @@ stable:                         //! pal: line=82 cycle=3 hits>=100
     sta $d012
     asl $d019
 finished:                       //! pal: line=107 hits>=100
+                                //! picture: images/swing-1.png cycles=8000000
+                                //! picture: images/swing-2.png cycles=8600000
+                                //! zoom: images/swing-zoom.png from=images/swing-1.png area=32,64,128,30 scale=4
     inc phase
     jsr waves
     pla
@@ -164,7 +182,7 @@ waves:                          // tables for the next frame
     sta set,x
     lda $fb
     clc
-    adc #6
+    adc #2
     sta $fb
     inx
     cpx #COUNT
@@ -241,7 +259,7 @@ sine:   .fill 256, round(31.5 + 31.5*sin(toRadians(i*360/256)))
 
 ## constraints
 - The code writes both registers before the visible part of each line. On a bad line it has 20 cycles for this.
-- With `DELAY` = 10 and `PAD` = 2, the two cycles more were too late: pixels at the left edge of the first line were wrong in one of six frames.
+- The start must be right within a few cycles. `DELAY` = 10 works with `PAD` 0, 1 and 2. `DELAY` = 11 with `PAD` = 1 starts 5 cycles later and gives wrong pixels on the bad lines.
 - The picture must be 8 columns narrower than the screen when all 64 positions are used.
 - For a larger movement, use a smaller picture or a second VIC bank.
 

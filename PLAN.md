@@ -14,7 +14,7 @@ The routing layer costs more than the answers. Measured on the path `AGENTS.md` 
 | The same `sources/INDEX.md` pointer repeated under four labels | 200 of 210 pages |
 | No page is self-describing — no title, summary, or keywords anywhere | **0 of 210** leaf pages |
 
-Findability is the worse half: only **20 of 210** leaf pages are named in the root index. Domain indexes hold good synonym vocabulary that never propagates up, so jargon is invisible to a first-pass search — `tech-tech` (`effects/swing.md`), `twister`/`X-rotator` (`effects/2nd-line-fli.md`), sprite stretching (`effects/dysp.md`), Permanent Raster Split (`display-modes/prs.md`), `hard restart`, `interlace`, `sine table`, `REU`, `jitter`, `load address`, `BCD`, `jiffy`, `ADSR`, `TOD clock` — none appear in the root index.
+Findability is the worse half: only **20 of 210** leaf pages are named in the root index. Domain indexes hold good synonym vocabulary that never propagates up, so jargon is invisible to a first-pass search — `tech-tech` (`effects/swing.md`), sprite stretching (`effects/dysp.md`), Permanent Raster Split (`display-modes/prs.md`), `hard restart`, `interlace`, `sine table`, `REU`, `jitter`, `load address`, `BCD`, `jiffy`, `ADSR`, `TOD clock` — none appear in the root index.
 
 ## Target
 

@@ -16,19 +16,14 @@ source: codebase64.net
 | Scrolling text | [scrolltext.md](scrolltext.md) | `$D016` fine scroll and text move, 38 columns. Tested code. |
 | Flexible Line Distance (move the screen down) | [fld.md](fld.md) | Delays the next bad line with YSCROLL. Tested code. |
 | Different Y Character Position (DYCP) | [dycp.md](dycp.md) | Wave scroller; glyphs redrawn into a charset every frame. Tested code. |
-| Dynamic Y-position sprites (DYSP) | [dysp.md](dysp.md) | Per-sprite IRQ Y update; sprite stretching |
-| Sprite multiplexer (>8 sprites) | [sprite-multiplexer.md](sprite-multiplexer.md) | Sort by Y; IRQ-driven hardware sprite recycling |
-| Fire effect | [fire.md](fire.md) | 4×4 charset cells; neighbor-average algorithm; color gradient |
-| Starfield | [starfield.md](starfield.md) | ROL-based or sprite-based; speed tiers |
-| Plasma | [plasma.md](plasma.md) | Sine-sum color cycling; FLI plasma variant |
+| Different Y Sprite Position (DYSP) | [dysp.md](dysp.md) | Eight sprites at their own heights in open side borders, with `$D017`. Tested code. |
+| Sprite multiplexer (more than 8 sprites) | [sprite-multiplexer.md](sprite-multiplexer.md) | 24 objects, sorted by Y. Tested code. |
+| Fire effect | [fire.md](fire.md) | Mean of four cells below, multicolor characters. Tested code. |
+| Starfield | [starfield.md](starfield.md) | Four speeds with `ROL` in 16 characters. Tested code. |
+| Plasma | [plasma.md](plasma.md) | 1000 cells per frame from two waves. Tested code. |
 | Pseudo-random number generator | [rng.md](rng.md) | X ABC: 38 cycles, 28 bytes, 8 or 16 bits. Tested code. |
 | Tech-tech / swinging (wide horizontal wave) | [swing.md](swing.md) | One of eight character sets and `$D016` per line. Tested code. |
-| 3D Dot Scroll | [dot-scroll.md](dot-scroll.md) | Perspective trajectory table; runtime speedcode generation; raster-synchronized |
-| Fractals (Julia / Mandelbrot) | [fractals.md](fractals.md) | Fixed-point iteration; square/log/exp tables; 72×56 framebuffer; multi-frame render |
-| Vectors (3D wireframe / filled polygons) | [vectors.md](vectors.md) | Scanline fill; painter's algorithm; speedcode clear; sprite-based variant |
-| Blending / Fading | [blending.md](blending.md) | Randomized pixel-by-pixel charset blend; CIA timer PRNG seed; color RAM fade |
-| 2nd-line FLI (twisters, rotators, waving carpets) | [2nd-line-fli.md](2nd-line-fli.md) | Forced bad line on alternate lines; Bresenham segment selection; 63 free cycles/even line |
-| Misc (colour flashing, frame animation) | [misc.md](misc.md) | EBC mode color register cycling; charset page flipping for animation |
+| Fade in pixel by pixel | [blending.md](blending.md) | Character set filled in scattered order. Tested code. |
 
 For FLI, IFLI, NUFLI, UFLI, ECI and all other display mode technique specs → see [../display-modes/INDEX.md](../display-modes/INDEX.md).
 

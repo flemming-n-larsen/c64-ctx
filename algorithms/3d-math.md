@@ -11,7 +11,6 @@ keywords: [3D math, rotation matrix, perspective, backface culling, Q8.8]
 - Rotation is applied via a 3×3 matrix of precomputed sine/cosine values (updated per frame, not per vertex).
 - Perspective projection maps a 3D point to 2D screen coordinates: `screen_x = focal * x / z`, `screen_y = focal * y / z`.
 - Backface culling tests the sign of the dot product of the face normal with the view vector to skip hidden faces.
-- For the full rendering pipeline (scanline fill, painter's algorithm, speedcode clear) see [../effects/vectors.md](../effects/vectors.md).
 
 ## lookup
 Rotation matrix (angles α around X, β around Y, γ around Z):
@@ -78,7 +77,6 @@ Full dot product backface cull (view_vec = [vx, vy, vz]):
 - Fixed-point precision loss accumulates through the rotation-project pipeline; use Q8.8 minimum for acceptable visual quality.
 - Pre-compute the rotation matrix coefficients once per frame, not once per vertex; 9 multiplies per vertex vs. 9 per frame.
 - Backface culling normal convention (inward vs. outward) MUST be consistent with the face winding order used during model definition.
-- See [../effects/vectors.md](../effects/vectors.md) for the complete polygon fill and rendering pipeline on C64.
 
 ## links
 
@@ -86,7 +84,6 @@ Full dot product backface cull (view_vec = [vx, vy, vz]):
 - math: [../math/trig.md](../math/trig.md)
 - math: [../math/fixed-point.md](../math/fixed-point.md)
 - math: [../math/divide.md](../math/divide.md)
-- effects: [../effects/vectors.md](../effects/vectors.md)
 
 ## sources
 
