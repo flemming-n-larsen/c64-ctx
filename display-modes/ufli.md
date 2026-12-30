@@ -60,7 +60,7 @@ Full 320 px coverage needs 14 sprites (not possible with 8); typical UFLI covers
 | `11` | color RAM `$D800+cell` | static |
 
 ## constraints
-- Only 8 hardware sprites; they cannot cover the full 320 px without tricks; the FLI bug columns (leftmost ~12 px) typically have no sprite coverage.
+- Only 8 hardware sprites; they cannot cover the full 320 px without tricks; the FLI bug columns (leftmost 24 px) typically have no sprite coverage.
 - Sprite data MUST be 64-byte aligned in the VIC bank; pointer = sprite_base / 64 written to `$07F8+n`.
 - Per-line `$D017` and pointer writes consume additional CPU cycles on top of the FLI budget; PAL has only 23 nominal bus-free cycles per bad line, with possible BA lead-in stall — extremely tight.
 - Sprites with `$D01B` bit set are behind display foreground pixels; an active screen border still has priority, so border extension requires [open-borders.md](../effects/open-borders.md).

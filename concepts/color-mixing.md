@@ -55,7 +55,7 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 - FLI forces a bad line every raster line by writing `$D011` YSCROLL = `raster_line mod 8` each line.
 - Simultaneously writes `$D018` to point screen RAM to one of 8 different 1 KB blocks → 8000 bytes of per-line color data.
 - Effect: colors `01` and `10` (in MCBM) or the two cell colors (in SBM) can be different on every raster line.
-- FLI bug: leftmost ~12 px (cols 0–1) always show `$FF` (bright gray) due to VIC prefetch timing.
+- FLI bug: the three leftmost columns (24 pixels) show `$FF` (light gray); measured in [../display-modes/fli.md](../display-modes/fli.md).
 - See [../display-modes/fli.md](../display-modes/fli.md).
 
 ### Technique 3 — Frame interlacing

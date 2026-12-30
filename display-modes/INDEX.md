@@ -8,7 +8,7 @@ source: c64ref
 | need | read | notes |
 |---|---|---|
 | ECM — extended color mode | [ecm.md](ecm.md) | Official VIC-II character mode: 4 BG registers, `64` glyphs, and modern game-facing context. |
-| FLI — per-line `$D018` color trick | [fli.md](fli.md) | Bad-line force every line; 8 screen RAM blocks; FLI bug |
+| FLI — per-line `$D018` color trick | [fli.md](fli.md) | Forced bad line on every line; 8 screen matrices; FLI bug. Tested code. |
 | IFLI — interlaced FLI | [ifli.md](ifli.md) | 2-frame XSCROLL toggle; ~128 perceived colors; flicker |
 | UFLI / UIFLI — sprite underlay FLI | [ufli.md](ufli.md) | Hires sprites behind bitmap; sprite stretch per line |
 | NUFLI / NUIFLI — new underlayed FLI | [nufli.md](nufli.md) | 6 double-wide sprites; flicker-free; 3 colors/8×2 px |

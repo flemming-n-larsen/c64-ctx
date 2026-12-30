@@ -67,7 +67,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [display-modes/asslace.md](display-modes/asslace.md) | Alternating sprite sieve interlace: a sprite grid toggled between frames to mix colors. | ASSLACE, sprite sieve, alternating frames, interlace |
 | [display-modes/eci.md](display-modes/eci.md) | Extended colors with interlace: ECM plus frame alternation for doubled background colors. | ECI, extended color interlace, frame alternation |
 | [display-modes/ecm.md](display-modes/ecm.md) | Extended Color Mode: four background registers, 64 usable glyphs, and its game uses. | ECM, extended color mode, extended background, 64 glyphs |
-| [display-modes/fli.md](display-modes/fli.md) | Flexible Line Interpretation: re-read color data every raster line instead of every eight. | FLI, flexible line interpretation, FLI bug, forced bad line |
+| [display-modes/fli.md](display-modes/fli.md) | Flexible Line Interpretation: new bitmap colors on every raster line, with tested code. | FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle loop, per-line color |
 | [display-modes/hcb.md](display-modes/hcb.md) | Half Char Bitmap: split each cell into independent top and bottom 8x4 halves. | HCB, half char bitmap, half cell, custom charset trick |
 | [display-modes/hires-color-mixing.md](display-modes/hires-color-mixing.md) | Four ways to mix hires bitmap colors: checkerboard, inverted, line pairs, four colors. | DCM, ALM, checkerboard dither, RGBA demo, 136 colors, PAL delay line, frame blending, hires color mixing |
 | [display-modes/ifli.md](display-modes/ifli.md) | Interlaced FLI: two alternating FLI frames blending to roughly 128 perceived colors. | IFLI, interlaced FLI, flicker, perceived colors |

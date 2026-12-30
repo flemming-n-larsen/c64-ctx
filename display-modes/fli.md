@@ -1,90 +1,198 @@
 ---
 type: reference
 domain: display-modes
-granularity: atomic
-summary: "Flexible Line Interpretation: re-read color data every raster line instead of every eight."
-keywords: [FLI, flexible line interpretation, FLI bug, forced bad line]
+granularity: recipe
+verified: vice
+summary: "Flexible Line Interpretation: new bitmap colors on every raster line, with tested code."
+keywords: [FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle loop, per-line color]
 ---
 
 ## facts
-- FLI (Flexible Line Interpretation) re-reads screen RAM color data on every raster line instead of every 8 lines.
-- Normally VIC-II fetches screen RAM once per character row (bad line = every 8 lines); FLI forces a bad line on every display line.
-- Forcing bad lines: CPU writes `$D011` YSCROLL bits = `raster_line mod 8` each line so the bad-line condition is always true.
-- Color change per line: CPU writes `$D018` each line to point screen RAM to a different 1 KB block (8 blocks × 1000 bytes = 8000 bytes total).
-- Most common form: multicolor bitmap (MCBM, `$D016` MCM=1, `$D011` BMM=1); achieves per-line changes to colors `01` and `10` per 8×8 cell.
-- FLI bug: leftmost 12 pixels (cols 0–1) always show bright gray — VIC has already fetched that data before the CPU can write `$D018`; painting colorful graphics in this column is considered expert-level.
+- In a normal bitmap the VIC-II reads the colors in screen RAM once per character row, on a bad line. FLI makes every raster line a bad line, so the colors are read again on every line.
+- A line is a bad line when the lowest three bits of the raster line equal YSCROLL (`$D011` bits 0–2). FLI writes the matching YSCROLL on every line.
+- FLI also writes `$D018` on every line, to select one of eight screen matrices. Line `k` of every character row takes its colors from matrix `k`.
+- In multicolor mode, bit pairs `01` and `10` then get new colors for each 4 × 1 pixel group. Color RAM (`11`) cannot change per line: there is no time to rewrite it.
+- A PAL line has 63 cycles and a bad line takes 40, so 23 are left. The loop in the example uses exactly 23.
 
-## sequence
+## facts — limits seen in the picture
+| area | what the example shows |
+|---|---|
+| columns 3–39, lines 0–196 | Correct colors on every line |
+| columns 0–2 (24 pixels) | Light gray for bit pair `01`, whatever the matrices hold. This is the FLI bug. |
+| columns 0–2 on line 0 | Depends on the start cycle: `DELAY` 42 gives no gray column, 43 one, 44 two |
+| lines 197–199 | Repeat the colors of line 196: raster lines 248–250 are past the last possible bad line, 247 |
 
-1. Select a VIC bank with no char-ROM hole for the screen RAM area. Bank 1 (`$4000–$7FFF`) or bank 3 (`$C000–$FFFF`) are clean; bank 0/2 have a char-ROM shadow at offset `$1000`.
-2. Allocate within the VIC bank:
-   - 8 screen RAM blocks at offsets `$0000`, `$0400`, `$0800`, `$0C00`, `$1400`, `$1800`, `$1C00`, `$2400` (skip `$1000` in bank 0/2) — or in a clean bank use `$0000`–`$1C00` straight.
-   - Bitmap at offset `$2000` (8000 bytes). Set `$D018` bit 3 = 1 for bitmap-at-`$2000`; bits 2-1 are ignored in bitmap mode.
-3. Enable MCBM: `$D011` = `$3B` (BMM=1, DEN=1, RSEL=1, YSCROLL=3); `$D016` = `$D8` (MCM=1, CSEL=1).
-4. Set up a stable raster IRQ at line `$33` (top of display area); see [stable-raster.md](../effects/stable-raster.md).
-5. **Per-line FLI loop** (lines `$33`–`$FA`, 200 lines): inside the handler or a tight polling loop:
-   - Write `$D018` = `fli_table[line mod 8]` (cycles through the 8 screen RAM blocks).
-   - Write `$D011` bits 2-0 = `line mod 8` (forces bad line every line; preserve bits 7-3).
-   - Write `$D019` = `$01` (acknowledge IRQ).
-   - Set `$D012` = `current_line + 1` for the next IRQ, or use a polling-loop variant.
-6. At line `$FB` (below display area): restore `$D011` to normal YSCROLL value.
-
-**Tight polling alternative (preferred for cycle accuracy):**
-Enter a tight loop at line `$33`; poll `$D012`; on each new line write `$D018` and `$D011` directly, then spin until the next line. This avoids IRQ entry/exit overhead on lines where every CPU cycle counts (23 nominal bus-free cycles per bad line on PAL; instruction-boundary stalls can reduce usable time).
+- The matrix value seen in columns 0–2 is `$FF`. According to Pasi Ojala the color RAM value there comes from the data bus and is often 9 (brown); this page has not tested it.
+- Give those three columns a fixed look, or cover them.
 
 ## lookup
-
-### `$D018` table — bitmap at offset `$2000` in VIC bank
-
-| `line mod 8` | `$D018` | screen RAM offset | screen RAM address (bank 1 example) |
-|:---:|:---:|---|---|
-| 0 | `$08` | `$0000` | `$4000` |
-| 1 | `$18` | `$0400` | `$4400` |
-| 2 | `$28` | `$0800` | `$4800` |
-| 3 | `$38` | `$0C00` | `$4C00` |
-| 4 | `$48` | `$1000` | `$5000` |
-| 5 | `$58` | `$1400` | `$5400` |
-| 6 | `$68` | `$1800` | `$5800` |
-| 7 | `$78` | `$1C00` | `$5C00` |
-
-### Color sources per pixel pair (MCBM + FLI)
-
-| pixel bits | color source | per-line changeable? |
+| part | size | address in the example (VIC bank `$4000`) |
 |---|---|---|
-| `00` | `$D021` background color 0 | yes — write per line in IRQ |
-| `01` | screen RAM high nibble | yes — FLI changes screen RAM block each line |
-| `10` | screen RAM low nibble | yes — FLI changes screen RAM block each line |
-| `11` | color RAM `$D800+cell` | no — color RAM is static (one write per frame max) |
+| screen matrices 0–7 | 8 × 1000 bytes | `$4000`, `$4400`, … `$5C00` |
+| bitmap | 8000 bytes | `$6000` |
+| color RAM | 1000 bytes | `$D800` |
 
-### Memory layout summary
+| line in character row | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| `$D018` | `$08` | `$18` | `$28` | `$38` | `$48` | `$58` | `$68` | `$78` |
 
-| region | size | location (bank 1 example) |
-|---|---|---|
-| Screen RAM blocks 0–7 | 8 × 1000 = 8000 bytes | `$4000–$5FFF` |
-| Bitmap | 8000 bytes | `$6000–$7F3F` |
-| Color RAM | 1000 bytes | `$D800–$DBE7` (fixed, not in VIC bank) |
+## sequence
+1. Put the eight matrices and the bitmap in one VIC bank. Bank 1 or 3 is easiest: banks 0 and 2 show the character ROM at offset `$1000`, where matrix 4 belongs.
+2. Set bitmap mode with a YSCROLL that does not match the line before the picture, so no early bad line starts.
+3. Get a stable raster; see [../irq/stable-timing.md](../irq/stable-timing.md).
+4. Wait so the first `$D018` and `$D011` writes land right for line 51.
+5. Run the 23-cycle loop for 200 lines.
+6. Restore `$D011` after the last line.
 
 ## constraints
-- Every display line becomes a bad line; PAL has only 23 nominal bus-free cycles per line (`63 − 40`), and the BA lead-in can add up to 3 cycles of CPU stall.
-- The `$D018` write MUST complete before VIC starts the bad-line screen RAM fetch for that line; late writes produce color artifacts.
-- FLI bug (leftmost ~12 px) is unavoidable; design art to hide it or use it as a visual border strip.
-- Bank 0 and bank 2: screen RAM block 4 (offset `$1000`) MUST NOT be used — VIC reads char ROM there instead of RAM.
-- `$D011` bit 3 (DEN) MUST remain 1 during FLI; writing `$00` to `$D011` blanks the display.
-- 8 FLI blocks × 1000 bytes = exactly 8000 bytes — same size as the bitmap; both fit in a 16 KB bank with careful placement.
+- The loop MUST start on the same cycle in every frame. In the example 3 start positions work (`DELAY` 42–44); others give wrong colors.
+- The table reads (`lda d018,x`) MUST NOT cross a page, or they take one more cycle.
+- Sprites on FLI lines take cycles the loop does not have.
+- The processor does nothing else while the picture is drawn: in the example from line 47 to 249, of 312.
+
+## examples
+The test picture gives every cell and line its own expected color: `(column + row + line in row) and 15`.
+
+```kickass
+// FLI, multicolor bitmap: a new screen matrix on every raster line (PAL).
+//! run: cycles=9000000
+BasicUpstart2(start)
+
+.const DELAY = 43                   // measured: 42, 43 and 44 give a correct picture
+.const LINE  = $2d                  // irq1; stable point two lines later
+.const FIRST = 51                   // first FLI line
+
+.macro wait(n) {                    // n cycles, n = 0 or n >= 2
+    .if (mod(n, 2) == 1) { bit $00 }
+    .fill floor((n - mod(n, 2) * 3) / 2), $ea
+}
+
+* = $0810
+start:
+    sei
+    lda #$35
+    sta $01
+    lda #$7f
+    sta $dc0d
+    sta $dd0d
+    lda $dc0d
+    lda $dd0d
+    lda #<irq1
+    sta $fffe
+    lda #>irq1
+    sta $ffff
+    lda #<nmi
+    sta $fffa
+    lda #>nmi
+    sta $fffb
+    lda #$02                        // VIC bank $4000-$7FFF
+    sta $dd00
+    lda #0
+    sta $d020
+    sta $d021
+    lda #$18                        // multicolor
+    sta $d016
+    lda #$3c                        // bitmap on; YSCROLL 4 keeps line 51 free
+    sta $d011
+    lda #LINE
+    sta $d012
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+main:                               // irregular load, so jitter is not hidden
+    inc count
+    bne main
+    inc $3000,x
+    jmp main
+count:  .byte 0
+nmi:
+    rti
+
+    .align $100
+irq1:
+    pha
+    txa
+    pha
+    lda #<irq2
+    sta $fffe
+    lda #>irq2
+    sta $ffff
+    inc $d012
+    asl $d019
+    tsx
+    cli
+    .fill 14, $ea
+irq2:
+    txs
+    ldx #$08
+!:  dex
+    bne !-
+    bit $00
+    lda $d012
+    cmp $d012
+    beq stable
+stable:                             //! pal: line=47 cycle=3 hits>=200
+    wait(200 + DELAY)
+    ldx #0
+line:                               // 23 cycles: all a bad line leaves over
+    lda d018,x
+    sta $d018
+    lda d011,x
+    sta $d011
+    inx
+    cpx #200
+    bne line
+    lda #$3c
+    sta $d011
+frameend:                           //! pal: line=249 hits>=200
+                                    //! image: pal=13e39720a1282e44
+    lda #<irq1
+    sta $fffe
+    lda #>irq1
+    sta $ffff
+    lda #LINE
+    sta $d012
+    asl $d019
+    pla
+    tax
+    pla
+    rti
+
+    .align $100
+d018:   .fill 200, (mod(i, 8) << 4) | $08
+    .align $100
+d011:   .fill 200, $38 | mod(FIRST + i, 8)
+
+// Test picture: line k of every cell takes its color from screen matrix k.
+// Expected color at (column, line) = (column + row + k) & 15.
+.for (var k = 0; k < 8; k++) {
+    * = $4000 + k*$400
+    .fill 1000, mod(mod(i, 40) + floor(i / 40) + k, 16) << 4
+}
+* = $6000
+    .fill 8000, %01010101
+```
+
+## verification
+- `scripts/test-vice.ps1` assembles and runs the example. `cycle=` shows that the raster is stable, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- Before the picture was locked, it was compared with a separate model, using colors read from an ordinary text screen: 0 wrong pixels in lines 0–196, including the gray columns.
+- `DELAY` 41 to 45 were run the same way: 42–44 are correct in lines 1–196, 41 and 45 are not. The test repeats only 43.
+- The test was seen to fail on a copy with `DELAY` = 40.
+
+## unverified
+- NTSC: lines have 65 cycles on most machines, so the loop needs two more.
+- Real hardware.
+- A new `$D021` on every line. Pasi Ojala writes that there is time for it; the loop on this page has none to spare, so it would have to be unrolled.
 
 ## links
-
-- concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
-- effects: [ifli.md](ifli.md)
-- effects: [ufli.md](ufli.md)
-- effects: [nufli.md](nufli.md)
-- effects: [stable-raster.md](../effects/stable-raster.md)
-- graphics: [../graphics/screen-modes.md](../graphics/screen-modes.md)
-- graphics: [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md)
-- tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- io: [../io/vic-ii.md](../io/vic-ii.md)
-- concepts: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
+- two frames of FLI: [ifli.md](ifli.md)
+- hires version: [afli.md](afli.md)
+- FLI with sprites under it: [ufli.md](ufli.md), [nufli.md](nufli.md)
+- bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
+- editors that save FLI pictures: [../tools/graphics-editors.md](../tools/graphics-editors.md)
 
 ## sources
-
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- technique: Pasi Ojala, [C= Hacking 4](http://www.ffd2.com/fridge/chacking/c=hacking4.txt), "FLI - more color to the screen"
 - codebase64.net: [FLI](https://codebase64.net/doku.php?id=base:fli) — CC BY-NC-SA 4.0

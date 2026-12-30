@@ -51,7 +51,7 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 
 | abbreviation | full name | first seen | core techniques | spec | notes |
 |---|---|---|---|---|---|
-| `FLI` | Flexible Line Interpretation | Jul 1989 | per-line `$D018` | [fli.md](../display-modes/fli.md) | writes `$D018` each raster line to force color RAM re-read; implies multicolor mode; 160×200; FLI bug: leftmost 12 px show bright gray (`$FF` color) |
+| `FLI` | Flexible Line Interpretation | Jul 1989 | per-line `$D018` | [fli.md](../display-modes/fli.md) | writes `$D011` each raster line to force a bad line, and `$D018` to pick a new screen matrix; implies multicolor mode; 160×200; FLI bug: leftmost 24 px show light gray (`$FF`) |
 | `HCB` | Half Char Bitmap | Oct 2008 | character cell halving | [hcb.md](../display-modes/hcb.md) | splits 8×8 char cells into 8×4 blocks for finer vertical color resolution |
 | `IFLI` | Interlaced Flexible Line Interpretation | 1991 | FLI + interlace | [ifli.md](../display-modes/ifli.md) | two FLI frames alternate per PAL field; `$D016` XSCROLL toggles 0/1 each frame to shift pixel phase; ~128 perceived blended colors; flickery |
 | `MCI` | Multicolor Interlace | — | MCM + interlace | [mucsu.md](../display-modes/mucsu.md) | alternating multicolor frames for blended color illusion |
