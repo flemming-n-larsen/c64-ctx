@@ -46,8 +46,8 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 
 - Write `$D021`, `$D020`, `$D022`–`$D024`, or color RAM entries during the raster IRQ handler while the beam is drawing.
 - Color changes take effect on the current raster line; write early in the line for full-line effect.
-- Used by rasterbars (`$D020`), DYCP (color RAM per char row), ECI (`$D021`–`$D024` per frame).
-- See [../effects/rasterbars.md](../effects/rasterbars.md), [../effects/dycp.md](../effects/dycp.md).
+- Used by rasterbars (`$D020`), ECI (`$D021`–`$D024` per frame).
+- See [../effects/rasterbars.md](../effects/rasterbars.md).
 
 ### Technique 2 — FLI (`$D018` per-line)
 

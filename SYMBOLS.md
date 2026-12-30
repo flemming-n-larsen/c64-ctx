@@ -110,14 +110,14 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, effects/sprite-multiplexer.md, sprites/registers.md, tasks/sprite-display.md |
 | `$D010` | [io/vic-ii.md](io/vic-ii.md) | effects/sprite-multiplexer.md, examples/kickassembler-sprite.md, sprites/advanced.md, effects/starfield.md |
 | `$D011` | [io/vic-ii.md](io/vic-ii.md) | effects/fld.md, effects/scrolltext.md, music/irq-music-player.md, display-modes/prs.md |
-| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/dot-scroll.md, effects/fld.md, effects/dycp.md, effects/rasterbars.md |
+| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/dot-scroll.md, effects/fld.md, effects/rasterbars.md, music/irq-music-player.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) | vic/registers.md |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) | vic/registers.md |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, effects/sprite-multiplexer.md, examples/kickassembler-sprite.md, effects/dysp.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, effects/scrolltext.md, display-modes/prs.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, display-modes/nufli.md, display-modes/ufli.md, display-modes/mufli.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/shfli.md, effects/fpp.md, display-modes/mrfli.md, display-modes/prs.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | effects/dycp.md, effects/rasterbars.md, music/irq-music-player.md, effects/stable-raster.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | effects/rasterbars.md, music/irq-music-player.md, effects/stable-raster.md, effects/misc.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, effects/stable-raster.md, vic/timing.md, effects/misc.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
@@ -173,7 +173,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D4E7` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
 | `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md, tasks/custom-charset.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | charset/control-codes.md, io/color-ram.md, memory/io-area.md, memory/map.md |
-| `$DBE7` | [charset/control-codes.md](charset/control-codes.md) | io/color-ram.md, concepts/screen-memory.md, effects/dycp.md, effects/plasma.md |
+| `$DBE7` | [charset/control-codes.md](charset/control-codes.md) | io/color-ram.md, concepts/screen-memory.md, effects/plasma.md, tasks/print-to-screen.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md, vic/memory-and-banking.md |
 | `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, charset/keyboard-matrix.md |
 | `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, charset/keyboard-matrix.md, tasks/game-loop.md |

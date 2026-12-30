@@ -15,7 +15,7 @@ source: codebase64.net
 | Rasterbars (color bars in border/display) | [rasterbars.md](rasterbars.md) | `$D020`/`$D021` writes in raster IRQ |
 | Scrolling text | [scrolltext.md](scrolltext.md) | `$D016` fine-scroll + char shift; sprite scroller variant |
 | Flexible Line Distance (vertical smooth scroll) | [fld.md](fld.md) | Bad-line suppression via `$D011` YSCROLL trick |
-| Dynamic Color Per Character (DYCP) | [dycp.md](dycp.md) | Per-char-row color via raster split + color RAM writes |
+| Different Y Character Position (DYCP) | [dycp.md](dycp.md) | Wave scroller; glyphs redrawn into a charset every frame. Tested code. |
 | Dynamic Y-position sprites (DYSP) | [dysp.md](dysp.md) | Per-sprite IRQ Y update; sprite stretching |
 | Sprite multiplexer (>8 sprites) | [sprite-multiplexer.md](sprite-multiplexer.md) | Sort by Y; IRQ-driven hardware sprite recycling |
 | Fire effect | [fire.md](fire.md) | 4×4 charset cells; neighbor-average algorithm; color gradient |

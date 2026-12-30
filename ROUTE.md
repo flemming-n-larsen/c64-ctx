@@ -90,7 +90,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [effects/demo-intro.md](effects/demo-intro.md) | How a demo is structured: IRQ chain, frame anatomy, and the prerequisite techniques. | demo coding, demo structure, IRQ chain, frame anatomy, intro, demo intro |
 | [effects/distortion.md](effects/distortion.md) | Warp a logo with independent per-row vertical and horizontal sine displacement. | distortion, DYPP, tech-tech, sine warp, logo distortion |
 | [effects/dot-scroll.md](effects/dot-scroll.md) | A field of dots flying toward the viewer from a precomputed perspective table. | dot scroll, 3D dots, perspective table, speedcode generation |
-| [effects/dycp.md](effects/dycp.md) | Give each character column its own color by writing color RAM once per raster line. | DYCP, dynamic color per char, color scroller, per-column color |
+| [effects/dycp.md](effects/dycp.md) | DYCP scroller: every character of the text has its own height, drawn into a charset. | DYCP, different Y character position, sine scroller, wobble scroller, character graphics |
 | [effects/dysp.md](effects/dysp.md) | Reposition sprites mid-frame for extra vertical positions, and stretch them. | DYSP, sprite stretching, sprite repositioning, mid-frame update |
 | [effects/fire.md](effects/fire.md) | Fire effect using a 4x4 intensity charset and a neighbour-average algorithm. | fire effect, flame, neighbour average, intensity charset, fire |
 | [effects/fld.md](effects/fld.md) | Scroll vertically by inserting blank raster lines through bad-line suppression. | FLD, flexible line distance, vertical scroll, bad line suppression |

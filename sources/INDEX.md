@@ -128,6 +128,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `style64.org` | `check` | Tool page. |
 | `turbo.style64.org` | `check` | Tool page. |
 | `www.oxyron.de` | `check` | Tool page. |
+| `www.ffd2.com` | `check` | Copies of the magazine C= Hacking: technique articles with source code. |
 | `demozoo.org` | `check` | Release database: good for who, when and names, not for technical facts. |
 | `www.lemon64.com` | `check` | Forum: a lead only. |
 | `www.forum64.de` | `check` | Forum: a lead only. |
@@ -144,7 +145,7 @@ Errors found so far were made in this repository and are not evidence against a 
 
 | local page | error | what the source says |
 |---|---|---|
-| [../effects/dycp.md](../effects/dycp.md) | Describes DYCP as color-RAM writes per raster line. Not corrected yet. | The cited codebase64.net page only lists DYCP and names Pasi Ojala's article in C= Hacking 6. |
+| [../effects/dycp.md](../effects/dycp.md) | Described DYCP as color-RAM writes per raster line. Corrected. | The cited codebase64.net page only lists DYCP and names Pasi Ojala's article in C= Hacking 6. |
 | [../memory/symbols.md](../memory/symbols.md) | Four KERNAL workspace addresses were wrong. Corrected. | `c64ref` has the right addresses. |
 
 ## source-authority
