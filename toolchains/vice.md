@@ -31,6 +31,21 @@ keywords: [VICE, emulator workflow, autostart, monitor, debugging]
 2. Common commands: `g <addr>` (go), `z` (step), `n` (next), `bk <addr>` (breakpoint), `m <addr>` (memory), `d <addr>` (disassemble), `r` (registers).
 3. Resume with `x` (exit monitor) or `g`.
 
+### Measure where code runs, without a window session
+Observed with VICE 3.11 `x64sc` on Windows; this is what [../scripts/test-vice.ps1](../scripts/test-vice.ps1) does.
+1. Put one `trace exec $<addr>` per line in a monitor command file. Addresses come from Kick Assembler's `-vicesymbols` output.
+2. Run `x64sc -default -silent -warp -pal -limitcycles <n> -moncommands <file> -monlog -monlogname <log> -autostartprgmode 1 <prg>`.
+3. Each hit adds a line to the log: `#3 (Trace  exec 0937)  102/$066,   3/$03` is raster line 102, cycle 3. The next line holds the instruction, registers and the cycle counter.
+4. Tally line and cycle per address over many frames.
+
+- `x64sc` exits with code 1 and prints `cycle limit reached` when `-limitcycles` ends the run. That is the normal end.
+- Reset, BASIC start and autostart used about 3,000,000 cycles before the program ran, so `<n>` MUST be well above that.
+- `x64sc` shows its messages only when standard output is redirected to a file.
+- With `-default` the user's `vice.ini` was left unchanged.
+- `x64sc` leaves an empty `monitor.log` in its working directory.
+- Started from Git Bash, VICE 3.9 wrote no screenshot and returned exit code 127; the same command line worked from PowerShell. Not retried with 3.11.
+- `-exitscreenshot <png>` on the same command line writes the final frame.
+
 ## lookup
 | need | flag / command | notes |
 |---|---|---|
@@ -80,4 +95,5 @@ g
 ## sources
 
 - attribution: [../ATTRIBUTION.md](../ATTRIBUTION.md)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1), VICE 3.11 `x64sc` on Windows, for the measuring sequence.
 - upstream: VICE manual (https://vice-emu.sourceforge.io/), `vice.pdf` distributed with each release.
