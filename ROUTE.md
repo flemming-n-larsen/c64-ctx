@@ -212,11 +212,15 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [toolchains/cbm-studio.md](toolchains/cbm-studio.md) | CBM prg Studio project shape and workflow assumptions. | CBM prg Studio, Windows IDE, project setup, cbm studio |
 | [toolchains/kickassembler-workflow.md](toolchains/kickassembler-workflow.md) | Build a prg with KickAssembler on the JVM and run it in VICE. | KickAssembler workflow, java jar, build and run |
 | [toolchains/vice.md](toolchains/vice.md) | Run and debug a prg in VICE: autostart, monitor, command-line flags. | VICE, emulator workflow, autostart, monitor, debugging |
-| [tools/crunchers.md](tools/crunchers.md) | Compressors that pack a prg and decrunch it at load time, cross and native. | crunchers, Exomizer, Pucrunch, ByteBoozer, packer |
+| [tools/compilers.md](tools/compilers.md) | C and other high-level compilers that produce C64 programs. | C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork, compilers |
+| [tools/crunchers.md](tools/crunchers.md) | Compressors for C64 programs and demo data, on PC and on the C64 itself. | crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch |
+| [tools/debuggers.md](tools/debuggers.md) | Debuggers for C64 code: VICE monitor, Retro Debugger, IceBro Lite, C64 Studio. | debugger, breakpoint, memory view, VICE monitor, Retro Debugger, debuggers |
 | [tools/disassemblers.md](tools/disassemblers.md) | Tools for disassembling and analysing a C64 binary. | disassemblers, IDA Pro, Regenerator, binary analysis |
 | [tools/emulators.md](tools/emulators.md) | C64 emulators for PC and which build is cycle-exact. | emulators, VICE, x64sc, HOXS64, CCS64 |
-| [tools/graphics-editors.md](tools/graphics-editors.md) | Editors for charsets, tiles, sprites and bitmap graphics. | graphics editors, CharPad, SpritePad, Pixcen, pixel editor |
-| [tools/music-editors.md](tools/music-editors.md) | SID trackers and composition tools, cross-platform and native. | music editors, GoatTracker, CheeseCutter, trackers, SID composer |
+| [tools/graphics-converters.md](tools/graphics-converters.md) | Tools that turn images into C64 bitmaps, charsets, sprites or runnable pictures. | image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT, graphics converters |
+| [tools/graphics-editors.md](tools/graphics-editors.md) | Editors for bitmaps, sprites, charsets and PETSCII, on PC and on the C64 itself. | pixel editor, CharPad, SpritePad, Pixcen, Multipaint, Petmate, Koala Painter, FLI editor, graphics editors |
+| [tools/irq-loaders.md](tools/irq-loaders.md) | IRQ loaders and demo linkers that load from disk while effects and music run. | trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d64, irq loaders |
+| [tools/music-editors.md](tools/music-editors.md) | SID trackers and music tools, on PC and on the C64 itself. | trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defMON, JCH, DMC, music editors |
 | [tools/native-tools.md](tools/native-tools.md) | Assemblers, packers and linkers that run on the C64 itself. | native tools, Turbo Assembler, TMPx, on-machine development |
 | [tools/transfer.md](tools/transfer.md) | Moving files between a PC and real C64 hardware. | file transfer, Final Replay, Codenet, RR-net, real hardware, transfer |
 | [vic/memory-and-banking.md](vic/memory-and-banking.md) | What the VIC-II can see: 16 KB bank select, screen matrix and charset placement. | VIC bank, bank select, screen base, charset base, ROM holes, memory and banking |

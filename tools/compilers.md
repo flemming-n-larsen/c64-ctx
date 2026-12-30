@@ -1,0 +1,34 @@
+---
+type: reference
+domain: tools
+granularity: compilers
+summary: "C and other high-level compilers that produce C64 programs."
+keywords: [C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork]
+---
+
+## facts
+- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
+- Useful for tools, menus and prototypes. Raster-exact code is still written in assembler, because a compiler does not promise cycle counts.
+
+## lookup
+| tool | language | license | last change seen |
+|---|---|---|---|
+| [oscar64](https://github.com/drmortalwombat/oscar64) | C99 and much of C++ | GPL-3.0 | December 2026 |
+| [cc65](https://github.com/cc65/cc65) | C; includes the ca65 assembler | Zlib | December 2026 |
+| [llvm-mos](https://github.com/llvm-mos/llvm-mos-sdk) | Uses the LLVM compiler family | see project | December 2026 |
+| [Prog8](https://github.com/irmen/prog8) | Its own language, for the C64 and Commander X16 | see project | December 2026 |
+| [Millfork](https://github.com/KarolS/millfork) | Its own mid-level language, 6502 and Z80 | — | — |
+
+## links
+
+- assemblers: [../asm/INDEX.md](../asm/INDEX.md)
+- ca65 workflow: [../toolchains/ca65-workflow.md](../toolchains/ca65-workflow.md)
+- BASIC: [../basic/INDEX.md](../basic/INDEX.md)
+
+## sources
+
+- project page: https://github.com/drmortalwombat/oscar64
+- project page: https://github.com/cc65/cc65
+- project page: https://github.com/llvm-mos/llvm-mos-sdk
+- project page: https://github.com/irmen/prog8
+- project page: https://github.com/KarolS/millfork

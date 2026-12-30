@@ -64,6 +64,38 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `cc65.github.io` | `primary` | ca65/ld65 manual: authority on those tools only. |
 | `github.com/theyamo/CheeseCutter` | `primary` | The tool's own project: authority on that tool only. |
 | `bitbucket.org` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/cobbpg/nuflix-studio` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Hammarberg/pixcen` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Esshahn/spritemate` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/ricardoquesada/vchar64` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/ricardoquesada/regenerator2000` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/wbochar/petmate9` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/nurpax/petmate` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/staD020/png2prg` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/fieserWolF/convertron3000` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/spartaomg/SPOT` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/spartaomg/Sparkle2` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/micheldebree/retropixels` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Chordian/sidfactory2` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/tildearrow/furnace` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/cadaver/siddump` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/tonysavon/TSCrunch` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/bboxy/bitfire` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Zirias/c64_tool_mkd64` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/slajerek/RetroDebugger` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Sakrac/IceBroLite` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/GeorgRottensteiner/C64Studio` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/drmortalwombat/oscar64` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/cc65/cc65` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/llvm-mos/llvm-mos-sdk` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/irmen/prog8` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/KarolS/millfork` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/ice00/jc64` | `primary` | The tool's own project: authority on that tool only. |
+| `multipaint.kameli.net` | `primary` | The tool's own page: authority on that tool only. |
+| `defmon.vandervecken.com` | `primary` | The tool's own page: authority on that tool only. |
+| `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. |
+| `www.linusakesson.net` | `check` | Tools and articles by one author. |
+| `deepsid.chordian.net` | `check` | Online SID player. |
 | `codebase64.net` | `check` | Wiki with many authors and no common review. Most used source in this repository. |
 | `codebase.c64.org` | `check` | Older address of the same wiki. |
 | `www.c64-wiki.com` | `check` | Wiki. Often the only description of a rare display mode. |

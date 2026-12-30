@@ -270,7 +270,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ACIA` | [io/midi.md](io/midi.md) |  |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `AFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
+| `AFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md, tools/graphics-editors.md |
 | `AIFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
 | `AIN` | [sid/noise-reduction.md](sid/noise-reduction.md) |  |
 | `ANC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -281,7 +281,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ASSLACE` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `ATDCY` | [sid/play-note.md](sid/play-note.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `ATN` | [math/float.md](math/float.md) | basic/functions.md |
+| `ATN` | [math/float.md](math/float.md) | basic/functions.md, tools/irq-loaders.md |
 | `BAM` | [io/disk-formats.md](io/disk-formats.md) |  |
 | `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `BCD` | [game/scoring.md](game/scoring.md) | math/fixed-point.md |
@@ -296,6 +296,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `BVC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BVS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BYG` | [tools/native-tools.md](tools/native-tools.md) |  |
+| `CFLI` | [tools/graphics-editors.md](tools/graphics-editors.md) |  |
 | `CHAREN` | [tasks/custom-charset.md](tasks/custom-charset.md) |  |
 | `CHKIN` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `CHKOUT` | [kernal/file-io.md](kernal/file-io.md) |  |
@@ -347,7 +348,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `EXP` | [math/float.md](math/float.md) | basic/functions.md |
 | `EXROM` | [concepts/cartridge-modes.md](concepts/cartridge-modes.md) |  |
 | `FDIV` | [math/float.md](math/float.md) |  |
-| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, vic/screen-modes.md, display-modes/mufli.md, display-modes/nufli.md |
+| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md, vic/screen-modes.md, display-modes/mufli.md |
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FRE` | [basic/functions.md](basic/functions.md) |  |
 | `FSUB` | [math/float.md](math/float.md) |  |
@@ -410,14 +411,15 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `MUCSU` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MUCSUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MUCSUH` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `MUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
+| `MUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | tools/graphics-editors.md |
 | `MUIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `NEW` | [basic/keywords.md](basic/keywords.md) |  |
 | `NEXT` | [basic/keywords.md](basic/keywords.md) |  |
 | `NMI` | [irq/overview.md](irq/overview.md) | irq/raster-interrupt.md |
 | `NMOS` | [cpu/detect-cpu.md](cpu/detect-cpu.md) |  |
 | `NOP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md |
-| `NUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
+| `NUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md |
+| `NUFLIX` | [tools/graphics-converters.md](tools/graphics-converters.md) | tools/graphics-editors.md |
 | `NUIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `OPEN` | [basic/io.md](basic/io.md) | kernal/file-io.md, basic/keywords.md |
 | `ORA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
@@ -438,6 +440,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RDTIM` | [kernal/time-irq.md](kernal/time-irq.md) |  |
 | `READ` | [basic/keywords.md](basic/keywords.md) | basic/machine-code-bridge.md |
 | `READST` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/file-io.md |
+| `RECOIL` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `REM` | [basic/keywords.md](basic/keywords.md) |  |
 | `REPT` | [asm/mads.md](asm/mads.md) |  |
 | `RESTOR` | [kernal/memory.md](kernal/memory.md) | kernal/time-irq.md |
@@ -472,9 +475,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SETTIM` | [kernal/time-irq.md](kernal/time-irq.md) |  |
 | `SGN` | [basic/functions.md](basic/functions.md) |  |
 | `SHA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `SHFLI` | [display-modes/shfli.md](display-modes/shfli.md) | graphics/unofficial-modes.md |
+| `SHFLI` | [display-modes/shfli.md](display-modes/shfli.md) | graphics/unofficial-modes.md, tools/graphics-editors.md |
 | `SHI` | [display-modes/shfli.md](display-modes/shfli.md) | graphics/unofficial-modes.md |
-| `SHIFLI` | [display-modes/shfli.md](display-modes/shfli.md) | graphics/unofficial-modes.md |
+| `SHIFLI` | [display-modes/shfli.md](display-modes/shfli.md) | graphics/unofficial-modes.md, tools/graphics-editors.md |
 | `SHIFT` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `SHIFXL` | [display-modes/shfli.md](display-modes/shfli.md) | graphics/unofficial-modes.md |
 | `SHS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -483,6 +486,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SIN` | [math/float.md](math/float.md) | basic/functions.md |
 | `SLO` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SPC` | [basic/keywords.md](basic/keywords.md) | basic/functions.md |
+| `SPOT` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `SQR` | [math/float.md](math/float.md) | basic/functions.md |
 | `SRE` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
@@ -507,8 +511,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `TXS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `TYA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `UDTIM` | [kernal/time-irq.md](kernal/time-irq.md) |  |
-| `UFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
-| `UIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
+| `UFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md |
+| `UIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | tools/graphics-editors.md |
 | `UNLSN` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `UNTLK` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `USR` | [basic/functions.md](basic/functions.md) | basic/machine-code-bridge.md |

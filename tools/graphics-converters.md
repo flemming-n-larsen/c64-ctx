@@ -1,0 +1,41 @@
+---
+type: reference
+domain: tools
+granularity: graphics-converters
+summary: "Tools that turn images into C64 bitmaps, charsets, sprites or runnable pictures."
+keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
+---
+
+## facts
+- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
+- Two different jobs: **converting** a photo or full-color image (colors are reduced for you) and **wiring** a picture that already follows the C64's color rules.
+
+## lookup
+| tool | job | input | output |
+|---|---|---|---|
+| [png2prg](https://github.com/staD020/png2prg) | Wiring | PNG, GIF, JPEG that already follows C64 limits | Hires or multicolor bitmap, charset, PETSCII, ECM, sprites; optional displayer with SID tune |
+| [Convertron3000](https://github.com/fieserWolF/convertron3000) | Converting | Any image | Koala or hires, with preview and a list of color clashes. Python. |
+| [SPOT](https://github.com/spartaomg/SPOT) | Optimizing | PNG, BMP, KLA | Koala, bitmap, screen and color data arranged to compress better. Windows. |
+| [NUFLIX Studio](https://github.com/cobbpg/nuflix-studio) | Converting | Any image | Runnable NUFLIX picture |
+| [retropixels](https://github.com/micheldebree/retropixels) | Converting | Any image | C64 formats. Archived: no further development. |
+| Mufflon V3.0 | Converting | — | CSDb [237617](https://csdb.dk/release/?id=237617). |
+| [RECOIL](https://recoil.sourceforge.net/formats.html) | Viewing | More than 100 C64 picture formats | — |
+
+## constraints
+- png2prg reads VICE screenshots of 384 × 272 and expects the picture at x=32, y=35. This matches our own PAL measurements with VICE 3.11.
+
+## links
+
+- editors: [graphics-editors.md](graphics-editors.md)
+- display modes: [../display-modes/INDEX.md](../display-modes/INDEX.md)
+- crunchers: [crunchers.md](crunchers.md)
+
+## sources
+
+- project page: https://github.com/staD020/png2prg
+- project page: https://github.com/fieserWolF/convertron3000
+- project page: https://github.com/spartaomg/SPOT
+- project page: https://github.com/cobbpg/nuflix-studio
+- project page: https://github.com/micheldebree/retropixels
+- [RECOIL formats](https://recoil.sourceforge.net/formats.html)
+- release data: https://csdb.dk/

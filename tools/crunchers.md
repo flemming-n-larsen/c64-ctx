@@ -2,49 +2,51 @@
 type: reference
 domain: tools
 granularity: crunchers
-summary: "Compressors that pack a prg and decrunch it at load time, cross and native."
-keywords: [crunchers, Exomizer, Pucrunch, ByteBoozer, packer]
+summary: "Compressors for C64 programs and demo data, on PC and on the C64 itself."
+keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch]
 ---
 
 ## facts
-- Crunchers compress a `.prg` binary; an integrated or separate decruncher decompresses it at load time on the C64.
-- The speed/ratio tradeoff: ByteBoozer (fastest, ok ratio) → Pucrunch (fast, good ratio) → Exomizer (slower, best ratio).
-- Pucrunch may produce corrupt output on very small binaries.
-- ByteBoozer's cross version ships with an integrated C64 decruncher+loader, making it common in demo final-part releases.
+- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
+- Two uses: packing a whole program so it unpacks itself, and packing data that your code or loader unpacks while the demo runs.
+- Loader systems often come with their own cruncher. Choose the loader first; see [irq-loaders.md](irq-loaders.md).
+- codebase64.net describes ByteBoozer as faster with fair results, Pucrunch as faster with good results, and Exomizer as slower with better results. We have not measured this.
 
-## lookup — cross-platform crunchers
-| tool | author | notes |
-|---|---|---|
-| Exomizer | Mageli | Slower compression; best results; widely used for final releases. |
-| Pucrunch | Pasi "Albert" Ojala | Fast; good results; may bug on very small binaries. |
-| ByteBoozer (cross) | HCL | Fast; ok results; integrated decruncher+loader; demo-oriented. |
+## lookup — PC
+| tool | by | newest seen | notes |
+|---|---|---|---|
+| Exomizer V3.1.2 | Zagon | 2023-11-25 | CSDb [238365](https://csdb.dk/release/?id=238365); [project](https://bitbucket.org/magli143/exomizer). |
+| [TSCrunch 1.4](https://github.com/tonysavon/TSCrunch) | Antonio Savona | 2026-12-26 | Made for fast unpacking; also makes self-extracting programs. Apache-2.0. A Kick Assembler plugin exists: CSDb [266999](https://csdb.dk/release/?id=266999). |
+| Dali V0.3.5 | Bitbreaker | 2024-11-05 | CSDb [247483](https://csdb.dk/release/?id=247483). |
+| ByteBoozer 2.0 | HCL | 2016 | CSDb [145031](https://csdb.dk/release/?id=145031). |
+| [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/) | Pasi Ojala | — | codebase64.net warns of errors on very small programs. |
+| Subsizer 0.6 | tlr | 2017-04-21 | CSDb [155657](https://csdb.dk/release/?id=155657). |
+| Doynamite 1.1 | Bitbreaker | 2014-03-10 | CSDb [129574](https://csdb.dk/release/?id=129574); version 1.0 by Doynax. |
 
-## lookup — native crunchers (run on C64)
-| tool | author | CSDB ID |
+## lookup — on the C64
+| tool | by | CSDb |
 |---|---|---|
-| ByteBoozer 1.0 | HCL | 15274 |
-| 2MHz Time Cruncher V5.0 | Stoat + Tim | 30939 |
-| The Cruncher AB V1.0 | Zizyphus, Skyflash/Oneway; bugfix Crossbow/Crest | 48475 |
-| Byte Boiler V1.0 | Zizyphus, Skyflash/OneWay | 51249 |
+| ByteBoozer 1.0 | HCL | [15274](https://csdb.dk/release/?id=15274) |
+| 2MHz Time Cruncher V5.0 | Stoat and Tim | [30939](https://csdb.dk/release/?id=30939) |
+| The Cruncher AB V1.0 | Zizyphus and Skyflash / Oneway; fixed by Crossbow | [48475](https://csdb.dk/release/?id=48475) |
+| Byte Boiler V1.0 | Zizyphus and Skyflash / Oneway | [51249](https://csdb.dk/release/?id=51249) |
+| Level-Crusher V1.0 | Taboo | [69129](https://csdb.dk/release/?id=69129) |
 
 ## constraints
-- Decruncher code must fit in memory alongside the payload; account for its load address and size when planning the memory map.
-- Crunched data is not executable; a stub or BASIC loader must decompress to the target address before `SYS`.
-- Some crunchers alter load address or introduce a self-decompressing header; verify final load address before linking.
+- The decruncher needs memory too: plan its address, its zero-page use and any buffer.
+- Packed data often has to overlap the unpacked data in a certain way; read the tool's manual before you unpack in place.
 
 ## links
 
+- loaders: [irq-loaders.md](irq-loaders.md)
 - memory map: [../memory/INDEX.md](../memory/INDEX.md)
-- optimization context: [../optimization/INDEX.md](../optimization/INDEX.md)
+- compression algorithms: [../algorithms/INDEX.md](../algorithms/INDEX.md)
 - transfer to hardware: [transfer.md](transfer.md)
 
 ## sources
 
-- Exomizer: https://bitbucket.org/magli143/exomizer
-- Pucrunch: [Pasi Ojala's current project page](https://a1bert.kapsi.fi/Dev/pucrunch/)
-- ByteBoozer (cross): https://csdb.dk/release/?id=33093
-- ByteBoozer 1.0 (native): https://csdb.dk/release/?id=15274
-- 2MHz Time Cruncher V5.0: https://csdb.dk/release/?id=30939
-- The Cruncher AB V1.0: https://csdb.dk/release/?id=48475
-- Byte Boiler V1.0: https://csdb.dk/release/?id=51249
+- project page: https://bitbucket.org/magli143/exomizer
+- project page: https://github.com/tonysavon/TSCrunch
+- project page: [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/)
+- release data: https://csdb.dk/
 - codebase64.net tools page: https://codebase64.net/doku.php?id=tools:start (CC BY-NC-SA 4.0)

@@ -16,6 +16,7 @@ keywords: [native tools, Turbo Assembler, TMPx, on-machine development]
 | tool | author | notes |
 |---|---|---|
 | Turbo Assembler (TASM) | various; maintained by Style | Most-used historical native assembler; Style64 distributes current build. |
+| Turbo Macro Pro V1.2 | Style; bugfixed by PriorArt, 2019 | Successor in the Turbo Assembler family. CSDb [182920](https://csdb.dk/release/?id=182920). |
 | Ass Blaster V3.2 | Mr. Lee/Cascade | CSDB release 99889. |
 
 ## lookup — native packers and linkers
@@ -45,6 +46,7 @@ keywords: [native tools, Turbo Assembler, TMPx, on-machine development]
 ## sources
 
 - Turbo Assembler (Style64): http://turbo.style64.org/
+- Turbo Macro Pro V1.2: https://csdb.dk/release/?id=182920
 - Ass Blaster V3.2: https://csdb.dk/release/?id=99889
 - TMPx: http://style64.org/release/tmpx-v1.0-style
 - Sledgehammer V2.1+: https://csdb.dk/release/?id=27574

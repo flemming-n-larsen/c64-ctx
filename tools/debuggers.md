@@ -1,0 +1,35 @@
+---
+type: reference
+domain: tools
+granularity: debuggers
+summary: "Debuggers for C64 code: VICE monitor, Retro Debugger, IceBro Lite, C64 Studio."
+keywords: [debugger, breakpoint, memory view, VICE monitor, Retro Debugger]
+---
+
+## facts
+- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
+- For cycle and raster measurements this repository uses the VICE monitor; see [../toolchains/vice.md](../toolchains/vice.md).
+
+## lookup
+| tool | runs on | use |
+|---|---|---|
+| VICE monitor | Everywhere VICE runs | Breakpoints, traces with raster line and cycle, register and memory dumps; can be scripted |
+| [Retro Debugger](https://github.com/slajerek/RetroDebugger) V1.0.2 | Multi-platform | Live view of code and memory; contains the VICE engine. CSDb [266927](https://csdb.dk/release/?id=266927). |
+| [IceBro Lite](https://github.com/Sakrac/IceBroLite) | PC | External debugger for VICE 3.5 and later |
+| [C64 Studio](https://github.com/GeorgRottensteiner/C64Studio) | Windows | IDE that steps through source together with VICE; ACME syntax |
+
+## constraints
+- Retro Debugger needs C64 ROM files, which you supply yourself.
+
+## links
+
+- VICE: [../toolchains/vice.md](../toolchains/vice.md)
+- disassemblers: [disassemblers.md](disassemblers.md)
+- emulators: [emulators.md](emulators.md)
+
+## sources
+
+- project page: https://github.com/slajerek/RetroDebugger
+- project page: https://github.com/Sakrac/IceBroLite
+- project page: https://github.com/GeorgRottensteiner/C64Studio
+- release data: https://csdb.dk/

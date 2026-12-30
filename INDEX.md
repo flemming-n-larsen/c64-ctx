@@ -55,7 +55,9 @@ source: c64ref
 | Size optimization / sizecoding | [optimization/sizecoding.md](optimization/sizecoding.md) | [optimization/speedcode.md](optimization/speedcode.md) | ROM routine reuse and byte-saving tricks. |
 | Assembler syntax and directives | [asm/rosetta.md](asm/rosetta.md) | [asm/common-patterns.md](asm/common-patterns.md) | ACME, KickAssembler, CA65, 64tass, Buddy, MADS. |
 | Build/run a `.prg` on PC | [toolchains/vice.md](toolchains/vice.md) | [toolchains/INDEX.md](toolchains/INDEX.md) | Editor-neutral per-assembler build workflows. |
-| Tools: crunchers, editors, emulators, transfer | [tools/INDEX.md](tools/INDEX.md) | Matching tool page | Cross-platform and native C64 development tools. |
+| Tools: editors, converters, debuggers, compilers, emulators, transfer | [tools/INDEX.md](tools/INDEX.md) | Matching tool page | PC and native C64 development tools. |
+| Draw graphics or make music | [tools/graphics-editors.md](tools/graphics-editors.md) | [tools/music-editors.md](tools/music-editors.md) | Editors on PC and on the C64, with file formats. |
+| Load from disk during a demo; pack data | [tools/irq-loaders.md](tools/irq-loaders.md) | [tools/crunchers.md](tools/crunchers.md) | Sparkle, Spindle, Bitfire, Krill; Exomizer, TSCrunch, Dali. |
 | Complete runnable program examples | [examples/INDEX.md](examples/INDEX.md) | Matching `basic/`, `asm/`, `toolchains/` pages | BASIC listings plus per-assembler buildable `.prg`. |
 | Cartridge modes and `$8000`/`$A000` mapping | [concepts/cartridge-modes.md](concepts/cartridge-modes.md) | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | `EXROM`/`GAME` lines select the memory config. |
 
