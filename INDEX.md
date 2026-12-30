@@ -43,7 +43,7 @@ source: c64ref
 | Call machine code from BASIC (`SYS`) | [basic/machine-code-bridge.md](basic/machine-code-bridge.md) | [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Load address, `SYS` stub, parameter passing. |
 | PETSCII, screen codes, control codes | [charset/petscii.md](charset/petscii.md) | [charset/screen-codes.md](charset/screen-codes.md) | PETSCII and screen codes are different code spaces. |
 | Custom character set | [tasks/custom-charset.md](tasks/custom-charset.md) | [concepts/character-sets.md](concepts/character-sets.md) | Charset base via `$D018`; avoid the ROM holes. |
-| C64 color numbers and palette | [colors/palette.md](colors/palette.md) | [colors/luma-clusters.md](colors/luma-clusters.md) | Luma clusters govern which pairs mix cleanly. |
+| C64 color numbers and palette | [colors/palette.md](colors/palette.md) | [colors/luma-clusters.md](colors/luma-clusters.md) | The 9 brightness levels decide gradients, contrast and mixing. Palettes: [colors/palettes.md](colors/palettes.md). |
 | VIC-II screen modes, enable bits, color sources | [graphics/screen-modes.md](graphics/screen-modes.md) | [vic/screen-modes.md](vic/screen-modes.md) | All 8 ECM/BMM/MCM combinations. |
 | Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI, PRS…) | [display-modes/INDEX.md](display-modes/INDEX.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |
 | Demo/game effect technique | [effects/INDEX.md](effects/INDEX.md) | [tasks/INDEX.md](tasks/INDEX.md) | Named effect patterns built on task and I/O facts. |

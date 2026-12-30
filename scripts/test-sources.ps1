@@ -293,6 +293,50 @@ foreach ($row in Get-TableRows $page) {
     Test-Value $page $row.Line "2001 color $($row.Cells[0])" ($row.Cells[4] -replace ' !\[.*$') $old[[Convert]::ToInt32($matches[1], 16)]
 }
 
+# The author's formula: https://www.pepto.de/projects/colorvic/ with brightness 50 and contrast 100.
+$angle = @{ '4' = 2; '2' = 4; 'A' = 4; '8' = 5; '9' = 6; '7' = 7; '5' = 10; 'D' = 10; '3' = 12; '6' = 15; 'E' = 15 }
+function Get-Colodore([double]$level, $hue, [double]$saturation, [int]$limit = 255) {
+    $u = 0; $v = 0
+    if ($null -ne $hue) {
+        $a = (11.25 + $hue * 22.5) * [Math]::PI / 180
+        $u = [Math]::Cos($a) * $saturation * 0.8; $v = [Math]::Sin($a) * $saturation * 0.8
+    }
+    $y, $u, $v = (8 * $level * 1.2), ($u * 1.2), ($v * 1.2)
+    $hex = foreach ($c in ($y + 1.14 * $v), ($y - 0.396 * $u - 0.581 * $v), ($y + 2.029 * $u)) {
+        $c = [Math]::Min(255.0, [Math]::Max(0.0, $c))
+        $c = 255 * [Math]::Pow([Math]::Pow($c / 255, 2.8), 1 / 2.2)
+        '{0:X2}' -f [int][Math]::Min($limit, [Math]::Floor($c + 0.5))
+    }
+    return '#' + ($hex -join '')
+}
+$page = 'colors/palettes.md'
+$viceColodore = @(Get-Content -LiteralPath (Join-Path $vice 'C64/colodore.vpl') | Where-Object { $_ -match '^\s*[0-9A-Fa-f]{2}\s' } | ForEach-Object { '#' + (((-split $_)[0..2]) -join '').ToUpper() })
+foreach ($row in Get-TableRows $page) {
+    if ($row.Cells[0] -notmatch '^\$([0-9A-F]) ') { continue }
+    $digit = $matches[1]
+    $n = [Convert]::ToInt32($digit, 16)
+    $level = [double]$luma[$digit]
+    $expected = (Get-Colodore $level $angle[$digit] 50), (Get-Colodore $level $angle[$digit] 60 ($n -eq 1 ? 0xF7 : 0xEF)), $viceColodore[$n], $old[$n]
+    foreach ($i in 0..3) { Test-Value $page $row.Line "palette $($i + 1), color $digit" ($row.Cells[$i + 1] -replace ' !\[.*$') $expected[$i] }
+}
+$page = 'colors/luma-clusters.md'
+$first = @{ '0' = '0' }
+foreach ($line in Read-Source 'colors/script.js') {
+    if ($line -match '^\s*fr\[.*=\s*8 \* (\d+);') {
+        $value = [string](8 * [int]$matches[1])
+        foreach ($m in [regex]::Matches($line, 'fr\[ 0x([0-9a-f]) \]')) { $first[$m.Groups[1].Value.ToUpper()] = $value }
+    }
+}
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -notmatch '(\d) levels') { continue }
+    $table = $matches[1] -eq '9' ? $luma : $first
+    if ($row.Cells[0] -notmatch '^\d+$') { continue }
+    $expected = @($table.Keys | Where-Object { $table[$_] -eq $row.Cells[0] } | Sort-Object) -join ' '
+    $listed = @([regex]::Matches($row.Cells[2], '\(`?\$([0-9A-F])`?\)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object) -join ' '
+    Test-Value $page $row.Line "colors of level $($row.Cells[0])" $listed $expected
+    Test-Value $page $row.Line "gray of level $($row.Cells[0])" ($row.Cells[1] -replace ' !\[.*$') (Get-Colodore ([double]$row.Cells[0]) $null 0)
+}
+
 # --- markers --------------------------------------------------------------------------
 $marked = 0
 foreach ($file in Get-CorpusMarkdownFiles $repoRoot) {

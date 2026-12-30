@@ -79,7 +79,7 @@ function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "c64ctx-pictures-$([guid]::NewGuid().ToString('n'))"
 [void](New-Item -ItemType Directory -Path $work)
-$palette = Get-PaletteArguments $repoRoot $work
+$palette = Get-PaletteArguments $repoRoot
 try {
     foreach ($block in $blocks) {
         $spec = Get-PictureSpec $block

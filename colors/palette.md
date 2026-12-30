@@ -28,29 +28,13 @@ keywords: [color numbers, palette, RGB values, Colodore, pepto, color RAM nibble
 | `$F` | `COL_LIGHT_GRAY` | 20 | `#B2B2B2` ![color field](../images/rgb-b2b2b2.png) | `#959595` ![color field](../images/rgb-959595.png) |
 
 ## facts
-- The VIC-II makes a video signal, not RGB. An RGB palette is a calculation of how the signal looks on a screen.
-- **Colodore** is the palette to use. Philip Timmermann (Pepto) published it in 2016, after measuring the signal again with better tools. All pictures here use it.
-- **pepto** is the same author's palette from 2001. Its colors are duller and darker. Many older pictures and tools use it, so a picture with `#68372B` ![color field](../images/rgb-68372b.png) as red has the old palette.
-- Colodore has controls for brightness, contrast and color. The values in the table are the author's default set: 50, 100, 50.
-
-## lookup — VICE 3.11
-| setting | what is shown |
-|---|---|
-| default | Neither palette. VICE calculates its own, with saturation and contrast at 1250. |
-| `-VICIIextpal -VICIIpalette pepto-pal` | The 2001 palette, changed by the same color settings. |
-| `-VICIIextpal -VICIIpalette colodore` | Colodore with stronger colors than the table, changed by the same color settings. |
-| the same, and saturation, contrast, brightness, tint and gamma at 1000 | Exactly the colors in the palette file. |
-
-All the options for exact colors, with a palette file of 16 lines such as `81 33 38`:
-
-```text
-x64sc -VICIIextpal -VICIIpalette <file.vpl> -VICIIsaturation 1000 -VICIIcontrast 1000 -VICIIbrightness 1000 -VICIItint 1000 -VICIIgamma 1000
-```
+- Use the Colodore column. All pictures here use it.
+- The pepto column is the same author's older palette. It is here to read older pictures.
+- [palettes.md](palettes.md) compares them with the Commodore 64 Ultimate and VICE, and has the options for exact colors in VICE.
 
 ## constraints
 - Color RAM values MUST be treated as 4-bit color indices `$0-$F`.
-- New pictures and converters SHOULD use the Colodore column. Read old pictures with the palette they were made with.
-- Luma is on a scale from 0 to 32, for the most common VIC-II revision. First-revision chips have only 5 brightness levels — see [luma-clusters.md](luma-clusters.md).
+- Luma is on a scale from 0 to 32, for the most common VIC-II revision. The first revision, 6569R1, has only 5 levels — see [luma-clusters.md](luma-clusters.md).
 - Color control-code examples SHOULD cite [../charset/control-codes.md](../charset/control-codes.md).
 
 ## examples
@@ -116,8 +100,6 @@ finished:                       //! pal: line=252 hits>=100
 ## verification
 - Covers: the table against its source, and the picture in VICE.
 - The picture shows one solid bar for each of the 16 colors. The small color fields used on other pages are cut from it.
-- The Colodore values were also calculated from the formula in the author's article: all 16 are equal. The test does not repeat this.
-- The rows about VICE were read from its settings and from screenshots.
 - `scripts/test-sources.ps1` compares the 2001 values with `pepto-pal.vpl` in VICE 3.11. They are also the values listed on the author's 2001 page.
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: index, name and RGB value of all 16 colors.
 

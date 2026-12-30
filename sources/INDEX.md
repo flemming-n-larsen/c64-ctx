@@ -109,6 +109,8 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `www.c64-wiki.com` | `check` | Wiki. Often the only description of a rare display mode. |
 | `pc.sux.org` | `check` | Copy of Christian Bauer's VIC-II article: measurements by its author, not a Commodore document. |
 | `www.pepto.de` | `check` | One author's color model and measurements. |
+| `github.com/GideonZ/1541ultimate` | `primary` | Source code of the Ultimate firmware, for what that machine does. |
+| `1541u-documentation.readthedocs.io` | `primary` | Documentation of the Ultimate products. |
 | `www.colodore.com` | `check` | The same author's palette tool. |
 | `nacu.ca` | `check` | Article. |
 | `kodiak64.co.uk` | `check` | Article. |

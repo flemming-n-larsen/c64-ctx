@@ -45,7 +45,7 @@ Observed with VICE 3.11 `x64sc` on Windows; this is what [../scripts/test-vice.p
 - `x64sc` leaves an empty `monitor.log` in its working directory.
 - Started from Git Bash, VICE 3.9 wrote no screenshot and returned exit code 127; the same command line worked from PowerShell. Not retried with 3.11.
 - `-exitscreenshot <png>` on the same command line writes the final frame.
-- Screenshots have VICE's own colors unless a palette is set; see [../colors/palette.md](../colors/palette.md) for the options.
+- Screenshots have VICE's own colors unless a palette is set; see [../colors/palettes.md](../colors/palettes.md) for the options.
 
 ## lookup
 | need | flag / command | notes |

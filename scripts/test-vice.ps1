@@ -49,7 +49,7 @@ foreach ($tool in $X64sc, $KickAss) {
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "c64ctx-vice-$([guid]::NewGuid().ToString('n'))"
 [void](New-Item -ItemType Directory -Path $work)
-$palette = Get-PaletteArguments $repoRoot $work
+$palette = Get-PaletteArguments $repoRoot
 
 function Invoke-X64sc([string[]]$Arguments, [string]$StdoutPath) {
     # x64sc is a GUI program: its output is only visible when redirected to a file.

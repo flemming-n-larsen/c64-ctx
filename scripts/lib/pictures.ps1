@@ -1,13 +1,14 @@
 # Picture helpers shared by scripts/test-vice.ps1 and scripts/pictures.ps1.
 Add-Type -AssemblyName System.Drawing.Common
 
-function Get-PaletteArguments([string]$repoRoot, [string]$dir) {
-    # x64sc shows exactly the RGB values of colors/palette.md: its own color settings are neutral at 1000.
+function Get-PaletteArguments([string]$repoRoot) {
+    # x64sc shows exactly the colors in the file: its own color settings are neutral at 1000.
     $table = Get-Content -LiteralPath (Join-Path $repoRoot 'colors/palette.md') | Where-Object { $_ -match '^\| `\$[0-9A-F]` \|' }
     $rows = @($table | ForEach-Object { if ($_ -match '`#([0-9A-F]{2})([0-9A-F]{2})([0-9A-F]{2})`') { "$($matches[1]) $($matches[2]) $($matches[3])" } })
     if ($rows.Count -ne 16) { throw "colors/palette.md: expected 16 colors, found $($rows.Count)" }
-    $file = Join-Path $dir 'c64ctx.vpl'
-    Set-Content -LiteralPath $file -Value $rows
+    $file = Join-Path $repoRoot 'colors/colodore.vpl'
+    $colors = @(Get-Content -LiteralPath $file | Where-Object { $_ -match '^[0-9A-F]' })
+    if (Compare-Object $rows $colors -SyncWindow 0) { throw 'colors/colodore.vpl and colors/palette.md have different colors' }
     return @('-VICIIextpal', '-VICIIpalette', $file, '-VICIIsaturation', '1000', '-VICIIcontrast', '1000',
         '-VICIIbrightness', '1000', '-VICIItint', '1000', '-VICIIgamma', '1000')
 }
