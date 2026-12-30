@@ -58,6 +58,18 @@ keywords: [KickAssembler, KickAss, scripting, macros, pseudo commands]
 - Multi-label anonymous: `!:` then `!+` / `!-` chains.
 - Scoped labels inside `.namespace` or `.macro` are isolated.
 
+## pitfalls
+Observed with KickAssembler 5.25; [../scripts/test-code.ps1](../scripts/test-code.ps1) assembles every code block in this repository.
+
+| source text | result |
+|---|---|
+| `lda #0 ; tax` | Assembles without error and emits `TAX`: `;` separates statements, it does not start a comment. |
+| `lda #0 ; load zero` | `Error: Unknown symbol 'zero'`: the text after `;` is parsed as code. |
+| `loop` on its own line, no colon | `Error: Pseudo command 'loop' not defined`. |
+| No `* =` or `.pc` in the file | Code is placed at `$2000`. |
+
+- `-vicesymbols` writes `<name>.vs` with one line per label, `al C:<hex address> .<label>`.
+
 ## examples
 Minimal `.prg` skeleton with BASIC SYS stub:
 
@@ -84,4 +96,5 @@ end_of_basic: .word 0
 ## sources
 
 - attribution: [../ATTRIBUTION.md](../ATTRIBUTION.md)
+- measurement: [../scripts/test-code.ps1](../scripts/test-code.ps1) and direct runs of KickAssembler 5.25 for `## pitfalls`.
 - upstream: KickAssembler reference manual (Mads Nielsen), distributed with the KickAssembler release archive.
