@@ -2,6 +2,7 @@
 type: reference
 domain: cpu/6502
 granularity: atomic
+verified: source
 summary: "Documented 6502 opcode semantics: operation class, flag effects, cycle counts."
 keywords: [instruction set, mnemonics, opcodes, flag effects, cycle counts]
 ---
@@ -201,6 +202,13 @@ CLI
 - `BIT` sets `N` from bit 7 of the memory operand, `V` from bit 6, and `Z` from the result of `A AND operand` — without modifying `A`.
 - `LSR` always clears `N` (shifts 0 into bit 7); `ROR` sets `N` from the old `C` bit rotated in.
 
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 151 documented opcodes, each with mnemonic, mode, bytes, cycles, page/branch penalty and flags.
+
+## unverified
+- `## operation-classes`, `## examples` and `## constraints`.
+- Cycle counts are c64ref's; they have not been measured in VICE. Bad lines and sprites add stolen cycles.
+
 ## links
 
 - registers and flags: [registers-flags.md](registers-flags.md)
@@ -209,5 +217,5 @@ CLI
 
 ## sources
 
-- local route: [../../sources/INDEX.md](../../sources/INDEX.md)
 - CPU index: [INDEX.md](INDEX.md)
+- c64ref: [6502/cpu_6502.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/6502/cpu_6502.txt)

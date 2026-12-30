@@ -2,6 +2,7 @@
 type: reference
 domain: cpu/6502
 granularity: atomic
+verified: source
 summary: "The 105 undocumented NMOS opcodes: bytes, stability, demo use, quirks."
 keywords: [illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable]
 ---
@@ -29,7 +30,7 @@ keywords: [illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable]
 | `RLA` | stable | `$23 ($nn,X)`, `$27 $nn`, `$2F $nnnn`, `$33 ($nn),Y`, `$37 $nn,X`, `$3B $nnnn,Y`, `$3F $nnnn,X` | C ← /M7...M0/ ← C, A ∧ M → A | `*-----**` |  |
 | `RRA` | stable | `$63 ($nn,X)`, `$67 $nn`, `$6F $nnnn`, `$73 ($nn),Y`, `$77 $nn,X`, `$7B $nnnn,Y`, `$7F $nnnn,X` | C → /M7...M0/ → C, A + M + C → A | `**----**` |  |
 | `SAX` | stable | `$83 ($nn,X)`, `$87 $nn`, `$8F $nnnn`, `$97 $nn,Y` | A ∧ X → M | `none` |  |
-| `SBC` | stable | `$EB #$nn` |  | `none` |  |
+| `SBC` | stable | `$EB #$nn` | A - M - ~C → A | `**----**` |  |
 | `SBX` | stable | `$CB #$nn` | (A ∧ X) - M → X | `*-----**` | Graham: AXS |
 | `SHA` | unstable | `$93 ($nn),Y`, `$9F $nnnn,Y` | A ∧ X ∧ V → M | `none` | Graham: AHX |
 | `SHS` | unstable | `$9B $nnnn,Y` | A ∧ X → S, S ∧ (H + 1) → M | `none` | Graham, groepaz: TAS |
@@ -142,6 +143,14 @@ Common uses of illegal opcodes in C64 demo and game programming.
 - `unstable` opcodes MUST NOT be used in code targeting multiple revisions or emulators without a compatibility note.
 - `JAM` MUST only be used as a deliberate crash sentinel, never in a code path that should return.
 
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 105 undocumented opcodes with mnemonic and mode, the operation and flags per mnemonic, and bytes and cycles in `## nop-variants`.
+
+## unverified
+- The `stability` and `alt names` columns, `## demo-use`, `## examples` and `## facts`.
+- Behaviour on a real 6510/8500 or in VICE. None of these opcodes have been executed.
+- Mnemonics are c64ref's; Kick Assembler's own names have not been compared.
+
 ## links
 
 - instruction set: [instruction-set.md](instruction-set.md)
@@ -150,6 +159,6 @@ Common uses of illegal opcodes in C64 demo and game programming.
 
 ## sources
 
-- local route: [../../sources/INDEX.md](../../sources/INDEX.md)
 - opcode bytes and operations: mist64/c64ref src/6502/cpu_6502.txt (VICE mnemonic convention)
 - stability and behavior: "NMOS 6510 Unintended Opcodes" (No More Secrets, 2010); "64doc" by John West and Marko Makela
+- c64ref: [6502/cpu_6502.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/6502/cpu_6502.txt)
