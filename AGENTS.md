@@ -13,6 +13,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - Agents MUST read a page's front-matter `summary` before loading its body when more than one candidate matched.
 - Agents SHOULD answer from compact local Markdown files when they contain a cited fact.
 - Agents MUST treat a page as unverified unless its front matter has `verified`. Unverified pages MAY be used as a starting point, but agents MUST say the content is unverified and MUST test it, or check it against a primary source, before it ends up in code.
+- Information from a source rated `check` or `unreliable` in [sources/INDEX.md](sources/INDEX.md) `## source-trust` MUST be tested or compared with a primary source before it is added to a page as fact. This includes everything from wikis.
 - On a verified page, statements under `## unverified` are still unverified. See [STYLE.md](STYLE.md) `## verification`.
 - Agents MUST NOT read [sources/INDEX.md](sources/INDEX.md) to answer a question. It is a provenance and maintenance artifact; consult it only when a user asks where a fact came from, when two local pages conflict, or when exact upstream wording is required.
 - Agents MUST NOT invent C64 addresses, symbols, register bits, KERNAL entry points, or opcode behavior without a citation.

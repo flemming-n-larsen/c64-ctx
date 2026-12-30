@@ -117,7 +117,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 | Code fence tag `kickass` | A complete Kick Assembler source. `scripts/test-code.ps1` assembles it exactly as written. |
 | `//!` directive | A measured claim inside a `kickass` block. `scripts/test-vice.ps1` runs the block in x64sc and fails unless the measurement equals the claim. |
 | `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, a `## verification` section, and a `## unverified` section. |
-| `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have the same two sections. A wiki or article is not enough. |
+| `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have the same two sections. The source MUST be rated `primary` in [sources/INDEX.md](sources/INDEX.md) `## source-trust`. |
 | `## verification` | What was measured or compared, how to read the directives, tool versions, and any result the test does not repeat. |
 | `## unverified` | Everything on or near the topic that no test covers, including real hardware until it has been run there. |
 
@@ -125,6 +125,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - Timing and cycle numbers on a verified page MUST be measured. A number that was calculated MUST sit under `## unverified`.
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.
 - Test programs for interrupt timing MUST use irregular main-program load. A main loop of fixed length can lock to the frame and hide jitter; see [irq/stable-timing.md](irq/stable-timing.md).
+- When a source itself is shown to be wrong, add the claim and the evidence to `## known-source-errors` in [sources/INDEX.md](sources/INDEX.md) and rate the site `unreliable`.
 - A fact MUST NOT be corrected from memory. A correction needs a test or a primary source; otherwise the statement moves to `## unverified`.
 
 ## generated-artifacts

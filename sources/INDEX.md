@@ -44,10 +44,67 @@ source: c64ref
 | VIC-1541 drive and serial-bus architecture | [Commodore VIC-1541 Floppy Drive User's Manual](https://www.commodore.ca/wp-content/uploads/2018/11/commodore_vic_1541_floppy_drive_users_manual.pdf) | [../io/fast-loaders.md](../io/fast-loaders.md) |
 | PSID/RSID container | [HVSC `SID_file_format.txt`](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt) | [../music/sid-file-format.md](../music/sid-file-format.md) |
 
+## source-trust
+Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.ps1` rejects unlisted sites. The level says how far a claim from that source can be used before it is tested.
+
+| level | meaning |
+|---|---|
+| `primary` | Original manual, specification, ROM data, or the makers' own documentation. MAY support `verified: source`. |
+| `check` | Wiki, article, or reverse-engineering work. Every fact MUST be tested or compared with a primary source before a page relies on it. |
+| `unreliable` | At least one error in the source itself is listed in `## known-source-errors`. Use only as a lead; never as the sole support for a statement. |
+
+| site | level | why |
+|---|---|---|
+| `github.com/mist64/c64ref` | `primary` | ROM image, source-code symbols and transcribed manuals. `src/c64io` is marked work in progress upstream: treat that part as `check`. |
+| `www.commodore.ca` | `primary` | Scans of Commodore manuals. Other pages on the site are `check`. |
+| `www.vincenzoscarpa.it` | `primary` | Scan of the Commodore 1351 manual only. |
+| `mirrors.apple2.org.za` | `primary` | Scan of the Passport MIDI manual only. |
+| `www.hvsc.c64.org` | `primary` | Owner of the PSID/RSID format specification. |
+| `vice-emu.sourceforge.io` | `primary` | VICE manual: authority on VICE, not on C64 hardware. |
+| `cc65.github.io` | `primary` | ca65/ld65 manual: authority on those tools only. |
+| `github.com/theyamo/CheeseCutter` | `primary` | The tool's own project: authority on that tool only. |
+| `bitbucket.org` | `primary` | The tool's own project: authority on that tool only. |
+| `codebase64.net` | `check` | Wiki with many authors and no common review. Most used source in this repository. |
+| `codebase.c64.org` | `check` | Older address of the same wiki. |
+| `www.c64-wiki.com` | `check` | Wiki. Often the only description of a rare display mode. |
+| `pc.sux.org` | `check` | Copy of Christian Bauer's VIC-II article: measurements by its author, not a Commodore document. |
+| `www.pepto.de` | `check` | One author's color model and measurements. |
+| `nacu.ca` | `check` | Article. |
+| `kodiak64.co.uk` | `check` | Article. |
+| `www.aaronbell.com` | `check` | Article. |
+| `cadaver.github.io` | `check` | Articles and tools by one author. |
+| `csdb.dk` | `check` | Release database: good for who and when, not for technical facts. |
+| `a1bert.kapsi.fi` | `check` | Tool page and articles by one author. |
+| `hex-rays.com` | `check` | Tool page. |
+| `www.hoxs64.net` | `check` | Emulator page. |
+| `www.ccs64.com` | `check` | Emulator page. |
+| `subchristsoftware.itch.io` | `check` | Tool page. |
+| `hammarberg.github.io` | `check` | Tool page. |
+| `www.sidmusic.org` | `check` | Tool page. |
+| `style64.org` | `check` | Tool page. |
+| `turbo.style64.org` | `check` | Tool page. |
+| `www.oxyron.de` | `check` | Tool page. |
+
+- Levels are set by what kind of source it is. A site moves to `unreliable` only on evidence, never on reputation or memory.
+- Before a site is blamed, the original text MUST be read. An error on a local page may come from the summary made here.
+
+## known-source-errors
+| source | wrong claim | evidence |
+|---|---|---|
+| (none found yet) | | |
+
+Errors found so far were made in this repository and are not evidence against a source:
+
+| local page | error | what the source says |
+|---|---|---|
+| [../effects/dycp.md](../effects/dycp.md) | Describes DYCP as color-RAM writes per raster line. Not corrected yet. | The cited codebase64.net page only lists DYCP and names Pasi Ojala's article in C= Hacking 6. |
+| [../memory/symbols.md](../memory/symbols.md) | Four KERNAL workspace addresses were wrong. Corrected. | `c64ref` has the right addresses. |
+
 ## source-authority
 | source type | authority | rules |
 |---|---|---|
-| Local Markdown pages | primary for this repository | Agents MUST cite these pages for facts already represented in this repo. |
+| Local Markdown pages with `verified` | primary for this repository | Agents MUST cite these pages for facts already represented in this repo. |
+| Other local Markdown pages | unverified | Agents MAY cite them, and MUST say they are unverified. |
 | Upstream GitHub category links | fallback provenance | Agents SHOULD use these when local pages intentionally summarize, defer, or expose ambiguity. |
 | Upstream generation scripts | structural | Agents MAY use these to understand categories, source order, and generated cross-link behavior. |
 | Generated HTML output | fallback only | Agents MUST NOT use generated HTML when local Markdown or upstream source material provides the same facts. |

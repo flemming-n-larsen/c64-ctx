@@ -22,6 +22,12 @@ $orphanAllowList = @('tasks/raster-interrupt.md')
 # has to keep measuring hand-authored and domain-index reachability.
 $generatedRoutingFiles = @('ROUTE.md', 'SYMBOLS.md')
 $errors = [System.Collections.Generic.List[string]]::new()
+# Site -> trust level, from the table in sources/INDEX.md.
+$sourceTrust = @{}
+$sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/INDEX.md') -Raw
+foreach ($m in [regex]::Matches($sourceIndex, '(?m)^\| `([^`]+\.[^`]+)` \| `(primary|check|unreliable)` \|')) {
+    $sourceTrust[$m.Groups[1].Value] = $m.Groups[2].Value
+}
 $warnings = [System.Collections.Generic.List[string]]::new()
 $linkedFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $externalUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
@@ -80,6 +86,19 @@ foreach ($file in $markdownFiles) {
                 if ($content -match '(?ms)^## sources\s*$(.*?)(?=^## |\z)') { $sourcesBody = $matches[1] }
                 if ($sourcesBody -notmatch 'https?://') {
                     Add-AuditError "${relative}: declares source '$($metadata['source'])' but ## sources cites no upstream URL"
+                }
+            }
+
+            # Each cited site needs a trust level, so weak sources stay visible.
+            if ($content -match '(?ms)^## sources\s*$(.*?)(?=^## |\z)') {
+                $levels = foreach ($m in [regex]::Matches($matches[1], 'https?://([^/\s)>`]+)(/[^/\s)>`]+/[^/\s)>`]+)?')) {
+                    $site = $m.Groups[1].Value
+                    if ($site -eq 'github.com') { $site += $m.Groups[2].Value }
+                    if ($sourceTrust.ContainsKey($site)) { $sourceTrust[$site] }
+                    else { Add-AuditError "${relative}: source '$site' has no trust level in sources/INDEX.md" }
+                }
+                if ($metadata['verified'] -eq 'source' -and $levels -notcontains 'primary') {
+                    Add-AuditError "${relative}: verified: source needs a source rated primary"
                 }
             }
 
