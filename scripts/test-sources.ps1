@@ -1,0 +1,281 @@
+#requires -Version 7
+<#
+.SYNOPSIS
+Compare the lookup tables in the corpus with mist64/c64ref, row by row.
+
+.DESCRIPTION
+c64ref is used at one pinned commit so a result can be reproduced. It is cloned into
+the user's local application data on first use; pass -C64Ref to use another checkout.
+
+Address/symbol tables are checked on every page that has them. The other checks name
+their page below. A page marked `verified: source` MUST have at least one comparison
+here, otherwise the marker is an error. Local only; not run in CI.
+
+Only table cells are compared. Prose, purpose columns and constraints are not.
+#>
+param(
+    [string]$C64Ref,
+    [switch]$ShowPages
+)
+
+$ErrorActionPreference = 'Stop'
+$repoRoot = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'lib/markdown.ps1')
+$pinned = 'd9e288a9024d756e3216adc8ad6cba972fcb164e'
+
+if (-not $C64Ref) {
+    $C64Ref = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "c64-ctx/c64ref-$($pinned.Substring(0, 8))"
+    if (-not (Test-Path -LiteralPath (Join-Path $C64Ref '.git'))) {
+        [void](New-Item -ItemType Directory -Force -Path $C64Ref)
+        & git -C $C64Ref init -q
+        & git -C $C64Ref fetch -q --depth 1 https://github.com/mist64/c64ref.git $pinned
+        & git -C $C64Ref -c advice.detachedHead=false checkout -q FETCH_HEAD
+    }
+}
+$commit = & git -C $C64Ref rev-parse HEAD
+if ($commit -ne $pinned) {
+    Write-Host "c64ref at '$C64Ref' is '$commit', expected $pinned." -ForegroundColor Red
+    exit 2
+}
+
+$failures = [System.Collections.Generic.List[string]]::new()
+$compared = @{}
+
+function Read-Source([string]$path) { Get-Content -LiteralPath (Join-Path $C64Ref "src/$path") }
+
+function Test-Value([string]$page, [int]$line, [string]$what, $actual, $expected) {
+    $compared[$page] = 1 + [int]$compared[$page]
+    if ("$actual" -cne "$expected") { $failures.Add("${page}:$line  ${what}: page has '$actual', c64ref has '$expected'") }
+}
+
+# Table rows of a page: line number, nearest heading and cells without backticks.
+function Get-TableRows([string]$page) {
+    $heading = ''
+    $number = 0
+    foreach ($line in Get-Content -LiteralPath (Join-Path $repoRoot $page)) {
+        $number++
+        if ($line -match '^#{2,6}\s+(.*)$') { $heading = $matches[1] }
+        elseif ($line -match '^\|(.*)\|\s*$') {
+            $cells = @($matches[1] -split '(?<!\\)\|' | ForEach-Object { $_.Trim().Replace('`', '') })
+            [pscustomobject]@{ Line = $number; Heading = $heading; Cells = $cells }
+        }
+    }
+}
+
+function Get-Section([string[]]$lines, [string]$name) {
+    $inside = $false
+    foreach ($line in $lines) {
+        if ($line -match '^\[(.+)\]$') { $inside = $matches[1] -eq $name; continue }
+        if ($inside -and $line -and $line -notmatch '^#(\s|$)') { $line }
+    }
+}
+
+# Every fact of a kind has to be on the page, not only the ones it happens to list.
+function Test-Complete([string]$page, [string]$what, $expectedKeys, $seen) {
+    $missing = @($expectedKeys | Where-Object { -not $seen.ContainsKey($_) })
+    Test-Value $page 1 "$what missing from the page" "missing: $($missing -join ' ')".TrimEnd() 'missing:'
+}
+
+# --- address/symbol tables, all pages -------------------------------------------------
+$symbols = @{}      # symbol -> addresses
+function Add-Symbol([string]$name, [int]$address) {
+    if (-not $symbols.ContainsKey($name)) { $symbols[$name] = [System.Collections.Generic.List[int]]::new() }
+    $symbols[$name].Add($address)
+}
+foreach ($line in Read-Source 'c64mem/symbols.txt') {
+    if ($line -match '^\$([0-9A-F]{4}) (\w+)') { Add-Symbol $matches[2] ([Convert]::ToInt32($matches[1], 16)) }
+}
+$kernal = @{}
+foreach ($line in Read-Source 'kernal/kernal_prg.txt') {
+    if ($line -match '^\$([0-9A-F]{4})\s+(\w+)') {
+        $kernal[$matches[2]] = [Convert]::ToInt32($matches[1], 16)
+        Add-Symbol $matches[2] $kernal[$matches[2]]
+    }
+}
+foreach ($file in Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName) {
+    $page = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
+    if ($page -notmatch '/' -or $page -match 'INDEX\.md$') { continue }
+    foreach ($row in Get-TableRows $page) {
+        if ($row.Cells.Count -lt 2) { continue }
+        $address, $name = $row.Cells[0], $row.Cells[1]
+        if ($address -notmatch '^\$[0-9A-Fa-f]{4}') { $address, $name = $name, $address }
+        if ($address -notmatch '^\$([0-9A-Fa-f]{4})(-\$[0-9A-Fa-f]{4})?$') { continue }
+        $value = [Convert]::ToInt32($matches[1], 16)
+        if ($name -cnotmatch '^[A-Z][A-Z0-9]+$' -or -not $symbols.ContainsKey($name)) { continue }
+        $known = $symbols[$name]
+        # A symbol for a multi-byte field may be listed once per byte (TIME).
+        if ($name -eq 'TIME' -and $value -in 0xA1, 0xA2) { $known = @($value) }
+        $shown = if ($known -contains $value) { '${0:X4}' -f $value } else { ($known | ForEach-Object { '${0:X4}' -f $_ }) -join ' or ' }
+        Test-Value $page $row.Line "address of $name" ('${0:X4}' -f $value) $shown
+    }
+}
+$seen = @{}
+foreach ($row in Get-TableRows 'kernal/jump-table.md') { if ($row.Cells.Count -gt 1) { $seen[$row.Cells[1]] = 1 } }
+Test-Complete 'kernal/jump-table.md' 'KERNAL calls' ($kernal.Keys | Sort-Object) $seen
+
+# --- CPU ------------------------------------------------------------------------------
+$cpu = Read-Source '6502/cpu_6502.txt'
+$modeNames = @{ '' = 'imp'; 'A' = 'acc'; '#d8' = 'imm'; 'a8' = 'zp'; 'a8,X' = 'zpx'; 'a8,Y' = 'zpy'; 'a16' = 'abs'; 'a16,X' = 'abx'; 'a16,Y' = 'aby'; '(a16)' = 'ind'; '(a8,X)' = 'izx'; '(a8),Y' = 'izy'; 'r8' = 'rel' }
+$modeSyntax = @{ '' = ''; 'A' = 'A'; '#d8' = '#$nn'; 'a8' = '$nn'; 'a8,X' = '$nn,X'; 'a8,Y' = '$nn,Y'; 'a16' = '$nnnn'; 'a16,X' = '$nnnn,X'; 'a16,Y' = '$nnnn,Y'; '(a16)' = '($nnnn)'; '(a8,X)' = '($nn,X)'; '(a8),Y' = '($nn),Y'; 'r8' = '$nnnn' }
+$modeProse = @{ '' = 'implied'; '#d8' = 'immediate'; 'a8' = 'zero page'; 'a8,X' = 'zero page,X'; 'a16' = 'absolute'; 'a16,X' = 'absolute,X' }
+$bytesOf = @{}
+foreach ($line in Get-Section $cpu 'addmodes') {
+    $f = -split $line
+    $key = if ($f[0] -eq '-') { '' } else { $f[0] }
+    $bytesOf[$key] = $f[1]
+}
+$timing = @{}
+foreach ($line in Get-Section $cpu 'timing') { $f = -split $line; $timing[$f[0]] = $f[1] }
+$operations = @{}
+foreach ($line in Get-Section $cpu 'operations') { $f = ($line -replace '\s##.*$', '') -split '\s+', 4; $operations[$f[0]] = @{ Flags = $f[2]; Text = "$($f[3])".Trim() } }
+$opcodes = @{}
+foreach ($line in Get-Section $cpu 'opcodes') {
+    if ($line -match '^([0-9A-F]{2})\s+(\*?)(\w+)\s*(\S*)\s*$') { $opcodes[$matches[1]] = @{ Illegal = [bool]$matches[2]; Name = $matches[3]; Mode = $matches[4] } }
+}
+
+$page = 'cpu/6502/instruction-set.md'
+$seen = @{}
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -ne 'instruction-set' -or $row.Cells.Count -lt 7 -or $row.Cells[2] -notmatch '^\$([0-9A-F]{2})$') { continue }
+    $code = $matches[1]; $op = $opcodes[$code]; $seen[$code] = 1
+    $base, $extra = $timing[$code] -split '\+', 2
+    $notes = switch ($extra) { 'p' { '+p' } 't+p' { '+b' } default { '' } }
+    $flags = ($operations[$op.Name].Flags.ToCharArray() | Where-Object { $_ -ne '-' }) -join ','
+    if ($op.Name -in 'PLP', 'RTI') { $flags = 'all' }
+    elseif ($flags -match '[01]') {
+        # c64ref writes a forced flag as its value; the page names the flag.
+        $letters = 'NV-BDIZC'
+        $flags = (0..7 | Where-Object { $operations[$op.Name].Flags[$_] -ne '-' } | ForEach-Object { $letters[$_] }) -join ','
+    }
+    if (-not $flags) { $flags = '—' }
+    $pageFlags = ($row.Cells[6] -replace '\s*[=(].*$', '')
+    Test-Value $page $row.Line "`$$code" "$($row.Cells[0]) $($row.Cells[1]) bytes=$($row.Cells[3]) cycles=$($row.Cells[4])$($row.Cells[5]) flags=$pageFlags" `
+        "$($op.Name) $($modeNames[$op.Mode]) bytes=$($bytesOf[$op.Mode]) cycles=$base$notes flags=$flags"
+}
+Test-Complete $page 'documented opcodes' ($opcodes.Keys | Where-Object { -not $opcodes[$_].Illegal } | Sort-Object) $seen
+
+$page = 'cpu/6502/illegal-opcodes.md'
+$seen = @{}
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -eq 'lookup' -and $row.Cells.Count -ge 5 -and $row.Cells[2] -match '\$') {
+        $name = $row.Cells[0]
+        foreach ($item in $row.Cells[2] -split ',\s+(?=\$)') {
+            $code, $syntax = $item -split ' ', 2
+            $code = $code.TrimStart('$'); $seen[$code] = 1; $op = $opcodes[$code]
+            Test-Value $page $row.Line "`$$code" "$name $syntax".Trim() "$($op.Name) $($modeSyntax[$op.Mode])".Trim()
+        }
+        if ($name -ne 'NOP') {
+            # Undocumented SBC ($EB) is described among the documented mnemonics, which use letters.
+            $flags = $operations[$name].Flags -creplace '[NVBDIZC]', '*'; if ($flags -eq '--------') { $flags = 'none' }
+            Test-Value $page $row.Line "$name flags" $row.Cells[4] $flags
+            Test-Value $page $row.Line "$name operation" $row.Cells[3] $operations[$name].Text
+        }
+    }
+    elseif ($row.Heading -eq 'nop-variants' -and $row.Cells[0] -match '^\$([0-9A-F]{2})$') {
+        $code = $matches[1]; $op = $opcodes[$code]
+        Test-Value $page $row.Line "`$$code" "NOP $($row.Cells[1]) $($row.Cells[2]) $($row.Cells[3])" `
+            "$($op.Name) $($modeProse[$op.Mode]) $($bytesOf[$op.Mode]) $($timing[$code] -replace '\+p', '+')"
+    }
+}
+Test-Complete $page 'undocumented opcodes' ($opcodes.Keys | Where-Object { $opcodes[$_].Illegal } | Sort-Object) $seen
+
+# --- character set --------------------------------------------------------------------
+$chargen = [IO.File]::ReadAllBytes((Join-Path $C64Ref 'src/charset/chargen'))
+foreach ($set in @{ Page = 'charset/chargen-primary.md'; Offset = 0 }, @{ Page = 'charset/chargen-alternate.md'; Offset = 2048 }) {
+    $seen = @{}
+    foreach ($row in Get-TableRows $set.Page) {
+        if ($row.Cells.Count -lt 4 -or $row.Cells[0] -notmatch '^\$([0-9A-F]{2})$') { continue }
+        $code = [Convert]::ToInt32($matches[1], 16); $seen[$code] = 1
+        $start = $set.Offset + $code * 8
+        Test-Value $set.Page $row.Line ('glyph ${0:X2}' -f $code) $row.Cells[-1] (($chargen[$start..($start + 7)] | ForEach-Object { '{0:X2}' -f $_ }) -join ' ')
+    }
+    Test-Complete $set.Page 'screen codes' (0..255) $seen
+}
+
+$control = @{}
+foreach ($line in Read-Source 'charset/control_codes_c64.txt') { if ($line -match '^([0-9A-F]{2}) (\w+)') { $control[$matches[1]] = $matches[2] } }
+foreach ($page in 'charset/control-codes.md', 'charset/petscii.md') {
+    $seen = @{}
+    foreach ($row in Get-TableRows $page) {
+        if ($page -eq 'charset/petscii.md' -and $row.Heading -notmatch 'control codes') { continue }
+        if ($row.Cells[0] -notmatch '^\$([0-9A-F]{2})$') { continue }
+        $code = $matches[1]; $seen[$code] = 1
+        Test-Value $page $row.Line "`$$code" $row.Cells[1] $control[$code]
+    }
+    if ($page -eq 'charset/control-codes.md') { Test-Complete $page 'control codes' ($control.Keys | Sort-Object) $seen }
+}
+
+$keyboard = Read-Source 'charset/keyboard_c64.txt'
+$page = 'charset/keyboard-matrix.md'
+$caps = @($keyboard | Where-Object { $_ -match '^cap ' } | ForEach-Object { , @(-split ($_ -replace '^cap\s+', '')) })
+$capAlias = @{ 'INST/DEL' = 'DEL'; 'CRSR ↔' = '←CRSR→'; 'CRSR ↕' = '↑CRSR↓'; 'RUN/STOP' = 'STOP' }
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -match '8×8 matrix' -and $row.Cells[0] -match '^[0-7]$') {
+        $r = [int]$row.Cells[0]
+        foreach ($c in 0..7) {
+            $cap = $row.Cells[$c + 1]
+            if ($capAlias.ContainsKey($cap)) { $cap = $capAlias[$cap] }
+            $cap = $cap -replace '^(F\d)/F\d$', '$1' -replace '^(\d) .$', '$1'
+            Test-Value $page $row.Line "key row $r col $c" $cap.ToUpperInvariant() $caps[$r][$c].ToUpperInvariant()
+        }
+    }
+}
+
+$tables = @{ 'none' = 'regular'; 'SHIFT' = 'shift'; 'C=' = 'cbm'; 'CTRL' = 'ctrl' }
+$modifierKeys = @($keyboard | Where-Object { $_ -match '^mod ' } | ForEach-Object { [Convert]::ToInt32((-split $_)[1], 16) })
+$decodeRows = 0
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -notmatch 'decode tables' -or $row.Cells[1] -notmatch '^[0-7]$') { continue }
+    $decodeRows++
+    $r = [int]$row.Cells[1]
+    $source = @($keyboard | Where-Object { $_ -match "^$($tables[$row.Cells[0]])\s+[0-9A-F]{2} " })
+    $bytes = @((-split $source[$r]) | Select-Object -Skip 1)
+    foreach ($c in 0..7) {
+        $expected = if ($modifierKeys -contains ($r * 8 + $c)) { 'mod' } elseif ($bytes[$c] -eq 'FF') { '—' } else { "`$$($bytes[$c])" }
+        Test-Value $page $row.Line "$($row.Cells[0]) row $r col $c" $row.Cells[$c + 2] $expected
+    }
+}
+Test-Value $page 1 'decode table rows' $decodeRows 32
+
+# Same mapping as scrcode_from_petscii in c64ref's charset/generate.py.
+function ConvertTo-ScreenCode([int]$c) {
+    if ($c -eq 0xFF) { $c = 0xDE }
+    if ($c -lt 0x40) { return $c }
+    if ($c -lt 0x60) { return $c - 0x40 }
+    if ($c -lt 0x80) { return $c - 0x20 }
+    if ($c -lt 0xC0) { return $c - 0x40 }
+    return $c - 0x80
+}
+$page = 'charset/screen-codes.md'
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -notmatch 'primary set' -or $row.Cells[2] -notmatch '^\$([0-9A-F]{2})(?:-\$([0-9A-F]{2}))?$') { continue }
+    $first = ConvertTo-ScreenCode ([Convert]::ToInt32($matches[1], 16))
+    $expected = '${0:X2}' -f $first
+    if ($matches[2]) { $expected += '-${0:X2}' -f (ConvertTo-ScreenCode ([Convert]::ToInt32($matches[2], 16))) }
+    Test-Value $page $row.Line "screen code of PETSCII $($row.Cells[2])" $row.Cells[0] $expected
+}
+
+# --- colors ---------------------------------------------------------------------------
+$page = 'colors/palette.md'
+$palette = @(Read-Source 'charset/palette_c64.txt' | Where-Object { $_ -match '^[0-9A-F]{6}\s' } | ForEach-Object { , @(-split $_) })
+foreach ($row in Get-TableRows $page) {
+    if ($row.Cells[0] -notmatch '^\$([0-9A-F])$') { continue }
+    $entry = $palette[[Convert]::ToInt32($matches[1], 16)]
+    Test-Value $page $row.Line "color $($row.Cells[0])" "$($row.Cells[1]) $($row.Cells[-1])" "$($entry[1]) #$($entry[0])"
+}
+
+# --- markers --------------------------------------------------------------------------
+$marked = 0
+foreach ($file in Get-CorpusMarkdownFiles $repoRoot) {
+    $page = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
+    if ((Get-FrontMatter (Get-Content -LiteralPath $file.FullName -Raw))['verified'] -ne 'source') { continue }
+    $marked++
+    if (-not $compared[$page]) { $failures.Add("${page}:1  marked 'verified: source' but nothing on it is compared") }
+}
+
+if ($ShowPages) { $compared.GetEnumerator() | Sort-Object Name | ForEach-Object { Write-Host ('{0,5}  {1}' -f $_.Value, $_.Name) } }
+$failures | ForEach-Object { Write-Host "FAIL $_" -ForegroundColor Red }
+$total = ($compared.Values | Measure-Object -Sum).Sum
+Write-Host "`nc64ref $($pinned.Substring(0, 8)): $total comparisons on $($compared.Count) pages, $($failures.Count) failure(s); $marked page(s) marked verified: source."
+if ($failures.Count) { exit 1 }
+exit 0

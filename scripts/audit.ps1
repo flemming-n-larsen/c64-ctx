@@ -106,14 +106,17 @@ foreach ($file in $markdownFiles) {
 
             # `verified` is a claim about the page, so the audit checks that the
             # evidence it promises is at least present. Whether the evidence
-            # holds is decided by scripts/test-vice.ps1, which needs VICE.
+            # holds is decided by scripts/test-vice.ps1 and scripts/test-sources.ps1.
             if ($metadata.ContainsKey('verified')) {
-                if ($metadata['verified'] -ne 'vice') {
-                    Add-AuditError "${relative}: verified MUST be 'vice' or absent"
+                if ($metadata['verified'] -notin @('vice', 'source')) {
+                    Add-AuditError "${relative}: verified MUST be 'vice', 'source' or absent"
                 }
                 $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
-                if ($measured.Count -eq 0) {
+                if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0) {
                     Add-AuditError "${relative}: verified page has no kickass block with //! claims"
+                }
+                if ($metadata['verified'] -eq 'source' -and $content -notmatch '(?ms)^## sources\s*$.*https?://') {
+                    Add-AuditError "${relative}: verified: source needs the primary source URL in ## sources"
                 }
                 foreach ($section in 'verification', 'unverified') {
                     if ($content -notmatch "(?m)^## $section\s*$") {

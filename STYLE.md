@@ -30,7 +30,7 @@ source: c64ref
 | Directory index | `type: index`, `domain`, `source` | `domain` MUST match its directory (`cpu/6502` for that nested domain). Indexes MUST NOT declare `summary` or `keywords`. |
 | Factual reference | `type: reference`, `domain`, `granularity`, `summary`, `keywords` | `granularity` SHOULD be `atomic`, `chip`, `device`, or `recipe`. |
 
-- `verified: vice` MAY be added to a factual reference, and only under the rules in `## verification`. A page without it is unverified.
+- `verified: vice` or `verified: source` MAY be added to a factual reference, and only under the rules in `## verification`. A page without it is unverified.
 - `source` MAY be omitted from factual references when the `## sources` section is the more accurate mixed-source authority.
 - When present, `source` MUST use the canonical identifier already used by the repository: `c64ref`, `codebase64.net`, `commodore-manual`, `hvsc`, `6502.org`, `assembler-docs`, `tool-docs`, `cross-domain`, or `mixed`.
 - `summary` MUST state what the page **answers**, not what it contains: `Six-step sprite setup: data alignment, pointer, position, color, enable last.`, not `Covers sprite display.` A summary that restates the heading list is dead weight; a summary that states the answer shape lets an agent reject the page from its first few lines.
@@ -110,14 +110,15 @@ keywords: [serial input, byte read, IEC receive]
 - `source-coverage` is retired; it restated the sibling `routes` and `related` rows, and is rejected by the audit.
 
 ## verification
-A page is verified when a test reproduces its claims, not when someone has read it. `scripts/test-code.ps1` and `scripts/test-vice.ps1` are run locally; they are not part of CI.
+A page is verified when a test reproduces its claims, not when someone has read it. `scripts/test-code.ps1`, `scripts/test-vice.ps1` and `scripts/test-sources.ps1` are run locally; they are not part of CI.
 
 | item | rule |
 |---|---|
 | Code fence tag `kickass` | A complete Kick Assembler source. `scripts/test-code.ps1` assembles it exactly as written. |
 | `//!` directive | A measured claim inside a `kickass` block. `scripts/test-vice.ps1` runs the block in x64sc and fails unless the measurement equals the claim. |
 | `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, a `## verification` section, and a `## unverified` section. |
-| `## verification` | What was measured, how to read the directives, tool versions, and any result the test does not repeat. |
+| `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have the same two sections. A wiki or article is not enough. |
+| `## verification` | What was measured or compared, how to read the directives, tool versions, and any result the test does not repeat. |
 | `## unverified` | Everything on or near the topic that no test covers, including real hardware until it has been run there. |
 
 - Directive syntax: `//! pal: line=102 cycle=3 hits>=1000` or `//! ntsc: ...` after a label, on the label's line or on comment lines below it. `line=` and `cycle=` are decimal and MAY be ranges (`cycle=9-15`), meaning the lowest and highest value seen. `//! run: cycles=N` sets the run length.
