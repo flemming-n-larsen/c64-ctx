@@ -20,6 +20,24 @@ jobs:
         shell: pwsh
         run: ./scripts/audit.ps1
 
+  code-blocks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download Kick Assembler 5.25 (checksum pinned)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/kickass.zip" https://theweb.dk/KickAssembler/KickAssembler.zip
+          unzip -q "$RUNNER_TEMP/kickass.zip" -d "$RUNNER_TEMP/kickass"
+          echo "9592a39336e73a1db8b4a7749256d62d29b113b1c7f0f6c86ea43870ebd9ae1f  $RUNNER_TEMP/kickass/KickAss.jar" | sha256sum -c -
+          echo "KICKASS_JAR=$RUNNER_TEMP/kickass/KickAss.jar" >> "$GITHUB_ENV"
+      - name: Assemble every code block
+        shell: pwsh
+        run: ./scripts/test-code.ps1
+
   external-sources:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
