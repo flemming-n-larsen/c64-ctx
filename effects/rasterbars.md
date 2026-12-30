@@ -124,7 +124,7 @@ stable:                         //! pal: line=43 cycle=3 hits>=100
     sta $d012
     asl $d019
 finished:                       //! pal: line=108 hits>=100
-                                //! image: pal=22d8469d2620dcbc
+                                //! image: pal=6c6b2a64390f19f1
                                 //! picture: images/rasterbars.png
     pla
     tay

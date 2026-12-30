@@ -22,7 +22,8 @@ images/rgb-813338.png; it is made from the code itself and needs no directive.
 
 Without -Update nothing is run: a `picture` whose block has `image:` must have the pixels
 that hash stands for, `zoom` and `blend` must equal a new calculation, and other pictures
-must exist. With -Update the files are written; pictures are taken in x64sc.
+must exist. With -Update the files are written; pictures are taken in x64sc,
+with the colors of colors/palette.md.
 #>
 param(
     [switch]$Update,
@@ -70,14 +71,15 @@ function Get-PictureSpec($Block) {
 function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string]$Target) {
     $commands = Join-Path $Dir 'shot.mon'
     Set-Content -LiteralPath $commands -Value @("trace exec `$$Address", ('command 1 "screenshot \"{0}\" 2"' -f $Target.Replace('\', '/')))
-    Start-Process -FilePath $X64sc -WorkingDirectory $Dir -Wait -RedirectStandardOutput "$Target.out" -RedirectStandardError "$Target.err" -ArgumentList @(
-        '-default', '-silent', '-warp', '-pal', '-limitcycles', $Cycles, '-moncommands', $commands,
-        '-monlog', '-monlogname', "$Target.log", '-autostartprgmode', '1', $Program)
+    Start-Process -FilePath $X64sc -WorkingDirectory $Dir -Wait -RedirectStandardOutput "$Target.out" -RedirectStandardError "$Target.err" -ArgumentList (@(
+        '-default', '-silent', '-warp', '-pal', '-limitcycles', $Cycles) + $palette + @('-moncommands', $commands,
+        '-monlog', '-monlogname', "$Target.log", '-autostartprgmode', '1', $Program))
     if (-not (Test-Path -LiteralPath $Target)) { throw "VICE took no picture for $Program" }
 }
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "c64ctx-pictures-$([guid]::NewGuid().ToString('n'))"
 [void](New-Item -ItemType Directory -Path $work)
+$palette = Get-PaletteArguments $repoRoot $work
 try {
     foreach ($block in $blocks) {
         $spec = Get-PictureSpec $block

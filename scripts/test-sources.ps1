@@ -279,13 +279,18 @@ foreach ($line in Read-Source 'colors/script.js') {
     }
 }
 $luma['0'] = '0'
+# The 2001 values come as a palette file with VICE.
+$vice = if ($env:VICE_X64SC) { Split-Path (Split-Path $env:VICE_X64SC) } else { 'C:\Tools\GTK3VICE-3.11-win64' }
+$old = @(Get-Content -LiteralPath (Join-Path $vice 'C64/pepto-pal.vpl') | Where-Object { $_ -match '^\s*[0-9A-Fa-f]{2}\s' } | ForEach-Object { '#' + (((-split $_)[0..2]) -join '').ToUpper() })
 $palette = @(Read-Source 'charset/palette_c64.txt' | Where-Object { $_ -match '^[0-9A-F]{6}\s' } | ForEach-Object { , @(-split $_) })
 foreach ($row in Get-TableRows $page) {
     if ($row.Cells[0] -notmatch '^\$([0-9A-F])$') { continue }
     Test-Value $page $row.Line "luma of $($row.Cells[0])" $row.Cells[2] $luma[$matches[1]]
     [void]($row.Cells[0] -match '^\$([0-9A-F])$')
     $entry = $palette[[Convert]::ToInt32($matches[1], 16)]
-    Test-Value $page $row.Line "color $($row.Cells[0])" "$($row.Cells[1]) $($row.Cells[-1] -replace ' !\[.*$')" "$($entry[1]) #$($entry[0])"
+    Test-Value $page $row.Line "color $($row.Cells[0])" "$($row.Cells[1]) $($row.Cells[3] -replace ' !\[.*$')" "$($entry[1]) #$($entry[0])"
+    [void]($row.Cells[0] -match '^\$([0-9A-F])$')
+    Test-Value $page $row.Line "2001 color $($row.Cells[0])" ($row.Cells[4] -replace ' !\[.*$') $old[[Convert]::ToInt32($matches[1], 16)]
 }
 
 # --- markers --------------------------------------------------------------------------

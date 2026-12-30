@@ -73,7 +73,7 @@ wait:
     dex
     bne wait
 finished:                       //! pal: line=65 hits>=100
-                                //! image: pal=b4dabc9b7229e2f6
+                                //! image: pal=82937103034edd09
                                 //! picture: images/fld.png
     jmp $ea81
 ```

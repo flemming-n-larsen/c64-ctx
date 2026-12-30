@@ -40,14 +40,14 @@ One cell from each band, twelve times larger. Bands 0–2 mix white and cyan; ba
 Only band 1 is even in the mean. In the other bands the pixels keep different colors, and the eye or the PAL signal must do the rest of the mixing.
 
 ## facts — flicker
-Measured from the two frames of the example, as change in brightness between frames (0–255, VICE's default palette):
+Measured from the two frames of the example, as change in brightness between frames (0–255, colors of [../colors/palette.md](../colors/palette.md)):
 
 | band | mean change per pixel | mean change per cell | largest change per cell |
 |---|---:|---:|---:|
 | 0 static checkerboard | 0 | 0 | 0 |
-| 1 inverted checkerboard | 69.4 | 0 | 0 |
+| 1 inverted checkerboard | 71.8 | 0 | 0 |
 | 2 alternating lines | 0 | 0 | 0 |
-| 3 four colors | 17.0 | 8.8 | 38.0 |
+| 3 four colors | 17.6 | 9.6 | 29.3 |
 
 - Band 1 changes every pixel, but the brightness of a whole cell stays constant.
 - Band 3 keeps the change small by choosing colors that are neighbors in brightness and crossing them: frame 0 shows the darker of one pair with the lighter of the other, and frame 1 the opposite.
@@ -60,7 +60,7 @@ Measured from the two frames of the example, as change in brightness between fra
 .const SCREEN0 = $4000
 .const SCREEN1 = $4400
 .const BITMAP  = $6000
-// Colours from dark to light in VICE's default palette.
+// Colours from dark to light.
 .var light = List().add(0, 6, 9, 2, 11, 4, 8, 14, 12, 5, 10, 3, 15, 13, 7, 1)
 
 BasicUpstart2(start)
@@ -101,7 +101,7 @@ irq:    asl $d019               //! pal: line=251 hits>=250
         lda $d018
         eor #$10                        // screen $4000 <-> $4400
         sta $d018
-frameend:                       //! image: pal=7ab8eca4dc8eb9d0,b7cf41ad4498f2a7
+frameend:                       //! image: pal=72029f1fa2e9a72b,d2cb765f61bb1961
                                 //! picture: images/hires-mix-1.png frame=1
                                 //! picture: images/hires-mix-2.png frame=2
                                 //! blend: images/hires-mix-eye.png from=images/hires-mix-1.png,images/hires-mix-2.png

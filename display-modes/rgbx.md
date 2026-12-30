@@ -54,14 +54,14 @@ Each line shows all three colors once, in another order. The pattern repeats eve
 | 1 screen, 3 charsets (the demo *Colors*) | up to 256 characters per charset | One `$D018` write every 8 lines, timed between two character rows. |
 
 ## facts — orange or yellow
-The top half of the example mixes purple, cyan and **orange**. The bottom half shows the same picture with **yellow**. Measured on the block where all three colors are at full strength, using VICE's default palette:
+The top half of the example mixes purple, cyan and **orange**. The bottom half shows the same picture with **yellow**. Measured on the block where all three colors are at full strength, using the colors of [../colors/palette.md](../colors/palette.md):
 
 | palette | mean color (R, G, B) | brightness change between frames, per line (0–255) |
 |---|---|---:|
-| purple 4, cyan 3, orange 8 | 160, 135, 163 (slightly purple) | 44 |
-| purple 4, cyan 3, yellow 7 | 184, 187, 176 (nearly neutral) | 59 |
+| purple 4, cyan 3, orange 8 | 134, 115, 131 (slightly purple) | 42 |
+| purple 4, cyan 3, yellow 7 | 165, 169, 155 (nearly neutral) | 65 |
 
-Orange has the same brightness as purple (both 116; cyan is 205, yellow 234). It gives less flicker than yellow, and a less neutral white. *Colors* uses orange.
+Orange has the same brightness as purple (94 and 95; cyan is 179, yellow 225). It gives less flicker than yellow, and a less neutral white. *Colors* uses orange.
 
 ## examples
 ```kickass
@@ -149,7 +149,7 @@ next:   ldx step
         cpx #0
         bne !+
 frameend:                               //! pal: line=252-253 hits>=250
-        //! image: pal=d0e1c00510382b91,ab201235b63ee327,a893e80e460c8eea
+        //! image: pal=c0e4377f247e0441,da66638f16ea59aa,9987f542bf04c00f
         //! picture: images/rgbx-1.png frame=1
         //! picture: images/rgbx-2.png frame=2
         //! picture: images/rgbx-3.png frame=3

@@ -25,7 +25,7 @@ was checked when the claim was written. A picture that alternates between a few 
 them all, separated by commas, because the run may end on any of them.
 
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
-user's VICE settings are neither read nor written. Local only; not run in CI.
+user's VICE settings are neither read nor written. Colors are those of colors/palette.md. Local only; not run in CI.
 #>
 param(
     [string]$X64sc = $(if ($env:VICE_X64SC) { $env:VICE_X64SC } else { 'C:\Tools\GTK3VICE-3.11-win64\bin\x64sc.exe' }),
@@ -49,6 +49,7 @@ foreach ($tool in $X64sc, $KickAss) {
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "c64ctx-vice-$([guid]::NewGuid().ToString('n'))"
 [void](New-Item -ItemType Directory -Path $work)
+$palette = Get-PaletteArguments $repoRoot $work
 
 function Invoke-X64sc([string[]]$Arguments, [string]$StdoutPath) {
     # x64sc is a GUI program: its output is only visible when redirected to a file.
@@ -154,10 +155,10 @@ try {
                 $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
                 # Take the picture at the label: when the run ends, VICE may be halfway through a frame.
                 if ($image) { 'command {0} "screenshot \"{1}\" 2"' -f ([array]::IndexOf($labels, $image.Label) + 1), $picture.Replace('\', '/') })
-            [void](Invoke-X64sc @(
-                    '-default', '-silent', '-warp', "-$standard", '-limitcycles', $spec.Cycles,
+            [void](Invoke-X64sc (@(
+                    '-default', '-silent', '-warp', "-$standard", '-limitcycles', $spec.Cycles) + $palette + @(
                     '-moncommands', $commands, '-monlog', '-monlogname', $log,
-                    '-autostartprgmode', '1', $program) (Join-Path $dir "$standard.out"))
+                    '-autostartprgmode', '1', $program)) (Join-Path $dir "$standard.out"))
             if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
 
             $hits = @{}

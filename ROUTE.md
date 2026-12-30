@@ -45,7 +45,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [charset/petscii.md](charset/petscii.md) | The PETSCII encoding used by CHROUT and GETIN; not the screen-code encoding. | PETSCII, character encoding, printable range, code space |
 | [charset/screen-codes.md](charset/screen-codes.md) | The byte values stored in screen matrix RAM, each indexing one glyph in the active set. | screen codes, screen matrix, reverse range, glyph index |
 | [colors/luma-clusters.md](colors/luma-clusters.md) | Which VIC-II color pairs share a luma step and therefore mix without visible banding. | luma clusters, banding, dithering, ALM, DCM, color mixing |
-| [colors/palette.md](colors/palette.md) | The 16 C64 color indices with names, luma level, and RGB approximation. | color numbers, palette, RGB values, color RAM nibble |
+| [colors/palette.md](colors/palette.md) | The 16 C64 colors with names, luma level, and RGB values: Colodore and the older pepto palette. | color numbers, palette, RGB values, Colodore, pepto, color RAM nibble |
 | [concepts/cartridge-modes.md](concepts/cartridge-modes.md) | How the EXROM and GAME expansion-port lines combine with $0001 to pick a memory map. | cartridge, EXROM, GAME, PLA, expansion port, memory config, cartridge modes |
 | [concepts/character-sets.md](concepts/character-sets.md) | The four distinct character code spaces and why they must never be conflated. | code spaces, PETSCII vs screen code, character sets, conflation |
 | [concepts/color-mixing.md](concepts/color-mixing.md) | Techniques for appearing to exceed the fixed 16-color palette. | color mixing, color expansion, interlacing, dithering, sprite underlay |

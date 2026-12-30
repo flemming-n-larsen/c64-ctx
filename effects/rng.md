@@ -60,7 +60,7 @@ wait:
 !:  cmp $d012
     bne !-
 finished:                       //! pal: line=100 hits>=100
-                                //! image: pal=f20f1f088583e6d5
+                                //! image: pal=309ee52d9e9b0395
                                 //! picture: images/rng.png
     lda $d012
 !:  cmp $d012

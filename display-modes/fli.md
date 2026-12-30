@@ -166,7 +166,7 @@ line:                               // 23 cycles: all a bad line leaves over
     lda #$3c
     sta $d011
 frameend:                           //! pal: line=249 hits>=200
-                                    //! image: pal=13e39720a1282e44
+                                    //! image: pal=113c14b1086237f4
                                     //! picture: images/fli.png
                                     //! zoom: images/fli-zoom.png from=images/fli.png area=32,35,48,16 scale=10 grid=8x8
     lda #<irq1

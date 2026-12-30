@@ -106,7 +106,7 @@ irq:                            //! pal: line=249 hits>=100
     lda #$1b                    // 25 rows again, before line 247 of the next frame
     sta $d011
 finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=bf90c2cb8520f599
+                                //! image: pal=13eeeb364371b54e
                                 //! picture: images/open-borders-top-bottom.png
     jmp $ea81
 ```
@@ -228,7 +228,7 @@ open:
     sta $d012
     asl $d019
 finished:                       //! pal: line=275 hits>=100
-                                //! image: pal=fac88532747533fd
+                                //! image: pal=5c32873d13957157
                                 //! picture: images/open-borders-sides.png
     pla
     tax
