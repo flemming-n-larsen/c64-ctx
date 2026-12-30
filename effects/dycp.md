@@ -240,5 +240,5 @@ message:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
-- technique: Pasi Ojala, [C= Hacking 6](http://www.ffd2.com/fridge/chacking/c=hacking6.txt), "Different Y Character Position"
+- technique: Pasi Ojala, [C= Hacking 6](http://www.ffd2.com/fridge/chacking/c=hacking6.txt), "DYCP - Horizontal Scrolling"
 - codebase64.net, which points to that article: [Demo Programming](https://codebase64.net/doku.php?id=vic:demo_programming) — CC BY-NC-SA 4.0
