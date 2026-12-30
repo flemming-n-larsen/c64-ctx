@@ -73,6 +73,10 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `kodiak64.co.uk` | `check` | Article. |
 | `www.aaronbell.com` | `check` | Article. |
 | `cadaver.github.io` | `check` | Articles and tools by one author. |
+| `ilesj.wordpress.com` | `check` | Articles by one author on VIC-II colors. |
+| `www.pouet.net` | `check` | Release database and comments: good for who, when and names, not for technical facts. |
+| `files.scene.org` | `check` | Archive of the released programs themselves: run and measure them. |
+| `www.youtube.com` | `check` | Captures and comments: a lead only. |
 | `csdb.dk` | `check` | Release database: good for who and when, not for technical facts. |
 | `a1bert.kapsi.fi` | `check` | Tool page and articles by one author. |
 | `hex-rays.com` | `check` | Tool page. |

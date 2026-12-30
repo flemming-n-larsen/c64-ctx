@@ -25,6 +25,8 @@ source: c64ref
 | MRFLI — multi-resolution FLI | [mrfli.md](mrfli.md) | Per-line MCM toggle for mixed hires/multicolor regions |
 | TRIFLI — tri-interlaced FLI | [trifli.md](trifli.md) | 3-frame rotation; ~200–300 perceived colors |
 | ASSLACE — alternating sprite sieve interlace | [asslace.md](asslace.md) | Sprite grid sieve toggled between frames |
+| RGBX — colored sprites behind black text | [rgbx.md](rgbx.md) | Mode of the demo *Colors* (X'2026); 64 mixed colors, 3-frame cycle; verified example |
+| Hires color mixing — checkerboard, DCM, ALM, four colors | [hires-color-mixing.md](hires-color-mixing.md) | 136 two-color mixes or 4 colors per cell; one `$D018` write per frame; verified example |
 | Megatext — oversized bitmap text | [megatext.md](megatext.md) | Large glyphs rendered into bitmap; no special VIC trick |
 | Software screen modes (16×16 char matrix) | [software-screen-modes.md](software-screen-modes.md) | Custom pixel grid via charset design; no VIC register trick; includes scroll variant |
 

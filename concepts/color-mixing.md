@@ -21,9 +21,12 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 | 2 | FLI per-line | Write `$D018` + `$D011` YSCROLL each raster line; forces VIC bad line every line | 16 independent pairs/raster line | no |
 | 3 | Frame interlacing | Alternate 2–3 complete frames; eye blends colors between frames | ~128 (IFLI), ~200–300 (TRIFLI) | yes |
 | 4 | Sprite underlay | Hires or multicolor sprites behind bitmap add independent color planes | +2–4 colors/area (UFLI/NUFLI) | no |
-| 5 | Spatial dithering | Checkerboard/stripe bitmap patterns perceived as blended color | ~120 intermediate shades | no |
+| 5 | Spatial dithering | Checkerboard/stripe bitmap patterns perceived as blended color ([example](../display-modes/hires-color-mixing.md)) | ~120 intermediate shades | no |
 | 6 | ALM (Alternate Line Method) | Even raster lines use Color A, odd lines Color B — same luma cluster only | ~7 pairs (common VIC-II), more on first revision | no |
 | 7 | DCM (Dynamic Chequerboard Method) | Single-pixel chequerboard swapped A↔B every frame via raster IRQ | ~120 perceived blends, spatially localised | yes (subtle) |
+
+- Tested code for 5, 6, 7 and a four-color combination: [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md).
+- Sprites behind black characters over three frames: [../display-modes/rgbx.md](../display-modes/rgbx.md).
 
 ### Effective color count comparison
 

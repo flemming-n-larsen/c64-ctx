@@ -69,6 +69,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [display-modes/ecm.md](display-modes/ecm.md) | Extended Color Mode: four background registers, 64 usable glyphs, and its game uses. | ECM, extended color mode, extended background, 64 glyphs |
 | [display-modes/fli.md](display-modes/fli.md) | Flexible Line Interpretation: re-read color data every raster line instead of every eight. | FLI, flexible line interpretation, FLI bug, forced bad line |
 | [display-modes/hcb.md](display-modes/hcb.md) | Half Char Bitmap: split each cell into independent top and bottom 8x4 halves. | HCB, half char bitmap, half cell, custom charset trick |
+| [display-modes/hires-color-mixing.md](display-modes/hires-color-mixing.md) | Four ways to mix hires bitmap colors: checkerboard, inverted, line pairs, four colors. | DCM, ALM, checkerboard dither, RGBA demo, 136 colors, PAL delay line, frame blending, hires color mixing |
 | [display-modes/ifli.md](display-modes/ifli.md) | Interlaced FLI: two alternating FLI frames blending to roughly 128 perceived colors. | IFLI, interlaced FLI, flicker, perceived colors |
 | [display-modes/megatext.md](display-modes/megatext.md) | Oversized text drawn straight into a bitmap; no VIC trick involved. | megatext, big text, oversized glyphs, logo text |
 | [display-modes/mrfli.md](display-modes/mrfli.md) | Multi Resolution FLI: toggle multicolor per raster line to mix hires and multicolor regions. | MRFLI, multi resolution, mixed resolution, per-line MCM |
@@ -77,6 +78,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [display-modes/mufli.md](display-modes/mufli.md) | Multicolor Underlayed FLI: multicolor sprites give three pixel colors each under FLI. | MUFLI, MUIFLI, multicolor underlay, sprite underlay |
 | [display-modes/nufli.md](display-modes/nufli.md) | New Underlayed FLI: six double-wide hires sprites give flicker-free color mixing. | NUFLI, NUIFLI, flicker free, double-wide sprites |
 | [display-modes/prs.md](display-modes/prs.md) | Permanent Raster Split: a stable per-frame split showing two independent display regions. | PRS, raster split, screen split, status bar, split screen |
+| [display-modes/rgbx.md](display-modes/rgbx.md) | RGBX: 64 mixed colors in text mode, colored sprites seen through black characters. | RGBX, XRGB, RGB mode, CMY, shadow mask, sprite underlay, frame blending, Colors demo |
 | [display-modes/sh.md](display-modes/sh.md) | Super, Advanced and Interlaced HiRes: beat 320x200 without an FLI layer. | SH, AH, IH, super hires, advanced hires, interlaced hires |
 | [display-modes/shfli.md](display-modes/shfli.md) | Super HiRes FLI family: sub-pixel and multi-frame tricks on the FLI base. | SHFLI, SHI, SHIFLI, SHIFXL, super hires FLI, sub-pixel |
 | [display-modes/software-screen-modes.md](display-modes/software-screen-modes.md) | Custom pixel grids built purely from charset design, with no undocumented VIC trick. | software screen mode, 16x16 matrix, pixel plotting, custom resolution, software screen modes |
