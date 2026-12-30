@@ -229,7 +229,6 @@ message:
 - Both checks were seen to fail: the raster test on a copy that starts one line earlier, and the picture check on a copy that uses a wrong offset inside the character.
 
 ## unverified
-- A second meaning of the name. An earlier version of this page called DYCP a color effect ("Dynamic Color Per character"). A search on 2026-12-30 found no source for that; every source found uses the name for this scroller. Coloring the letters through color RAM can be combined with it, but the example does not.
 - NTSC. A frame is shorter there, and the drawing ends only 7 lines before the scroll area on PAL, so do not expect the example to fit.
 - Real hardware.
 
