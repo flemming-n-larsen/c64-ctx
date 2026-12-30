@@ -30,7 +30,6 @@ source: c64ref
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
-| Redirect stub: cooperative threading now lives in the irq domain. | [cooperative-threads.md](cooperative-threads.md) | cooperative threads, redirect, moved page |
 | Redirect stub: the raster interrupt recipe now lives in the irq domain. | [raster-interrupt.md](raster-interrupt.md) | raster interrupt, redirect, moved page |
 <!-- /GENERATED:routes -->
 

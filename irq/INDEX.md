@@ -7,18 +7,17 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| IRQ/NMI overview and vectors | [overview.md](overview.md) | CPU `I` flag, VIC-II IRQ, CIA1 IRQ, CIA2 NMI, KERNAL/page-3 vectors. |
-| Install a VIC-II raster interrupt | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | Setup sequence, acknowledge rules, KERNAL coexistence decisions. |
-| Stable timing and stable raster sync | [stable-timing.md](stable-timing.md) | Entry jitter, double-IRQ sync, cycle-budget constraints. |
-| Cooperative threads and IRQ-driven flow | [cooperative-threads.md](cooperative-threads.md) | Stack-slice switching, bounded IRQ work, scheduler-style flow. |
+| IRQ, BRK and NMI: vectors and sources | [overview.md](overview.md) | Vectors with the KERNAL on and off, how to acknowledge. Tested code. |
+| Switch the RESTORE key off (NMI lock) | [nmi.md](nmi.md) | One CIA 2 NMI that is never acknowledged. Tested code. |
+| Install a raster interrupt | [raster-interrupt.md](raster-interrupt.md) | With and without the KERNAL, ways to acknowledge, usual mistakes. Tested code. |
+| Stable raster: same cycle in every frame | [stable-timing.md](stable-timing.md) | Double IRQ for PAL and NTSC. Tested code. |
+| Several programs at once (threads) | [cooperative-threads.md](cooperative-threads.md) | One stack part for each, switched by interrupt or by `JSR yield`. Tested code. |
 | KERNAL timer IRQ behavior | [../kernal/time-irq.md](../kernal/time-irq.md) | Jiffy clock, stop-key handling, ROM coexistence. |
 | IRQ-driven music playback | [../music/irq-music-player.md](../music/irq-music-player.md) | Music-player-specific consumer route. |
 
 ## pages
 <!-- GENERATED:routes -->
-| answers | read | terms |
-|---|---|---|
-| Install a VIC-II raster IRQ: vectors, enable bits, acknowledge, KERNAL coexistence. | [raster-interrupt.md](raster-interrupt.md) | raster interrupt, raster IRQ, acknowledge, KERNAL coexistence |
+_Every page in this domain is reached from `## routes` above._
 <!-- /GENERATED:routes -->
 
 ## related

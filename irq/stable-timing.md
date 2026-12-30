@@ -3,7 +3,7 @@ type: reference
 domain: irq
 granularity: recipe
 verified: vice
-summary: "Double-IRQ stable raster for PAL, complete program; measured jitter-free in VICE."
+summary: "Double-IRQ stable raster for PAL and NTSC, complete program; measured jitter-free in VICE."
 keywords: [stable raster, jitter, double IRQ, cycle exact, raster sync]
 ---
 
@@ -142,17 +142,17 @@ savey:
 | `$33` (`irq1` on a bad line) | IRQs fire on scattered lines all over the frame: broken. |
 
 - The delay in `irq2` MUST be exact. `LDX #$07` gave line 101, cycle 61–62; `LDX #$09` gave line 102, cycle 8–9. Both keep the 1-cycle jitter.
-- The routine as written MUST NOT be used on NTSC: `stable` lands on cycle 1–2. The test asserts this, so a change in that behaviour is noticed.
+- NTSC lines have 65 cycles and need one more `NOP` after `BIT $00`. With it, `stable` was on line 102, cycle 3 in all 981 frames of an NTSC run. Without it, `stable` is on cycle 1–2; the test asserts this.
 - The CIA interrupt sources MUST be switched off. With the four `$DC0D`/`$DD0D` instructions removed, `irq1` ran about 217,000 times in 40,000,000 cycles instead of about 1,880, on every line of the frame.
 - Code that changes the instruction count between `irq2` and `stable` MUST be measured again; do not adjust the delay by calculation.
 
 ## verification
-- Covers: PAL in VICE, and one NTSC run that shows the routine is not stable there. Real hardware has not been run. Main-program instructions of up to 7 cycles, and no sprites on `LINE` or `LINE+1`.
+- Covers: PAL in VICE, and NTSC runs with and without the extra `NOP`. Real hardware has not been run. Main-program instructions of up to 7 cycles, and no sprites on `LINE` or `LINE+1`.
 - `scripts/test-vice.ps1` assembles the example, runs it in x64sc with a tracepoint on each `//!` label, and fails unless the measured line and cycle equal the stated ones.
 - `//! pal: line=102 cycle=3 hits>=1000` reads: on PAL, every one of at least 1000 hits was on line 102, cycle 3. A range such as `cycle=9-15` gives the lowest and highest cycle seen.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25, 40,000,000 cycles per run.
 - Lines and cycles are the numbers the VICE monitor prints for the first cycle of the instruction at the label.
-- The `LINE`, `LDX` and CIA results in `## constraints` come from one-off runs of modified copies with the same method (VICE 3.11; 12,000,000 cycles for `LINE`, 40,000,000 for the others). The test does not repeat them.
+- The `LINE`, `LDX`, CIA and NTSC `NOP` results in `## constraints` come from one-off runs of modified copies with the same method (VICE 3.11; 12,000,000 cycles for `LINE`, 20,000,000 for the NTSC `NOP`, 40,000,000 for the others). The test does not repeat them.
 - The test was seen to fail on the `LDX #$07` copy, so it can detect a broken routine.
 
 ## links

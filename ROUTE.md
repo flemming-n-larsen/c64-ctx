@@ -128,10 +128,11 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [io/pointing-devices.md](io/pointing-devices.md) | Mice, paddles, light pens and trackballs, and which hardware path each uses. | pointing devices, paddles, light pen, trackball, POT lines |
 | [io/processor-port.md](io/processor-port.md) | The 6510 port at $0000/$0001: banking bits, direction register, cassette lines. | processor port, banking bits, direction register, cassette lines |
 | [io/vic-ii.md](io/vic-ii.md) | Every VIC-II register with its bit fields: raster, screen, sprites, interrupts, color. | VIC-II registers, bit fields, raster register, memory pointers, 6569, vic ii |
-| [irq/cooperative-threads.md](irq/cooperative-threads.md) | Stack-slice context switching to run several bounded tasks from one interrupt. | cooperative threads, scheduler, context switch, stack slice |
-| [irq/overview.md](irq/overview.md) | IRQ and NMI sources, the I flag, and the KERNAL and page-3 interrupt vectors. | interrupts, NMI, IRQ vectors, I flag, page 3 vectors, overview |
-| [irq/raster-interrupt.md](irq/raster-interrupt.md) | Install a VIC-II raster IRQ: vectors, enable bits, acknowledge, KERNAL coexistence. | raster interrupt, raster IRQ, acknowledge, KERNAL coexistence |
-| [irq/stable-timing.md](irq/stable-timing.md) | Double-IRQ stable raster for PAL, complete program; measured jitter-free in VICE. | stable raster, jitter, double IRQ, cycle exact, raster sync, stable timing |
+| [irq/cooperative-threads.md](irq/cooperative-threads.md) | Several endless programs at once: each has a part of the stack; switched by interrupt or by JSR. | threads, cooperative threads, multitasking, context switch, stack slice, yield |
+| [irq/nmi.md](irq/nmi.md) | Switch the RESTORE key off by holding the NMI line with CIA 2; tested code. | NMI, RESTORE key, NMI lock, disable RESTORE, CIA2 timer |
+| [irq/overview.md](irq/overview.md) | How IRQ, BRK and NMI reach a handler, with the KERNAL on and off; tested vectors. | interrupts, NMI, IRQ vectors, BRK, I flag, page 3 vectors, overview |
+| [irq/raster-interrupt.md](irq/raster-interrupt.md) | Install raster interrupts with and without the KERNAL; two tested programs and the usual mistakes. | raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexistence |
+| [irq/stable-timing.md](irq/stable-timing.md) | Double-IRQ stable raster for PAL and NTSC, complete program; measured jitter-free in VICE. | stable raster, jitter, double IRQ, cycle exact, raster sync, stable timing |
 | [kernal/file-io.md](kernal/file-io.md) | Load, save, open, close and channel I/O through the KERNAL, in call order. | file I/O, SETLFS, SETNAM, LOAD, SAVE, channels, file io |
 | [kernal/jump-table.md](kernal/jump-table.md) | Every KERNAL jump table entry with address and category; a route table, not contracts. | jump table, KERNAL API, entry points, call addresses |
 | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | KERNAL character I/O calls for keyboard and screen, versus direct screen writes. | GETIN, CHRIN, CHROUT, screen editor, character I/O, keyboard screen |
@@ -186,7 +187,6 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [sprites/registers.md](sprites/registers.md) | Sprite register families: position, enable, color, expand, priority, collision. | sprite registers, collision, priority, expansion, X MSB, registers |
 | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | Switch ROM, RAM and I/O in and out safely, including the IRQ hazard. | bank switching, ROM to RAM, banking recipe, IRQ hazard, bank switch rom ram |
 | [tasks/bitstream.md](tasks/bitstream.md) | Decode variable-length bitfields from a byte stream with a sentinel shifter. | bitstream, getbit, sentinel shifter, Huffman, bit reader |
-| [tasks/cooperative-threads.md](tasks/cooperative-threads.md) | Redirect stub: cooperative threading now lives in the irq domain. | cooperative threads, redirect, moved page |
 | [tasks/counter.md](tasks/counter.md) | A decimal digit counter with carry propagation and on-screen display. | score counter, digit table, carry propagation, decimal display, counter |
 | [tasks/custom-charset.md](tasks/custom-charset.md) | Install a custom character set: copy from ROM, edit, and repoint the VIC-II. | custom charset, character set, charset base, 2KB alignment |
 | [tasks/dispatch.md](tasks/dispatch.md) | Route a byte value to one of N handlers: jump table, stack dispatch, self-mod. | dispatch, jump table, stack dispatch, handler table, indirect jump |
