@@ -147,19 +147,13 @@ savey:
 - Code that changes the instruction count between `irq2` and `stable` MUST be measured again; do not adjust the delay by calculation.
 
 ## verification
+- Covers: PAL in VICE, and one NTSC run that shows the routine is not stable there. Real hardware has not been run. Main-program instructions of up to 7 cycles, and no sprites on `LINE` or `LINE+1`.
 - `scripts/test-vice.ps1` assembles the example, runs it in x64sc with a tracepoint on each `//!` label, and fails unless the measured line and cycle equal the stated ones.
 - `//! pal: line=102 cycle=3 hits>=1000` reads: on PAL, every one of at least 1000 hits was on line 102, cycle 3. A range such as `cycle=9-15` gives the lowest and highest cycle seen.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25, 40,000,000 cycles per run.
 - Lines and cycles are the numbers the VICE monitor prints for the first cycle of the instruction at the label.
 - The `LINE`, `LDX` and CIA results in `## constraints` come from one-off runs of modified copies with the same method (VICE 3.11; 12,000,000 cycles for `LINE`, 40,000,000 for the others). The test does not repeat them.
 - The test was seen to fail on the `LDX #$07` copy, so it can detect a broken routine.
-
-## unverified
-- Real hardware. Nothing here has run on a C64 or a C64 Ultimate.
-- How the VICE monitor's cycle number maps to the VIC-II's own cycle numbering.
-- Sprites enabled on `LINE` or `LINE+1`, main-program instructions longer than 7 cycles, and a branch in `irq2` that crosses a page boundary: none tested.
-- An NTSC version of the delay, and the 64-cycle `6567R56A`.
-- Whether fewer than 12 `NOP`s are enough.
 
 ## links
 - interrupt hub: [INDEX.md](INDEX.md)

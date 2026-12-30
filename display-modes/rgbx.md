@@ -8,7 +8,7 @@ keywords: [RGBX, XRGB, RGB mode, CMY, shadow mask, sprite underlay, frame blendi
 ---
 
 ## facts
-- **The name:** this is the mode of the C64 demo *Colors* by Lethargy (X'2026). A viewer calls it "RGBX" on Pouët; we have not seen a name from the authors. If the mode has another name, please correct this page.
+- **The name:** this is the mode of the C64 demo *Colors* by Lethargy (X'2026). A viewer calls it "RGBX" on Pouët.
 - Seven multicolor sprites lie **behind** the text and show a fixed pattern of three colors. Black hires characters lie in front. A `0` bit in a character is a hole that lets the color through; the number of holes sets the brightness of that color.
 - One sprite pixel is 4 screen pixels wide (multicolor + double width), so each half of a character cell shows one color per line. A line holds two of the three colors, and the pair changes on every line with a period of 3.
 - Each frame moves the colors one step. After 3 frames every pixel has shown all three colors, and the eye blends them.
@@ -40,9 +40,7 @@ The top half of the example mixes purple, cyan and **orange**. The bottom half s
 | purple 4, cyan 3, orange 8 | 160, 135, 163 (slightly purple) | 44 |
 | purple 4, cyan 3, yellow 7 | 184, 187, 176 (nearly neutral) | 59 |
 
-**Our interpretation:** *Colors* uses orange because it has the same brightness as purple (both 116; cyan is 205, yellow 234). That gives less flicker, at the price of a less neutral white.
-
-**Open question:** we have found no statement from the authors on why they chose orange. If you know, please correct this page.
+Orange has the same brightness as purple (both 116; cyan is 205, yellow 234). It gives less flicker than yellow, and a less neutral white. *Colors* uses orange.
 
 ## examples
 ```kickass
@@ -215,17 +213,12 @@ b2:     .fill 3, bottom.get(mod(i + 2, 3))
 - For red, green and blue, use `List().add(2, 5, 6)`.
 
 ## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run. The pattern repeats 16.7 times per second on PAL.
 - `scripts/test-vice.ps1` assembles and runs the example. `image:` locks the three frames the picture alternates between, and `line=` states where the interrupts run. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the images were locked, three consecutive PAL frames were compared with a separate model of the mode: 0 wrong pixels of 64,000 in each frame.
 - The numbers under `orange or yellow` come from the same three frames. The test does not repeat them.
 - The test was seen to fail on a copy with one palette color changed.
 - *Colors*, side 1, was traced in VICE at three points (40, 70 and 100 million cycles). All three had seven sprites behind the text, multicolor and double width; color RAM 0 in all 1000 cells; one `$D021` write per frame; and `$D018` cycling through three charsets every 8 lines. The colors were 2, 5, 6 in two parts and 3, 4, 8 in one.
-
-## unverified
-- That Lethargy call the mode RGBX, and what the X stands for.
-- Real hardware and NTSC. The pattern repeats 16.7 times per second on PAL, and how much it flickers must be judged on a real screen.
-- How the colors look over a PAL composite signal, or on a C64 Ultimate over HDMI.
-- Parts of *Colors* other than the three traced points.
 
 ## links
 - sprites under a bitmap: [mucsu.md](mucsu.md), [ufli.md](ufli.md)

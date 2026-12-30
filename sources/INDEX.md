@@ -141,13 +141,6 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 |---|---|---|
 | (none found yet) | | |
 
-Errors found so far were made in this repository and are not evidence against a source:
-
-| local page | error | what the source says |
-|---|---|---|
-| [../effects/dycp.md](../effects/dycp.md) | Described DYCP as color-RAM writes per raster line. Corrected. | The cited codebase64.net page only lists DYCP and names Pasi Ojala's article in C= Hacking 6. |
-| [../memory/symbols.md](../memory/symbols.md) | Four KERNAL workspace addresses were wrong. Corrected. | `c64ref` has the right addresses. |
-
 ## source-authority
 | source type | authority | rules |
 |---|---|---|

@@ -224,13 +224,10 @@ message:
 ```
 
 ## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the raster lines where drawing starts and ends. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that places the ROM font at the expected heights: 0 wrong pixels in the scroll area in 6 frames with different fine scroll and text position. The test does not repeat this, because the picture changes every frame.
 - Both checks were seen to fail: the raster test on a copy that starts one line earlier, and the picture check on a copy that uses a wrong offset inside the character.
-
-## unverified
-- NTSC. A frame is shorter there, and the drawing ends only 7 lines before the scroll area on PAL, so do not expect the example to fit.
-- Real hardware.
 
 ## links
 - vertical positions for sprites: [dysp.md](dysp.md)

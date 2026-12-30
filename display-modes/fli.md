@@ -22,7 +22,7 @@ keywords: [FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle
 | columns 0–2 on line 0 | Depends on the start cycle: `DELAY` 42 gives no gray column, 43 one, 44 two |
 | lines 197–199 | Repeat the colors of line 196: raster lines 248–250 are past the last possible bad line, 247 |
 
-- The matrix value seen in columns 0–2 is `$FF`. According to Pasi Ojala the color RAM value there comes from the data bus and is often 9 (brown); this page has not tested it.
+- The matrix value seen in columns 0–2 is `$FF`.
 - Give those three columns a fixed look, or cover them.
 
 ## lookup
@@ -175,15 +175,11 @@ d011:   .fill 200, $38 | mod(FIRST + i, 8)
 ```
 
 ## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example. `cycle=` shows that the raster is stable, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the picture was locked, it was compared with a separate model, using colors read from an ordinary text screen: 0 wrong pixels in lines 0–196, including the gray columns.
 - `DELAY` 41 to 45 were run the same way: 42–44 are correct in lines 1–196, 41 and 45 are not. The test repeats only 43.
 - The test was seen to fail on a copy with `DELAY` = 40.
-
-## unverified
-- NTSC: lines have 65 cycles on most machines, so the loop needs two more.
-- Real hardware.
-- A new `$D021` on every line. Pasi Ojala writes that there is time for it; the loop on this page has none to spare, so it would have to be unrolled.
 
 ## links
 - two frames of FLI: [ifli.md](ifli.md)

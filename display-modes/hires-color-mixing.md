@@ -130,17 +130,12 @@ frameend:                       //! image: pal=7ab8eca4dc8eb9d0,b7cf41ad4498f2a7
 ```
 
 ## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run. The picture is taken before any video signal exists, so blending by a PAL signal or a screen is not part of it.
 - `scripts/test-vice.ps1` assembles and runs the example. `image:` locks both frames, and `line=` states where the interrupt runs. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the images were locked, both frames were compared with a separate model of the four bands: 0 wrong pixels of 64,000 in each frame.
 - The flicker table comes from the same two frames. The test does not repeat it.
 - The test was seen to fail on a copy with one bitmap pattern changed.
 - *RGBA* was run in VICE and sampled at three points: bitmap mode (`$D011` = `$3B`) and two-color checkerboards that change from cell to cell.
-
-## unverified
-- **How many mixes look different.** Calculated, not measured: averaging the palette in linear light and counting colors at least 5 apart (CIE 1976 color difference) leaves 126 of the 136 two-color mixes and about 880 of the 3,876 possible four-color mixes. With at most 5 (of 255) brightness change in any pixel between frames, 188 are left, including the 126 static ones.
-- **Alternating lines on PAL.** The VICE picture shows separate lines, because it is taken before any video signal exists. According to Ilkka Sjöstedt, a PAL signal blends the colors of neighboring lines, colors of equal brightness then look solid, and the order of the two colors matters. He gives 7 usable pairs (30 colors in total) for later VIC-II chips and 70 theoretical colors for the earliest ones, and says it does not work on NTSC.
-- Real hardware, NTSC, and how much bands 1 and 3 flicker on a real screen. PAL repeats two frames 25 times per second.
-- An established name for band 3. We found none, and have not searched for it widely.
 
 ## links
 - three colors over three frames: [rgbx.md](rgbx.md)

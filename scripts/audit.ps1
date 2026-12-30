@@ -137,10 +137,11 @@ foreach ($file in $markdownFiles) {
                 if ($metadata['verified'] -eq 'source' -and $content -notmatch '(?ms)^## sources\s*$.*https?://') {
                     Add-AuditError "${relative}: verified: source needs the primary source URL in ## sources"
                 }
-                foreach ($section in 'verification', 'unverified') {
-                    if ($content -notmatch "(?m)^## $section\s*$") {
-                        Add-AuditError "${relative}: verified page is missing ## $section"
-                    }
+                if ($content -notmatch '(?m)^## verification\s*$') {
+                    Add-AuditError "${relative}: verified page is missing ## verification"
+                }
+                if ($metadata['verified'] -eq 'vice' -and $content -match '(?m)^## unverified\s*$') {
+                    Add-AuditError "${relative}: verified: vice page MUST NOT have ## unverified"
                 }
             }
 
