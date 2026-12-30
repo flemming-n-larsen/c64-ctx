@@ -12,6 +12,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - Agents MUST use a directory `INDEX.md` only when neither entry path resolves, or when the question spans a whole domain.
 - Agents MUST read a page's front-matter `summary` before loading its body when more than one candidate matched.
 - Agents SHOULD answer from compact local Markdown files when they contain a cited fact.
+- Pages about something visible SHOULD have pictures made from their tested example. Agents SHOULD add them when they are missing; see [STYLE.md](STYLE.md) `## pictures`.
 - Agents MUST treat a page as unverified unless its front matter has `verified`. Unverified pages MAY be used as a starting point, but agents MUST say the content is unverified and MUST test it, or check it against a primary source, before it ends up in code.
 - Information from a source rated `check` or `unreliable` in [sources/INDEX.md](sources/INDEX.md) `## source-trust` MUST be tested or compared with a primary source before it is added to a page as fact. This includes everything from wikis.
 - This repository is a lookup index and MUST hold facts only. After a page has been read and checked, wrong content MUST be deleted, or replaced by tested content, without a note that it was wrong. A page MUST NOT be deleted only because nobody has checked it yet.

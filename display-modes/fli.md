@@ -25,6 +25,26 @@ keywords: [FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle
 - The matrix value seen in columns 0–2 is `$FF`.
 - Give those three columns a fixed look, or cover them.
 
+## pictures
+![Colored stripes that change on every line, with a gray strip at the left](../images/fli.png)
+
+The top left corner, ten times larger: six characters wide and two high. The gray lines are the character borders.
+
+![Three gray characters, then characters with a new color on each line](../images/fli-zoom.png)
+
+Column 8 in the first character row shows how it works. All eight lines have the same bitmap data, and the color comes from another matrix on each line:
+
+| line in character row | screen matrix | `$D018` | color |
+|---:|---|---|---|
+| 0 | `$4000` | `$08` | ![orange](../images/color-8.png) 8 |
+| 1 | `$4400` | `$18` | ![brown](../images/color-9.png) 9 |
+| 2 | `$4800` | `$28` | ![light red](../images/color-a.png) 10 |
+| 3 | `$4C00` | `$38` | ![dark gray](../images/color-b.png) 11 |
+| 4 | `$5000` | `$48` | ![medium gray](../images/color-c.png) 12 |
+| 5 | `$5400` | `$58` | ![light green](../images/color-d.png) 13 |
+| 6 | `$5800` | `$68` | ![light blue](../images/color-e.png) 14 |
+| 7 | `$5C00` | `$78` | ![light gray](../images/color-f.png) 15 |
+
 ## lookup
 | part | size | address in the example (VIC bank `$4000`) |
 |---|---|---|
@@ -147,6 +167,8 @@ line:                               // 23 cycles: all a bad line leaves over
     sta $d011
 frameend:                           //! pal: line=249 hits>=200
                                     //! image: pal=13e39720a1282e44
+                                    //! picture: images/fli.png
+                                    //! zoom: images/fli-zoom.png from=images/fli.png area=32,35,48,16 scale=10 grid=8x8
     lda #<irq1
     sta $fffe
     lda #>irq1

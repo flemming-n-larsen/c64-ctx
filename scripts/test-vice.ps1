@@ -38,6 +38,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'lib/markdown.ps1')
+. (Join-Path $PSScriptRoot 'lib/pictures.ps1')
 
 foreach ($tool in $X64sc, $KickAss) {
     if (-not (Test-Path -LiteralPath $tool)) {
@@ -92,6 +93,7 @@ function Get-Directives($Block) {
             $spec.Images[$matches[1]] = @{ Hash = $matches[2] -split ','; Where = $where; Label = $label }
             continue
         }
+        if ($directive -match '^(picture|zoom|blend):') { continue }   # scripts/pictures.ps1
         if ($directive -notmatch '^(pal|ntsc):\s*(.+)$') { throw "${where}: unknown directive '//! $directive'" }
         if (-not $label) { throw "${where}: directive has no label above it" }
         $claim = @{ Label = $label; Standard = $matches[1]; Line = $null; Cycle = $null; MinHits = 100; Where = $where }
@@ -107,20 +109,6 @@ function Get-Directives($Block) {
     return $spec
 }
 
-function Get-ImageHash([string]$path) {
-    # Hash decoded pixels, so PNG compression or metadata cannot change the result.
-    $bitmap = [System.Drawing.Bitmap]::new($path)
-    try {
-        $area = [System.Drawing.Rectangle]::new(0, 0, $bitmap.Width, $bitmap.Height)
-        $data = $bitmap.LockBits($area, 'ReadOnly', 'Format32bppArgb')
-        $bytes = [byte[]]::new($data.Stride * $data.Height)
-        [Runtime.InteropServices.Marshal]::Copy($data.Scan0, $bytes, 0, $bytes.Length)
-        $bitmap.UnlockBits($data)
-    }
-    finally { $bitmap.Dispose() }
-    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant().Substring(0, 16)
-}
-
 function Format-Range($range) {
     if ($range.Min -eq $range.Max) { return "$($range.Min)" }
     return "$($range.Min)-$($range.Max)"
@@ -129,7 +117,6 @@ function Format-Range($range) {
 $files = if ($Path) { $Path | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
 $blocks = @(foreach ($file in $files) { Get-CodeBlocks $file $repoRoot } ) | Where-Object { ($_.Body -join "`n") -match '//!' }
 
-Add-Type -AssemblyName System.Drawing.Common
 $failures = 0
 $claimCount = 0
 try {

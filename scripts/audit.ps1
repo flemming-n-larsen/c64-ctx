@@ -134,6 +134,10 @@ foreach ($file in $markdownFiles) {
                 if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0) {
                     Add-AuditError "${relative}: verified page has no kickass block with //! claims"
                 }
+                # These domains are about what is seen on the screen, so a tested page shows it.
+                if ($metadata['verified'] -eq 'vice' -and $metadata['domain'] -in @('effects', 'display-modes', 'sprites', 'graphics') -and $content -notmatch '!\[[^\]]+\]\(\.\./images/') {
+                    Add-AuditError "${relative}: tested visual page has no picture; see STYLE.md ## pictures"
+                }
                 if ($metadata['verified'] -eq 'source' -and $content -notmatch '(?ms)^## sources\s*$.*https?://') {
                     Add-AuditError "${relative}: verified: source needs the primary source URL in ## sources"
                 }

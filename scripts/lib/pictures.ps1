@@ -1,0 +1,66 @@
+# Picture helpers shared by scripts/test-vice.ps1 and scripts/pictures.ps1.
+Add-Type -AssemblyName System.Drawing.Common
+
+function Read-Pixels([string]$path) {
+    $bitmap = [System.Drawing.Bitmap]::new($path)
+    try {
+        $area = [System.Drawing.Rectangle]::new(0, 0, $bitmap.Width, $bitmap.Height)
+        $data = $bitmap.LockBits($area, 'ReadOnly', 'Format32bppArgb')
+        $bytes = [byte[]]::new($data.Stride * $data.Height)
+        [Runtime.InteropServices.Marshal]::Copy($data.Scan0, $bytes, 0, $bytes.Length)
+        $bitmap.UnlockBits($data)
+        return @{ Width = $bitmap.Width; Height = $bitmap.Height; Bytes = $bytes }
+    }
+    finally { $bitmap.Dispose() }
+}
+
+function Get-ImageHash([string]$path) {
+    # Hash decoded pixels, so PNG compression or metadata cannot change the result.
+    $pixels = Read-Pixels $path
+    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($pixels.Bytes)).ToLowerInvariant().Substring(0, 16)
+}
+
+function Save-Pixels([byte[]]$bytes, [int]$width, [int]$height, [string]$target) {
+    $bitmap = [System.Drawing.Bitmap]::new($width, $height, 'Format32bppArgb')
+    try {
+        $data = $bitmap.LockBits([System.Drawing.Rectangle]::new(0, 0, $width, $height), 'WriteOnly', 'Format32bppArgb')
+        [Runtime.InteropServices.Marshal]::Copy($bytes, 0, $data.Scan0, $bytes.Length)
+        $bitmap.UnlockBits($data)
+        $bitmap.Save($target, [System.Drawing.Imaging.ImageFormat]::Png)
+    }
+    finally { $bitmap.Dispose() }
+}
+
+function Save-Zoom([string]$source, [int[]]$area, [int]$scale, [int[]]$grid, [string]$target) {
+    $in = [System.Drawing.Bitmap]::new($source)
+    $out = [System.Drawing.Bitmap]::new($area[2] * $scale, $area[3] * $scale, 'Format32bppArgb')
+    $draw = [System.Drawing.Graphics]::FromImage($out)
+    try {
+        for ($y = 0; $y -lt $area[3]; $y++) {
+            for ($x = 0; $x -lt $area[2]; $x++) {
+                $brush = [System.Drawing.SolidBrush]::new($in.GetPixel($area[0] + $x, $area[1] + $y))
+                $draw.FillRectangle($brush, $x * $scale, $y * $scale, $scale, $scale)
+                $brush.Dispose()
+            }
+        }
+        if ($grid[0]) {
+            $line = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(255, 128, 128, 128))
+            for ($x = $grid[0]; $x -lt $area[2]; $x += $grid[0]) { $draw.FillRectangle($line, $x * $scale, 0, 1, $out.Height) }
+            for ($y = $grid[1]; $y -lt $area[3]; $y += $grid[1]) { $draw.FillRectangle($line, 0, $y * $scale, $out.Width, 1) }
+            $line.Dispose()
+        }
+        $out.Save($target, [System.Drawing.Imaging.ImageFormat]::Png)
+    }
+    finally { $draw.Dispose(); $out.Dispose(); $in.Dispose() }
+}
+
+function Save-Blend([string[]]$sources, [string]$target) {
+    $frames = @($sources | ForEach-Object { Read-Pixels $_ })
+    $bytes = [byte[]]::new($frames[0].Bytes.Length)
+    for ($i = 0; $i -lt $bytes.Length; $i++) {
+        $sum = 0
+        foreach ($frame in $frames) { $sum += $frame.Bytes[$i] }
+        $bytes[$i] = [byte][Math]::Floor($sum / $frames.Count)
+    }
+    Save-Pixels $bytes $frames[0].Width $frames[0].Height $target
+}

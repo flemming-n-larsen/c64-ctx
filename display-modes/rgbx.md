@@ -16,6 +16,27 @@ keywords: [RGBX, XRGB, RGB mode, CMY, shadow mask, sprite underlay, frame blendi
 - The CPU does no work per raster line. The example uses 11 short interrupts per frame: 9 to repeat the sprites downwards, 1 to change palette, 1 to start the next frame.
 - 21 sprite rows are exactly 7 periods of 3, so sprites stacked every 21 lines continue the pattern without a seam.
 
+## pictures
+| frame 1 | frame 2 | frame 3 | mean of the three |
+|---|---|---|---|
+| ![Frame 1: thin colored lines seen through black characters](../images/rgbx-1.png) | ![Frame 2: thin colored lines seen through black characters](../images/rgbx-2.png) | ![Frame 3: thin colored lines seen through black characters](../images/rgbx-3.png) | ![The frames mixed: 64 even colors in two blocks](../images/rgbx-eye.png) |
+
+One character cell where all three colors have full strength, twelve times larger:
+
+| frame 1 | frame 2 | frame 3 | mean |
+|---|---|---|---|
+| ![Cell in frame 1](../images/rgbx-cell-1.png) | ![Cell in frame 2](../images/rgbx-cell-2.png) | ![Cell in frame 3](../images/rgbx-cell-3.png) | ![One even purple-gray color](../images/rgbx-cell-eye.png) |
+
+The left half of that cell, line by line:
+
+| line | frame 1 | frame 2 | frame 3 |
+|---:|---|---|---|
+| 0 | ![cyan](../images/color-3.png) 3 | ![orange](../images/color-8.png) 8 | ![purple](../images/color-4.png) 4 |
+| 1 | ![purple](../images/color-4.png) 4 | ![cyan](../images/color-3.png) 3 | ![orange](../images/color-8.png) 8 |
+| 2 | ![orange](../images/color-8.png) 8 | ![purple](../images/color-4.png) 4 | ![cyan](../images/color-3.png) 3 |
+
+Each line shows all three colors once, in another order. The pattern repeats every 3 lines.
+
 ## lookup — setup
 | item | value | why |
 |---|---|---|
@@ -129,6 +150,14 @@ next:   ldx step
         bne !+
 frameend:                               //! pal: line=252-253 hits>=250
         //! image: pal=d0e1c00510382b91,ab201235b63ee327,a893e80e460c8eea
+        //! picture: images/rgbx-1.png frame=1
+        //! picture: images/rgbx-2.png frame=2
+        //! picture: images/rgbx-3.png frame=3
+        //! blend: images/rgbx-eye.png from=images/rgbx-1.png,images/rgbx-2.png,images/rgbx-3.png
+        //! zoom: images/rgbx-cell-1.png from=images/rgbx-1.png area=304,107,8,12 scale=12 grid=4x1
+        //! zoom: images/rgbx-cell-2.png from=images/rgbx-2.png area=304,107,8,12 scale=12 grid=4x1
+        //! zoom: images/rgbx-cell-3.png from=images/rgbx-3.png area=304,107,8,12 scale=12 grid=4x1
+        //! zoom: images/rgbx-cell-eye.png from=images/rgbx-eye.png area=304,107,8,12 scale=12 grid=4x1
         ldy frame
         iny
         cpy #3
