@@ -2,6 +2,7 @@
 type: reference
 domain: colors
 granularity: lookup
+verified: source
 summary: "The 16 C64 color indices with names, luma level, and RGB approximation."
 keywords: [color numbers, palette, RGB values, color RAM nibble]
 ---
@@ -32,6 +33,13 @@ keywords: [color numbers, palette, RGB values, color RAM nibble]
 - Luma values are from the Pepto color model (most common VIC-II revision); first-revision chips used 5 coarser luma steps — see [luma-clusters.md](luma-clusters.md).
 - Color control-code examples SHOULD cite [../charset/control-codes.md](../charset/control-codes.md).
 
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: index, name and RGB value of all 16 colors.
+
+## unverified
+- The `luma` column and `## constraints`.
+- RGB values are the Colodore palette, not a measurement of a real VIC-II.
+
 ## links
 
 - luma clusters: [luma-clusters.md](luma-clusters.md)
@@ -42,3 +50,4 @@ keywords: [color numbers, palette, RGB values, color RAM nibble]
 
 - colors index: [INDEX.md](INDEX.md)
 - charset controls: [../charset/control-codes.md](../charset/control-codes.md)
+- c64ref: [charset/palette_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/palette_c64.txt)
