@@ -1,0 +1,182 @@
+#requires -Version 7
+<#
+.SYNOPSIS
+Run every measured Kick Assembler block in VICE and compare the measurement with what the page claims.
+
+.DESCRIPTION
+A code block takes part when it contains `//!` directives. A directive belongs to the
+nearest label at or above it and states where VICE must find that label:
+
+    stable:                 //! pal: line=102 cycle=3
+    irq1:                   //! pal: line=100 cycle=9-15 hits>=500
+                            //! ntsc: line=100 cycle=9-15
+    //! run: cycles=40000000
+
+The block is assembled as written and autostarted in x64sc with an exec tracepoint on
+each label. Every hit logs the raster line and cycle the VICE monitor reports. A claim
+passes only if the lowest and highest observed line and cycle equal the stated ones and
+the hit count reaches `hits>=` (default 100). `line=` and `cycle=` are decimal.
+
+One VICE run is made per video standard named in the block. Runs use `-default`, so the
+user's VICE settings are neither read nor written. Local only; not run in CI.
+#>
+param(
+    [string]$X64sc = $(if ($env:VICE_X64SC) { $env:VICE_X64SC } else { 'C:\Tools\GTK3VICE-3.11-win64\bin\x64sc.exe' }),
+    [string]$KickAss = $(if ($env:KICKASS_JAR) { $env:KICKASS_JAR } else { 'C:\Tools\KickAssembler\KickAss.jar' }),
+    [string]$MinimumVice = '3.11',
+    # Test only these Markdown files instead of the whole corpus.
+    [string[]]$Path
+)
+
+$ErrorActionPreference = 'Stop'
+$repoRoot = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'lib/markdown.ps1')
+
+foreach ($tool in $X64sc, $KickAss) {
+    if (-not (Test-Path -LiteralPath $tool)) {
+        Write-Host "Not found: '$tool'. Pass -X64sc / -KickAss or set VICE_X64SC / KICKASS_JAR." -ForegroundColor Red
+        exit 2
+    }
+}
+
+$work = Join-Path ([IO.Path]::GetTempPath()) "c64ctx-vice-$([guid]::NewGuid().ToString('n'))"
+[void](New-Item -ItemType Directory -Path $work)
+
+function Invoke-X64sc([string[]]$Arguments, [string]$StdoutPath) {
+    # x64sc is a GUI program: its output is only visible when redirected to a file.
+    # VICE drops an empty monitor.log in its working directory, so keep that out of the repo.
+    $process = Start-Process -FilePath $X64sc -ArgumentList $Arguments -WorkingDirectory $work -PassThru -Wait `
+        -RedirectStandardOutput $StdoutPath -RedirectStandardError "$StdoutPath.err"
+    return $process.ExitCode
+}
+
+[void](Invoke-X64sc @('--version') (Join-Path $work 'version.txt'))
+$versionText = Get-Content -LiteralPath (Join-Path $work 'version.txt') -Raw
+if ($versionText -notmatch 'VICE (\d+\.\d+)') {
+    Write-Host "Could not read the VICE version from '$X64sc'." -ForegroundColor Red
+    exit 2
+}
+$viceVersion = $matches[1]
+if ([version]$viceVersion -lt [version]$MinimumVice) {
+    Write-Host "VICE $viceVersion is older than $MinimumVice." -ForegroundColor Red
+    exit 2
+}
+
+function ConvertTo-Range([string]$text) {
+    if ($text -notmatch '^(\d+)(?:-(\d+))?$') { throw "bad range '$text'" }
+    $low = [int]$matches[1]
+    $high = if ($matches[2]) { [int]$matches[2] } else { $low }
+    return @{ Min = $low; Max = $high }
+}
+
+# Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
+function Get-Directives($Block) {
+    $spec = @{ Cycles = 40000000; Claims = [System.Collections.Generic.List[object]]::new() }
+    $label = $null
+    for ($i = 0; $i -lt $Block.Body.Count; $i++) {
+        $text = $Block.Body[$i]
+        if ($text -match '^\s*([A-Za-z_]\w*):') { $label = $matches[1] }
+        if ($text -notmatch '//!\s*(.+?)\s*$') { continue }
+        $directive = $matches[1]
+        $where = "$($Block.File):$($Block.Line + $i + 1)"
+        if ($directive -match '^run:\s*cycles=(\d+)$') { $spec.Cycles = [int]$matches[1]; continue }
+        if ($directive -notmatch '^(pal|ntsc):\s*(.+)$') { throw "${where}: unknown directive '//! $directive'" }
+        if (-not $label) { throw "${where}: directive has no label above it" }
+        $claim = @{ Label = $label; Standard = $matches[1]; Line = $null; Cycle = $null; MinHits = 100; Where = $where }
+        foreach ($token in ($matches[2] -split '\s+')) {
+            if ($token -match '^line=(.+)$') { $claim.Line = ConvertTo-Range $matches[1] }
+            elseif ($token -match '^cycle=(.+)$') { $claim.Cycle = ConvertTo-Range $matches[1] }
+            elseif ($token -match '^hits>=(\d+)$') { $claim.MinHits = [int]$matches[1] }
+            else { throw "${where}: unknown token '$token'" }
+        }
+        if (-not $claim.Line -or -not $claim.Cycle) { throw "${where}: a claim needs both line= and cycle=" }
+        $spec.Claims.Add($claim)
+    }
+    return $spec
+}
+
+function Format-Range($range) {
+    if ($range.Min -eq $range.Max) { return "$($range.Min)" }
+    return "$($range.Min)-$($range.Max)"
+}
+
+$files = if ($Path) { $Path | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
+$blocks = @(foreach ($file in $files) { Get-CodeBlocks $file $repoRoot } ) | Where-Object { ($_.Body -join "`n") -match '//!' }
+
+$failures = 0
+$claimCount = 0
+try {
+    foreach ($block in $blocks) {
+        $spec = Get-Directives $block
+        if ($spec.Claims.Count -eq 0) { throw "$($block.File):$($block.Line): block has //! but no claims" }
+
+        $dir = Join-Path $work ([guid]::NewGuid().ToString('n'))
+        [void](New-Item -ItemType Directory -Path $dir)
+        $source = Join-Path $dir 'block.asm'
+        $program = Join-Path $dir 'block.prg'
+        Set-Content -LiteralPath $source -Value $block.Body
+        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols 2>&1) -join "`n"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "FAIL $($block.File):$($block.Line)  does not assemble" -ForegroundColor Red
+            $failures++
+            continue
+        }
+        $addressOf = @{}
+        foreach ($line in Get-Content -LiteralPath (Join-Path $dir 'block.vs')) {
+            if ($line -match '^al C:([0-9a-fA-F]+) \.(\w+)$') { $addressOf[$matches[2]] = [Convert]::ToInt32($matches[1], 16) }
+        }
+
+        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) {
+            $claims = @($spec.Claims | Where-Object { $_.Standard -eq $standard })
+            $labels = @($claims | ForEach-Object { $_.Label } | Sort-Object -Unique)
+            $missing = @($labels | Where-Object { -not $addressOf.ContainsKey($_) })
+            if ($missing) { throw "$($block.File):$($block.Line): no such label: $($missing -join ', ')" }
+
+            $commands = Join-Path $dir "$standard.mon"
+            $log = Join-Path $dir "$standard.log"
+            Set-Content -LiteralPath $commands -Value ($labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] })
+            [void](Invoke-X64sc @(
+                    '-default', '-silent', '-warp', "-$standard", '-limitcycles', $spec.Cycles,
+                    '-moncommands', $commands, '-monlog', '-monlogname', $log,
+                    '-autostartprgmode', '1', $program) (Join-Path $dir "$standard.out"))
+            if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
+
+            $hits = @{}
+            foreach ($label in $labels) { $hits[$addressOf[$label]] = [System.Collections.Generic.List[object]]::new() }
+            foreach ($line in Get-Content -LiteralPath $log) {
+                if ($line -match '^#\d+ \(Trace\s+exec ([0-9a-f]+)\)\s+(\d+)/\$[0-9a-f]+,\s+(\d+)/') {
+                    $address = [Convert]::ToInt32($matches[1], 16)
+                    if ($hits.ContainsKey($address)) { $hits[$address].Add(@{ Line = [int]$matches[2]; Cycle = [int]$matches[3] }) }
+                }
+            }
+
+            foreach ($claim in $claims) {
+                $claimCount++
+                $observed = $hits[$addressOf[$claim.Label]]
+                $expected = "line=$(Format-Range $claim.Line) cycle=$(Format-Range $claim.Cycle)"
+                $actual = 'no hits'
+                $ok = $false
+                if ($observed.Count -gt 0) {
+                    $lines = $observed | ForEach-Object { $_.Line } | Measure-Object -Minimum -Maximum
+                    $cycles = $observed | ForEach-Object { $_.Cycle } | Measure-Object -Minimum -Maximum
+                    $actual = "line=$(Format-Range @{ Min = $lines.Minimum; Max = $lines.Maximum }) cycle=$(Format-Range @{ Min = $cycles.Minimum; Max = $cycles.Maximum })"
+                    $ok = $actual -eq $expected -and $observed.Count -ge $claim.MinHits
+                }
+                if ($ok) {
+                    Write-Host "PASS $($claim.Where)  $($claim.Label) ${standard}: $actual hits=$($observed.Count)"
+                }
+                else {
+                    $failures++
+                    Write-Host "FAIL $($claim.Where)  $($claim.Label) ${standard}: claimed $expected hits>=$($claim.MinHits), measured $actual hits=$($observed.Count)" -ForegroundColor Red
+                }
+            }
+        }
+    }
+}
+finally {
+    Remove-Item -LiteralPath $work -Recurse -Force
+}
+
+Write-Host "`nVICE $viceVersion x64sc: $($blocks.Count) measured block(s), $claimCount claim(s), $failures failure(s)."
+if ($failures) { exit 1 }
+exit 0

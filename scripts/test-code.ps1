@@ -51,36 +51,6 @@ $mnemonics = 'adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|brk|bvc|bvs|clc|cld|cli|cl
 $instructionPattern = "(?i)^\s*([A-Za-z_.!][\w.]*:?\s+)?($mnemonics)(\.[a-z]+)?(\s|$|;|:)"
 $directivePattern = '(?i)^\s*([A-Za-z_]\w*:?\s+)?(\*\s*=|\.(pc|byte|word|text|const|var|label|macro|segment|setcpu|export|fill)\b|!\w+|BasicUpstart2)'
 
-function Get-CodeBlocks([IO.FileInfo]$File) {
-    $relative = [IO.Path]::GetRelativePath($repoRoot, $File.FullName).Replace('\', '/')
-    $lines = @(Get-Content -LiteralPath $File.FullName)
-    $heading = ''
-    $open = $null
-    for ($i = 0; $i -lt $lines.Count; $i++) {
-        $line = $lines[$i]
-        if ($line -match '^(\s*)(```|~~~)\s*([\w+-]*)') {
-            if ($null -eq $open) {
-                $open = @{ Start = $i + 1; Indent = $matches[1].Length; Lang = $matches[3].ToLowerInvariant(); Body = [System.Collections.Generic.List[string]]::new() }
-            }
-            else {
-                [pscustomobject]@{
-                    File = $relative; Line = $open.Start; Lang = $open.Lang; Heading = $heading
-                    Body = $open.Body.ToArray()
-                }
-                $open = $null
-            }
-            continue
-        }
-        if ($null -ne $open) {
-            # Strip the list-item indentation that belongs to Markdown, not to the code.
-            $strip = [Math]::Min($open.Indent, $line.Length - $line.TrimStart(' ').Length)
-            $open.Body.Add($line.Substring($strip))
-        }
-        elseif ($line -match '^#{2,6}\s+(.*)$') { $heading = $matches[1] }
-    }
-    if ($null -ne $open) { throw "${relative}:$($open.Start): unterminated code fence" }
-}
-
 function Get-SkipReason($Block) {
     if ($Block.Lang -eq 'kickass') { return $null }
     if ($Block.File -match $otherDialectPaths -or $Block.Heading -match $otherDialectHeading) { return 'other-assembler' }
@@ -107,7 +77,7 @@ function Get-Symptoms($Block) {
 $corpus = Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName | Where-Object {
     [IO.Path]::GetRelativePath($repoRoot, $_.FullName) -notin @('README.md', 'ATTRIBUTION.md', 'PLAN.md', 'STYLE.md')
 }
-$blocks = foreach ($file in $corpus) { Get-CodeBlocks $file }
+$blocks = foreach ($file in $corpus) { Get-CodeBlocks $file $repoRoot }
 $toAssemble = [System.Collections.Generic.List[object]]::new()
 $skipped = [System.Collections.Generic.List[object]]::new()
 foreach ($block in $blocks) {

@@ -104,6 +104,24 @@ foreach ($file in $markdownFiles) {
                 Add-AuditError "${relative}: bare sources/INDEX.md pointer is boilerplate; cite the actual upstream instead"
             }
 
+            # `verified` is a claim about the page, so the audit checks that the
+            # evidence it promises is at least present. Whether the evidence
+            # holds is decided by scripts/test-vice.ps1, which needs VICE.
+            if ($metadata.ContainsKey('verified')) {
+                if ($metadata['verified'] -ne 'vice') {
+                    Add-AuditError "${relative}: verified MUST be 'vice' or absent"
+                }
+                $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
+                if ($measured.Count -eq 0) {
+                    Add-AuditError "${relative}: verified page has no kickass block with //! claims"
+                }
+                foreach ($section in 'verification', 'unverified') {
+                    if ($content -notmatch "(?m)^## $section\s*$") {
+                        Add-AuditError "${relative}: verified page is missing ## $section"
+                    }
+                }
+            }
+
             if (-not $metadata.ContainsKey('keywords')) {
                 Add-AuditError "${relative}: reference is missing front-matter keywords"
             }
