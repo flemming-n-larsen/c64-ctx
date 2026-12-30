@@ -124,7 +124,10 @@ foreach ($file in $markdownFiles) {
             }
 
             # A reader sees a color, not a number: every color code has its color field.
-            foreach ($m in [regex]::Matches($content, '`#([0-9A-Fa-f]{6})`(?! !\[[^\]]+\]\(\.\./images/rgb-\1\.png\))', 'IgnoreCase')) {
+            foreach ($m in [regex]::Matches($content, '`#([0-9A-Fa-f]{6})`')) {
+                $field = "](../images/rgb-$($m.Groups[1].Value.ToLowerInvariant()).png)"
+                $after = $content.Substring($m.Index + $m.Length)
+                if ($content.Substring(0, $m.Index).EndsWith("$field ") -or ($after -match '^ !\[[^\]]+(\]\([^)]+\))' -and $matches[1] -eq $field)) { continue }
                 Add-AuditError "${relative}: color code $($m.Value) needs its color field; see STYLE.md ## pictures"
             }
 

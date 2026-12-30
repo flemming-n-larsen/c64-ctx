@@ -58,8 +58,8 @@ The top half of the example mixes purple, cyan and **orange**. The bottom half s
 
 | palette | mean color (R, G, B) | brightness change between frames, per line (0–255) |
 |---|---|---:|
-| purple 4, cyan 3, orange 8 | 134, 115, 131 (slightly purple) | 42 |
-| purple 4, cyan 3, yellow 7 | 165, 169, 155 (nearly neutral) | 65 |
+| ![purple](../images/color-4.png) purple 4<br>![cyan](../images/color-3.png) cyan 3<br>![orange](../images/color-8.png) orange 8 | 134, 115, 131 (slightly purple) | 42 |
+| ![purple](../images/color-4.png) purple 4<br>![cyan](../images/color-3.png) cyan 3<br>![yellow](../images/color-7.png) yellow 7 | 165, 169, 155 (nearly neutral) | 65 |
 
 Orange has the same brightness as purple (94 and 95; cyan is 179, yellow 225). It gives less flicker than yellow, and a less neutral white. *Colors* uses orange.
 

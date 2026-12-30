@@ -18,7 +18,7 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | code | name | use |
 |---:|---|---|
 | `$03` | `STOP` | RUN/STOP key signal. |
-| `$05` | `COL_WHITE` | Set output color white. |
+| `$05` | `COL_WHITE` | ![white](../images/color-1.png) Set output color white. |
 | `$08` | `DIS_CASE_SWITCH` | Lock the character set against SHIFT + C=. |
 | `$09` | `ENA_CASE_SWITCH` | Allow SHIFT + C= to switch the character set. |
 | `$0D` | `RETURN` | Carriage return / end of input. |
@@ -27,10 +27,10 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$12` | `RVS_ON` | Reverse video on. |
 | `$13` | `CRSR_HOME` | Home cursor. |
 | `$14` | `DEL` | Delete left of cursor. |
-| `$1C` | `COL_RED` | Set output color red. |
+| `$1C` | `COL_RED` | ![red](../images/color-2.png) Set output color red. |
 | `$1D` | `CRSR_RIGHT` | Cursor right. |
-| `$1E` | `COL_GREEN` | Set output color green. |
-| `$1F` | `COL_BLUE` | Set output color blue. |
+| `$1E` | `COL_GREEN` | ![green](../images/color-5.png) Set output color green. |
+| `$1F` | `COL_BLUE` | ![blue](../images/color-6.png) Set output color blue. |
 
 ## lookup — printable `$20-$7F`
 | code(s) | name | notes |
@@ -51,27 +51,27 @@ keywords: [PETSCII, character encoding, printable range, code space]
 ## lookup — control codes `$80-$9F`
 | code | name | use |
 |---:|---|---|
-| `$81` | `COL_ORANGE` | Set output color orange. |
+| `$81` | `COL_ORANGE` | ![orange](../images/color-8.png) Set output color orange. |
 | `$83` | `RUN` | SHIFT + RUN/STOP key. |
 | `$85-$8C` | `KEY_F1`-`KEY_F8` | Function-key input codes (F1, F3, F5, F7 are unshifted; F2, F4, F6, F8 are shifted). |
 | `$8D` | `SHIFT_RETURN` | Start of the next line. |
 | `$8E` | `UPPER_CASE` | Switch to upper/graphics character set. |
-| `$90` | `COL_BLACK` | Set output color black. |
+| `$90` | `COL_BLACK` | ![black](../images/color-0.png) Set output color black. |
 | `$91` | `CRSR_UP` | Cursor up. |
 | `$92` | `RVS_OFF` | Reverse video off. |
 | `$93` | `CLEAR` | Clear screen. |
 | `$94` | `INST` | Insert blank (SHIFT + INST/DEL). |
-| `$95` | `COL_BROWN` | Set output color brown. |
-| `$96` | `COL_LIGHT_RED` | Set output color light red. |
-| `$97` | `COL_DARK_GRAY` | Set output color dark grey. |
-| `$98` | `COL_MEDIUM_GRAY` | Set output color medium grey. |
-| `$99` | `COL_LIGHT_GREEN` | Set output color light green. |
-| `$9A` | `COL_LIGHT_BLUE` | Set output color light blue. |
-| `$9B` | `COL_LIGHT_GRAY` | Set output color light grey. |
-| `$9C` | `COL_PURPLE` | Set output color purple. |
+| `$95` | `COL_BROWN` | ![brown](../images/color-9.png) Set output color brown. |
+| `$96` | `COL_LIGHT_RED` | ![light red](../images/color-a.png) Set output color light red. |
+| `$97` | `COL_DARK_GRAY` | ![dark gray](../images/color-b.png) Set output color dark grey. |
+| `$98` | `COL_MEDIUM_GRAY` | ![medium gray](../images/color-c.png) Set output color medium grey. |
+| `$99` | `COL_LIGHT_GREEN` | ![light green](../images/color-d.png) Set output color light green. |
+| `$9A` | `COL_LIGHT_BLUE` | ![light blue](../images/color-e.png) Set output color light blue. |
+| `$9B` | `COL_LIGHT_GRAY` | ![light gray](../images/color-f.png) Set output color light grey. |
+| `$9C` | `COL_PURPLE` | ![purple](../images/color-4.png) Set output color purple. |
 | `$9D` | `CRSR_LEFT` | Cursor left. |
-| `$9E` | `COL_YELLOW` | Set output color yellow. |
-| `$9F` | `COL_CYAN` | Set output color cyan. |
+| `$9E` | `COL_YELLOW` | ![yellow](../images/color-7.png) Set output color yellow. |
+| `$9F` | `COL_CYAN` | ![cyan](../images/color-3.png) Set output color cyan. |
 
 ## lookup — printable `$A0-$FF`
 | code(s) | name | notes |

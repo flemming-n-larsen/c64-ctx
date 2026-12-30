@@ -334,7 +334,11 @@ foreach ($row in Get-TableRows $page) {
     $expected = @($table.Keys | Where-Object { $table[$_] -eq $row.Cells[0] } | Sort-Object) -join ' '
     $listed = @([regex]::Matches($row.Cells[2], '\(`?\$([0-9A-F])`?\)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object) -join ' '
     Test-Value $page $row.Line "colors of level $($row.Cells[0])" $listed $expected
-    Test-Value $page $row.Line "gray of level $($row.Cells[0])" ($row.Cells[1] -replace ' !\[.*$') (Get-Colodore ([double]$row.Cells[0]) $null 0)
+    foreach ($m in [regex]::Matches($row.Cells[2], '(#[0-9A-F]{6}) COL_\w+ \(\$([0-9A-F])\)')) {
+        $digit = $m.Groups[2].Value
+        Test-Value $page $row.Line "RGB of color $digit" $m.Groups[1].Value (Get-Colodore ([double]$luma[$digit]) $angle[$digit] 50)
+    }
+    Test-Value $page $row.Line "gray of level $($row.Cells[0])" ([regex]::Match($row.Cells[1], '#[0-9A-F]{6}').Value) (Get-Colodore ([double]$row.Cells[0]) $null 0)
 }
 
 # --- markers --------------------------------------------------------------------------

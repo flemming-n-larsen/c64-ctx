@@ -33,9 +33,9 @@ keywords: [BASIC example, border color, background color, POKE colors]
 | `53280` | `$D020` | VIC-II border color, low nybble | [../io/vic-ii.md](../io/vic-ii.md) |
 | `53281` | `$D021` | VIC-II background color #0, low nybble | [../io/vic-ii.md](../io/vic-ii.md) |
 | `CHR$(147)` | — | PETSCII clear-screen control code | [../charset/control-codes.md](../charset/control-codes.md) |
-| color `0` | — | `COL_BLACK` palette index | [../colors/palette.md](../colors/palette.md) |
-| color `6` | — | `COL_BLUE` palette index | [../colors/palette.md](../colors/palette.md) |
-| color `14` | — | `COL_LIGHT_BLUE` palette index | [../colors/palette.md](../colors/palette.md) |
+| color `0` | — | ![black](../images/color-0.png) `COL_BLACK` palette index | [../colors/palette.md](../colors/palette.md) |
+| color `6` | — | ![blue](../images/color-6.png) `COL_BLUE` palette index | [../colors/palette.md](../colors/palette.md) |
+| color `14` | — | ![light blue](../images/color-e.png) `COL_LIGHT_BLUE` palette index | [../colors/palette.md](../colors/palette.md) |
 
 ## constraints
 - The program MUST run with default `$0001` banking (I/O visible); a prior `POKE 1,53` (I/O banked out) makes the `POKE`s update RAM at `$D020`/`$D021` instead of VIC-II registers.

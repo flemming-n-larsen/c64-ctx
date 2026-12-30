@@ -137,7 +137,8 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 - A page about a display mode SHOULD show how the mode works: an enlarged part, and a table of the colors, registers or memory behind it. The color fields `images/color-0.png` to `images/color-f.png` can be used in tables.
 - When the picture alternates between frames, show every frame side by side, and the mean of them.
 - Pictures and RGB values MUST use the Colodore palette in [colors/palette.md](colors/palette.md). `scripts/pictures.ps1` and `scripts/test-vice.ps1` set VICE to it; VICE's own default colors are different.
-- An RGB color code in a page MUST be followed by its color field: `` `#RRGGBB` ![color field](../images/rgb-rrggbb.png) ``. `scripts/pictures.ps1 -Update -Path <page>` makes the field from the code, and `scripts/audit.ps1` rejects a code without one.
+- An RGB color code in a page MUST have its color field beside it: `` `#RRGGBB` ![color field](../images/rgb-rrggbb.png) ``, or the field first.
+- Several colors in one table cell MUST be on separate lines (`<br>`), field first, so they can be compared: `` ![red](../images/rgb-813338.png) `#813338`<br>![blue](../images/rgb-2e2c9b.png) `#2E2C9B` ``. `scripts/pictures.ps1 -Update -Path <page>` makes the field from the code, and `scripts/audit.ps1` rejects a code without one.
 - The text MUST be complete without the pictures, because not every reader can see them. Alt text MUST say what is seen.
 - Pictures are kept in `images/`, in the original size of 384 × 272 or as an enlarged part.
 
