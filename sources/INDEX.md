@@ -92,6 +92,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `github.com/KarolS/millfork` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/ice00/jc64` | `primary` | The tool's own project: authority on that tool only. |
 | `multipaint.kameli.net` | `primary` | The tool's own page: authority on that tool only. |
+| `blog.chordian.net` | `primary` | SID Factory II's own page: authority on that tool only. |
 | `defmon.vandervecken.com` | `primary` | The tool's own page: authority on that tool only. |
 | `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. |
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |

@@ -14,7 +14,7 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 ## lookup — PC
 | tool | runs on | newest seen | notes |
 |---|---|---|---|
-| [SID Factory II](https://github.com/Chordian/sidfactory2) | Windows, macOS, Linux | build 20260314 | JCH, Laxity and others. Choice of players. CSDb [260181](https://csdb.dk/release/?id=260181). |
+| [SID Factory II](https://blog.chordian.net/sf2/) | Windows, macOS, Linux | build 20260314 | JCH, Laxity and others; open beta. Choice of players, and you can set the player's zero-page addresses. Converts NP20 and GoatTracker tunes. The page has downloads, [manual](https://chordian.net/files/sf2/SIDFactoryII_20260314_User_Manual.pdf) and a tutorial series; [source](https://github.com/Chordian/sidfactory2). CSDb [260181](https://csdb.dk/release/?id=260181). |
 | [GoatTracker 2](https://cadaver.github.io/tools.html) | Windows, macOS, Linux | — | Cadaver. |
 | [CheeseCutter](https://github.com/theyamo/CheeseCutter) | Cross-platform | SDL2 port, March 2026 | Abaddon. Includes the ACME assembler. |
 | [Furnace](https://github.com/tildearrow/furnace) | Windows, macOS, Linux | active | Tracker for many sound chips. Check its SID export before use. |
@@ -59,6 +59,7 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 
 ## sources
 
+- project page: https://blog.chordian.net/sf2/
 - project page: https://github.com/Chordian/sidfactory2
 - project page: https://github.com/theyamo/CheeseCutter
 - project page: https://github.com/tildearrow/furnace
