@@ -31,6 +31,19 @@ function Save-Pixels([byte[]]$bytes, [int]$width, [int]$height, [string]$target)
     finally { $bitmap.Dispose() }
 }
 
+function Save-Swatch([string]$rgb, [string]$target) {
+    # 16 x 16 in one RGB color, with a gray edge so black and white are seen on every background.
+    $bytes = [byte[]]::new(16 * 16 * 4)
+    $color = [Convert]::FromHexString($rgb)
+    for ($i = 0; $i -lt 256; $i++) {
+        $x = $i % 16; $y = [Math]::Floor($i / 16)
+        $edge = $x -in 0, 15 -or $y -in 0, 15
+        for ($c = 0; $c -lt 3; $c++) { $bytes[$i * 4 + $c] = $edge ? 128 : $color[2 - $c] }
+        $bytes[$i * 4 + 3] = 255
+    }
+    Save-Pixels $bytes 16 16 $target
+}
+
 function Save-Zoom([string]$source, [int[]]$area, [int]$scale, [int[]]$grid, [string]$target) {
     $in = [System.Drawing.Bitmap]::new($source)
     $out = [System.Drawing.Bitmap]::new($area[2] * $scale, $area[3] * $scale, 'Format32bppArgb')

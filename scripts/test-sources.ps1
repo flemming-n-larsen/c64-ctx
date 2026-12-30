@@ -285,7 +285,7 @@ foreach ($row in Get-TableRows $page) {
     Test-Value $page $row.Line "luma of $($row.Cells[0])" $row.Cells[2] $luma[$matches[1]]
     [void]($row.Cells[0] -match '^\$([0-9A-F])$')
     $entry = $palette[[Convert]::ToInt32($matches[1], 16)]
-    Test-Value $page $row.Line "color $($row.Cells[0])" "$($row.Cells[1]) $($row.Cells[-1])" "$($entry[1]) #$($entry[0])"
+    Test-Value $page $row.Line "color $($row.Cells[0])" "$($row.Cells[1]) $($row.Cells[-1] -replace ' !\[.*$')" "$($entry[1]) #$($entry[0])"
 }
 
 # --- markers --------------------------------------------------------------------------

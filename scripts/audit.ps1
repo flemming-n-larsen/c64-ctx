@@ -123,6 +123,11 @@ foreach ($file in $markdownFiles) {
                 Add-AuditError "${relative}: bare sources/INDEX.md pointer is boilerplate; cite the actual upstream instead"
             }
 
+            # A reader sees a color, not a number: every color code has its color field.
+            foreach ($m in [regex]::Matches($content, '`#([0-9A-Fa-f]{6})`(?! !\[[^\]]+\]\(\.\./images/rgb-\1\.png\))', 'IgnoreCase')) {
+                Add-AuditError "${relative}: color code $($m.Value) needs its color field; see STYLE.md ## pictures"
+            }
+
             # `verified` is a claim about the page, so the audit checks that the
             # evidence it promises is at least present. Whether the evidence
             # holds is decided by scripts/test-vice.ps1 and scripts/test-sources.ps1.

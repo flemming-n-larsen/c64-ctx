@@ -136,6 +136,7 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 - Pictures MUST come from the tested example on the page, never from other people's work. `//! picture:`, `//! zoom:` and `//! blend:` name them, and `scripts/pictures.ps1 -Update -Path <page>` makes them. Without `-Update` the script checks them.
 - A page about a display mode SHOULD show how the mode works: an enlarged part, and a table of the colors, registers or memory behind it. The color fields `images/color-0.png` to `images/color-f.png` can be used in tables.
 - When the picture alternates between frames, show every frame side by side, and the mean of them.
+- An RGB color code in a page MUST be followed by its color field: `` `#RRGGBB` ![color field](../images/rgb-rrggbb.png) ``. `scripts/pictures.ps1 -Update -Path <page>` makes the field from the code, and `scripts/audit.ps1` rejects a code without one.
 - The text MUST be complete without the pictures, because not every reader can see them. Alt text MUST say what is seen.
 - Pictures are kept in `images/`, in the original size of 384 × 272 or as an enlarged part.
 

@@ -10,22 +10,22 @@ keywords: [color numbers, palette, RGB values, color RAM nibble]
 ## lookup
 | index | symbol | luma | RGB hex |
 |---:|---|:---:|---:|
-| `$0` | `COL_BLACK` | 0 | `#000000` |
-| `$1` | `COL_WHITE` | 32 | `#FFFFFF` |
-| `$2` | `COL_RED` | 10 | `#813338` |
-| `$3` | `COL_CYAN` | 20 | `#75CEC8` |
-| `$4` | `COL_PURPLE` | 12 | `#8E3C97` |
-| `$5` | `COL_GREEN` | 16 | `#56AC4D` |
-| `$6` | `COL_BLUE` | 8 | `#2E2C9B` |
-| `$7` | `COL_YELLOW` | 24 | `#EDF171` |
-| `$8` | `COL_ORANGE` | 12 | `#8E5029` |
-| `$9` | `COL_BROWN` | 8 | `#553800` |
-| `$A` | `COL_LIGHT_RED` | 16 | `#C46C71` |
-| `$B` | `COL_DARK_GRAY` | 10 | `#4A4A4A` |
-| `$C` | `COL_MEDIUM_GRAY` | 15 | `#7B7B7B` |
-| `$D` | `COL_LIGHT_GREEN` | 24 | `#A9FF9F` |
-| `$E` | `COL_LIGHT_BLUE` | 15 | `#706DEB` |
-| `$F` | `COL_LIGHT_GRAY` | 20 | `#B2B2B2` |
+| `$0` | `COL_BLACK` | 0 | `#000000` ![color field](../images/rgb-000000.png) |
+| `$1` | `COL_WHITE` | 32 | `#FFFFFF` ![color field](../images/rgb-ffffff.png) |
+| `$2` | `COL_RED` | 10 | `#813338` ![color field](../images/rgb-813338.png) |
+| `$3` | `COL_CYAN` | 20 | `#75CEC8` ![color field](../images/rgb-75cec8.png) |
+| `$4` | `COL_PURPLE` | 12 | `#8E3C97` ![color field](../images/rgb-8e3c97.png) |
+| `$5` | `COL_GREEN` | 16 | `#56AC4D` ![color field](../images/rgb-56ac4d.png) |
+| `$6` | `COL_BLUE` | 8 | `#2E2C9B` ![color field](../images/rgb-2e2c9b.png) |
+| `$7` | `COL_YELLOW` | 24 | `#EDF171` ![color field](../images/rgb-edf171.png) |
+| `$8` | `COL_ORANGE` | 12 | `#8E5029` ![color field](../images/rgb-8e5029.png) |
+| `$9` | `COL_BROWN` | 8 | `#553800` ![color field](../images/rgb-553800.png) |
+| `$A` | `COL_LIGHT_RED` | 16 | `#C46C71` ![color field](../images/rgb-c46c71.png) |
+| `$B` | `COL_DARK_GRAY` | 10 | `#4A4A4A` ![color field](../images/rgb-4a4a4a.png) |
+| `$C` | `COL_MEDIUM_GRAY` | 15 | `#7B7B7B` ![color field](../images/rgb-7b7b7b.png) |
+| `$D` | `COL_LIGHT_GREEN` | 24 | `#A9FF9F` ![color field](../images/rgb-a9ff9f.png) |
+| `$E` | `COL_LIGHT_BLUE` | 15 | `#706DEB` ![color field](../images/rgb-706deb.png) |
+| `$F` | `COL_LIGHT_GRAY` | 20 | `#B2B2B2` ![color field](../images/rgb-b2b2b2.png) |
 
 ## constraints
 - Color RAM values MUST be treated as 4-bit color indices `$0-$F`.
@@ -34,7 +34,7 @@ keywords: [color numbers, palette, RGB values, color RAM nibble]
 - Color control-code examples SHOULD cite [../charset/control-codes.md](../charset/control-codes.md).
 
 ## examples
-The 16 colors as VICE 3.11 shows them with its default palette:
+The 16 colors as VICE 3.11 shows them with its default palette. These RGB values are not the ones in the table above:
 
 ![Sixteen vertical bars in color order, black at the left](../images/palette.png)
 

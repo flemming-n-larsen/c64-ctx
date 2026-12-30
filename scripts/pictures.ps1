@@ -17,6 +17,9 @@ per frame, after the picture is drawn:
 Paths are relative to the repository root. `area` is x,y,width,height in picture pixels.
 `grid` draws lines between cells of that size. `blend` is the mean of the pictures.
 
+A color code in the text, `#813338`, is followed by a field in that color. The field is
+images/rgb-813338.png; it is made from the code itself and needs no directive.
+
 Without -Update nothing is run: a `picture` whose block has `image:` must have the pixels
 that hash stands for, `zoom` and `blend` must equal a new calculation, and other pictures
 must exist. With -Update the files are written; pictures are taken in x64sc.
@@ -123,6 +126,17 @@ try {
             elseif (-not (Test-Path -LiteralPath $target)) { $failures.Add("$($item.Where): $($item.File) is missing; run scripts/pictures.ps1 -Update") }
             elseif ((Get-ImageHash $target) -ne (Get-ImageHash $made)) { $failures.Add("$($item.Where): $($item.File) is out of date; run scripts/pictures.ps1 -Update") }
         }
+    }
+    $swatches = @($files | ForEach-Object { [regex]::Matches((Get-Content -LiteralPath $_.FullName -Raw), '\]\(\S*images/rgb-([0-9a-f]{6})\.png\)') } | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    foreach ($rgb in $swatches) {
+        $count++
+        $name = "images/rgb-$rgb.png"
+        $target = Join-Path $repoRoot $name
+        $made = Join-Path $work "rgb-$rgb.png"
+        Save-Swatch $rgb $made
+        if ($Update) { Copy-Item -LiteralPath $made -Destination $target -Force }
+        elseif (-not (Test-Path -LiteralPath $target)) { $failures.Add("$name is missing; run scripts/pictures.ps1 -Update") }
+        elseif ((Get-ImageHash $target) -ne (Get-ImageHash $made)) { $failures.Add("$name does not have the color in its name") }
     }
 }
 finally {
