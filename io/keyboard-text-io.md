@@ -24,7 +24,7 @@ keywords: [keyboard I/O, text I/O, input layers, screen editor]
 ## constraints
 - Do not conflate keyboard matrix positions, `PETSCII` bytes, and screen codes; pick the page that matches the representation in use.
 - If KERNAL IRQ-driven keyboard scanning remains active, avoid reprogramming CIA1 keyboard DDR/port state without understanding the interaction.
-- Treat joystick port 2 interference as a CIA1 hardware constraint when reading the keyboard matrix directly.
+- A joystick in port 1 looks like pressed keys; see [joystick.md](joystick.md).
 - Use [../sources/INDEX.md](../sources/INDEX.md) when the local route intentionally summarizes Codebase64 topic grouping rather than reproducing full upstream detail.
 
 ## sources

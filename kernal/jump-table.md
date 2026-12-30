@@ -10,7 +10,7 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 ## lookup
 | address | symbol | category | compact purpose |
 |---:|---|---|---|
-| `$FF81` | `CINT` | `EDITOR` | Initialize screen editor. |
+| `$FF81` | `CINT` | `EDITOR` | Initialize screen editor and video chip. |
 | `$FF84` | `IOINIT` | `SYS` | Initialize I/O devices. |
 | `$FF87` | `RAMTAS` | `MEM` | Initialize RAM and buffers. |
 | `$FF8A` | `RESTOR` | `SYS` | Restore default vectors. |
@@ -21,7 +21,7 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 | `$FF99` | `MEMTOP` | `MEM` | Read/set top of memory. |
 | `$FF9C` | `MEMBOT` | `MEM` | Read/set bottom of memory. |
 | `$FF9F` | `SCNKEY` | `KBD` | Scan keyboard. |
-| `$FFA2` | `SETTMO` | `IEEE` | Set timeout. |
+| `$FFA2` | `SETTMO` | `IEEE` | Set the timeout flag of an IEEE bus card. |
 | `$FFA5` | `ACPTR` | `IEEE` | Get data from serial bus. |
 | `$FFA8` | `CIOUT` | `IEEE` | Send data to serial bus. |
 | `$FFAB` | `UNTLK` | `IEEE` | Send untalk. |
@@ -52,14 +52,11 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 
 ## constraints
 - Callers MUST follow each routine's register contract from the local KERNAL API pages; this table is only a route table.
-- Agents SHOULD use category labels from `kernal/generate.py` for grouping.
+- `IEEE` in the category column covers the serial bus calls.
 - Agents MUST NOT infer clobbers from the compact purpose column.
 
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address and symbol of all 39 calls.
-
-## unverified
-- The `category` and `compact purpose` columns.
 
 ## links
 
@@ -73,3 +70,4 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 
 - KERNAL index: [INDEX.md](INDEX.md)
 - c64ref: [kernal/kernal_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/kernal/kernal_prg.txt)
+- The same script compares `category` with `kernal/generate.py`. The purpose column was read against the headings in `kernal_prg.txt` (Programmer's Reference Guide).

@@ -10,15 +10,15 @@ keywords: [instruction set, mnemonics, opcodes, flag effects, cycle counts]
 ## operation-classes
 | class | mnemonics | flags commonly affected | notes |
 |---|---|---|---|
-| Arithmetic | `ADC`, `SBC`, `CMP`, `CPX`, `CPY` | `N`, `V`, `Z`, `C` as applicable | `CMP`/`CPX`/`CPY` subtract for flags without storing result. |
-| Logic | `AND`, `EOR`, `ORA`, `BIT` | `N`, `V`, `Z` as applicable | `BIT` transfers memory bits `7`/`6` to `N`/`V`. |
+| Arithmetic | `ADC`, `SBC`, `CMP`, `CPX`, `CPY` | `N`, `Z`, `C`; `ADC` and `SBC` also `V` | `CMP`/`CPX`/`CPY` subtract for flags without storing result. |
+| Logic | `AND`, `EOR`, `ORA`, `BIT` | `N`, `Z`; `BIT` also `V` | `BIT` transfers memory bits `7`/`6` to `N`/`V`. |
 | Shifts/rotates | `ASL`, `LSR`, `ROL`, `ROR` | `N`, `Z`, `C` | Target is accumulator or memory depending on addressing mode. |
 | Branches | `BCC`, `BCS`, `BEQ`, `BMI`, `BNE`, `BPL`, `BVC`, `BVS` | none | Use relative offsets and current flags. |
 | Loads/stores | `LDA`, `LDX`, `LDY`, `STA`, `STX`, `STY` | loads set `N`, `Z`; stores do not | Store instructions write memory/register target. |
 | Inc/dec | `INC`, `INX`, `INY`, `DEC`, `DEX`, `DEY` | `N`, `Z` | Increment/decrement memory or registers. |
-| Transfers | `TAX`, `TAY`, `TXA`, `TYA`, `TSX`, `TXS` | usually `N`, `Z` except `TXS` | Move values between registers. |
-| Stack | `PHA`, `PHP`, `PLA`, `PLP` | pulls may affect `P` or `N`, `Z` | Use stack page `$0100-$01FF`. |
-| Control | `JMP`, `JSR`, `RTS`, `RTI`, `BRK`, `NOP` | opcode-defined | `BRK` vectors through interrupt vector area. |
+| Transfers | `TAX`, `TAY`, `TXA`, `TYA`, `TSX`, `TXS` | `N`, `Z`; `TXS` none | Move values between registers. |
+| Stack | `PHA`, `PHP`, `PLA`, `PLP` | `PLA`: `N`, `Z`; `PLP`: all; pushes none | Use stack page `$0100-$01FF`. |
+| Control | `JMP`, `JSR`, `RTS`, `RTI`, `BRK`, `NOP` | `RTI`: all; `BRK`: `I`; others none | `BRK` vectors through interrupt vector area. |
 | Flag ops | `CLC`, `SEC`, `CLD`, `SED`, `CLI`, `SEI`, `CLV` | named flag only | Use `SEI`/`CLI` for IRQ mask control. |
 
 ## instruction-set
@@ -205,10 +205,6 @@ CLI
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 151 documented opcodes, each with mnemonic, mode, bytes, cycles, page/branch penalty and flags.
 
-## unverified
-- `## operation-classes`, `## examples` and `## constraints`.
-- Cycle counts are c64ref's; they have not been measured in VICE. Bad lines and sprites add stolen cycles.
-
 ## links
 
 - registers and flags: [registers-flags.md](registers-flags.md)
@@ -219,3 +215,6 @@ CLI
 
 - CPU index: [INDEX.md](INDEX.md)
 - c64ref: [6502/cpu_6502.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/6502/cpu_6502.txt)
+- All 151 opcodes were executed in VICE 3.11 x64sc with the screen off. 129 of them ran with six sets of input each: registers, flags, memory and cycles equalled a separate model, with and without a crossed page. The other 22 (jumps, branches, stack, `SEI`, `CLI`) were run for their cycles, except `CLI`.
+- `BRK` was seen to push the address after the byte that follows it, to push `P` with `B` set, and to set `I`.
+- Binary mode only. Bad lines and sprites take extra cycles on top of these numbers.

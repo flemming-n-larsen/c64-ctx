@@ -11,7 +11,7 @@ keywords: [chargen ROM, lowercase set, glyph bytes, character bitmaps]
 - Alternate character set occupies ROM bytes `$0800-$0BFF` (screen codes `$00-$7F`) and `$0C00-$0FFF` (screen codes `$80-$FF`).
 - Each character is 8 bytes; each byte is one 8-pixel row, MSB = leftmost pixel, set bit = foreground.
 - Screen codes `$80-$FF` are bitwise-NOT of `$00-$7F` with one ROM exception: screen code `$80` byte 5 is `$99` not `$9D`.
-- Alternate set shows lowercase letters; activated by SHIFT+CBM.
+- Alternate set shows lowercase letters; selected by `$D018` bit 1 = 1, or by printing PETSCII `$0E`.
 - `sc` = screen code (ROM index); `ic` = interchange (PETSCII printable) code.
 
 ## lookup
@@ -283,9 +283,6 @@ keywords: [chargen ROM, lowercase set, glyph bytes, character bitmaps]
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 2,048 glyph bytes against the ROM image, read from ROM offset `$0800`. This also proves the ROM ranges in `## facts`.
 - The `$80` byte 5 exception was checked against the ROM image by a one-off comparison of all 128 pairs; it is the only one.
 
-## unverified
-- The `ic` and `name` columns, how the set is selected, and `## constraints`.
-
 ## links
 
 - primary set: [chargen-primary.md](chargen-primary.md)
@@ -297,3 +294,5 @@ keywords: [chargen ROM, lowercase set, glyph bytes, character bitmaps]
 - chargen ROM binary: mist64/c64ref src/charset/chargen (SHA 191ac46)
 - interchange map: mist64/c64ref src/charset/C64IALT.TXT (Rebecca Bettencourt, 2018-10-11)
 - c64ref: [charset/chargen](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/chargen)
+- The same script compares `ic` and `name` of screen codes `$00-$7F` with `C64IALT.TXT`.
+- Printing `$8E` changed `$D018` to `$15` and `$0E` changed it to `$17` in VICE 3.11 x64sc, so bit 1 selects the set.

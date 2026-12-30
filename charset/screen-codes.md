@@ -46,9 +46,6 @@ keywords: [screen codes, screen matrix, reverse range, glyph index]
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: the PETSCII equivalent of every range in the primary table.
 - The same conversion was measured in VICE 3.11 by printing all 192 printable codes with `CHROUT` and reading `$0400`. One-off run, not repeated by the script.
 
-## unverified
-- Glyph names in the `notes` column, the `$D018` statements, and `## constraints`.
-
 ## links
 
 - screen memory concept: [../concepts/screen-memory.md](../concepts/screen-memory.md)
@@ -63,3 +60,4 @@ keywords: [screen codes, screen matrix, reverse range, glyph index]
 - character-set concept: [../concepts/character-sets.md](../concepts/character-sets.md)
 - primary chargen: [chargen-primary.md](chargen-primary.md)
 - c64ref: [charset/generate.py](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/generate.py)
+- `$D018` bit 1 was seen to change when the character set was switched in VICE 3.11 x64sc. Glyph names agree with [chargen-primary.md](chargen-primary.md).

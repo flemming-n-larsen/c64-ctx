@@ -111,6 +111,11 @@ foreach ($file in Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName) {
 }
 $seen = @{}
 foreach ($row in Get-TableRows 'kernal/jump-table.md') { if ($row.Cells.Count -gt 1) { $seen[$row.Cells[1]] = 1 } }
+$categories = @{}
+foreach ($line in Read-Source 'kernal/generate.py') { if ($line -match "^\s*0x(FF[0-9A-F]{2}): '(\w+)'" -and -not $categories.ContainsKey($matches[1])) { $categories[$matches[1]] = $matches[2] } }
+foreach ($row in Get-TableRows 'kernal/jump-table.md') {
+    if ($row.Cells[0] -match '^\$(FF[0-9A-F]{2})$') { Test-Value 'kernal/jump-table.md' $row.Line "category of $($row.Cells[1])" $row.Cells[2] $categories[$matches[1]] }
+}
 Test-Complete 'kernal/jump-table.md' 'KERNAL calls' ($kernal.Keys | Sort-Object) $seen
 
 # --- CPU ------------------------------------------------------------------------------
@@ -127,7 +132,7 @@ foreach ($line in Get-Section $cpu 'addmodes') {
 $timing = @{}
 foreach ($line in Get-Section $cpu 'timing') { $f = -split $line; $timing[$f[0]] = $f[1] }
 $operations = @{}
-foreach ($line in Get-Section $cpu 'operations') { $f = ($line -replace '\s##.*$', '') -split '\s+', 4; $operations[$f[0]] = @{ Flags = $f[2]; Text = "$($f[3])".Trim() } }
+foreach ($line in Get-Section $cpu 'operations') { $f = ($line -replace '\s##.*$', '') -split '\s+', 4; $operations[$f[0]] = @{ Flags = $f[2]; Text = "$($f[3])".Trim(); Alt = ($line -match '\s##\s*(.*)$') ? $matches[1].Trim() : '' } }
 $opcodes = @{}
 foreach ($line in Get-Section $cpu 'opcodes') {
     if ($line -match '^([0-9A-F]{2})\s+(\*?)(\w+)\s*(\S*)\s*$') { $opcodes[$matches[1]] = @{ Illegal = [bool]$matches[2]; Name = $matches[3]; Mode = $matches[4] } }
@@ -157,9 +162,9 @@ Test-Complete $page 'documented opcodes' ($opcodes.Keys | Where-Object { -not $o
 $page = 'cpu/6502/illegal-opcodes.md'
 $seen = @{}
 foreach ($row in Get-TableRows $page) {
-    if ($row.Heading -eq 'lookup' -and $row.Cells.Count -ge 5 -and $row.Cells[2] -match '\$') {
+    if ($row.Heading -eq 'lookup' -and $row.Cells.Count -ge 5 -and $row.Cells[1] -match '\$') {
         $name = $row.Cells[0]
-        foreach ($item in $row.Cells[2] -split ',\s+(?=\$)') {
+        foreach ($item in $row.Cells[1] -split ',\s+(?=\$)') {
             $code, $syntax = $item -split ' ', 2
             $code = $code.TrimStart('$'); $seen[$code] = 1; $op = $opcodes[$code]
             Test-Value $page $row.Line "`$$code" "$name $syntax".Trim() "$($op.Name) $($modeSyntax[$op.Mode])".Trim()
@@ -167,8 +172,9 @@ foreach ($row in Get-TableRows $page) {
         if ($name -ne 'NOP') {
             # Undocumented SBC ($EB) is described among the documented mnemonics, which use letters.
             $flags = $operations[$name].Flags -creplace '[NVBDIZC]', '*'; if ($flags -eq '--------') { $flags = 'none' }
-            Test-Value $page $row.Line "$name flags" $row.Cells[4] $flags
-            Test-Value $page $row.Line "$name operation" $row.Cells[3] $operations[$name].Text
+            Test-Value $page $row.Line "$name flags" $row.Cells[3] $flags
+            Test-Value $page $row.Line "$name operation" $row.Cells[2] $operations[$name].Text
+            Test-Value $page $row.Line "$name alt names" $row.Cells[4] $operations[$name].Alt
         }
     }
     elseif ($row.Heading -eq 'nop-variants' -and $row.Cells[0] -match '^\$([0-9A-F]{2})$') {
@@ -179,14 +185,29 @@ foreach ($row in Get-TableRows $page) {
 }
 Test-Complete $page 'undocumented opcodes' ($opcodes.Keys | Where-Object { $opcodes[$_].Illegal } | Sort-Object) $seen
 
+# Same mapping as scrcode_from_petscii in c64ref's charset/generate.py.
+function ConvertTo-ScreenCode([int]$c) {
+    if ($c -eq 0xFF) { $c = 0xDE }
+    if ($c -lt 0x40) { return $c }
+    if ($c -lt 0x60) { return $c - 0x40 }
+    if ($c -lt 0x80) { return $c - 0x20 }
+    if ($c -lt 0xC0) { return $c - 0x40 }
+    return $c - 0x80
+}
+
 # --- character set --------------------------------------------------------------------
 $chargen = [IO.File]::ReadAllBytes((Join-Path $C64Ref 'src/charset/chargen'))
-foreach ($set in @{ Page = 'charset/chargen-primary.md'; Offset = 0 }, @{ Page = 'charset/chargen-alternate.md'; Offset = 2048 }) {
+foreach ($set in @{ Page = 'charset/chargen-primary.md'; Offset = 0; Names = 'C64IPRI.TXT' }, @{ Page = 'charset/chargen-alternate.md'; Offset = 2048; Names = 'C64IALT.TXT' }) {
     $seen = @{}
+    $glyphNames = @{}
+    foreach ($line in Read-Source "charset/$($set.Names)") { if ($line -match '^0x([0-9A-F]{2})\s+0x\S+\s+# (.*)$') { $glyphNames[[Convert]::ToInt32($matches[1], 16)] = $matches[2].Trim() } }
     foreach ($row in Get-TableRows $set.Page) {
         if ($row.Cells.Count -lt 4 -or $row.Cells[0] -notmatch '^\$([0-9A-F]{2})$') { continue }
         $code = [Convert]::ToInt32($matches[1], 16); $seen[$code] = 1
         $start = $set.Offset + $code * 8
+        $petscii = [Convert]::ToInt32($row.Cells[1].TrimStart('$'), 16)
+        Test-Value $set.Page $row.Line "screen code of $($row.Cells[1])" (ConvertTo-ScreenCode $petscii) ($code -band 0x7F)
+        Test-Value $set.Page $row.Line ('name of ${0:X2}' -f $code) $row.Cells[2] ($code -lt 0x80 ? $glyphNames[$petscii] : '(reverse video)')
         Test-Value $set.Page $row.Line ('glyph ${0:X2}' -f $code) $row.Cells[-1] (($chargen[$start..($start + 7)] | ForEach-Object { '{0:X2}' -f $_ }) -join ' ')
     }
     Test-Complete $set.Page 'screen codes' (0..255) $seen
@@ -237,15 +258,6 @@ foreach ($row in Get-TableRows $page) {
 }
 Test-Value $page 1 'decode table rows' $decodeRows 32
 
-# Same mapping as scrcode_from_petscii in c64ref's charset/generate.py.
-function ConvertTo-ScreenCode([int]$c) {
-    if ($c -eq 0xFF) { $c = 0xDE }
-    if ($c -lt 0x40) { return $c }
-    if ($c -lt 0x60) { return $c - 0x40 }
-    if ($c -lt 0x80) { return $c - 0x20 }
-    if ($c -lt 0xC0) { return $c - 0x40 }
-    return $c - 0x80
-}
 $page = 'charset/screen-codes.md'
 foreach ($row in Get-TableRows $page) {
     if ($row.Heading -notmatch 'primary set' -or $row.Cells[2] -notmatch '^\$([0-9A-F]{2})(?:-\$([0-9A-F]{2}))?$') { continue }
@@ -257,9 +269,21 @@ foreach ($row in Get-TableRows $page) {
 
 # --- colors ---------------------------------------------------------------------------
 $page = 'colors/palette.md'
+$luma = @{}
+$inModel = $true
+foreach ($line in Read-Source 'colors/script.js') {
+    if ($line -match '// first revision') { $inModel = $false }
+    if ($inModel -and $line -match '^\s*mc\[.*=\s*(\d+);') {
+        $value = $matches[1]
+        foreach ($m in [regex]::Matches($line, 'mc\[ 0x([0-9a-f]) \]')) { $luma[$m.Groups[1].Value.ToUpper()] = $value }
+    }
+}
+$luma['0'] = '0'
 $palette = @(Read-Source 'charset/palette_c64.txt' | Where-Object { $_ -match '^[0-9A-F]{6}\s' } | ForEach-Object { , @(-split $_) })
 foreach ($row in Get-TableRows $page) {
     if ($row.Cells[0] -notmatch '^\$([0-9A-F])$') { continue }
+    Test-Value $page $row.Line "luma of $($row.Cells[0])" $row.Cells[2] $luma[$matches[1]]
+    [void]($row.Cells[0] -match '^\$([0-9A-F])$')
     $entry = $palette[[Convert]::ToInt32($matches[1], 16)]
     Test-Value $page $row.Line "color $($row.Cells[0])" "$($row.Cells[1]) $($row.Cells[-1])" "$($entry[1]) #$($entry[0])"
 }

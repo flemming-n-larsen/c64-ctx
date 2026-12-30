@@ -19,7 +19,7 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 | `$002D` | `VARTAB` | BASIC | Start of BASIC variables. |
 | `$002F` | `ARYTAB` | BASIC | Start of BASIC arrays. |
 | `$0031` | `STREND` | BASIC | End of BASIC arrays. |
-| `$0033` | `FRETOP` | BASIC | Top of free string storage. |
+| `$0033` | `FRETOP` | BASIC | Bottom of string storage; strings grow down from `MEMSIZ`. |
 | `$0037` | `MEMSIZ` | BASIC | Top of BASIC memory (default `$A000`). |
 | `$0073` | `CHRGET` | BASIC | Get next BASIC character (RAM routine). |
 | `$0079` | `CHRGOT` | BASIC | Re-get current BASIC character. |
@@ -80,22 +80,18 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 ## lookup — CPU hardware vectors
 | address | symbol | owner | aliases / notes |
 |---:|---|---|---|
-| `$FFFA` | `NMIVEC` | CPU | NMI vector (16-bit, low byte first). |
-| `$FFFC` | `RESVEC` | CPU | RESET vector. |
-| `$FFFE` | `IRQVEC` | CPU | IRQ/BRK vector. |
+| `$FFFA` | — | CPU | NMI vector, low byte first; KERNAL ROM holds `$FE43`. |
+| `$FFFC` | — | CPU | RESET vector; KERNAL ROM holds `$FCE2`. |
+| `$FFFE` | — | CPU | IRQ/BRK vector; KERNAL ROM holds `$FF48`. |
 
 ## constraints
 - Code MUST preserve aliases when source material lists multiple names for one address.
 - Code SHOULD use page-3 RAM vectors (`$0314-$0332`) to intercept KERNAL behavior; direct ROM patching is not possible while KERNAL ROM is banked in.
-- Code MUST NOT clobber `$0002-$008F` BASIC workspace when the BASIC interpreter is still active.
+- Code MUST NOT clobber `$0003-$008F` BASIC workspace when the BASIC interpreter is still active.
 - Custom IRQ handlers SHOULD write `CINV` (`$0314`) atomically with interrupts disabled (`SEI`/`CLI`).
 
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address of every symbol in the workspace, vector and buffer tables.
-
-## unverified
-- The CPU hardware vectors `$FFFA-$FFFF`, end addresses of ranges, default vector values, and `## constraints`.
-- The `notes` column, except `$0093-$009D`, which was read against `c64mem_prg.txt`.
 
 ## links
 
@@ -110,3 +106,5 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 - zero page: [zero-page.md](zero-page.md)
 - c64ref: [c64mem/symbols.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/symbols.txt)
 - c64ref: [c64mem/c64mem_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_prg.txt)
+- Default values (`TXTTAB`, `MEMSIZ`, `HIBASE`, the vectors at `$0314-$0319`, the CPU vectors, `LSTX` and `SFDX` with no key down) were read from memory in VICE 3.11 x64sc after a normal start.
+- Notes and the ends of ranges were read against `c64mem_prg.txt`; `SFDX` against `c64mem_mapc64.txt`.

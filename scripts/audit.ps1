@@ -140,8 +140,8 @@ foreach ($file in $markdownFiles) {
                 if ($content -notmatch '(?m)^## verification\s*$') {
                     Add-AuditError "${relative}: verified page is missing ## verification"
                 }
-                if ($metadata['verified'] -eq 'vice' -and $content -match '(?m)^## unverified\s*$') {
-                    Add-AuditError "${relative}: verified: vice page MUST NOT have ## unverified"
+                if ($content -match '(?m)^## unverified\s*$') {
+                    Add-AuditError "${relative}: verified page MUST NOT have ## unverified"
                 }
             }
 

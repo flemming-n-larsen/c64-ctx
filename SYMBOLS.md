@@ -15,8 +15,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 |---|---|---|
 | `$0000` | [io/processor-port.md](io/processor-port.md) | memory/symbols.md, charset/chargen-primary.md, memory/hidden-ram.md, io/cia2.md |
 | `$0001` | [io/processor-port.md](io/processor-port.md) | memory/symbols.md, memory/basic-rom.md, memory/hidden-ram.md, memory/kernal-rom.md |
-| `$0002` | [memory/map.md](memory/map.md) | memory/zero-page.md, memory/symbols.md, asm/ca65.md |
-| `$0003` | [memory/symbols.md](memory/symbols.md) |  |
+| `$0002` | [memory/zero-page.md](memory/zero-page.md) | memory/map.md, asm/ca65.md |
+| `$0003` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
 | `$0005` | [memory/symbols.md](memory/symbols.md) |  |
 | `$0007` | [memory/symbols.md](memory/symbols.md) |  |
 | `$001A` | [asm/ca65.md](asm/ca65.md) |  |
@@ -65,8 +65,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$00FA` | [memory/zero-page.md](memory/zero-page.md) |  |
 | `$00FB` | [memory/zero-page.md](memory/zero-page.md) |  |
 | `$00FE` | [memory/zero-page.md](memory/zero-page.md) |  |
-| `$00FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, memory/symbols.md, concepts/zero-page.md, cpu/6502/addressing-modes.md |
+| `$00FF` | [memory/zero-page.md](memory/zero-page.md) | memory/map.md, memory/symbols.md, concepts/zero-page.md, cpu/6502/addressing-modes.md |
 | `$0100` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, irq/cooperative-threads.md, cpu/6502/instruction-set.md |
+| `$010A` | [memory/zero-page.md](memory/zero-page.md) |  |
 | `$010C` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
 | `$0116` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$011C` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
@@ -172,8 +173,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D41C` | [sid/registers.md](sid/registers.md) | sid/play-note.md, basic/graphics-sound.md |
 | `$D4E7` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
 | `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md, tasks/custom-charset.md |
-| `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | charset/control-codes.md, io/color-ram.md, memory/io-area.md, memory/map.md |
-| `$DBE7` | [charset/control-codes.md](charset/control-codes.md) | io/color-ram.md, concepts/screen-memory.md, effects/plasma.md, tasks/print-to-screen.md |
+| `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, effects/fractals.md |
+| `$DBE7` | [io/color-ram.md](io/color-ram.md) | concepts/screen-memory.md, effects/plasma.md, tasks/print-to-screen.md, tasks/game-loop.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md, vic/memory-and-banking.md |
 | `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, charset/keyboard-matrix.md |
 | `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, charset/keyboard-matrix.md, tasks/game-loop.md |
@@ -218,6 +219,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DEFF` | [io/midi.md](io/midi.md) | memory/map.md |
 | `$DF00` | [memory/map.md](memory/map.md) |  |
 | `$DFFF` | [io/processor-port.md](io/processor-port.md) | memory/io-area.md, memory/map.md, music/tune-integration.md, concepts/memory-banking.md |
+| `$FF48` | [memory/symbols.md](memory/symbols.md) |  |
 | `$FF81` | [kernal/jump-table.md](kernal/jump-table.md) | memory/kernal-rom.md, kernal/keyboard-screen.md, rom/kernal-disassembly.md, asm/common-patterns.md |
 | `$FF84` | [kernal/jump-table.md](kernal/jump-table.md) |  |
 | `$FF87` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/memory.md |

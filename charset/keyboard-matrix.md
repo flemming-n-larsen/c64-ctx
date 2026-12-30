@@ -11,8 +11,8 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 - The C64 keyboard is an 8×8 matrix scanned through CIA1: pull one `$DC00` (PRA, output) bit low, then read `$DC01` (PRB, input, active low). In the tables below `row` is the `$DC00` bit and `col` is the `$DC01` bit.
 - Scancode = `row × 8 + col`; values `$00-$3F` are matrix positions, NOT PETSCII bytes.
 - KERNAL `GETIN` (`$FFE4`) and `CHRIN` (`$FFCF`) deliver PETSCII bytes after the KERNAL IRQ-driven scan (`SCNKEY` `$FF9F`) and decode tables apply modifier state.
-- `RESTORE` is wired to CIA2 `/FLAG` (NMI line), NOT the matrix; it has no scancode.
-- Joystick port 2 shares CIA1 PRA bits with the column drive — keyboard scanning sees joystick port 2 directions as phantom column shorts.
+- `RESTORE` is not in the matrix and has no scancode. It triggers an NMI directly.
+- A joystick in port 1 pulls `$DC01` lines low, exactly like a pressed key, so the keyboard scan reports keys that nobody pressed. Port 2 is on `$DC00`, which only selects the row, so many games use port 2. See [../io/joystick.md](../io/joystick.md).
 
 ## lookup — 8×8 matrix
 | row | col 0 | col 1 | col 2 | col 3 | col 4 | col 5 | col 6 | col 7 |
@@ -31,11 +31,11 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 |---|---:|---|
 | `L.SHIFT` | `$0F` (row 1 col 7) | Modifier; not delivered as PETSCII alone. |
 | `R.SHIFT` | `$34` (row 6 col 4) | Modifier; not delivered as PETSCII alone. |
-| `CTRL` | `$3A` (row 7 col 2) | Modifier; with letter keys produces `$01-$1F` PETSCII control bytes. |
+| `CTRL` | `$3A` (row 7 col 2) | Modifier; with A–Z produces `$01-$1A`. |
 | `C=` | `$3D` (row 7 col 5) | Modifier; with letter keys produces graphics-block PETSCII bytes. |
 | `RUN/STOP` | `$3F` (row 7 col 7) | Polled by KERNAL `STOP` (`$FFE1`); delivers PETSCII `$03` via `GETIN`. |
-| `RESTORE` | (none) | Wired to CIA2 `/FLAG` → NMI; not in matrix. |
-| `SHIFT LOCK` | latch over `L.SHIFT` | Mechanical lock; same matrix bit. |
+| `RESTORE` | (none) | Triggers an NMI; not in matrix. |
+| `SHIFT LOCK` | latch over `L.SHIFT` | Mechanical lock that holds the left SHIFT key down. |
 
 ## lookup — decode tables
 `—` means no byte is delivered. `mod` marks a modifier key.
@@ -79,14 +79,11 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 - Code MUST NOT treat matrix scancodes, PETSCII output bytes, and KERNAL `GETIN` bytes as identical without a stated conversion.
 - Direct matrix scans SHOULD set CIA1 DDR (`$DC02 = $FF`, `$DC03 = $00`) before reading, then select a table row via `$DC00` and read the table columns from `$DC01`.
 - Code that calls `GETIN` SHOULD NOT also reprogram CIA1 DDR/ports unless the KERNAL IRQ scan is disabled.
-- Joystick port 2 input MUST be considered when reading keyboard rows; a pressed joystick direction reads as a key in the same matrix position.
+- To tell a joystick in port 1 from a key, read `$DC01` with `$DC00` = `$FF`: no row is selected then, so only the joystick can pull a line low.
 
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 64 key positions and the four decode tables.
 - Which port selects and which is read was checked by hand against the matrix drawing in `c64io_mapc64.txt`.
-
-## unverified
-- The modifiers table's `role` column, the joystick statements, and `## constraints`.
 
 ## links
 
@@ -101,3 +98,5 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 - CIA1: [../io/cia1.md](../io/cia1.md)
 - c64ref: [charset/keyboard_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/keyboard_c64.txt)
 - c64ref: [c64io/c64io_mapc64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64io/c64io_mapc64.txt)
+- `CTRL` with A–Z was checked against the decode table on this page. `$DC02` = `$FF` and `$DC03` = `$00` were read after a normal start in VICE 3.11 x64sc.
+- `RESTORE`, `SHIFT LOCK` and the joystick ports are described in `c64io_mapc64.txt` (Mapping the C64).

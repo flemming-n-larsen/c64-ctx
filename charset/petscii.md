@@ -10,7 +10,7 @@ keywords: [PETSCII, character encoding, printable range, code space]
 ## facts
 - PETSCII is the byte encoding used by KERNAL `CHROUT` (`$FFD2`) for output and `CHRIN`/`GETIN` (`$FFCF`/`$FFE4`) for input; it is NOT the screen-code encoding stored in screen matrix RAM.
 - Two character-set modes are selectable at runtime via PETSCII controls `$0E` (lower/upper) and `$8E` (upper/graphics); printable letter codes map to different glyphs in each mode.
-- Codes `$00-$1F` and `$80-$9F` are control ranges; `$20-$7F` and `$A0-$FF` are printable (graphics, letters, and reverse-area glyphs).
+- Codes `$00-$1F` and `$80-$9F` are control ranges; `$20-$7F` and `$A0-$FF` are printable.
 - Codes `$60-$7F` print as `$C0-$DF`, and `$E0-$FE` print as `$A0-$BE`. No key produces a code in either range.
 - Convert PETSCII letter to screen code: `$40-$5F` → subtract `$40`; `$60-$7F` → subtract `$20`; `$20-$3F` → unchanged; `$A0-$BF` → subtract `$40`; `$C0-$FE` → subtract `$80`; `$FF` → `$5E`.
 
@@ -19,8 +19,8 @@ keywords: [PETSCII, character encoding, printable range, code space]
 |---:|---|---|
 | `$03` | `STOP` | RUN/STOP key signal. |
 | `$05` | `COL_WHITE` | Set output color white. |
-| `$08` | `DIS_CASE_SWITCH` | Disable C= + SHIFT case toggle. |
-| `$09` | `ENA_CASE_SWITCH` | Enable C= + SHIFT case toggle. |
+| `$08` | `DIS_CASE_SWITCH` | Lock the character set against SHIFT + C=. |
+| `$09` | `ENA_CASE_SWITCH` | Allow SHIFT + C= to switch the character set. |
 | `$0D` | `RETURN` | Carriage return / end of input. |
 | `$0E` | `LOWER_CASE` | Switch to lower/upper character set. |
 | `$11` | `CRSR_DOWN` | Cursor down. |
@@ -54,7 +54,7 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$81` | `COL_ORANGE` | Set output color orange. |
 | `$83` | `RUN` | SHIFT + RUN/STOP key. |
 | `$85-$8C` | `KEY_F1`-`KEY_F8` | Function-key input codes (F1, F3, F5, F7 are unshifted; F2, F4, F6, F8 are shifted). |
-| `$8D` | `SHIFT_RETURN` | Shifted return (no program-line tokenization). |
+| `$8D` | `SHIFT_RETURN` | Start of the next line. |
 | `$8E` | `UPPER_CASE` | Switch to upper/graphics character set. |
 | `$90` | `COL_BLACK` | Set output color black. |
 | `$91` | `CRSR_UP` | Cursor up. |
@@ -62,7 +62,7 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$93` | `CLEAR` | Clear screen. |
 | `$94` | `INST` | Insert blank (SHIFT + INST/DEL). |
 | `$95` | `COL_BROWN` | Set output color brown. |
-| `$96` | `COL_LIGHT_RED` | Set output color light red / pink. |
+| `$96` | `COL_LIGHT_RED` | Set output color light red. |
 | `$97` | `COL_DARK_GRAY` | Set output color dark grey. |
 | `$98` | `COL_MEDIUM_GRAY` | Set output color medium grey. |
 | `$99` | `COL_LIGHT_GREEN` | Set output color light green. |
@@ -77,8 +77,8 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | code(s) | name | notes |
 |---:|---|---|
 | `$A0` | `SHIFT_SPACE` | Same glyph as `$20` but distinct byte. |
-| `$A1-$BF` | CBM graphics block | Suits, lines, blocks, shaded patterns; see [chargen-primary.md](chargen-primary.md). |
-| `$C0-$DF` | graphics / letter variants | In upper/graphics mode: graphics. In lower/upper mode: uppercase letters. |
+| `$A1-$BF` | CBM graphics block | Lines, blocks, corners; see [chargen-primary.md](chargen-primary.md). |
+| `$C0-$DF` | graphics / letter variants | In upper/graphics mode: graphics, including the card suits. In lower/upper mode: uppercase letters. |
 | `$DE` | `π` | PI symbol (also reachable as `$FF`). |
 | `$E0-$FE` | graphics block | Aliases of `$A0-$BE` on output; no key produces them. |
 | `$FF` | `π` | Alias for `$DE`. |
@@ -93,9 +93,6 @@ keywords: [PETSCII, character encoding, printable range, code space]
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: the names of all listed control codes.
 - The conversion to screen codes: every code in `$20-$7F` and `$A0-$FF` was printed with `CHROUT` in VICE 3.11 and the byte read back from `$0400`; all 192 agreed. One-off run, not repeated by the script.
 - That no key produces `$60-$7F` or `$E0-$FE` was read from the decode tables in [keyboard-matrix.md](keyboard-matrix.md).
-
-## unverified
-- Descriptions in the `use` and `notes` columns, and `## constraints`.
 
 ## links
 
@@ -112,3 +109,5 @@ keywords: [PETSCII, character encoding, printable range, code space]
 - c64ref: [charset/control_codes_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/control_codes_c64.txt)
 - c64ref: [charset/keyboard_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/keyboard_c64.txt)
 - c64ref: [charset/generate.py](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/generate.py)
+- What each control code does was measured in VICE 3.11 x64sc; see [control-codes.md](control-codes.md).
+- That `$20` and `$A0` look the same, and where the card suits are, was read from the glyph bytes and names in [chargen-primary.md](chargen-primary.md).

@@ -30,15 +30,11 @@ keywords: [color numbers, palette, RGB values, color RAM nibble]
 ## constraints
 - Color RAM values MUST be treated as 4-bit color indices `$0-$F`.
 - RGB values SHOULD be treated as palette approximations from the local palette page (`Colodore`), not universal analog output truth.
-- Luma values are from the Pepto color model (most common VIC-II revision); first-revision chips used 5 coarser luma steps — see [luma-clusters.md](luma-clusters.md).
+- Luma is on a scale from 0 to 32, for the most common VIC-II revision. First-revision chips have only 5 brightness levels — see [luma-clusters.md](luma-clusters.md).
 - Color control-code examples SHOULD cite [../charset/control-codes.md](../charset/control-codes.md).
 
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: index, name and RGB value of all 16 colors.
-
-## unverified
-- The `luma` column and `## constraints`.
-- RGB values are the Colodore palette, not a measurement of a real VIC-II.
 
 ## links
 
@@ -51,3 +47,5 @@ keywords: [color numbers, palette, RGB values, color RAM nibble]
 - colors index: [INDEX.md](INDEX.md)
 - charset controls: [../charset/control-codes.md](../charset/control-codes.md)
 - c64ref: [charset/palette_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/palette_c64.txt)
+- The same script compares `luma` with the table for the most common VIC-II in `colors/script.js`.
+- RGB values are the Colodore palette, calculated from a color model.

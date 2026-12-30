@@ -40,7 +40,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [basic/vectors.md](basic/vectors.md) | BASIC interpreter vectors and zero-page workspace pointers. | BASIC vectors, interpreter hooks, workspace pointers, wedge, vectors |
 | [charset/chargen-alternate.md](charset/chargen-alternate.md) | Glyph bytes for the alternate (lowercase) character ROM set, 8 bytes per screen code. | chargen ROM, lowercase set, glyph bytes, character bitmaps, chargen alternate |
 | [charset/chargen-primary.md](charset/chargen-primary.md) | Glyph bytes for the primary (uppercase/graphics) character ROM set, 8 bytes per screen code. | chargen ROM, uppercase set, glyph bytes, character bitmaps, chargen primary |
-| [charset/control-codes.md](charset/control-codes.md) | PETSCII control bytes that move the cursor, change color, or toggle reverse and editor state. | control codes, cursor control, color codes, reverse mode, editor state |
+| [charset/control-codes.md](charset/control-codes.md) | What each PETSCII control code does when printed, and which keys produce it. | control codes, cursor control, color codes, reverse mode, editor state |
 | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | The 8x8 keyboard matrix as scanned through CIA1, with modifiers and delivered PETSCII. | keyboard matrix, key scan, modifiers, SHIFT, matrix position |
 | [charset/petscii.md](charset/petscii.md) | The PETSCII encoding used by CHROUT and GETIN; not the screen-code encoding. | PETSCII, character encoding, printable range, code space |
 | [charset/screen-codes.md](charset/screen-codes.md) | The byte values stored in screen matrix RAM, each indexing one glyph in the active set. | screen codes, screen matrix, reverse range, glyph index |
@@ -57,7 +57,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) | Bad-line condition, 40-cycle VIC bus takeover, and possible 40–43-cycle CPU delay. | bad lines, badline, cycle theft, DMA steal, YSCROLL, vic bad lines |
 | [concepts/zero-page.md](concepts/zero-page.md) | Why zero page matters: shorter, faster addressing and who already owns it. | zero page, fast addressing, byte savings, ownership |
 | [cpu/6502/addressing-modes.md](cpu/6502/addressing-modes.md) | Every 6502 addressing mode with its operand syntax and effective-address rule. | addressing modes, indirect indexed, zero page, operand syntax |
-| [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | The 105 undocumented NMOS opcodes: bytes, stability, demo use, quirks. | illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable |
+| [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | The 105 undocumented NMOS opcodes: bytes, flags, and the documented code they equal. | illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable |
 | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | Documented 6502 opcode semantics: operation class, flag effects, cycle counts. | instruction set, mnemonics, opcodes, flag effects, cycle counts |
 | [cpu/6502/registers-flags.md](cpu/6502/registers-flags.md) | The A, X, Y, S, P, PC registers and every status flag bit in P. | registers, status flags, carry, overflow, decimal mode, registers flags |
 | [cpu/6510.md](cpu/6510.md) | How the C64's 6510 differs from a plain 6502: the on-chip I/O port and clock speed. | 6510, processor port, CPU identity, clock speed |
