@@ -76,12 +76,13 @@ Lemon64, above, also covers game programming.
 ## music-streaming
 | site | good for | seen |
 |---|---|---|
-| [SceneSat](https://scenesat.com/) | Very popular demoscene radio, with live and on-demand sound and video. Start here. | read |
+| [SceneSat](https://scenesat.com/) | Very popular and close to the demoscene. Music around the clock, [archive](https://scenesat.com/archive), chat, and *The Chip SID Show*. Start here. | read |
 | [DeepSID](https://deepsid.chordian.net/) | Plays HVSC tunes in the browser, on demand | read |
 | [SLAY Radio](https://slayradio.org/) | Internet radio with remixes of C64 music | search |
 | [Nectarine](https://scenestream.net/) | Demoscene music around the clock, including SID tunes; listeners can request songs | search |
 
 ## demo-streaming
+- [SceneSat](https://scenesat.com/live) streams video live from scene events, and keeps [recordings](https://scenesat.com/video-recordings) and a [schedule](https://scenesat.com/live/schedule). It shows demos too.
 - Parties usually stream their competitions live. Look for the link on the party's own site or on [demoparty.net](https://www.demoparty.net/).
 - Recordings are often put on YouTube after the party.
 - No channel that streams C64 demos around the clock has been found.
