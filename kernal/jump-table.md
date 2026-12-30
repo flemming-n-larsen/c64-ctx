@@ -2,6 +2,7 @@
 type: reference
 domain: kernal
 granularity: lookup
+verified: source
 summary: "Every KERNAL jump table entry with address and category; a route table, not contracts."
 keywords: [jump table, KERNAL API, entry points, call addresses]
 ---
@@ -54,6 +55,12 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 - Agents SHOULD use category labels from `kernal/generate.py` for grouping.
 - Agents MUST NOT infer clobbers from the compact purpose column.
 
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address and symbol of all 39 calls.
+
+## unverified
+- The `category` and `compact purpose` columns.
+
 ## links
 
 - file I/O: [file-io.md](file-io.md)
@@ -65,3 +72,4 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 ## sources
 
 - KERNAL index: [INDEX.md](INDEX.md)
+- c64ref: [kernal/kernal_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/kernal/kernal_prg.txt)
