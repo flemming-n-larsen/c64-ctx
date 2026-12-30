@@ -13,10 +13,10 @@ keywords: [debugger, breakpoint, memory view, VICE monitor, Retro Debugger]
 ## lookup
 | tool | runs on | use |
 |---|---|---|
-| VICE monitor | Everywhere VICE runs | Breakpoints, traces with raster line and cycle, register and memory dumps; can be scripted |
+| [VICE](https://vice-emu.sourceforge.io/) monitor | Everywhere VICE runs | Breakpoints, traces with raster line and cycle, register and memory dumps; can be scripted |
 | [Retro Debugger](https://github.com/slajerek/RetroDebugger) V1.0.2 | Multi-platform | Live view of code and memory; contains the VICE engine. CSDb [266927](https://csdb.dk/release/?id=266927). |
 | [IceBro Lite](https://github.com/Sakrac/IceBroLite) | PC | External debugger for VICE 3.5 and later |
-| [C64 Studio](https://github.com/GeorgRottensteiner/C64Studio) | Windows | IDE that steps through source together with VICE; ACME syntax |
+| [C64 Studio](https://github.com/GeorgRottensteiner/C64Studio) | Windows | IDE that steps through source together with VICE; ACME syntax. [Author's site](https://www.georg-rottensteiner.de/en/index.html), [downloads](https://endurion.itch.io/c64studio) |
 
 ## constraints
 - Retro Debugger needs C64 ROM files, which you supply yourself.
@@ -32,4 +32,6 @@ keywords: [debugger, breakpoint, memory view, VICE monitor, Retro Debugger]
 - project page: https://github.com/slajerek/RetroDebugger
 - project page: https://github.com/Sakrac/IceBroLite
 - project page: https://github.com/GeorgRottensteiner/C64Studio
+- project page: https://www.georg-rottensteiner.de/en/index.html
+- project page: https://endurion.itch.io/c64studio
 - release data: https://csdb.dk/

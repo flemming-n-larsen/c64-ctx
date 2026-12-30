@@ -14,13 +14,13 @@ keywords: [pixel editor, CharPad, SpritePad, Pixcen, Multipaint, Petmate, Koala 
 ## lookup — PC and browser
 | tool | runs on | use | notes |
 |---|---|---|---|
-| [Pixcen](https://github.com/Hammarberg/pixcen) | Windows | Bitmap and pixel art | Open source, GPL-3.0. |
+| [Pixcen](https://github.com/Hammarberg/pixcen) | Windows | Bitmap and pixel art | Open source, GPL-3.0. [Website](http://binarybone.com/pixcen) |
 | [Multipaint](https://multipaint.kameli.net/) | Windows, macOS, Linux | Drawing within the color limits of the C64 and other machines | Shows color clash; exports programs and source. Needs Java. |
 | [CharPad](https://subchristsoftware.itch.io/charpad-c64-free) | Windows | Charsets, tiles, maps | The free edition is marked as an old version. |
 | [SpritePad Pro](https://subchristsoftware.itch.io/spritepad-c64-pro) | Windows | Sprites, animation, overlays | Paid. |
-| [Spritemate](https://github.com/Esshahn/spritemate) | Browser | Sprites | Open source, MIT; reads and writes SpritePad files. |
-| [VChar64](https://github.com/ricardoquesada/vchar64) | Windows, macOS, Linux | Charsets, tiles, maps, bitmaps | 5 VIC-II modes, including ECM. |
-| [Petmate 9](https://github.com/wbochar/petmate9) | Windows, macOS, Linux | PETSCII | Active continuation of [Petmate](https://github.com/nurpax/petmate), MIT. |
+| [Spritemate](https://www.spritemate.com/) | Browser | Sprites | [Open source](https://github.com/Esshahn/spritemate), MIT; reads and writes SpritePad files. |
+| [VChar64](https://github.com/ricardoquesada/vchar64) | Windows, macOS, Linux | Charsets, tiles, maps, bitmaps | 5 VIC-II modes, including ECM. [Website](https://retro.moe/vchar64/) |
+| [Petmate 9](https://github.com/wbochar/petmate9) | Windows, macOS, Linux | PETSCII | Active continuation of [Petmate](https://nurpax.github.io/petmate/), MIT. |
 | [NUFLIX Studio](https://github.com/cobbpg/nuflix-studio) | PC (Unity) | NUFLIX pictures | Converts and exports a runnable program; open source, MIT. |
 | Timanthes 3.0 Beta | PC | Bitmap painting | Focus, 2009. CSDb [75871](https://csdb.dk/release/?id=75871). |
 | Project One | PC | Bitmap painting | Oswald. CSDb [39261](https://csdb.dk/release/?id=39261). |
@@ -84,6 +84,7 @@ Extension and size are those listed by RECOIL, a picture viewer that reads these
 - project page: https://github.com/Hammarberg/pixcen
 - project page: https://multipaint.kameli.net/
 - project page: https://github.com/Esshahn/spritemate
+- project page: https://www.spritemate.com/
 - project page: https://github.com/ricardoquesada/vchar64
 - project page: https://github.com/wbochar/petmate9
 - project page: https://github.com/nurpax/petmate

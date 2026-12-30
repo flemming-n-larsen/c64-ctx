@@ -15,9 +15,9 @@ keywords: [emulators, VICE, x64sc, HOXS64, CCS64]
 ## lookup
 | emulator | platform | notes |
 |---|---|---|
-| VICE (`x64sc`) | Windows, macOS, Linux | Most widely used; cycle-exact; open source. |
-| HOXS64 | Windows | Aims at cycle-exact emulation. |
-| CCS64 | Windows | Legacy emulator; still functional. |
+| [VICE](https://vice-emu.sourceforge.io/) (`x64sc`) | Windows, macOS, Linux | Most widely used; cycle-exact; open source. |
+| [HOXS64](https://www.hoxs64.net/) | Windows | Aims at cycle-exact emulation. |
+| [CCS64](http://www.ccs64.com/) | Windows | Legacy emulator; still functional. |
 
 ## constraints
 - Raster-effect and sprite/badline-sensitive code SHOULD be tested under `x64sc` (cycle-exact), not `x64` (fast).

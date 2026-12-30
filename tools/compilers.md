@@ -14,10 +14,10 @@ keywords: [C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork]
 | tool | language | license | last change seen |
 |---|---|---|---|
 | [oscar64](https://github.com/drmortalwombat/oscar64) | C99 and much of C++ | GPL-3.0 | December 2026 |
-| [cc65](https://github.com/cc65/cc65) | C; includes the ca65 assembler | Zlib | December 2026 |
-| [llvm-mos](https://github.com/llvm-mos/llvm-mos-sdk) | Uses the LLVM compiler family | see project | December 2026 |
-| [Prog8](https://github.com/irmen/prog8) | Its own language, for the C64 and Commander X16 | see project | December 2026 |
-| [Millfork](https://github.com/KarolS/millfork) | Its own mid-level language, 6502 and Z80 | — | — |
+| [cc65](https://github.com/cc65/cc65) | C; includes the ca65 assembler. [Manuals](https://cc65.github.io/) | Zlib | December 2026 |
+| [llvm-mos](https://github.com/llvm-mos/llvm-mos-sdk) | Uses the LLVM compiler family. [Website](https://www.llvm-mos.org) | see project | December 2026 |
+| [Prog8](https://github.com/irmen/prog8) | Its own language, for the C64 and Commander X16. [Manual](https://prog8.readthedocs.io/) | see project | December 2026 |
+| [Millfork](https://github.com/KarolS/millfork) | Its own mid-level language, 6502 and Z80. [Website](https://karols.github.io/millfork/) | — | August 2023 |
 
 ## links
 
@@ -32,3 +32,5 @@ keywords: [C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork]
 - project page: https://github.com/llvm-mos/llvm-mos-sdk
 - project page: https://github.com/irmen/prog8
 - project page: https://github.com/KarolS/millfork
+- project page: https://cc65.github.io/
+- project page: https://prog8.readthedocs.io/

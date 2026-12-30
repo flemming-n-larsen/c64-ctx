@@ -14,12 +14,12 @@ keywords: [file transfer, Final Replay, Codenet, RR-net, real hardware]
 ## lookup — PC → C64
 | tool | author | requirement | notes |
 |---|---|---|---|
-| Final Replay + Codenet | Graham/Oxyron | Retro Replay cartridge + RR-net | Ethernet-based transfer. |
+| [Final Replay + Codenet](http://www.oxyron.de/html/freplay.html) | Graham/Oxyron | Retro Replay cartridge + RR-net | Ethernet-based transfer. |
 
 ## lookup — C64 → PC
 | tool | author | notes |
 |---|---|---|
-| TMPView 1.3 | Style | Converts TASM source to PC text; CSDB/Style64 release. |
+| [TMPView 1.3](http://style64.org/release/tmpview-v1.3-style) | Style | Converts TASM source to PC text; CSDB/Style64 release. |
 
 ## links
 

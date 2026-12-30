@@ -15,7 +15,7 @@ keywords: [native tools, Turbo Assembler, TMPx, on-machine development]
 ## lookup — native assemblers
 | tool | author | notes |
 |---|---|---|
-| Turbo Assembler (TASM) | various; maintained by Style | Most-used historical native assembler; Style64 distributes current build. |
+| [Turbo Assembler](https://turbo.style64.org/) (TASM) | various; maintained by Style | Most-used historical native assembler; Style64 distributes current build. |
 | Turbo Macro Pro V1.2 | Style; bugfixed by PriorArt, 2019 | Successor in the Turbo Assembler family. CSDb [182920](https://csdb.dk/release/?id=182920). |
 | Ass Blaster V3.2 | Mr. Lee/Cascade | CSDB release 99889. |
 
@@ -31,7 +31,7 @@ keywords: [native tools, Turbo Assembler, TMPx, on-machine development]
 ## lookup — cross-assembler with native source compatibility
 | tool | author | notes |
 |---|---|---|
-| TMPx | Style | Source-compatible with Turbo Macro Pro; cross-assembler for PC. |
+| [TMPx](http://style64.org/release/tmpx-v1.0-style) | Style | Source-compatible with Turbo Macro Pro; cross-assembler for PC. |
 
 ## constraints
 - Native source files use PETSCII encoding; conversion to ASCII is needed before use in a cross-assembler (see TMPView in [transfer.md](transfer.md)).

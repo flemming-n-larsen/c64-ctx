@@ -296,6 +296,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `BVC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BVS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BYG` | [tools/native-tools.md](tools/native-tools.md) |  |
+| `C64GFX` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `CFLI` | [tools/graphics-editors.md](tools/graphics-editors.md) |  |
 | `CHAREN` | [tasks/custom-charset.md](tasks/custom-charset.md) |  |
 | `CHKIN` | [kernal/file-io.md](kernal/file-io.md) |  |
@@ -352,6 +353,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FRE` | [basic/functions.md](basic/functions.md) |  |
 | `FSUB` | [math/float.md](math/float.md) |  |
+| `GB64` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `GET` | [basic/io.md](basic/io.md) | basic/keywords.md, examples/basic-read-key.md |
 | `GETIN` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | io/keyboard-text-io.md |
 | `GOSUB` | [basic/keywords.md](basic/keywords.md) |  |
@@ -405,6 +407,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `MEMTOP` | [kernal/memory.md](kernal/memory.md) |  |
 | `MID` | [basic/functions.md](basic/functions.md) |  |
 | `MIDI` | [io/io-programming.md](io/io-programming.md) |  |
+| `MISC` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `MOVFM` | [math/float.md](math/float.md) |  |
 | `MOVMF` | [math/float.md](math/float.md) |  |
 | `MRFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
@@ -446,6 +449,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RESTOR` | [kernal/memory.md](kernal/memory.md) | kernal/time-irq.md |
 | `RESTORE` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | basic/keywords.md |
 | `RETURN` | [basic/keywords.md](basic/keywords.md) |  |
+| `RGCD` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `RIGHT` | [basic/functions.md](basic/functions.md) |  |
 | `RLA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RLE` | [algorithms/compression.md](algorithms/compression.md) |  |
@@ -484,6 +488,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SHX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SHY` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SIN` | [math/float.md](math/float.md) | basic/functions.md |
+| `SLAY` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `SLO` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SPC` | [basic/keywords.md](basic/keywords.md) | basic/functions.md |
 | `SPOT` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |

@@ -15,17 +15,17 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 | tool | runs on | newest seen | notes |
 |---|---|---|---|
 | [SID Factory II](https://blog.chordian.net/sf2/) | Windows, macOS, Linux | build 20260314 | JCH, Laxity and others; open beta. Choice of players, and you can set the player's zero-page addresses. Converts NP20 and GoatTracker tunes. The page has downloads, [manual](https://chordian.net/files/sf2/SIDFactoryII_20260314_User_Manual.pdf) and a tutorial series; [source](https://github.com/Chordian/sidfactory2). CSDb [260181](https://csdb.dk/release/?id=260181). |
-| [GoatTracker 2](https://cadaver.github.io/tools.html) | Windows, macOS, Linux | — | Cadaver. |
-| [CheeseCutter](https://github.com/theyamo/CheeseCutter) | Cross-platform | SDL2 port, March 2026 | Abaddon. Includes the ACME assembler. |
-| [Furnace](https://github.com/tildearrow/furnace) | Windows, macOS, Linux | active | Tracker for many sound chips. Check its SID export before use. |
-| Music Studio 2.1.0.7 | PC | — | Martin Piper. CSDb [93693](https://csdb.dk/release/?id=93693). |
+| [GoatTracker 2](https://sourceforge.net/projects/goattracker2/) | Windows, macOS, Linux | — | Cadaver. Also on the [author's tools page](https://cadaver.github.io/tools.html). |
+| [CheeseCutter](https://github.com/theyamo/CheeseCutter) | Cross-platform | SDL2 port, March 2026 | Abaddon. Includes the ACME assembler. [Website](http://theyamo.kapsi.fi/ccutter) |
+| [Furnace](https://tildearrow.org/furnace/) | Windows, macOS, Linux | active | Tracker for many sound chips; [source](https://github.com/tildearrow/furnace). Check its SID export before use. |
+| [Music Studio](https://martin-piper.itch.io/musicstudio) 2.2.0.9 | Windows | March 2024 | Martin Piper. Music and sound effects. The older 2.1.0.7 is CSDb [93693](https://csdb.dk/release/?id=93693). |
 
 ## lookup — on the C64
 | tool | by | newest seen | CSDb |
 |---|---|---|---|
 | SID-Wizard 1.97 | Hermit | 2026-06-24 | [262561](https://csdb.dk/release/?id=262561) |
 | [defMON](https://defmon.vandervecken.com/) V20201008 | Hack n' Trade | 2020-10-08 | [196474](https://csdb.dk/release/?id=196474) |
-| SDI (SID Duzz' It) V2.1.7 | SHAPE | 2014-10-12 | [133692](https://csdb.dk/release/?id=133692) |
+| [SDI (SID Duzz' It)](https://sourceforge.net/projects/sidduzzit/) V2.1.7 | SHAPE | 2014-10-12 | [133692](https://csdb.dk/release/?id=133692) |
 | JCH Editor V3.04 | JCH / Vibrants | 1991 | [14037](https://csdb.dk/release/?id=14037) |
 | DMC V4.0 | Graffity | — | [2596](https://csdb.dk/release/?id=2596) |
 | DMC V5.0+ | Graffity, improved by CreaMD | — | [22938](https://csdb.dk/release/?id=22938) |
@@ -61,6 +61,9 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 
 - project page: https://blog.chordian.net/sf2/
 - project page: https://github.com/Chordian/sidfactory2
+- project page: https://sourceforge.net/projects/goattracker2/
+- project page: https://sourceforge.net/projects/sidduzzit/
+- project page: https://martin-piper.itch.io/musicstudio
 - project page: https://github.com/theyamo/CheeseCutter
 - project page: https://github.com/tildearrow/furnace
 - project page: https://github.com/cadaver/siddump

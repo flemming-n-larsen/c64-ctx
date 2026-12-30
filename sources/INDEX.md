@@ -94,6 +94,13 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `multipaint.kameli.net` | `primary` | The tool's own page: authority on that tool only. |
 | `blog.chordian.net` | `primary` | SID Factory II's own page: authority on that tool only. |
 | `defmon.vandervecken.com` | `primary` | The tool's own page: authority on that tool only. |
+| `prog8.readthedocs.io` | `primary` | The tool's own page: authority on that tool only. |
+| `www.georg-rottensteiner.de` | `primary` | The tool's own page: authority on that tool only. |
+| `endurion.itch.io` | `primary` | The tool's own page: authority on that tool only. |
+| `www.spritemate.com` | `primary` | The tool's own page: authority on that tool only. |
+| `sourceforge.net` | `primary` | The tool's own page: authority on that tool only. |
+| `martin-piper.itch.io` | `primary` | The tool's own page: authority on that tool only. |
+| `github.com/luigidifraia/ByteBoozer2` | `primary` | The tool's own project: authority on that tool only. |
 | `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. |
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |
 | `deepsid.chordian.net` | `check` | Online SID player. |
@@ -121,6 +128,9 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `style64.org` | `check` | Tool page. |
 | `turbo.style64.org` | `check` | Tool page. |
 | `www.oxyron.de` | `check` | Tool page. |
+| `demozoo.org` | `check` | Release database: good for who, when and names, not for technical facts. |
+| `www.lemon64.com` | `check` | Forum: a lead only. |
+| `www.forum64.de` | `check` | Forum: a lead only. |
 
 - Levels are set by what kind of source it is. A site moves to `unreliable` only on evidence, never on reputation or memory.
 - Before a site is blamed, the original text MUST be read. An error on a local page may come from the summary made here.
@@ -166,6 +176,12 @@ Errors found so far were made in this repository and are not evidence against a 
 - Agents SHOULD report unresolved source differences instead of suppressing them.
 
 ## links
+- demoscene and game-making sites, forums, video and radio: [scene-sites.md](scene-sites.md)
 - root: [../INDEX.md](../INDEX.md)
 - agent contract: [../AGENTS.md](../AGENTS.md)
 - style rules: [../STYLE.md](../STYLE.md)
+
+## pages
+<!-- GENERATED:routes -->
+_Every page in this domain is reached from `## routes` above._
+<!-- /GENERATED:routes -->

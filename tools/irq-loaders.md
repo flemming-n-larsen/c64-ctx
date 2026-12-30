@@ -35,7 +35,7 @@ From C64-Wiki's comparison; not tested here.
 | tool | runs on | use |
 |---|---|---|
 | [DirMaster](https://style64.org/dirmaster) | Windows | Look into and edit D64, D81, G64, T64 images |
-| [mkd64](https://github.com/Zirias/c64_tool_mkd64) | Command line | Build D64 images from a script; last changed 2018 |
+| [mkd64](https://github.com/Zirias/c64_tool_mkd64) | Command line | Build D64 images from a script; last changed 2018. [Website](http://zirias.github.io/c64_tool_mkd64/) |
 | `c1541` | Command line | Comes with VICE; see [../toolchains/vice.md](../toolchains/vice.md) |
 
 ## constraints

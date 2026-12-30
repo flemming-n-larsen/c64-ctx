@@ -15,10 +15,10 @@ keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, 
 ## lookup — PC
 | tool | by | newest seen | notes |
 |---|---|---|---|
-| Exomizer V3.1.2 | Zagon | 2023-11-25 | CSDb [238365](https://csdb.dk/release/?id=238365); [project](https://bitbucket.org/magli143/exomizer). |
+| [Exomizer](https://bitbucket.org/magli143/exomizer) V3.1.2 | Zagon | 2023-11-25 | CSDb [238365](https://csdb.dk/release/?id=238365). |
 | [TSCrunch 1.4](https://github.com/tonysavon/TSCrunch) | Antonio Savona | 2026-12-26 | Made for fast unpacking; also makes self-extracting programs. Apache-2.0. A Kick Assembler plugin exists: CSDb [266999](https://csdb.dk/release/?id=266999). |
-| Dali V0.3.5 | Bitbreaker | 2024-11-05 | CSDb [247483](https://csdb.dk/release/?id=247483). |
-| ByteBoozer 2.0 | HCL | 2016 | CSDb [145031](https://csdb.dk/release/?id=145031). |
+| [Dali](https://github.com/bboxy/bitfire/tree/master/packer/dali) V0.3.5 | Bitbreaker | 2024-11-05 | Source is part of Bitfire. CSDb [247483](https://csdb.dk/release/?id=247483). |
+| ByteBoozer 2.0 | HCL | 2016 | CSDb [145031](https://csdb.dk/release/?id=145031). [Extended version](https://github.com/luigidifraia/ByteBoozer2) by another author. |
 | [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/) | Pasi Ojala | — | codebase64.net warns of errors on very small programs. |
 | Subsizer 0.6 | tlr | 2017-04-21 | CSDb [155657](https://csdb.dk/release/?id=155657). |
 | Doynamite 1.1 | Bitbreaker | 2014-03-10 | CSDb [129574](https://csdb.dk/release/?id=129574); version 1.0 by Doynax. |
@@ -47,6 +47,8 @@ keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, 
 
 - project page: https://bitbucket.org/magli143/exomizer
 - project page: https://github.com/tonysavon/TSCrunch
+- project page: https://github.com/bboxy/bitfire
+- project page: https://github.com/luigidifraia/ByteBoozer2
 - project page: [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/)
 - release data: https://csdb.dk/
 - codebase64.net tools page: https://codebase64.net/doku.php?id=tools:start (CC BY-NC-SA 4.0)

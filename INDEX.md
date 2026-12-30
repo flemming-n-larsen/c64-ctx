@@ -74,3 +74,4 @@ source: c64ref
 - style rules: [STYLE.md](STYLE.md)
 - domain list: [README.md](README.md)
 - source coverage: [sources/INDEX.md](sources/INDEX.md)
+- demoscene and game-making sites, forums, video and radio: [sources/scene-sites.md](sources/scene-sites.md)

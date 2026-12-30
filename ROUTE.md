@@ -188,6 +188,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [sid/play-note.md](sid/play-note.md) | Make a single note sound: volume, frequency, pulse width, envelope, gate. | play note, gate, ADSR, envelope, pulse width |
 | [sid/registers.md](sid/registers.md) | All 29 SID registers with bit fields, control-register breakdown and envelope rates. | SID registers, 6581, 8580, control register, ADSR rates, registers |
 | [sid/waveforms.md](sid/waveforms.md) | The four SID waveforms, their quirks, and the combined-waveform cautions. | waveforms, triangle, sawtooth, pulse, noise, ring modulation |
+| [sources/scene-sites.md](sources/scene-sites.md) | C64 demoscene and game-making sites: databases, forums, archives, video, radio and streams. | demoscene, game development, forum, CSDb, Demozoo, Pouet, YouTube, streaming radio, scene sites |
 | [sprites/advanced.md](sprites/advanced.md) | Runtime sprite techniques combining raster IRQ timing with per-line register updates. | DYSP, multiplexer, sprite stretching, sprite underlay, border sprites, advanced |
 | [sprites/display.md](sprites/display.md) | Getting a sprite on screen: 64-byte alignment, pointer, position, color, enable order. | sprite setup, sprite pointer, visible range, multicolor sprite, display |
 | [sprites/registers.md](sprites/registers.md) | Sprite register families: position, enable, color, expand, priority, collision. | sprite registers, collision, priority, expansion, X MSB, registers |
