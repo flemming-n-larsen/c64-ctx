@@ -121,7 +121,8 @@ A page is verified when a test reproduces its claims, not when someone has read 
 | `## verification` | What was measured or compared, how to read the directives, tool versions, and any result the test does not repeat. |
 | `## unverified` | Everything on or near the topic that no test covers, including real hardware until it has been run there. |
 
-- Directive syntax: `//! pal: line=102 cycle=3 hits>=1000` or `//! ntsc: ...` after a label, on the label's line or on comment lines below it. `line=` and `cycle=` are decimal and MAY be ranges (`cycle=9-15`), meaning the lowest and highest value seen. `//! run: cycles=N` sets the run length.
+- Directive syntax: `//! pal: line=102 cycle=3 hits>=1000` or `//! ntsc: ...` after a label, on the label's line or on comment lines below it. `line=` and `cycle=` are decimal and MAY be ranges (`cycle=9-15`), meaning the lowest and highest value seen. `cycle=` MAY be left out when only the line matters. `//! run: cycles=N` sets the run length.
+- `//! image: pal=<hash>[,<hash>...]` locks the picture. It stands under a label that runs once per frame, after the picture is drawn, and lists one hash per frame the picture alternates between. The picture MUST first be compared with an independent model, and `## verification` MUST say so; a hash alone only proves that nothing changed.
 - Timing and cycle numbers on a verified page MUST be measured. A number that was calculated MUST sit under `## unverified`.
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.
 - Test programs for interrupt timing MUST use irregular main-program load. A main loop of fixed length can lock to the frame and hide jitter; see [irq/stable-timing.md](irq/stable-timing.md).

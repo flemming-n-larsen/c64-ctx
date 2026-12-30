@@ -11,11 +11,18 @@ nearest label at or above it and states where VICE must find that label:
     irq1:                   //! pal: line=100 cycle=9-15 hits>=500
                             //! ntsc: line=100 cycle=9-15
     //! run: cycles=40000000
+    //! image: pal=0123456789abcdef
 
 The block is assembled as written and autostarted in x64sc with an exec tracepoint on
 each label. Every hit logs the raster line and cycle the VICE monitor reports. A claim
 passes only if the lowest and highest observed line and cycle equal the stated ones and
-the hit count reaches `hits>=` (default 100). `line=` and `cycle=` are decimal.
+the hit count reaches `hits>=` (default 100). `line=` and `cycle=` are decimal; `cycle=`
+may be left out when only the line matters.
+
+`image:` stands under a label that runs once per frame, after the picture is drawn. It holds
+the first 16 hex digits of the SHA-256 of the pixels at the last hit, and locks a picture that
+was checked when the claim was written. A picture that alternates between a few frames lists
+them all, separated by commas, because the run may end on any of them.
 
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
 user's VICE settings are neither read nor written. Local only; not run in CI.
@@ -71,7 +78,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -80,6 +87,11 @@ function Get-Directives($Block) {
         $directive = $matches[1]
         $where = "$($Block.File):$($Block.Line + $i + 1)"
         if ($directive -match '^run:\s*cycles=(\d+)$') { $spec.Cycles = [int]$matches[1]; continue }
+        if ($directive -match '^image:\s*(pal|ntsc)=([0-9a-f]{16}(?:,[0-9a-f]{16})*)$') {
+            if (-not $label) { throw "${where}: image: has no label above it" }
+            $spec.Images[$matches[1]] = @{ Hash = $matches[2] -split ','; Where = $where; Label = $label }
+            continue
+        }
         if ($directive -notmatch '^(pal|ntsc):\s*(.+)$') { throw "${where}: unknown directive '//! $directive'" }
         if (-not $label) { throw "${where}: directive has no label above it" }
         $claim = @{ Label = $label; Standard = $matches[1]; Line = $null; Cycle = $null; MinHits = 100; Where = $where }
@@ -89,10 +101,24 @@ function Get-Directives($Block) {
             elseif ($token -match '^hits>=(\d+)$') { $claim.MinHits = [int]$matches[1] }
             else { throw "${where}: unknown token '$token'" }
         }
-        if (-not $claim.Line -or -not $claim.Cycle) { throw "${where}: a claim needs both line= and cycle=" }
+        if (-not $claim.Line) { throw "${where}: a claim needs line=" }
         $spec.Claims.Add($claim)
     }
     return $spec
+}
+
+function Get-ImageHash([string]$path) {
+    # Hash decoded pixels, so PNG compression or metadata cannot change the result.
+    $bitmap = [System.Drawing.Bitmap]::new($path)
+    try {
+        $area = [System.Drawing.Rectangle]::new(0, 0, $bitmap.Width, $bitmap.Height)
+        $data = $bitmap.LockBits($area, 'ReadOnly', 'Format32bppArgb')
+        $bytes = [byte[]]::new($data.Stride * $data.Height)
+        [Runtime.InteropServices.Marshal]::Copy($data.Scan0, $bytes, 0, $bytes.Length)
+        $bitmap.UnlockBits($data)
+    }
+    finally { $bitmap.Dispose() }
+    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes)).ToLowerInvariant().Substring(0, 16)
 }
 
 function Format-Range($range) {
@@ -103,6 +129,7 @@ function Format-Range($range) {
 $files = if ($Path) { $Path | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
 $blocks = @(foreach ($file in $files) { Get-CodeBlocks $file $repoRoot } ) | Where-Object { ($_.Body -join "`n") -match '//!' }
 
+Add-Type -AssemblyName System.Drawing.Common
 $failures = 0
 $claimCount = 0
 try {
@@ -128,13 +155,18 @@ try {
 
         foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) {
             $claims = @($spec.Claims | Where-Object { $_.Standard -eq $standard })
-            $labels = @($claims | ForEach-Object { $_.Label } | Sort-Object -Unique)
+            $image = $spec.Images[$standard]
+            $labels = @(@($claims | ForEach-Object { $_.Label }) + @(if ($image) { $image.Label }) | Sort-Object -Unique)
             $missing = @($labels | Where-Object { -not $addressOf.ContainsKey($_) })
             if ($missing) { throw "$($block.File):$($block.Line): no such label: $($missing -join ', ')" }
 
             $commands = Join-Path $dir "$standard.mon"
             $log = Join-Path $dir "$standard.log"
-            Set-Content -LiteralPath $commands -Value ($labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] })
+            $picture = Join-Path $dir "$standard.png"
+            Set-Content -LiteralPath $commands -Value @(
+                $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
+                # Take the picture at the label: when the run ends, VICE may be halfway through a frame.
+                if ($image) { 'command {0} "screenshot \"{1}\" 2"' -f ([array]::IndexOf($labels, $image.Label) + 1), $picture.Replace('\', '/') })
             [void](Invoke-X64sc @(
                     '-default', '-silent', '-warp', "-$standard", '-limitcycles', $spec.Cycles,
                     '-moncommands', $commands, '-monlog', '-monlogname', $log,
@@ -150,16 +182,28 @@ try {
                 }
             }
 
+            if ($image) {
+                $claimCount++
+                $hash = if (Test-Path -LiteralPath $picture) { Get-ImageHash $picture } else { 'no picture' }
+                if ($hash -in $image.Hash) { Write-Host "PASS $($image.Where)  image ${standard}: $hash" }
+                else {
+                    $failures++
+                    Write-Host "FAIL $($image.Where)  image ${standard}: claimed $($image.Hash -join ','), got $hash" -ForegroundColor Red
+                }
+            }
+
             foreach ($claim in $claims) {
                 $claimCount++
                 $observed = $hits[$addressOf[$claim.Label]]
-                $expected = "line=$(Format-Range $claim.Line) cycle=$(Format-Range $claim.Cycle)"
+                $expected = "line=$(Format-Range $claim.Line)"
+                if ($claim.Cycle) { $expected += " cycle=$(Format-Range $claim.Cycle)" }
                 $actual = 'no hits'
                 $ok = $false
                 if ($observed.Count -gt 0) {
                     $lines = $observed | ForEach-Object { $_.Line } | Measure-Object -Minimum -Maximum
                     $cycles = $observed | ForEach-Object { $_.Cycle } | Measure-Object -Minimum -Maximum
-                    $actual = "line=$(Format-Range @{ Min = $lines.Minimum; Max = $lines.Maximum }) cycle=$(Format-Range @{ Min = $cycles.Minimum; Max = $cycles.Maximum })"
+                    $actual = "line=$(Format-Range @{ Min = $lines.Minimum; Max = $lines.Maximum })"
+                    if ($claim.Cycle) { $actual += " cycle=$(Format-Range @{ Min = $cycles.Minimum; Max = $cycles.Maximum })" }
                     $ok = $actual -eq $expected -and $observed.Count -ge $claim.MinHits
                 }
                 if ($ok) {
