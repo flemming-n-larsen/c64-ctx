@@ -37,9 +37,10 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$0090` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md, memory/map.md, basic/io.md |
 | `$0091` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md |
 | `$0093` | [memory/symbols.md](memory/symbols.md) |  |
-| `$0094` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md |
-| `$0095` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md |
-| `$0099` | [memory/symbols.md](memory/symbols.md) |  |
+| `$0098` | [memory/symbols.md](memory/symbols.md) |  |
+| `$0099` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md |
+| `$009A` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md |
+| `$009D` | [memory/symbols.md](memory/symbols.md) |  |
 | `$00A0` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
 | `$00A1` | [memory/symbols.md](memory/symbols.md) |  |
 | `$00A2` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
@@ -322,13 +323,11 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `COS` | [math/float.md](math/float.md) | basic/functions.md |
 | `CPX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `CPY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
-| `CRSR` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `CTRL` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `DATA` | [basic/keywords.md](basic/keywords.md) | asm/ca65.md, basic/machine-code-bridge.md, basic/examples.md |
 | `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
 | `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `DEF` | [basic/keywords.md](basic/keywords.md) |  |
-| `DEL` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `DEN` | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) |  |
 | `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
 | `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
@@ -357,7 +356,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `GOSUB` | [basic/keywords.md](basic/keywords.md) |  |
 | `GOTO` | [basic/keywords.md](basic/keywords.md) |  |
 | `HCB` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `HOME` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `IAFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
 | `IDA` | [tools/disassemblers.md](tools/disassemblers.md) |  |
 | `IFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
@@ -366,7 +364,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INCLUDE` | [asm/mads.md](asm/mads.md) |  |
 | `INIT` | [asm/ca65.md](asm/ca65.md) |  |
 | `INPUT` | [basic/io.md](basic/io.md) | basic/keywords.md |
-| `INST` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `INT` | [math/float.md](math/float.md) | basic/functions.md |
 | `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
@@ -445,7 +442,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `REPT` | [asm/mads.md](asm/mads.md) |  |
 | `RESTOR` | [kernal/memory.md](kernal/memory.md) | kernal/time-irq.md |
 | `RESTORE` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | basic/keywords.md |
-| `RETURN` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | basic/keywords.md |
+| `RETURN` | [basic/keywords.md](basic/keywords.md) |  |
 | `RIGHT` | [basic/functions.md](basic/functions.md) |  |
 | `RLA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RLE` | [algorithms/compression.md](algorithms/compression.md) |  |
@@ -485,14 +482,13 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SHY` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SIN` | [math/float.md](math/float.md) | basic/functions.md |
 | `SLO` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `SPACE` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `SPC` | [basic/keywords.md](basic/keywords.md) | basic/functions.md |
 | `SQR` | [math/float.md](math/float.md) | basic/functions.md |
 | `SRE` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
 | `STARTUP` | [asm/ca65.md](asm/ca65.md) |  |
 | `STEP` | [basic/keywords.md](basic/keywords.md) |  |
-| `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | charset/keyboard-matrix.md, kernal/keyboard-screen.md, basic/keywords.md |
+| `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/keyboard-screen.md, basic/keywords.md, charset/keyboard-matrix.md |
 | `STR` | [basic/functions.md](basic/functions.md) |  |
 | `STX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `STY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |

@@ -2,6 +2,7 @@
 type: reference
 domain: memory
 granularity: lookup
+verified: source
 summary: "Named addresses and their aliases: processor port, BASIC and KERNAL workspace, vectors."
 keywords: [symbols, aliases, labels, workspace, vector table]
 ---
@@ -29,10 +30,11 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 |---:|---|---|---|
 | `$0090` | `STATUS` | KERNAL | I/O status word (`ST`). |
 | `$0091` | `STKEY` | KERNAL | RUN/STOP key column flag. |
-| `$0093` | `LDTND` | KERNAL | Load/verify flag (0=load, 1=verify). |
-| `$0094` | `DFLTN` | KERNAL | Default input device (0 = keyboard). |
-| `$0095` | `DFLTO` | KERNAL | Default output device (3 = screen). |
-| `$0099` | `MSGFLG` | KERNAL | KERNAL messages flag. |
+| `$0093` | `VERCK` | KERNAL | Load/verify flag (0=load, 1=verify). |
+| `$0098` | `LDTND` | KERNAL | Number of open files; index to the end of the file tables. |
+| `$0099` | `DFLTN` | KERNAL | Default input device (0 = keyboard). |
+| `$009A` | `DFLTO` | KERNAL | Default output device (3 = screen). |
+| `$009D` | `MSGFLG` | KERNAL | KERNAL messages flag. |
 | `$00A0` | `TIME` | KERNAL | Jiffy clock high byte (`TI`/`TI$` base). |
 | `$00A1` | `TIME` | KERNAL | Jiffy clock middle byte. |
 | `$00A2` | `TIME` | KERNAL | Jiffy clock low byte (incremented at 60Hz). |
@@ -88,6 +90,13 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 - Code MUST NOT clobber `$0002-$008F` BASIC workspace when the BASIC interpreter is still active.
 - Custom IRQ handlers SHOULD write `CINV` (`$0314`) atomically with interrupts disabled (`SEI`/`CLI`).
 
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address of every symbol in the workspace, vector and buffer tables.
+
+## unverified
+- The CPU hardware vectors `$FFFA-$FFFF`, end addresses of ranges, default vector values, and `## constraints`.
+- The `notes` column, except `$0093-$009D`, which was read against `c64mem_prg.txt`.
+
 ## links
 
 - map: [map.md](map.md)
@@ -99,3 +108,5 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 
 - memory index: [INDEX.md](INDEX.md)
 - zero page: [zero-page.md](zero-page.md)
+- c64ref: [c64mem/symbols.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/symbols.txt)
+- c64ref: [c64mem/c64mem_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_prg.txt)
