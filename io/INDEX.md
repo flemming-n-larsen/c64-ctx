@@ -29,6 +29,7 @@ source: c64ref
 | Reaching disk and tape through KERNAL channels, and the hardware underneath. | [disk-tape-io.md](disk-tape-io.md) | disk I/O, tape, datassette, IEC signaling, channel calls |
 | Reading joysticks as direct CIA1 port reads, including the keyboard-conflict problem. | [joystick.md](joystick.md) | joystick, control port, direction bits, fire button, port conflict |
 | The three layers of keyboard and text I/O: matrix wiring, KERNAL calls, code spaces. | [keyboard-text-io.md](keyboard-text-io.md) | keyboard I/O, text I/O, input layers, screen editor |
+| Keyboard players together with one or two joysticks: safe keys and a tested read routine. | [keyboard-with-joysticks.md](keyboard-with-joysticks.md) | keyboard and joystick, three players, extra buttons, ghost keys, key conflict, multiplayer |
 | Mice, paddles, light pens and trackballs, and which hardware path each uses. | [pointing-devices.md](pointing-devices.md) | pointing devices, paddles, light pen, trackball, POT lines |
 <!-- /GENERATED:routes -->
 

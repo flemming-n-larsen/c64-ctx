@@ -29,6 +29,7 @@ Up gives no key because the scan loop runs one step too far, to index 64, which 
 |---|---|---|
 | Port and bit layout | [cia1.md](cia1.md) | CIA1 documents the active-low joystick mapping on `$DC00/$DC01`. |
 | Keyboard-sharing caveats | [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md) | Matrix positions behind the table above. |
+| Keyboard and joysticks in the same game | [keyboard-with-joysticks.md](keyboard-with-joysticks.md) | Safe keys, measured conflicts, tested routine for three players. |
 | Polling patterns that coexist with keyboard input | [../tasks/read-keyboard.md](../tasks/read-keyboard.md) | Practical input recipes route to KERNAL or direct CIA scans depending on intent. |
 | Upstream topic provenance | [../sources/INDEX.md](../sources/INDEX.md) | Use when Codebase64 topic routing matters more than a single local implementation page. |
 
