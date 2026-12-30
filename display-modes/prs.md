@@ -9,7 +9,7 @@ keywords: [PRS, raster split, screen split, status bar, split screen]
 ## facts
 - PRS (Permanent Raster Split) maintains a stable screen split every frame by writing different `$D011`, `$D016`, or `$D018` values at a fixed raster line, effectively showing two independently configured display regions on the same screen.
 - Any VIC-II register can be split: mode (text/bitmap), scroll position, screen RAM base, column count, color registers.
-- Requires a stable raster IRQ at the split line every frame; see [stable-raster.md](../effects/stable-raster.md).
+- Requires a stable raster IRQ at the split line every frame; see [../irq/stable-timing.md](../irq/stable-timing.md).
 - Common uses: status bar in a different mode below a game area, combining text and bitmap regions, two-display-area demo effects.
 - Introduced February 2011 as a formalized technique, though the underlying split has been used informally since the early C64 era.
 
@@ -44,13 +44,13 @@ keywords: [PRS, raster split, screen split, status bar, split screen]
 
 ## constraints
 - The split write MUST happen before VIC starts rendering the first line of the new region; writes during HBLANK at the split line are safe.
-- Stable raster IRQ is required to prevent ±1-line jitter at the split boundary; see [stable-raster.md](../effects/stable-raster.md).
+- Stable raster IRQ is required to prevent ±1-line jitter at the split boundary; see [../irq/stable-timing.md](../irq/stable-timing.md).
 - `$D018` changes take effect at the next bad line; a mid-row split may show a partial transition in the first character row below the split.
 - Changing mode mid-frame (e.g., bitmap to text) is valid; changing to an illegal mode (ECM+BMM) blanks that region.
 
 ## links
 
-- effects: [stable-raster.md](../effects/stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - effects: [rasterbars.md](../effects/rasterbars.md)
 - tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)

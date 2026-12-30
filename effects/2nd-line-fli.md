@@ -54,9 +54,8 @@ The freed even-line cycles allow real-time calculation of which charset segment 
 
 ## links
 
-- effects: [stable-raster.md](stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - effects: [swing.md](swing.md)
-- effects: [fpp.md](fpp.md)
 - display-modes: [../display-modes/fli.md](../display-modes/fli.md)
 - tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)

@@ -8,25 +8,22 @@ source: codebase64.net
 | need | read | notes |
 |---|---|---|
 | Sprite-heavy effect route | [../sprites/advanced.md](../sprites/advanced.md) | Curated entry for DYSP, multiplexers, border usage, starfields, and underlay modes. |
-| Open top/bottom or side borders | [open-borders.md](open-borders.md) | Double-IRQ `$D011` / `$D016` trick; sprites-in-border notes included |
-| Stable raster synchronization | [stable-raster.md](stable-raster.md) | Double-IRQ cycle compensation; prerequisite for precise effects |
+| Stable raster synchronization | [../irq/stable-timing.md](../irq/stable-timing.md) | Needed by effects that write registers at an exact cycle. Tested code. |
+| Open top/bottom or side borders | [open-borders.md](open-borders.md) | Which lines and cycles work, sprites in the border. Tested code. |
 | Music playback, tune integration, player timing | [../music/INDEX.md](../music/INDEX.md) | IRQ player, music patterns, hard restart, PAL/NTSC timing, tune placement. |
 | SID chip sound primitives and filter sweep | [../sid/INDEX.md](../sid/INDEX.md) | Raw SID registers, waveforms, note tables, filter sweep, chip detection. |
-| Rasterbars (color bars in border/display) | [rasterbars.md](rasterbars.md) | `$D020`/`$D021` writes in raster IRQ |
-| Scrolling text | [scrolltext.md](scrolltext.md) | `$D016` fine-scroll + char shift; sprite scroller variant |
-| Flexible Line Distance (vertical smooth scroll) | [fld.md](fld.md) | Bad-line suppression via `$D011` YSCROLL trick |
+| Rasterbars (color bars in border and screen) | [rasterbars.md](rasterbars.md) | `$D020`/`$D021` on every line, bad lines included. Tested code. |
+| Scrolling text | [scrolltext.md](scrolltext.md) | `$D016` fine scroll and text move, 38 columns. Tested code. |
+| Flexible Line Distance (move the screen down) | [fld.md](fld.md) | Delays the next bad line with YSCROLL. Tested code. |
 | Different Y Character Position (DYCP) | [dycp.md](dycp.md) | Wave scroller; glyphs redrawn into a charset every frame. Tested code. |
 | Dynamic Y-position sprites (DYSP) | [dysp.md](dysp.md) | Per-sprite IRQ Y update; sprite stretching |
 | Sprite multiplexer (>8 sprites) | [sprite-multiplexer.md](sprite-multiplexer.md) | Sort by Y; IRQ-driven hardware sprite recycling |
 | Fire effect | [fire.md](fire.md) | 4×4 charset cells; neighbor-average algorithm; color gradient |
 | Starfield | [starfield.md](starfield.md) | ROL-based or sprite-based; speed tiers |
 | Plasma | [plasma.md](plasma.md) | Sine-sum color cycling; FLI plasma variant |
-| Pseudo-random number generator | [rng.md](rng.md) | X-ABC PRNG; 38 cycles; 8/16-bit output |
-| Demo coding introduction and structure | [demo-intro.md](demo-intro.md) | IRQ chain structure; frame anatomy; prerequisites overview |
-| Swinging / Tech-Tech (wide horizontal sine) | [swing.md](swing.md) | Per-line `$D018` bank switch + `$D016` XSCROLL; requires FLI-style bad-line forcing |
+| Pseudo-random number generator | [rng.md](rng.md) | X ABC: 38 cycles, 28 bytes, 8 or 16 bits. Tested code. |
+| Tech-tech / swinging (wide horizontal wave) | [swing.md](swing.md) | One of eight character sets and `$D016` per line. Tested code. |
 | 3D Dot Scroll | [dot-scroll.md](dot-scroll.md) | Perspective trajectory table; runtime speedcode generation; raster-synchronized |
-| FPP Stretcher (per-line horizontal warp) | [fpp.md](fpp.md) | Sine-driven `chartab`; `$D018` update per line; FLI timing |
-| Graphics Distortion (DYPP + tech-tech) | [distortion.md](distortion.md) | Y-axis (DYPP) + X-axis sine warp on FLI logo; per-row bank switching |
 | Fractals (Julia / Mandelbrot) | [fractals.md](fractals.md) | Fixed-point iteration; square/log/exp tables; 72×56 framebuffer; multi-frame render |
 | Vectors (3D wireframe / filled polygons) | [vectors.md](vectors.md) | Scanline fill; painter's algorithm; speedcode clear; sprite-based variant |
 | Blending / Fading | [blending.md](blending.md) | Randomized pixel-by-pixel charset blend; CIA timer PRNG seed; color RAM fade |

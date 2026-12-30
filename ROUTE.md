@@ -87,25 +87,21 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [display-modes/xfli.md](display-modes/xfli.md) | Extended FLI: FLI plus per-line background register writes for a wider per-line palette. | XFLI, XIFLI, extended FLI, per-line background |
 | [effects/2nd-line-fli.md](effects/2nd-line-fli.md) | Forcing a bad line every second raster line, freeing cycles for twisters and rotators. | 2nd line FLI, twister, X-rotator, waving carpet, Bresenham segments |
 | [effects/blending.md](effects/blending.md) | Fade one charset into another pixel by pixel, plus color RAM palette fades. | blending, fade in, fade out, charset blend, palette cycle |
-| [effects/demo-intro.md](effects/demo-intro.md) | How a demo is structured: IRQ chain, frame anatomy, and the prerequisite techniques. | demo coding, demo structure, IRQ chain, frame anatomy, intro, demo intro |
-| [effects/distortion.md](effects/distortion.md) | Warp a logo with independent per-row vertical and horizontal sine displacement. | distortion, DYPP, tech-tech, sine warp, logo distortion |
 | [effects/dot-scroll.md](effects/dot-scroll.md) | A field of dots flying toward the viewer from a precomputed perspective table. | dot scroll, 3D dots, perspective table, speedcode generation |
 | [effects/dycp.md](effects/dycp.md) | DYCP scroller: every character of the text has its own height, drawn into a charset. | DYCP, different Y character position, sine scroller, wobble scroller, character graphics |
 | [effects/dysp.md](effects/dysp.md) | Reposition sprites mid-frame for extra vertical positions, and stretch them. | DYSP, sprite stretching, sprite repositioning, mid-frame update |
 | [effects/fire.md](effects/fire.md) | Fire effect using a 4x4 intensity charset and a neighbour-average algorithm. | fire effect, flame, neighbour average, intensity charset, fire |
-| [effects/fld.md](effects/fld.md) | Scroll vertically by inserting blank raster lines through bad-line suppression. | FLD, flexible line distance, vertical scroll, bad line suppression |
-| [effects/fpp.md](effects/fpp.md) | Per-line horizontal warp of a graphic by driving the memory pointers from a sine table. | FPP, stretcher, flexible pixel position, horizontal warp |
+| [effects/fld.md](effects/fld.md) | Flexible Line Distance: push the screen down by delaying the next bad line. | FLD, flexible line distance, vertical movement, bad line delay, bounce |
 | [effects/fractals.md](effects/fractals.md) | Render Julia and Mandelbrot sets with fixed-point iteration and lookup tables. | fractals, Julia set, Mandelbrot, fixed point iteration |
 | [effects/misc.md](effects/misc.md) | Colour flashing via background register cycling, and charset page-flip animation. | colour flashing, notewriter, cracktro, frame animation, page flipping, misc |
-| [effects/open-borders.md](effects/open-borders.md) | Remove the top, bottom, or side borders, with timing and sprite-placement constraints. | open borders, border removal, side border, sprites in border |
+| [effects/open-borders.md](effects/open-borders.md) | Open the top, bottom and side borders and show sprites there, with tested code. | open borders, border removal, side border, sprites in border, 24 rows, 38 columns |
 | [effects/plasma.md](effects/plasma.md) | Flowing color patterns from summed sine waves, in character mode or as rasterbars. | plasma, sine sum, color cycling, FLI plasma |
-| [effects/rasterbars.md](effects/rasterbars.md) | Colored bars drawn by rewriting the border and background color each raster line. | rasterbars, color bars, raster splits, border color |
-| [effects/rng.md](effects/rng.md) | The X-ABC pseudo-random generator: 38 cycles, 28 bytes, 8- or 16-bit output. | RNG, PRNG, X-ABC, random numbers, fast random |
-| [effects/scrolltext.md](effects/scrolltext.md) | Horizontal, vertical and sine scrollers built on hardware fine-scroll plus char shifting. | scroller, scrolltext, fine scroll, sine scroller, greetings |
+| [effects/rasterbars.md](effects/rasterbars.md) | Color bars: a new border and background color on every raster line, with tested code. | rasterbars, color bars, copper bars, raster splits, border color |
+| [effects/rng.md](effects/rng.md) | The X ABC random number generator: 38 cycles, 28 bytes, 8 or 16 bits, tested code. | RNG, PRNG, X-ABC, random numbers, fast random |
+| [effects/scrolltext.md](effects/scrolltext.md) | One-line text scroller: smooth x-scroll in $D016 plus moving the text, tested code. | scroller, scrolltext, fine scroll, smooth scroll, 38 columns, greetings |
 | [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) | Show more than 8 sprites by recycling the hardware sprites down the raster. | sprite multiplexer, more than 8 sprites, sprite recycling, Y sort |
-| [effects/stable-raster.md](effects/stable-raster.md) | Redirect stub with effect-side notes; stable timing lives in the irq domain. | stable raster, redirect, effect timing |
 | [effects/starfield.md](effects/starfield.md) | Depth illusion from dots moving at tiered speeds, character- or sprite-based. | starfield, stars, parallax, depth illusion, ROL starfield |
-| [effects/swing.md](effects/swing.md) | Move a graphic in a horizontal sine wider than the 8-pixel hardware scroll limit. | swing, tech-tech, techtech, horizontal sine, wide scroll |
+| [effects/swing.md](effects/swing.md) | Tech-tech: each raster line of a picture has its own x position, 0-63 pixels, tested code. | tech-tech, techtech, swing, horizontal sine, wide wave, character set switch |
 | [effects/vectors.md](effects/vectors.md) | 3D wireframe and filled polygons: projection, depth sort, scanline fill. | vectors, 3D polygons, wireframe, painter's algorithm, scanline fill |
 | [examples/64tass-hello.md](examples/64tass-hello.md) | Minimal buildable 64tass program that prints HELLO and returns to BASIC. | 64tass example, hello world, minimal prg, buildable, 64tass hello |
 | [examples/acme-hello.md](examples/acme-hello.md) | Minimal buildable ACME program that prints HELLO and returns to BASIC. | ACME example, hello world, minimal prg, buildable, acme hello |
@@ -131,6 +127,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [io/io-programming.md](io/io-programming.md) | Route hub for practical device access spanning CIA, KERNAL, encodings and protocols. | I/O programming, device access, topic hub, peripherals, io programming |
 | [io/joystick.md](io/joystick.md) | Reading joysticks as direct CIA1 port reads, including the keyboard-conflict problem. | joystick, control port, direction bits, fire button, port conflict |
 | [io/keyboard-text-io.md](io/keyboard-text-io.md) | The three layers of keyboard and text I/O: matrix wiring, KERNAL calls, code spaces. | keyboard I/O, text I/O, input layers, screen editor, keyboard text io |
+| [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | Keyboard players together with one or two joysticks: safe keys and a tested read routine. | keyboard and joystick, three players, extra buttons, ghost keys, key conflict, multiplayer, keyboard with joysticks |
 | [io/midi.md](io/midi.md) | MIDI on the C64 requires a cartridge; the ACIA register map and interface families. | MIDI, ACIA, Passport, Syntech, cartridge interface |
 | [io/mouse-1351.md](io/mouse-1351.md) | The 1351 proportional mouse: POT register decoding, buttons, sampling constraints. | 1351 mouse, proportional mode, POT registers, mouse buttons, mouse 1351 |
 | [io/pointing-devices.md](io/pointing-devices.md) | Mice, paddles, light pens and trackballs, and which hardware path each uses. | pointing devices, paddles, light pen, trackball, POT lines |

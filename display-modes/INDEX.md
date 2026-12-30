@@ -44,5 +44,5 @@ _Every page in this domain is reached from `## routes` above._
 | Concepts | [../concepts/color-mixing.md](../concepts/color-mixing.md) | The 5 underlying color-expansion techniques |
 | Effects | [../effects/INDEX.md](../effects/INDEX.md) | Runtime demo/game visual effects (rasterbars, fire, plasma, etc.) |
 | Tasks | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | IRQ setup required by most display modes |
-| Effects | [../effects/stable-raster.md](../effects/stable-raster.md) | Prerequisite for cycle-exact display mode work |
+| Effects | [../irq/stable-timing.md](../irq/stable-timing.md) | Prerequisite for cycle-exact display mode work |
 | Effects | [../effects/open-borders.md](../effects/open-borders.md) | Border opening trick used by SHIFXL and similar |

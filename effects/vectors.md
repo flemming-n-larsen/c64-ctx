@@ -55,7 +55,7 @@ keywords: [vectors, 3D polygons, wireframe, painter's algorithm, scanline fill]
 ## links
 
 - effects: [sprite-multiplexer.md](sprite-multiplexer.md)
-- effects: [stable-raster.md](stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - concepts: [../concepts/optimization.md](../concepts/optimization.md)
 - concepts: [../concepts/memory-banking.md](../concepts/memory-banking.md)
 - tasks: [../tasks/sprite-display.md](../tasks/sprite-display.md)

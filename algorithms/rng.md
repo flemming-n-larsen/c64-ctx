@@ -11,7 +11,7 @@ keywords: [RNG, PRNG, LFSR, xorshift, random seed]
 - LFSRs (Linear Feedback Shift Registers) are fast, small, and have provably long periods; they use XOR of tapped bits.
 - Xorshift generators use three XOR-shift operations; a 16-bit xorshift needs no tables and runs in ~20 cycles.
 - Tiny generators (tinyrand8, tinyrand16) prioritize minimal code size (< 10 bytes) at some cost to statistical quality.
-- For the X-ABC generator (38 cycles, 28 bytes, zero-page state) see [../effects/rng.md](../effects/rng.md).
+- For the X-ABC generator (38 cycles, 28 bytes) see [../effects/rng.md](../effects/rng.md).
 - Seeding from CIA timer register values provides hardware-sourced entropy for initial state.
 
 ## lookup

@@ -66,7 +66,7 @@ The C64 16-color palette has uneven luminance steps; blending produces best resu
 - effects: [fli.md](fli.md)
 - effects: [nufli.md](nufli.md)
 - effects: [ufli.md](ufli.md)
-- effects: [stable-raster.md](../effects/stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - graphics: [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)

@@ -82,7 +82,7 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 - open borders: [../effects/open-borders.md](../effects/open-borders.md)
 - sprite display: [../tasks/sprite-display.md](../tasks/sprite-display.md)
 - raster IRQ: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- stable raster: [../effects/stable-raster.md](../effects/stable-raster.md)
+- stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
 - VIC bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 

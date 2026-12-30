@@ -46,7 +46,7 @@ keywords: [dot scroll, 3D dots, perspective table, speedcode generation]
 
 ## links
 
-- effects: [stable-raster.md](stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - concepts: [../concepts/optimization.md](../concepts/optimization.md)
 - concepts: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)

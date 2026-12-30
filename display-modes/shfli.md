@@ -57,7 +57,7 @@ keywords: [SHFLI, SHI, SHIFLI, SHIFXL, super hires FLI, sub-pixel]
 - effects: [ifli.md](ifli.md)
 - effects: [sh.md](sh.md)
 - effects: [open-borders.md](../effects/open-borders.md)
-- effects: [stable-raster.md](../effects/stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - graphics: [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md)
 

@@ -21,7 +21,7 @@ keywords: [DYSP, sprite stretching, sprite repositioning, mid-frame update]
 ## sequence — sprite stretching
 
 1. Set `$D001` (sprite 0 Y) to the top of the stretch zone.
-2. Use a stable raster IRQ (see [stable-raster.md](stable-raster.md)) running every raster line.
+2. Use a stable raster IRQ (see [../irq/stable-timing.md](../irq/stable-timing.md)) running every raster line.
 3. Each line: increment `$D001` by 1 (following the raster), keeping the sprite at the current line.
 4. The sprite glyph rows are re-fetched each time `$D001` changes, so the same rows repeat — stretching the image.
 5. Build a cycle table for each line that gives the exact delay between IRQ entry and the Y write.
@@ -49,7 +49,7 @@ keywords: [DYSP, sprite stretching, sprite repositioning, mid-frame update]
 
 ## constraints
 - Each sprite Y write MUST arrive within the correct raster line or the sprite jumps unexpectedly.
-- Stretching requires [stable-raster.md](stable-raster.md) — unstable raster causes stretch artifacts.
+- Stretching requires [../irq/stable-timing.md](../irq/stable-timing.md) — unstable raster causes stretch artifacts.
 - Cycle tables MUST account for bad lines (40-cycle bus takeover, with possible BA lead-in stall); pre-compute entries for bad-line and non-bad-line rasters separately.
 - Sprite Y-expand (`$D017`) doubles vertical size using the hardware, complementing software stretch.
 - For more than 8 simultaneous sprites, combine with [sprite-multiplexer.md](sprite-multiplexer.md).
@@ -59,7 +59,7 @@ keywords: [DYSP, sprite stretching, sprite repositioning, mid-frame update]
 - sprites: [../sprites/INDEX.md](../sprites/INDEX.md)
 - sprite techniques: [../sprites/advanced.md](../sprites/advanced.md)
 - sprite setup: [../sprites/display.md](../sprites/display.md)
-- effects: [stable-raster.md](stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - effects: [sprite-multiplexer.md](sprite-multiplexer.md)
 - tasks: [../tasks/sprite-display.md](../tasks/sprite-display.md)
 - tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)

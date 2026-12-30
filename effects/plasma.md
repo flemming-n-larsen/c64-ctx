@@ -48,11 +48,11 @@ keywords: [plasma, sine sum, color cycling, FLI plasma]
 - Computing 1000 cells per frame (40×25 × ~10 cycles/cell) costs ~10 000 cycles — over 50% of the PAL frame budget; optimize with lookup tables and unrolled loops.
 - Color RAM only stores 4 bits per cell; the plasma color MUST be masked to 0–15.
 - FLI plasma requires per-line `$D018` bank switching and is significantly more complex; see [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md) for bad-line cycle impact.
-- For rasterbar plasma, use [stable-raster.md](stable-raster.md) to keep color transitions from jittering.
+- For rasterbar plasma, use [../irq/stable-timing.md](../irq/stable-timing.md) to keep color transitions from jittering.
 
 ## links
 
-- effects: [stable-raster.md](stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - effects: [rasterbars.md](rasterbars.md)
 - effects: [fld.md](fld.md)
 - effects: [rng.md](rng.md)

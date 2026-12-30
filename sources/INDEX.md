@@ -129,6 +129,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `turbo.style64.org` | `check` | Tool page. |
 | `www.oxyron.de` | `check` | Tool page. |
 | `www.ffd2.com` | `check` | Copies of the magazine C= Hacking: technique articles with source code. |
+| `svn.code.sf.net` | `primary` | VICE source code and its test programs: authority on VICE. Test notes describe real machines. |
 | `demozoo.org` | `check` | Release database: good for who, when and names, not for technical facts. |
 | `www.lemon64.com` | `check` | Forum: a lead only. |
 | `www.forum64.de` | `check` | Forum: a lead only. |

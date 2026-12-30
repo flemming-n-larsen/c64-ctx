@@ -26,11 +26,12 @@ source: c64ref
 | VIC-II chip variant (NTSC vs PAL, 6567/6569/8562/8565) | [vic/variants.md](vic/variants.md) | [vic/timing.md](vic/timing.md) | Raster counts, cycles/line, fps, palette by revision. |
 | Interrupts, IRQ/NMI vectors | [irq/overview.md](irq/overview.md) | [irq/raster-interrupt.md](irq/raster-interrupt.md) | Canonical route for interrupt-generic guidance. |
 | Install a raster interrupt | [irq/raster-interrupt.md](irq/raster-interrupt.md) | [irq/stable-timing.md](irq/stable-timing.md) | Setup, acknowledge rules, KERNAL coexistence. |
-| Stable raster / remove jitter | [irq/stable-timing.md](irq/stable-timing.md) | [effects/stable-raster.md](effects/stable-raster.md) | Double-IRQ sync and cycle-budget constraints. |
+| Stable raster / remove jitter | [irq/stable-timing.md](irq/stable-timing.md) | [irq/raster-interrupt.md](irq/raster-interrupt.md) | Double-IRQ sync and cycle-budget constraints. |
 | Sprite setup, positioning, color | [tasks/sprite-display.md](tasks/sprite-display.md) | [sprites/registers.md](sprites/registers.md) | 9-bit X; data MUST be 64-byte aligned. |
 | More than 8 sprites (multiplexer) | [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) | [sprites/advanced.md](sprites/advanced.md) | Reuse sprite slots down the raster. |
 | CIA timers, keyboard scan, joystick | [io/cia1.md](io/cia1.md) | [io/joystick.md](io/joystick.md) | CIA1 IRQ; CIA2 NMI and VIC bank. |
 | Read the keyboard | [tasks/read-keyboard.md](tasks/read-keyboard.md) | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | KERNAL `GETIN` vs direct matrix scan. |
+| Keyboard and joysticks in one game, extra buttons | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | [io/joystick.md](io/joystick.md) | Port 1 disturbs the keyboard; nine keys are safe. |
 | Mouse, paddles, light pen | [io/pointing-devices.md](io/pointing-devices.md) | [io/mouse-1351.md](io/mouse-1351.md) | 1351 proportional mode vs joystick mode. |
 | D64/D71/D81 disk image format | [io/disk-formats.md](io/disk-formats.md) | [kernal/file-io.md](kernal/file-io.md) | Track/sector layout, BAM, directory. |
 | Serial bus, fast loaders, tape | [io/disk-tape-io.md](io/disk-tape-io.md) | [io/fast-loaders.md](io/fast-loaders.md) | IEC protocol and custom transfer routines. |

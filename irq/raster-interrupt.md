@@ -32,7 +32,7 @@ keywords: [raster interrupt, raster IRQ, acknowledge, KERNAL coexistence]
 
 ## links
 
-- stable raster timing: [../effects/stable-raster.md](../effects/stable-raster.md)
+- stable raster timing: [stable-timing.md](stable-timing.md)
 
 ## sources
 

@@ -61,7 +61,7 @@ keywords: [music player, IRQ playback, play routine, frame rate call]
 - music patterns: [music-patterns.md](music-patterns.md)
 - filter sweep: [../sid/filter-sweep.md](../sid/filter-sweep.md)
 - raster interrupt task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- stable raster effect: [../effects/stable-raster.md](../effects/stable-raster.md)
+- stable raster effect: [../irq/stable-timing.md](../irq/stable-timing.md)
 - SID registers: [../sid/registers.md](../sid/registers.md)
 - VIC-II: [../io/vic-ii.md](../io/vic-ii.md)
 - memory symbols: [../memory/symbols.md](../memory/symbols.md)

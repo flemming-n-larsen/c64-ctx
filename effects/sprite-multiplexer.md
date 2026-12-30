@@ -52,7 +52,7 @@ keywords: [sprite multiplexer, more than 8 sprites, sprite recycling, Y sort]
 - sprite techniques: [../sprites/advanced.md](../sprites/advanced.md)
 - sprite setup: [../sprites/display.md](../sprites/display.md)
 - effects: [dysp.md](dysp.md)
-- effects: [stable-raster.md](stable-raster.md)
+- effects: [../irq/stable-timing.md](../irq/stable-timing.md)
 - tasks: [../tasks/sprite-display.md](../tasks/sprite-display.md)
 - tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)

@@ -95,7 +95,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, irq/cooperative-threads.md, cpu/6502/instruction-set.md |
 | `$D000` | [io/vic-ii.md](io/vic-ii.md) | io/processor-port.md, memory/io-area.md, memory/map.md, asm/64tass.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, effects/2nd-line-fli.md, examples/kickassembler-sprite.md, display-modes/ufli.md |
-| `$D002` | [io/vic-ii.md](io/vic-ii.md) | effects/starfield.md, effects/scrolltext.md, display-modes/ufli.md |
+| `$D002` | [io/vic-ii.md](io/vic-ii.md) | effects/starfield.md, display-modes/ufli.md |
 | `$D003` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, effects/2nd-line-fli.md |
 | `$D004` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D005` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md |
@@ -110,23 +110,23 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ufli.md |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, effects/sprite-multiplexer.md, sprites/registers.md, tasks/sprite-display.md |
 | `$D010` | [io/vic-ii.md](io/vic-ii.md) | effects/sprite-multiplexer.md, examples/kickassembler-sprite.md, sprites/advanced.md, effects/starfield.md |
-| `$D011` | [io/vic-ii.md](io/vic-ii.md) | effects/fld.md, effects/scrolltext.md, music/irq-music-player.md, display-modes/prs.md |
-| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/dot-scroll.md, effects/fld.md, effects/rasterbars.md, music/irq-music-player.md |
+| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, display-modes/prs.md, effects/misc.md, effects/fld.md |
+| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/dot-scroll.md, music/irq-music-player.md, effects/blending.md, sid/model-detect.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) | vic/registers.md |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) | vic/registers.md |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, effects/sprite-multiplexer.md, examples/kickassembler-sprite.md, effects/dysp.md |
-| `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, effects/scrolltext.md, display-modes/prs.md |
+| `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, display-modes/prs.md, effects/dycp.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, display-modes/nufli.md, display-modes/ufli.md, display-modes/mufli.md |
-| `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, effects/fpp.md, display-modes/mrfli.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | effects/rasterbars.md, music/irq-music-player.md, effects/stable-raster.md, effects/misc.md |
-| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, effects/stable-raster.md, vic/timing.md, effects/misc.md |
+| `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, display-modes/mrfli.md, display-modes/prs.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, effects/misc.md, game/frameskip.md, vic/timing.md |
+| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, vic/timing.md, effects/misc.md, tasks/game-loop.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, display-modes/rgbx.md, sprites/registers.md |
 | `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md, sprites/registers.md, tasks/sprite-display.md, vic/registers.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | memory/hidden-ram.md, sprites/display.md, sprites/registers.md, tasks/sprite-display.md |
-| `$D020` | [io/vic-ii.md](io/vic-ii.md) | effects/distortion.md, effects/rasterbars.md, effects/plasma.md, display-modes/prs.md |
-| `$D021` | [io/vic-ii.md](io/vic-ii.md) | effects/rasterbars.md, effects/plasma.md, display-modes/eci.md, display-modes/prs.md |
+| `$D020` | [io/vic-ii.md](io/vic-ii.md) | effects/plasma.md, display-modes/prs.md, effects/misc.md, asm/buddy.md |
+| `$D021` | [io/vic-ii.md](io/vic-ii.md) | effects/plasma.md, display-modes/eci.md, display-modes/prs.md, display-modes/xfli.md |
 | `$D022` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/misc.md, display-modes/xfli.md, effects/blending.md |
 | `$D023` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/misc.md, display-modes/xfli.md, display-modes/ecm.md |
 | `$D024` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/misc.md, display-modes/xfli.md, display-modes/ecm.md |
@@ -176,8 +176,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, effects/fractals.md |
 | `$DBE7` | [io/color-ram.md](io/color-ram.md) | concepts/screen-memory.md, effects/plasma.md, tasks/print-to-screen.md, tasks/game-loop.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md, vic/memory-and-banking.md |
-| `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, charset/keyboard-matrix.md |
-| `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, charset/keyboard-matrix.md, tasks/game-loop.md |
+| `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, io/keyboard-with-joysticks.md |
+| `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `$DC02` | [io/cia1.md](io/cia1.md) | charset/keyboard-matrix.md |
 | `$DC03` | [io/cia1.md](io/cia1.md) | io/keyboard-text-io.md, charset/keyboard-matrix.md |
 | `$DC04` | [io/cia1.md](io/cia1.md) | effects/blending.md, algorithms/rng.md |
@@ -462,7 +462,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RRA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | asm/common-patterns.md |
 | `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
-| `RUN` | [basic/keywords.md](basic/keywords.md) | charset/keyboard-matrix.md |
+| `RUN` | [basic/keywords.md](basic/keywords.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, game/hiscore.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md |
@@ -492,6 +492,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SIN` | [math/float.md](math/float.md) | basic/functions.md |
 | `SLAY` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `SLO` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
+| `SPACE` | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) |  |
 | `SPC` | [basic/keywords.md](basic/keywords.md) | basic/functions.md |
 | `SPOT` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `SQR` | [math/float.md](math/float.md) | basic/functions.md |
@@ -499,7 +500,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
 | `STARTUP` | [asm/ca65.md](asm/ca65.md) |  |
 | `STEP` | [basic/keywords.md](basic/keywords.md) |  |
-| `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/keyboard-screen.md, basic/keywords.md, charset/keyboard-matrix.md |
+| `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/keyboard-screen.md, basic/keywords.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `STR` | [basic/functions.md](basic/functions.md) |  |
 | `STX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `STY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
