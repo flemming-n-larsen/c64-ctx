@@ -108,28 +108,28 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00C` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ufli.md |
-| `$D00F` | [io/vic-ii.md](io/vic-ii.md) | sprites/registers.md, tasks/sprite-display.md, tasks/game-loop.md, vic/registers.md |
-| `$D010` | [io/vic-ii.md](io/vic-ii.md) | examples/kickassembler-sprite.md, sprites/advanced.md, effects/sprite-multiplexer.md, sprites/display.md |
-| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, display-modes/prs.md, effects/fld.md, concepts/screen-geometry.md |
-| `$D012` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, sid/model-detect.md, vic/variants.md, concepts/screen-geometry.md |
-| `$D013` | [io/vic-ii.md](io/vic-ii.md) | vic/registers.md |
-| `$D014` | [io/vic-ii.md](io/vic-ii.md) | vic/registers.md |
+| `$D00F` | [io/vic-ii.md](io/vic-ii.md) | sprites/registers.md, tasks/sprite-display.md, tasks/game-loop.md |
+| `$D010` | [io/vic-ii.md](io/vic-ii.md) | examples/kickassembler-sprite.md, sprites/advanced.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md |
+| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, display-modes/prs.md, concepts/vic-bad-lines.md, effects/fld.md |
+| `$D012` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, sid/model-detect.md, effects/sprite-multiplexer.md, irq/stable-timing.md |
+| `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
+| `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, examples/kickassembler-sprite.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, display-modes/prs.md, effects/dycp.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, effects/dysp.md, display-modes/mufli.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, display-modes/mrfli.md, display-modes/prs.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, effects/sprite-multiplexer.md, vic/timing.md |
-| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, vic/timing.md, irq/overview.md, irq/raster-interrupt.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, effects/sprite-multiplexer.md, optimization/speed.md |
+| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md, tasks/game-loop.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, display-modes/rgbx.md, sprites/registers.md |
-| `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md, sprites/registers.md, tasks/sprite-display.md, vic/registers.md |
+| `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md, sprites/registers.md, tasks/sprite-display.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | memory/hidden-ram.md, sprites/display.md, sprites/registers.md, tasks/sprite-display.md |
 | `$D020` | [io/vic-ii.md](io/vic-ii.md) | display-modes/prs.md, asm/buddy.md, asm/mads.md, asm/rosetta.md |
 | `$D021` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, display-modes/prs.md, display-modes/xfli.md, display-modes/rgbx.md |
-| `$D022` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/fire.md, display-modes/xfli.md, display-modes/ecm.md |
-| `$D023` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/fire.md, display-modes/xfli.md, display-modes/ecm.md |
-| `$D024` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, display-modes/xfli.md, display-modes/ecm.md, graphics/screen-modes.md |
+| `$D022` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/fire.md, display-modes/xfli.md, graphics/screen-modes.md |
+| `$D023` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/fire.md, display-modes/xfli.md, graphics/screen-modes.md |
+| `$D024` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, display-modes/xfli.md, graphics/screen-modes.md, display-modes/ecm.md |
 | `$D025` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D026` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D027` | [io/vic-ii.md](io/vic-ii.md) | examples/kickassembler-sprite.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
@@ -140,8 +140,10 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D02C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md |
 | `$D02D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D02E` | [io/vic-ii.md](io/vic-ii.md) | memory/io-area.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/ufli.md |
+| `$D02F` | [io/vic-ii.md](io/vic-ii.md) |  |
+| `$D03F` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D080` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$D3FF` | [memory/map.md](memory/map.md) | io/vic-ii.md, vic/registers.md |
+| `$D3FF` | [memory/map.md](memory/map.md) | io/vic-ii.md |
 | `$D400` | [sid/registers.md](sid/registers.md) | memory/io-area.md, sid/frequency-table.md, sid/ntsc-frequency-table.md, sid/play-note.md |
 | `$D401` | [sid/registers.md](sid/registers.md) | sid/frequency-table.md, sid/ntsc-frequency-table.md, sid/play-note.md, music/music-patterns.md |
 | `$D402` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
@@ -175,7 +177,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md, tasks/custom-charset.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, display-modes/fli.md |
 | `$DBE7` | [io/color-ram.md](io/color-ram.md) | concepts/screen-memory.md, tasks/print-to-screen.md, tasks/game-loop.md, basic/graphics-sound.md |
-| `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md, vic/memory-and-banking.md |
+| `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md |
 | `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, io/keyboard-with-joysticks.md |
 | `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `$DC02` | [io/cia1.md](io/cia1.md) | charset/keyboard-matrix.md |
@@ -195,7 +197,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DCFF` | [memory/io-area.md](memory/io-area.md) | io/cia1.md, memory/map.md |
 | `$DD00` | [io/cia2.md](io/cia2.md) | io/fast-loaders.md, memory/io-area.md, sid/frequency-table.md, memory/map.md |
 | `$DD01` | [io/cia2.md](io/cia2.md) |  |
-| `$DD02` | [io/cia2.md](io/cia2.md) | vic/quick-screen-setup.md, vic/memory-and-banking.md |
+| `$DD02` | [io/cia2.md](io/cia2.md) |  |
 | `$DD03` | [io/cia2.md](io/cia2.md) |  |
 | `$DD04` | [io/cia2.md](io/cia2.md) |  |
 | `$DD05` | [io/cia2.md](io/cia2.md) |  |
@@ -332,14 +334,13 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
 | `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
 | `DEF` | [basic/keywords.md](basic/keywords.md) |  |
-| `DEN` | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) |  |
 | `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
 | `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
 | `DIM` | [basic/keywords.md](basic/keywords.md) |  |
 | `DMC` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `DWORD` | [asm/mads.md](asm/mads.md) |  |
 | `ECI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `ECM` | [display-modes/ecm.md](display-modes/ecm.md) | vic/screen-modes.md, graphics/screen-modes.md, basic/graphics-sound.md |
+| `ECM` | [graphics/screen-modes.md](graphics/screen-modes.md) | display-modes/ecm.md, basic/graphics-sound.md |
 | `ELSE` | [asm/mads.md](asm/mads.md) |  |
 | `END` | [basic/keywords.md](basic/keywords.md) |  |
 | `ENDIF` | [asm/mads.md](asm/mads.md) |  |
@@ -351,7 +352,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `EXP` | [math/float.md](math/float.md) | basic/functions.md |
 | `EXROM` | [concepts/cartridge-modes.md](concepts/cartridge-modes.md) |  |
 | `FDIV` | [math/float.md](math/float.md) |  |
-| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md, vic/screen-modes.md, display-modes/mufli.md |
+| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md, display-modes/mufli.md, display-modes/nufli.md |
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FRE` | [basic/functions.md](basic/functions.md) |  |
 | `FSUB` | [math/float.md](math/float.md) |  |
@@ -373,7 +374,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `IOBASE` | [kernal/memory.md](kernal/memory.md) |  |
-| `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, vic/timing.md, optimization/speed.md, asm/common-patterns.md |
+| `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, optimization/speed.md, asm/common-patterns.md, tasks/game-loop.md |
 | `ISC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | toolchains/vice.md |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
@@ -400,8 +401,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LZMPI` | [algorithms/compression.md](algorithms/compression.md) |  |
 | `LZW` | [algorithms/compression.md](algorithms/compression.md) |  |
 | `MACRO` | [asm/mads.md](asm/mads.md) |  |
-| `MCBM` | [graphics/screen-modes.md](graphics/screen-modes.md) |  |
-| `MCCM` | [graphics/screen-modes.md](graphics/screen-modes.md) |  |
 | `MCI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MCM` | [display-modes/mufli.md](display-modes/mufli.md) | basic/graphics-sound.md |
 | `MDG` | [algorithms/compression.md](algorithms/compression.md) |  |
@@ -466,9 +465,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, game/hiscore.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md |
-| `SBM` | [graphics/screen-modes.md](graphics/screen-modes.md) | concepts/color-mixing.md |
+| `SBM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
 | `SBX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md, optimization/loop-unrolling.md |
-| `SCM` | [graphics/screen-modes.md](graphics/screen-modes.md) | concepts/color-mixing.md |
+| `SCM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
 | `SCNKEY` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) |  |
 | `SCREEN` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) |  |
 | `SDI` | [tools/music-editors.md](tools/music-editors.md) |  |

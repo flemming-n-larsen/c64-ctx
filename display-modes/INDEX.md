@@ -39,7 +39,7 @@ _Every page in this domain is reached from `## routes` above._
 | domain | read | why |
 |---|---|---|
 | Graphics | [../graphics/INDEX.md](../graphics/INDEX.md) | Hardware mode register reference (8 official modes) + unofficial modes index |
-| VIC | [../vic/screen-modes.md](../vic/screen-modes.md) | Official-mode route that now links to ECM as a dedicated page. |
+| VIC | [../graphics/screen-modes.md](../graphics/screen-modes.md) | All eight mode combinations, tested. |
 | Graphics | [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md) | Full name/abbreviation table with links back to these spec pages |
 | Concepts | [../concepts/color-mixing.md](../concepts/color-mixing.md) | The 5 underlying color-expansion techniques |
 | Effects | [../effects/INDEX.md](../effects/INDEX.md) | Runtime demo/game visual effects (rasterbars, fire, plasma, etc.) |

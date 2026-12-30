@@ -7,14 +7,15 @@ source: c64ref
 ## routes
 | need | read | notes |
 |---|---|---|
-| VIC-II register overview, raster IRQ bits, sprite registers | [registers.md](registers.md) | Compact VIC-first register route; raw bitfield table remains in [../io/vic-ii.md](../io/vic-ii.md). |
-| VIC-visible memory, bank select, screen matrix, `$D018` | [memory-and-banking.md](memory-and-banking.md) | Bridges [../concepts/screen-memory.md](../concepts/screen-memory.md) and [../io/cia2.md](../io/cia2.md). |
-| Calculate `$DD00` and `$D018` from screen and graphics addresses | [quick-screen-setup.md](quick-screen-setup.md) | Compact assembler-time formula with alignment, bank, and bit-preservation constraints. |
-| Raster timing, bad lines, display-window constraints | [timing.md](timing.md) | Collects raster, bad-line, geometry, and IRQ timing routes. |
-| Practical raster interrupt setup | [timing.md](timing.md) | Routes onward to [../irq/raster-interrupt.md](../irq/raster-interrupt.md) once the timing model is clear. |
-| Official VIC-II screen modes and enable-bit combinations | [screen-modes.md](screen-modes.md) | VIC-side mode bridge into graphics and display-technique pages. |
-| Unofficial mode families and deeper display specs | [screen-modes.md](screen-modes.md) | Routes onward to [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md) and [../display-modes/INDEX.md](../display-modes/INDEX.md). |
-| VIC-II chip variants: NTSC vs PAL, raster lines, cycles, C64 model mapping | [variants.md](variants.md) | 6567R56A, 6567R8, 6569, 6572, 8562, 8565, 8566 — timing differences and palette notes. |
+| Registers and their bits | [../io/vic-ii.md](../io/vic-ii.md) | All 47 registers, what unused bits give back. Tested code. |
+| Banks, `$DD00`, `$D018`, character ROM | [memory-and-banking.md](memory-and-banking.md) | Formula for both registers, picture of all four banks. Tested code. |
+| Screen modes: ECM, BMM, MCM | [../graphics/screen-modes.md](../graphics/screen-modes.md) | All eight combinations in one picture. Tested code. |
+| Modes made with timing (FLI and others) | [../display-modes/INDEX.md](../display-modes/INDEX.md) | One page for each technique. |
+| Cycles per line, cost of sprites and bad lines | [timing.md](timing.md) | All 256 sprite combinations. Tested code. |
+| When a line is a bad line | [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md) | The three conditions. Tested code. |
+| Borders, raster lines, sprite coordinates | [../concepts/screen-geometry.md](../concepts/screen-geometry.md) | Corners and edges. Tested code. |
+| PAL, NTSC, old NTSC, PAL-N | [variants.md](variants.md) | Lines, cycles, detection. Tested code. |
+| Raster interrupt | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | With and without the KERNAL. Tested code. |
 | Color values and palette naming | [../colors/palette.md](../colors/palette.md) | Pair with `io/vic-ii.md` when a register stores a color index. |
 | Sprite setup and sprite-specific behavior | [../sprites/INDEX.md](../sprites/INDEX.md) | Dedicated sprite hub for setup, visibility, collisions, and advanced techniques. |
 

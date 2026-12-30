@@ -2,120 +2,159 @@
 type: reference
 domain: graphics
 granularity: atomic
-summary: "All eight ECM/BMM/MCM bit combinations: enable bits, memory layout, color source per mode."
-keywords: [screen modes, bitmap mode, multicolor, hires, extended color mode]
+verified: vice
+summary: "All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources."
+keywords: [screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM]
 ---
 
-## lookup
+## lookup — the modes
+| ECM | BMM | MCM | mode | pixels | colors in one cell |
+|:---:|:---:|:---:|---|---|---|
+| 0 | 0 | 0 | standard text | 320 × 200 | 2: one free, one for the whole screen |
+| 0 | 0 | 1 | multicolor text | 160 × 200, or 320 × 200 in cells with color RAM below 8 | 4: one free (0–7), three for the whole screen |
+| 0 | 1 | 0 | standard bitmap | 320 × 200 | 2, both free |
+| 0 | 1 | 1 | multicolor bitmap | 160 × 200 | 4: three free, one for the whole screen |
+| 1 | 0 | 0 | extended color text (ECM) | 320 × 200 | 2: one free, one of four for the whole screen |
+| 1 | 0 | 1 | invalid | — | all black |
+| 1 | 1 | 0 | invalid | — | all black |
+| 1 | 1 | 1 | invalid | — | all black |
 
-### Mode summary
+ECM is bit 6 and BMM bit 5 of `$D011`. MCM is bit 4 of `$D016`.
 
-| # | name | ECM | BMM | MCM | resolution | colors/cell | notes |
-|:---:|---|:---:|:---:|:---:|---|:---:|---|
-| 0 | Standard Character | 0 | 0 | 0 | 320×200 (40×25 chars) | 2 | default power-on mode |
-| 1 | Multicolor Character | 0 | 0 | 1 | 160×200 (40×25 chars) | 2 or 4 | per-char flag in color RAM bit 3 |
-| 2 | Standard Bitmap | 0 | 1 | 0 | 320×200 bitmap | 2 | 2 colors per 8×8 cell |
-| 3 | Multicolor Bitmap | 0 | 1 | 1 | 160×200 bitmap | 4 | 4 colors per 8×8 cell |
-| 4 | Extended BG Color | 1 | 0 | 0 | 320×200 (40×25 chars) | 2 fg + 4 bg | only 64 unique glyphs |
-| 5 | (illegal) | 1 | 0 | 1 | — | — | blank output |
-| 6 | (illegal) | 1 | 1 | 0 | — | — | blank/garbled output |
-| 7 | (illegal) | 1 | 1 | 1 | — | — | blank/garbled output |
+## pictures
+The same bytes in memory, shown in all eight modes. Only the three mode bits change, every three rows:
 
-ECM = `$D011` bit 6; BMM = `$D011` bit 5; MCM = `$D016` bit 4.
+![Bands of patterned cells in different colors, then a black area, then one row of the first pattern](../images/screen-modes.png)
 
-### Enable register writes
+Two neighboring cells from each band, twelve times larger. Every cell has the same eight bytes: four times `%00011011`, two times `%11110000`, then `%10101010` and `%00000000`. The screen code is `$78`. Color RAM is 1 in the left cell and 10 in the right one.
 
-| mode | `$D011` write | `$D016` write | effect |
-|:---:|---|---|---|
-| 0 SCM | clear bit 6 (ECM=0), clear bit 5 (BMM=0) | clear bit 4 (MCM=0) | standard character display |
-| 1 MCCM | clear bits 6,5 | set bit 4 (MCM=1) | multicolor character display |
-| 2 SBM | clear bit 6, set bit 5 (BMM=1) | clear bit 4 | hires bitmap |
-| 3 MCBM | clear bit 6, set bit 5 | set bit 4 | multicolor bitmap |
-| 4 ECM | set bit 6 (ECM=1), clear bit 5 | clear bit 4 | extended background color |
-| 5–7 | ECM=1 with BMM or MCM set | — | avoid — no visible output |
+| mode | cells | color of a `0` or `00` | `01` | `10` | `1` or `11` |
+|---|---|---|---|---|---|
+| standard text | ![Two cells with narrow stripes](../images/screen-modes-0.png) | ![blue](../images/color-6.png) blue, `$D021` | — | — | left ![white](../images/color-1.png) white<br>right ![light red](../images/color-a.png) light red<br>color RAM |
+| multicolor text | ![Left cell as before, right cell with wide pixels](../images/screen-modes-1.png) | ![blue](../images/color-6.png) blue, `$D021` | ![green](../images/color-5.png) green, `$D022` | ![purple](../images/color-4.png) purple, `$D023` | ![red](../images/color-2.png) red: color RAM 10 without bit 3 |
+| standard bitmap | ![Two equal cells in yellow and orange](../images/screen-modes-2.png) | ![orange](../images/color-8.png) orange, low half of the screen byte | — | — | ![yellow](../images/color-7.png) yellow, high half of the screen byte |
+| multicolor bitmap | ![Two cells with wide pixels in four colors](../images/screen-modes-3.png) | ![blue](../images/color-6.png) blue, `$D021` | ![yellow](../images/color-7.png) yellow, high half | ![orange](../images/color-8.png) orange, low half | left ![white](../images/color-1.png) white<br>right ![light red](../images/color-a.png) light red<br>color RAM |
+| ECM | ![Two cells with narrow stripes on green](../images/screen-modes-4.png) | ![green](../images/color-5.png) green, `$D022`: the screen code starts with `01` | — | — | left ![white](../images/color-1.png) white<br>right ![light red](../images/color-a.png) light red<br>color RAM |
 
-Modify only the mode bits; preserve `YSCROLL` (bits 2-0) and `DEN`/`RSEL`/`RST8` in `$D011`, and `XSCROLL`/`CSEL` in `$D016`.
+## lookup — memory
+| mode | byte in screen RAM | color RAM | graphics data |
+|---|---|---|---|
+| standard text | character code | color of the `1` pixels, 0–15 | 2 KB characters |
+| multicolor text | character code | bit 3: multicolor on; bits 0–2: color of `11` | 2 KB characters |
+| standard bitmap | high half: color of `1`; low half: color of `0` | not used | 8000 bytes |
+| multicolor bitmap | high half: color of `01`; low half: color of `10` | color of `11`, 0–15 | 8000 bytes |
+| ECM | bits 6–7: background `$D021`–`$D024`; bits 0–5: character | color of the `1` pixels, 0–15 | 512 bytes, 64 characters |
 
-### Memory layout per mode
+Where the data is found: [../vic/memory-and-banking.md](../vic/memory-and-banking.md).
 
-| mode | screen RAM role | color RAM `$D800` role | char/bitmap base | data size |
-|:---:|---|---|---|---|
-| 0 SCM | character codes (1 byte/cell) | foreground color (nibble, bits 3-0) | `$D018` bits 3-1 × `$0800` | 1000 screen + 1000 color bytes |
-| 1 MCCM | character codes (1 byte/cell) | bit 3 = multicolor flag; bits 2-0 = color 11 | `$D018` bits 3-1 × `$0800` | 1000 screen + 1000 color bytes |
-| 2 SBM | color pair per cell: bits 7-4 = fg, bits 3-0 = bg | unused in standard SBM | `$D018` bit 3 (0=`$0000`, 1=`$2000` in bank) | 8000 bitmap + 1000 screen bytes |
-| 3 MCBM | color 01 (high nibble) and color 10 (low nibble) per cell | color 11 (nibble, bits 3-0) per cell | `$D018` bit 3 (0=`$0000`, 1=`$2000` in bank) | 8000 bitmap + 1000 screen + 1000 color bytes |
-| 4 ECM | char code bits 7-6 select BG register; bits 5-0 = glyph index (0–63) | foreground color (nibble, bits 3-0) | `$D018` bits 3-1 × `$0800` | 1000 screen + 1000 color bytes |
+## examples
+```kickass
+// The same bytes in all eight mode combinations, one band of three rows each.
+BasicUpstart2(start)
+//! run: cycles=15000000
 
-Screen RAM base = `$D018` bits 7-4 × `$0400` within VIC bank. All addresses are relative to the active VIC bank set via CIA2 `$DD00` bits 1-0 (inverted).
+.const SCREEN = $0400
+.const DATA   = $2000           // character set and bitmap at the same address
 
-### Color sources per mode
+* = $0810
+start:
+    sei
+    lda #11
+    sta $d020
+    lda #6                      // blue, green, purple, gray: four backgrounds
+    sta $d021
+    lda #5
+    sta $d022
+    lda #4
+    sta $d023
+    lda #12
+    sta $d024
+    lda #$18                    // screen $0400, characters and bitmap $2000
+    sta $d018
+    ldx #39
+fill:
+    ldy cells,x
+    lda colors,x
+    .for (var r = 0; r < 25; r++) sta $d800 + r*40,x
+    tya
+    .for (var r = 0; r < 25; r++) sta SCREEN + r*40,x
+    dex
+    bmi frame
+    jmp fill
 
-#### Mode 0 — Standard Character (SCM)
-| pixel value | color source |
-|---|---|
-| 0 (background) | `$D021` background color 0 |
-| 1 (foreground) | color RAM `$D800+cell` bits 3-0 |
+frame:
+    ldx #0
+band:
+    lda lines,x                 // the line above the band
+    ldy control1,x
+!:  cmp $d012
+    bne !-
+    lda control2,x
+    pha
+    pla
+    jsr wait                    // the writes land in the border at the right
+    sty $d011
+    sta $d016
+    inx
+    cpx #9
+    bne band
+finished:                       //! pal: line=243 hits>=500
+                                //! image: pal=d30785dc2a5963be
+                                //! picture: images/screen-modes.png
+                                //! zoom: images/screen-modes-0.png from=images/screen-modes.png area=144,35,16,8 scale=12 grid=8x8
+                                //! zoom: images/screen-modes-1.png from=images/screen-modes.png area=144,59,16,8 scale=12 grid=8x8
+                                //! zoom: images/screen-modes-2.png from=images/screen-modes.png area=144,83,16,8 scale=12 grid=8x8
+                                //! zoom: images/screen-modes-3.png from=images/screen-modes.png area=144,107,16,8 scale=12 grid=8x8
+                                //! zoom: images/screen-modes-4.png from=images/screen-modes.png area=144,131,16,8 scale=12 grid=8x8
+    jmp frame
 
-#### Mode 1 — Multicolor Character (MCCM)
-- Character cells where color RAM bit 3 = 0: behave exactly as mode 0 (2 colors, full 8-px resolution).
-- Character cells where color RAM bit 3 = 1: 4 colors, 2-px-wide pixel pairs.
+wait:
+    pha
+    pla
+    pha
+    pla
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    rts
 
-| pixel bits | color source |
-|---|---|
-| `00` | `$D021` background color 0 |
-| `01` | `$D022` background color 1 |
-| `10` | `$D023` background color 2 |
-| `11` | color RAM `$D800+cell` bits 2-0 |
+// Bands 0-7: bit 2 = ECM, bit 1 = BMM, bit 0 = MCM. Entry 8 ends the last band.
+lines:    .fill 9, 50 + i*24
+control1: .fill 8, $1b | ((i >> 2) & 1) << 6 | ((i >> 1) & 1) << 5
+          .byte $1b
+control2: .fill 8, $08 | (i & 1) << 4
+          .byte $08
+cells:    .fill 40, List().add($25, $78, $a3, $f9).get(floor(i / 10))
+colors:   .fill 40, mod(floor(i / 5), 2) == 0 ? 1 : 10
 
-#### Mode 2 — Standard Bitmap (SBM)
-| pixel value | color source |
-|---|---|
-| 0 | screen RAM byte bits 3-0 (per 8×8 cell) |
-| 1 | screen RAM byte bits 7-4 (per 8×8 cell) |
-
-#### Mode 3 — Multicolor Bitmap (MCBM)
-| pixel bits | color source |
-|---|---|
-| `00` | `$D021` background color 0 |
-| `01` | screen RAM byte bits 7-4 (per 8×8 cell) |
-| `10` | screen RAM byte bits 3-0 (per 8×8 cell) |
-| `11` | color RAM `$D800+cell` bits 3-0 |
-
-#### Mode 4 — Extended Background Color (ECM)
-| pixel value | color source |
-|---|---|
-| 0 (background) | `$D021`–`$D024` selected by screen code bits 7-6 |
-| 1 (foreground) | color RAM `$D800+cell` bits 3-0 |
-
-Screen code bits 7-6 → BG register: `00`=`$D021`, `01`=`$D022`, `10`=`$D023`, `11`=`$D024`. Glyph ROM/RAM index = bits 5-0 (64 unique glyphs only).
-
-#### Modes 5–7 — Illegal
-- VIC-II produces no valid video signal; screen appears black or garbled.
-- Occasionally used by demos to blank the display during raster effects.
+* = DATA
+.fill 8000, List().add(%00011011, %00011011, %00011011, %00011011, %11110000, %11110000, %10101010, %00000000).get(i & 7)
+```
 
 ## constraints
-- `$D016` bit 5 MUST be written as 0 when modifying `$D016`; see `io/vic-ii.md`.
-- In bitmap modes (2, 3), `$D018` bits 2-1 are ignored; only bit 3 selects the bitmap base address.
-- Mode 1 per-character switching (color RAM bit 3) allows mixing high-res and multicolor chars on the same screen.
-- ECM (mode 4) reduces the character set to 64 glyphs; bit patterns 64–255 in screen RAM select the same glyphs with different background colors.
-- VIC bank base from CIA2 `$DD00` MUST be applied to all `$D018`-derived addresses.
-- Screen RAM and bitmap data MUST NOT overlap; plan VIC bank layout to avoid collisions.
+- Writes to `$D011` MUST keep the other bits: bit 4 display on, bit 3 for 25 rows, bits 0–2 vertical scroll. In `$D016`, bit 3 is 40 columns and bits 0–2 horizontal scroll.
+- To change mode in the middle of the screen, write in the border at the right. A write some cycles earlier changes the end of the line.
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
+- Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The picture was compared with a separate model of the eight modes: 0 wrong pixels of 104,448. The test locks it.
+- The same comparison with 6 to 10 `NOP`s in `wait` gave no wrong pixels either. 5 and 12 did.
+- The test was seen to fail on a copy with one color changed.
 
 ## links
-
-- VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
-- VIC screen modes: [../vic/screen-modes.md](../vic/screen-modes.md)
-- standalone ECM route: [../display-modes/ecm.md](../display-modes/ecm.md)
-- unofficial modes: [unofficial-modes.md](unofficial-modes.md)
-- color mixing concept: [../concepts/color-mixing.md](../concepts/color-mixing.md)
-- Screen RAM layout: [../concepts/screen-memory.md](../concepts/screen-memory.md)
-- Screen geometry: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
-- VIC bank select: [../io/cia2.md](../io/cia2.md)
-- Color palette: [../colors/palette.md](../colors/palette.md)
-- Custom charset task: [../tasks/custom-charset.md](../tasks/custom-charset.md)
-- Sprite display: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- VIC-II hub: [../vic/INDEX.md](../vic/INDEX.md)
+- modes made with timing: [unofficial-modes.md](unofficial-modes.md)
+- ECM: [../display-modes/ecm.md](../display-modes/ecm.md)
+- registers: [../io/vic-ii.md](../io/vic-ii.md)
+- colors: [../colors/palette.md](../colors/palette.md)
 
 ## sources
-
-- c64-wiki.com: [Graphics Modes](https://www.c64-wiki.com/wiki/Graphics_Modes)
-- local VIC-II register reference: [../io/vic-ii.md](../io/vic-ii.md)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

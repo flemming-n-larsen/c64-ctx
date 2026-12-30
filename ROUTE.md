@@ -53,9 +53,9 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [concepts/interrupts.md](concepts/interrupts.md) | Redirect stub: interrupt material now lives in the irq domain. | interrupts, redirect, moved page |
 | [concepts/memory-banking.md](concepts/memory-banking.md) | How $0001 processor-port bits decide which ROM, RAM, I/O or character ROM the CPU sees. | banking, LORAM, HIRAM, CHAREN, memory configuration, memory banking |
 | [concepts/optimization.md](concepts/optimization.md) | Cycle-exact technique reference: unrolling, tables, zero page, self-modifying code. | speedcoding, loop unrolling, self-modifying code, page alignment, tables, optimization |
-| [concepts/screen-geometry.md](concepts/screen-geometry.md) | PAL display dimensions, raster line ranges, border extents, and sprite placement. | screen geometry, border extents, raster ranges, visible area, display window |
+| [concepts/screen-geometry.md](concepts/screen-geometry.md) | Where the picture and the borders are, in raster lines and sprite coordinates; tested. | screen geometry, border, raster lines, visible area, display window, sprite position |
 | [concepts/screen-memory.md](concepts/screen-memory.md) | How the screen matrix and color RAM relate, and where each lives. | screen memory, screen matrix, color RAM, cell layout |
-| [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) | Bad-line condition, 40-cycle VIC bus takeover, and possible 40–43-cycle CPU delay. | bad lines, badline, cycle theft, DMA steal, YSCROLL, vic bad lines |
+| [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) | When a line is a bad line, what it costs, and how to avoid or force one; tested. | bad lines, badline, cycle theft, DMA steal, YSCROLL, DEN, vic bad lines |
 | [concepts/zero-page.md](concepts/zero-page.md) | Why zero page matters: shorter, faster addressing and who already owns it. | zero page, fast addressing, byte savings, ownership |
 | [cpu/6502/addressing-modes.md](cpu/6502/addressing-modes.md) | Every 6502 addressing mode with its operand syntax and effective-address rule. | addressing modes, indirect indexed, zero page, operand syntax |
 | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | The 105 undocumented NMOS opcodes: bytes, flags, and the documented code they equal. | illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable |
@@ -111,7 +111,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [game/scoring.md](game/scoring.md) | Three ways to keep score: BCD, hex with conversion, or ASCII digits. | scoring, BCD, decimal mode, score display, points |
 | [game/scrolling.md](game/scrolling.md) | Multidirectional scrolling built on the VIC-II fine-scroll registers. | scrolling, fine scroll, smooth scroll, multidirectional, map scroll |
 | [game/tilemaps.md](game/tilemaps.md) | Tile map data layout using 8-bit block indices, and how to draw it. | tile maps, tiles, block indices, level data, map drawing, tilemaps |
-| [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM bit combinations: enable bits, memory layout, color source per mode. | screen modes, bitmap mode, multicolor, hires, extended color mode |
+| [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources. | screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM |
 | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Names and abbreviations for 31 software display techniques that exploit VIC-II timing. | unofficial modes, FLI family, technique names, mode abbreviations |
 | [io/cia1.md](io/cia1.md) | CIA1 registers: keyboard matrix scan, joystick ports, timers, and the system IRQ. | CIA1, 6526, timers, keyboard scan, joystick port, TOD clock |
 | [io/cia2.md](io/cia2.md) | CIA2 registers: VIC bank select, serial bus lines, user port, and NMI. | CIA2, 6526, VIC bank select, serial bus, user port, NMI |
@@ -217,9 +217,6 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [tools/music-editors.md](tools/music-editors.md) | SID trackers and music tools, on PC and on the C64 itself. | trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defMON, JCH, DMC, music editors |
 | [tools/native-tools.md](tools/native-tools.md) | Assemblers, packers and linkers that run on the C64 itself. | native tools, Turbo Assembler, TMPx, on-machine development |
 | [tools/transfer.md](tools/transfer.md) | Moving files between a PC and real C64 hardware. | file transfer, Final Replay, Codenet, RR-net, real hardware, transfer |
-| [vic/memory-and-banking.md](vic/memory-and-banking.md) | What the VIC-II can see: 16 KB bank select, screen matrix and charset placement. | VIC bank, bank select, screen base, charset base, ROM holes, memory and banking |
-| [vic/quick-screen-setup.md](vic/quick-screen-setup.md) | Compute the bank and memory-pointer register values from one screen-address constant. | screen setup, bank calculation, bit arithmetic, alignment, quick screen setup |
-| [vic/registers.md](vic/registers.md) | VIC-first route through the register block: control, raster IRQ, sprites, colors. | VIC registers, register block, mirroring, control registers, registers |
-| [vic/screen-modes.md](vic/screen-modes.md) | Which ECM/BMM/MCM bit combination selects each hardware display mode. | screen modes, mode bits, bitmap mode, multicolor, hires |
-| [vic/timing.md](vic/timing.md) | The 9-bit raster counter, cycles per line, and the display-window timing model. | raster timing, raster counter, cycles per line, display window, timing |
-| [vic/variants.md](vic/variants.md) | NTSC and PAL VIC-II revisions: raster lines, cycles, frame rate, palette differences. | chip variants, NTSC vs PAL, 6567, 6569, 8565, revision, variants |
+| [vic/memory-and-banking.md](vic/memory-and-banking.md) | VIC-II banks, $DD00 and $D018 values with a tested formula, and where character ROM is seen. | VIC bank, bank select, screen base, charset base, screen setup, bank calculation, character ROM, memory and banking |
+| [vic/timing.md](vic/timing.md) | Cycles the CPU gets per line: normal, bad line, and with every combination of sprites; tested. | raster timing, cycles per line, sprite DMA, cycle stealing, CPU budget, raster time, timing |
+| [vic/variants.md](vic/variants.md) | PAL, NTSC, old NTSC and PAL-N: lines, cycles and frame rate, with a tested detection routine. | PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection, variants |

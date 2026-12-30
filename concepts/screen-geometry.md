@@ -2,61 +2,136 @@
 type: reference
 domain: concepts
 granularity: atomic
-summary: "PAL display dimensions, raster line ranges, border extents, and sprite placement."
-keywords: [screen geometry, border extents, raster ranges, visible area, display window]
+verified: vice
+summary: "Where the picture and the borders are, in raster lines and sprite coordinates; tested."
+keywords: [screen geometry, border, raster lines, visible area, display window, sprite position]
 ---
 
-## facts
-- PAL visible area: 402 px wide × 292 px tall.
-- Text display area: 320 × 200 px (40 × 25 chars), raster lines `$33`–`$FA`.
-- Upper border: 43 raster lines; first visible raster = `$08`.
-- Lower border: 49 raster lines; last visible raster = `$12C`.
-- Left border: 48 px (6 chars); right border: 36 px (4.5 chars).
-- Sprite Y coordinates are not raster-line numbers: for a normal-height sprite, Y=`$1E` (30 decimal) is the first partially visible position and Y=`$32` (50 decimal) is the first position where all 21 rows fit in the standard display area.
-- The common NTSC 6567R8/8562 frame has 263 raster lines at 65 cycles per line; PAL 6569/8565 has 312 lines at 63 cycles per line.
+## lookup — the picture
+| setting | lines | sprite X | size |
+|---|---|---|---|
+| 25 rows, 40 columns | 51–250 | 24–343 | 320 × 200 |
+| 24 rows (`$D011` bit 3 = 0) | 55–246 | | 192 lines |
+| 38 columns (`$D016` bit 3 = 0) | | 31–334 | 304 pixels |
 
-## lookup
-| region | raster start | raster end | height | notes |
-|---|---|---|---|---|
-| Top of visible area | `$08` | `$32` | 43 lines | Upper border |
-| Text display | `$33` | `$FA` | 200 lines | 25 char rows |
-| Bottom of visible area | `$FB` | `$12C` | 49 lines | Lower border |
+Everything outside is border. 24 rows take 4 lines away at the top and 4 at the bottom. 38 columns take 7 pixels away at the left and 9 at the right.
 
-| dimension | value | notes |
+## lookup — sprites
+A sprite with Y = n is seen on lines n + 1 to n + 21. X is the same as in the table above.
+
+| place, normal size sprite | X | Y |
+|---|---:|---:|
+| top left corner | 24 | 50 |
+| top right corner | 320 | 50 |
+| bottom left corner | 24 | 229 |
+| bottom right corner | 320 | 229 |
+| last column seen at the left edge | 1 | |
+| first column seen at the right edge | 343 | |
+| last line seen at the top | | 30 |
+| first line seen at the bottom | | 249 |
+
+Cell (column, row) of the text screen starts at X = 24 + 8 × column, Y = 50 + 8 × row.
+
+## pictures
+![White screen; four sprites fill its corners, four more show thin lines at the edges](../images/screen-geometry.png)
+
+| sprite | X, Y | seen |
 |---|---|---|
-| Visible width | 402 px | Including left+right borders |
-| Visible height | 292 px | Including top+bottom borders |
-| Text width | 320 px | 40 columns × 8 px |
-| Text height | 200 px | 25 rows × 8 px |
-| PAL opened-top-border sprite Y | `$07` | Aligns the sprite's first row with visible raster `$08`; this does not apply while the normal top border masks sprites |
-| First partially visible normal sprite | `$1E` | 30 decimal; upper border still covers part of the sprite |
-| First fully visible normal sprite | `$32` | 50 decimal; all 21 rows fit in the standard display area |
+| ![red](../images/color-2.png) red | 24, 50 | whole, top left |
+| ![green](../images/color-5.png) green | 320, 50 | whole, top right |
+| ![blue](../images/color-6.png) blue | 24, 229 | whole, bottom left |
+| ![yellow](../images/color-7.png) yellow | 320, 229 | whole, bottom right |
+| ![orange](../images/color-8.png) orange | 1, 100 | one column at the left |
+| ![light red](../images/color-a.png) light red | 343, 100 | one column at the right |
+| ![light green](../images/color-d.png) light green | 100, 30 | one line at the top |
+| ![purple](../images/color-4.png) purple | 200, 249 | one line at the bottom |
 
-### frame timing by VIC-II family
+## examples
+```kickass
+// Where the picture starts and ends, shown with sprites.
+BasicUpstart2(start)
+//! run: cycles=15000000
 
-| video family | common chips | total raster lines | cycles/line | cycles/frame | frame rate |
-|---|---|---:|---:|---:|---:|
-| NTSC-M | 6567R8, 8562 | 263 | 65 | 17,095 | ~59.8 Hz |
-| PAL-B | 6569, 8565 | 312 | 63 | 19,656 | ~50.1 Hz |
+.const D011 = $1b               // $13: 24 rows
+.const D016 = $08               // $00: 38 columns
 
-- Early NTSC 6567R56A timing is different: 262 lines, normally 64 cycles per line, with 65 cycles on lines 0–7.
-- The 320 × 200 text matrix is common to PAL and NTSC, but border/overscan geometry and the available CPU time outside the display are not interchangeable.
+* = $0810
+start:
+    sei
+    lda #$7f
+    sta $dc0d
+    lda $dc0d
+    ldx #0
+!:  lda #$a0                    // screen full of solid characters
+    sta $0400,x
+    sta $0500,x
+    sta $0600,x
+    sta $06e8,x
+    lda #1
+    sta $d800,x
+    sta $d900,x
+    sta $da00,x
+    sta $dae8,x
+    lda #$ff                    // sprite: solid block
+    sta $3000,x
+    inx
+    bne !-
+    lda #D011
+    sta $d011
+    lda #D016
+    sta $d016
+    ldx #15
+!:  lda pos,x
+    sta $d000,x
+    dex
+    bpl !-
+    lda msb
+    sta $d010
+    ldx #7
+!:  lda #$c0
+    sta $07f8,x
+    lda cols,x
+    sta $d027,x
+    dex
+    bpl !-
+    lda #$ff
+    sta $d015
+frame:
+    lda #252
+!:  cmp $d012
+    bne !-
+finished:                       //! pal: line=252 hits>=500
+                                //! image: pal=1ee4cb1db704dda9
+                                //! picture: images/screen-geometry.png
+    nop
+!:  cmp $d012
+    beq !-
+    jmp frame
+// Four sprites in the corners, and four that show one column or one line
+.var xs = List().add(24, 320, 24, 320, 1, 343, 100, 200)
+.var ys = List().add(50, 50, 229, 229, 100, 100, 30, 249)
+pos: .for (var i = 0; i < 8; i++) .byte xs.get(i) & 255, ys.get(i)
+.var m = 0
+.for (var i = 0; i < 8; i++) .eval m = m | (xs.get(i) >> 8) << i
+msb: .byte m
+cols: .byte 2, 5, 6, 7, 8, 10, 13, 4
+```
 
 ## constraints
-- `$D012` holds raster bits 0–7; bit 8 of the raster counter is in `$D011` bit 7.
-- Raster line `$00` is at the top of the frame, before visible area begins.
-- Sprite Y=0 is above the standard display area. With the normal border active, a normal-height sprite first appears partially at Y=`$1E` and fits fully at Y=`$32`; vertically expanded sprites begin partial visibility at Y=`$09`. With the PAL top border opened, Y=`$07` aligns the sprite's first row with visible raster `$08`.
-- The 402 × 292 visible-area and border measurements above are PAL-specific; NTSC code MUST use the variant timing table instead of reusing PAL border limits.
-- Raster IRQs at line 263 or above are PAL-only on the common 6567R8/8562 NTSC chips.
+- X above 255 needs the sprite's bit in `$D010`.
+- How much border is seen depends on the television or monitor. Do not put anything important there.
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
+- Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The numbers were read from the pixels of the picture, and from a second run with 24 rows and 38 columns.
+- The test was seen to fail on a copy with one sprite moved by one pixel.
 
 ## links
-
-- io: [../io/vic-ii.md](../io/vic-ii.md)
-- concepts: [vic-bad-lines.md](vic-bad-lines.md)
-- effects: [../effects/open-borders.md](../effects/open-borders.md)
+- lines per frame for PAL and NTSC: [../vic/variants.md](../vic/variants.md)
+- sprites in the border: [../effects/open-borders.md](../effects/open-borders.md)
+- sprite setup: [../tasks/sprite-display.md](../tasks/sprite-display.md)
 
 ## sources
-
-- codebase64.net: [Visible Area](https://codebase64.net/doku.php?id=vic:visible_area) — CC BY-NC-SA 4.0
-- VIC-II variant timing: [../vic/variants.md](../vic/variants.md)
-- original manual: [Commodore 64 Programmer's Reference Guide — Programming Graphics](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.

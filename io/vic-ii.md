@@ -2,12 +2,13 @@
 type: reference
 domain: io
 granularity: chip
+verified: vice
 summary: "Every VIC-II register with its bit fields: raster, screen, sprites, interrupts, color."
 keywords: [VIC-II registers, bit fields, raster register, memory pointers, 6569]
 ---
 
 ## facts
-- Chip: MOS 6566/6567 (NTSC) / 6569 (PAL); branded VIC-II.
+- Chip: MOS 6567 and 8562 (NTSC), 6569 and 8565 (PAL); called VIC-II.
 - 47 registers at `$D000-$D02E`; block mirrored every `$40` bytes through `$D3FF`.
 - VIC-II addresses memory in 16 KB banks; bank selected via CIA2 `$DD00` bits 1-0 (inverted: `11`=bank 0, `10`=bank 1, `01`=bank 2, `00`=bank 3).
 - Default bank: 0 (`$0000-$3FFF`), `$DD00` bits 1-0 = `11`.
@@ -73,7 +74,7 @@ keywords: [VIC-II registers, bit fields, raster register, memory pointers, 6569]
 | 6 | ECM | 1 = extended color mode (bits 6-7 of char byte select `$D021-$D024`) |
 | 5 | BMM | 1 = bitmap mode (320×200 hires or 160×200 multicolor) |
 | 4 | DEN | 1 = display on; 0 = entire display shows border color |
-| 3 | RSEL | 0 = 24 rows (border expands 4 px top/bottom), 1 = 25 rows |
+| 3 | RSEL | 0 = 24 rows (border 4 lines larger at the top and bottom), 1 = 25 rows |
 | 2-0 | YSCROLL | vertical fine scroll 0-7 (default 3) |
 
 ### $D016 — control register 2 bits
@@ -83,7 +84,7 @@ keywords: [VIC-II registers, bit fields, raster register, memory pointers, 6569]
 | 7-6 | — | unused; reads as 1, ignore on write |
 | 5 | — | MUST be written as 0 |
 | 4 | MCM | 1 = multicolor character or bitmap mode |
-| 3 | CSEL | 0 = 38 columns (border expands 7 px left/right), 1 = 40 columns |
+| 3 | CSEL | 0 = 38 columns (border 7 pixels larger at the left, 9 at the right), 1 = 40 columns |
 | 2-0 | XSCROLL | horizontal fine scroll 0-7 (default 0) |
 
 ### $D018 — memory pointers bits
@@ -127,25 +128,93 @@ All color registers share the same bit layout:
 
 | bits | description |
 |:---:|---|
-| 7-4 | unused (read behavior varies by chip revision) |
+| 7-4 | unused, read as 1 |
 | 3-0 | color value 0-15 |
+
+## lookup — bits that do not exist
+They cannot be written and are always read as 1:
+
+| register | bits read as 1 |
+|---|---|
+| `$D016` | 6, 7 |
+| `$D018` | 0 |
+| `$D019` | 4, 5, 6 |
+| `$D01A` | 4–7 |
+| `$D020`-`$D02E` | 4–7 |
+| `$D02F`-`$D03F` | all |
+
+`$D01E` and `$D01F` cannot be written. All other registers give back what was written, except `$D011` bit 7 and `$D012` (the line now), `$D013` and `$D014` (light pen) and `$D019`.
+
+## examples
+The program writes `$00` and `$FF` to the registers, reads them from two of the copies of the register block, and reaches `passed` only when every value is right:
+
+```kickass
+// What the VIC-II registers give back after $00 and after $FF was written.
+BasicUpstart2(start)
+//! run: cycles=16000000
+
+* = $0810
+start:
+    sei
+    ldx #$3f
+next:
+    lda test,x                  // skip raster line, light pen and interrupt flags
+    beq skip
+    lda #$00
+    sta $d000,x
+    lda $d3c0,x                 // read from another copy: the block repeats every $40
+    cmp zeros,x
+    bne failed
+    lda #$ff
+    sta $d000,x
+    lda $d040,x
+    cmp ones,x
+    bne failed
+    lda #$00
+    sta $d000,x
+skip:
+    dex
+    bpl next
+passed:                         //! pal: line=0-311 hits>=1000
+    jmp start
+failed:
+    inc $0400
+    jmp failed
+
+.function free(r) {             // bits that do not exist and are read as 1
+    .if (r == $16) .return $c0
+    .if (r == $18) .return $01
+    .if (r == $1a) .return $f0
+    .if (r >= $20 && r <= $2e) .return $f0
+    .if (r >= $2f) .return $ff
+    .return $00
+}
+test:  .fill $40, i == $11 || i == $12 || i == $13 || i == $14 || i == $19 ? 0 : 1
+zeros: .fill $40, free(i)
+ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
+```
 
 ## constraints
 - Raster IRQ handlers MUST acknowledge by writing the flag bit back to `$D019` (write `$01` to clear RST).
 - `$D011` bit 7 + `$D012` (8 bits) form the 9-bit raster compare value; both MUST be set for lines > 255.
-- `$D016` bit 5 MUST be kept 0; source marks it as always written 0.
+- `$D016` bit 5 MUST be kept 0.
 - VIC bank base (from CIA2 `$DD00`) MUST be applied to all `$D018` offset calculations.
 - In bitmap mode, `$D018` bits 2-1 are ignored; only bit 3 selects bitmap base (`$0000` or `$2000` within bank).
 - `$D01E` and `$D01F` collision registers are cleared on read; code MUST save the value immediately after reading.
 - Sprite X coordinate > 255 requires setting the corresponding bit in `$D010` AND writing the low byte to `$D000+n×2`.
 
+## verification
+- Covers: PAL in VICE. Real hardware has not been run.
+- `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
+- Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The bits of `$D019` and the size of the borders come from separate runs. The addresses are compared with mist64/c64ref by `scripts/test-sources.ps1`.
+- The test was seen to fail on a copy that expects bit 6 of `$D016` to be 0.
+
 ## links
 
 - VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
-- VIC register summary: [../vic/registers.md](../vic/registers.md)
 - VIC memory and banking: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - VIC timing: [../vic/timing.md](../vic/timing.md)
-- VIC screen modes: [../vic/screen-modes.md](../vic/screen-modes.md)
 - sprite hub: [../sprites/INDEX.md](../sprites/INDEX.md)
 - sprite registers: [../sprites/registers.md](../sprites/registers.md)
 - sprite display: [../sprites/display.md](../sprites/display.md)
@@ -160,6 +229,7 @@ All color registers share the same bit layout:
 
 ## sources
 
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
 - upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
 - I/O index: [INDEX.md](INDEX.md)
 - memory I/O area: [../memory/io-area.md](../memory/io-area.md)

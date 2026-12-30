@@ -75,7 +75,6 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 ## links
 
 - VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
-- VIC screen modes: [../vic/screen-modes.md](../vic/screen-modes.md)
 - display-modes index: [../display-modes/INDEX.md](../display-modes/INDEX.md)
 - color-mixing concept: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - official screen modes: [screen-modes.md](screen-modes.md)

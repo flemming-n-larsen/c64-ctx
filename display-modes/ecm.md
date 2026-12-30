@@ -49,7 +49,6 @@ keywords: [ECM, extended color mode, extended background, 64 glyphs]
 |---|---|---|
 | Official mode matrix and color-source table | [../graphics/screen-modes.md](../graphics/screen-modes.md) | Canonical local table for all `ECM/BMM/MCM` combinations. |
 | Raw VIC-II register ownership | [../io/vic-ii.md](../io/vic-ii.md) | `$D011`, `$D016`, `$D018`, and `$D021-$D024`. |
-| VIC-first mode routing | [../vic/screen-modes.md](../vic/screen-modes.md) | Places ECM beside the other official hardware modes. |
 | Charset preparation workflow | [../tasks/custom-charset.md](../tasks/custom-charset.md) | Useful when the `64`-glyph ECM limit is intentional. |
 | Interlaced ECM variant | [eci.md](eci.md) | ECI builds on ECM by alternating `$D021-$D024` between frames. |
 
@@ -67,7 +66,6 @@ keywords: [ECM, extended color mode, extended background, 64 glyphs]
 ## sources
 
 - official mode table: [../graphics/screen-modes.md](../graphics/screen-modes.md)
-- VIC mode route: [../vic/screen-modes.md](../vic/screen-modes.md)
 - VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
 - custom charset task: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 - ECI: [eci.md](eci.md)
