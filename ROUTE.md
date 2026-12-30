@@ -137,7 +137,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [irq/cooperative-threads.md](irq/cooperative-threads.md) | Stack-slice context switching to run several bounded tasks from one interrupt. | cooperative threads, scheduler, context switch, stack slice |
 | [irq/overview.md](irq/overview.md) | IRQ and NMI sources, the I flag, and the KERNAL and page-3 interrupt vectors. | interrupts, NMI, IRQ vectors, I flag, page 3 vectors, overview |
 | [irq/raster-interrupt.md](irq/raster-interrupt.md) | Install a VIC-II raster IRQ: vectors, enable bits, acknowledge, KERNAL coexistence. | raster interrupt, raster IRQ, acknowledge, KERNAL coexistence |
-| [irq/stable-timing.md](irq/stable-timing.md) | Remove IRQ entry jitter for cycle-exact raster effects using double-IRQ sync. | stable raster, jitter, double IRQ, cycle exact, raster sync, stable timing |
+| [irq/stable-timing.md](irq/stable-timing.md) | Double-IRQ stable raster for PAL, complete program; measured jitter-free in VICE. | stable raster, jitter, double IRQ, cycle exact, raster sync, stable timing |
 | [kernal/file-io.md](kernal/file-io.md) | Load, save, open, close and channel I/O through the KERNAL, in call order. | file I/O, SETLFS, SETNAM, LOAD, SAVE, channels, file io |
 | [kernal/jump-table.md](kernal/jump-table.md) | Every KERNAL jump table entry with address and category; a route table, not contracts. | jump table, KERNAL API, entry points, call addresses |
 | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | KERNAL character I/O calls for keyboard and screen, versus direct screen writes. | GETIN, CHRIN, CHROUT, screen editor, character I/O, keyboard screen |

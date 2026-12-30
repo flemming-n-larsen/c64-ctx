@@ -117,7 +117,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, display-modes/nufli.md, display-modes/ufli.md, display-modes/mufli.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/shfli.md, effects/fpp.md, display-modes/mrfli.md, display-modes/prs.md |
 | `$D019` | [io/vic-ii.md](io/vic-ii.md) | effects/dycp.md, effects/rasterbars.md, music/irq-music-player.md, effects/stable-raster.md |
-| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, effects/stable-raster.md, irq/stable-timing.md, vic/timing.md |
+| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, effects/stable-raster.md, vic/timing.md, effects/misc.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, sprites/registers.md, tasks/sprite-display.md |
@@ -187,7 +187,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DC0A` | [io/cia1.md](io/cia1.md) |  |
 | `$DC0B` | [io/cia1.md](io/cia1.md) |  |
 | `$DC0C` | [io/cia1.md](io/cia1.md) |  |
-| `$DC0D` | [io/cia1.md](io/cia1.md) | music/irq-music-player.md, effects/misc.md, io/cia2.md |
+| `$DC0D` | [io/cia1.md](io/cia1.md) | music/irq-music-player.md, effects/misc.md, io/cia2.md, irq/stable-timing.md |
 | `$DC0E` | [io/cia1.md](io/cia1.md) | io/cia2.md |
 | `$DC0F` | [io/cia1.md](io/cia1.md) | io/cia2.md |
 | `$DCFF` | [memory/io-area.md](memory/io-area.md) | io/cia1.md, memory/map.md |
@@ -204,7 +204,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DD0A` | [io/cia2.md](io/cia2.md) |  |
 | `$DD0B` | [io/cia2.md](io/cia2.md) |  |
 | `$DD0C` | [io/cia2.md](io/cia2.md) |  |
-| `$DD0D` | [io/cia2.md](io/cia2.md) | io/cia1.md |
+| `$DD0D` | [io/cia2.md](io/cia2.md) | io/cia1.md, irq/stable-timing.md |
 | `$DD0E` | [io/cia2.md](io/cia2.md) |  |
 | `$DD0F` | [io/cia2.md](io/cia2.md) |  |
 | `$DDFF` | [memory/io-area.md](memory/io-area.md) | io/cia2.md, memory/map.md |
@@ -371,7 +371,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
 | `IOBASE` | [kernal/memory.md](kernal/memory.md) |  |
-| `IRQ` | [irq/cooperative-threads.md](irq/cooperative-threads.md) | irq/overview.md, irq/raster-interrupt.md, rom/kernal-disassembly.md, irq/stable-timing.md |
+| `IRQ` | [irq/cooperative-threads.md](irq/cooperative-threads.md) | irq/overview.md, irq/raster-interrupt.md, rom/kernal-disassembly.md, vic/timing.md |
 | `ISC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | toolchains/vice.md |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
