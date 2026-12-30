@@ -2,6 +2,7 @@
 type: reference
 domain: charset
 granularity: lookup
+verified: source
 summary: "PETSCII control bytes that move the cursor, change color, or toggle reverse and editor state."
 keywords: [control codes, cursor control, color codes, reverse mode, editor state]
 ---
@@ -30,6 +31,7 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 | `$1E` | `COL_GREEN` | color | output |
 | `$1F` | `COL_BLUE` | color | output |
 | `$81` | `COL_ORANGE` | color | output |
+| `$83` | `RUN` | control | input (SHIFT + RUN/STOP) |
 | `$85` | `KEY_F1` | function key | input |
 | `$86` | `KEY_F3` | function key | input |
 | `$87` | `KEY_F5` | function key | input |
@@ -47,11 +49,11 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 | `$94` | `INST` | editor | both |
 | `$95` | `COL_BROWN` | color | output |
 | `$96` | `COL_LIGHT_RED` | color | output |
-| `$97` | `COL_DARK_GREY` | color | output |
-| `$98` | `COL_GREY` | color | output |
+| `$97` | `COL_DARK_GRAY` | color | output |
+| `$98` | `COL_MEDIUM_GRAY` | color | output |
 | `$99` | `COL_LIGHT_GREEN` | color | output |
 | `$9A` | `COL_LIGHT_BLUE` | color | output |
-| `$9B` | `COL_LIGHT_GREY` | color | output |
+| `$9B` | `COL_LIGHT_GRAY` | color | output |
 | `$9C` | `COL_PURPLE` | color | output |
 | `$9D` | `CRSR_LEFT` | cursor | both |
 | `$9E` | `COL_YELLOW` | color | output |
@@ -63,6 +65,12 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 - Cursor/control examples SHOULD route to KERNAL `CHROUT` (`$FFD2`), not direct screen memory, unless explicitly converted.
 - Code MUST NOT confuse function-key input bytes (`$85-$8C`) with color codes occupying the same numeric range used as output; direction context resolves the meaning.
 
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: code and name of every C64 control code.
+
+## unverified
+- The `family` and `direction` columns, `## facts` and `## constraints`.
+
 ## links
 
 - PETSCII: [petscii.md](petscii.md)
@@ -73,3 +81,4 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 
 - charset index: [INDEX.md](INDEX.md)
 - palette: [../colors/palette.md](../colors/palette.md)
+- c64ref: [charset/control_codes_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/control_codes_c64.txt)

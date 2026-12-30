@@ -2,12 +2,13 @@
 type: reference
 domain: charset
 granularity: lookup
+verified: source
 summary: "The 8x8 keyboard matrix as scanned through CIA1, with modifiers and delivered PETSCII."
 keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 ---
 
 ## facts
-- The C64 keyboard is an 8×8 matrix scanned through CIA1: drive one column low via `$DC00` (PRA, output), read pressed rows from `$DC01` (PRB, input, active low).
+- The C64 keyboard is an 8×8 matrix scanned through CIA1: pull one `$DC00` (PRA, output) bit low, then read `$DC01` (PRB, input, active low). In the tables below `row` is the `$DC00` bit and `col` is the `$DC01` bit.
 - Scancode = `row × 8 + col`; values `$00-$3F` are matrix positions, NOT PETSCII bytes.
 - KERNAL `GETIN` (`$FFE4`) and `CHRIN` (`$FFCF`) deliver PETSCII bytes after the KERNAL IRQ-driven scan (`SCNKEY` `$FF9F`) and decode tables apply modifier state.
 - `RESTORE` is wired to CIA2 `/FLAG` (NMI line), NOT the matrix; it has no scancode.
@@ -36,30 +37,56 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 | `RESTORE` | (none) | Wired to CIA2 `/FLAG` → NMI; not in matrix. |
 | `SHIFT LOCK` | latch over `L.SHIFT` | Mechanical lock; same matrix bit. |
 
-## lookup — PETSCII delivered by `GETIN` for selected keys
-| key | unshifted | shifted | C= | CTRL |
-|---|---:|---:|---:|---:|
-| `RETURN` | `$0D` | `$8D` | — | — |
-| `SPACE` | `$20` | `$A0` | — | — |
-| `STOP` | `$03` | — | — | — |
-| `CRSR ↕` | `$11` (down) | `$91` (up) | — | — |
-| `CRSR ↔` | `$1D` (right) | `$9D` (left) | — | — |
-| `HOME` | `$13` | `$93` (CLR) | — | — |
-| `INST/DEL` | `$14` (DEL) | `$94` (INST) | — | — |
-| `F1`/`F2` | `$85` | `$89` | — | — |
-| `F3`/`F4` | `$86` | `$8A` | — | — |
-| `F5`/`F6` | `$87` | `$8B` | — | — |
-| `F7`/`F8` | `$88` | `$8C` | — | — |
-| letters `A`-`Z` | `$41-$5A` | `$C1-$DA` | `$A1-$BA` graphics | `$01-$1A` |
-| digit `1` | `$31` | `$21` (`!`) | `COL_BLACK` `$90` | — |
-| digit `2` | `$32` | `$22` (`"`) | `COL_WHITE` `$05` | — |
-| digit `3` | `$33` | `$23` (`#`) | `COL_RED` `$1C` | — |
+## lookup — decode tables
+`—` means no byte is delivered. `mod` marks a modifier key.
+
+| modifier | row | col 0 | col 1 | col 2 | col 3 | col 4 | col 5 | col 6 | col 7 |
+|---|---:|---|---|---|---|---|---|---|---|
+| none | `0` | `$14` | `$0D` | `$1D` | `$88` | `$85` | `$86` | `$87` | `$11` |
+| none | `1` | `$33` | `$57` | `$41` | `$34` | `$5A` | `$53` | `$45` | mod |
+| none | `2` | `$35` | `$52` | `$44` | `$36` | `$43` | `$46` | `$54` | `$58` |
+| none | `3` | `$37` | `$59` | `$47` | `$38` | `$42` | `$48` | `$55` | `$56` |
+| none | `4` | `$39` | `$49` | `$4A` | `$30` | `$4D` | `$4B` | `$4F` | `$4E` |
+| none | `5` | `$2B` | `$50` | `$4C` | `$2D` | `$2E` | `$3A` | `$40` | `$2C` |
+| none | `6` | `$5C` | `$2A` | `$3B` | `$13` | mod | `$3D` | `$5E` | `$2F` |
+| none | `7` | `$31` | `$5F` | mod | `$32` | `$20` | mod | `$51` | `$03` |
+| SHIFT | `0` | `$94` | `$8D` | `$9D` | `$8C` | `$89` | `$8A` | `$8B` | `$91` |
+| SHIFT | `1` | `$23` | `$D7` | `$C1` | `$24` | `$DA` | `$D3` | `$C5` | mod |
+| SHIFT | `2` | `$25` | `$D2` | `$C4` | `$26` | `$C3` | `$C6` | `$D4` | `$D8` |
+| SHIFT | `3` | `$27` | `$D9` | `$C7` | `$28` | `$C2` | `$C8` | `$D5` | `$D6` |
+| SHIFT | `4` | `$29` | `$C9` | `$CA` | `$30` | `$CD` | `$CB` | `$CF` | `$CE` |
+| SHIFT | `5` | `$DB` | `$D0` | `$CC` | `$DD` | `$3E` | `$5B` | `$BA` | `$3C` |
+| SHIFT | `6` | `$A9` | `$C0` | `$5D` | `$93` | mod | `$3D` | `$DE` | `$3F` |
+| SHIFT | `7` | `$21` | `$5F` | mod | `$22` | `$A0` | mod | `$D1` | `$83` |
+| C= | `0` | `$94` | `$8D` | `$9D` | `$8C` | `$89` | `$8A` | `$8B` | `$91` |
+| C= | `1` | `$96` | `$B3` | `$B0` | `$97` | `$AD` | `$AE` | `$B1` | mod |
+| C= | `2` | `$98` | `$B2` | `$AC` | `$99` | `$BC` | `$BB` | `$A3` | `$BD` |
+| C= | `3` | `$9A` | `$B7` | `$A5` | `$9B` | `$BF` | `$B4` | `$B8` | `$BE` |
+| C= | `4` | `$29` | `$A2` | `$B5` | `$30` | `$A7` | `$A1` | `$B9` | `$AA` |
+| C= | `5` | `$A6` | `$AF` | `$B6` | `$DC` | `$3E` | `$5B` | `$A4` | `$3C` |
+| C= | `6` | `$A8` | `$DF` | `$5D` | `$93` | mod | `$3D` | `$DE` | `$3F` |
+| C= | `7` | `$81` | `$5F` | mod | `$95` | `$A0` | mod | `$AB` | `$83` |
+| CTRL | `0` | — | — | — | — | — | — | — | — |
+| CTRL | `1` | `$1C` | `$17` | `$01` | `$9F` | `$1A` | `$13` | `$05` | mod |
+| CTRL | `2` | `$9C` | `$12` | `$04` | `$1E` | `$03` | `$06` | `$14` | `$18` |
+| CTRL | `3` | `$1F` | `$19` | `$07` | `$9E` | `$02` | `$08` | `$15` | `$16` |
+| CTRL | `4` | `$12` | `$09` | `$0A` | `$92` | `$0D` | `$0B` | `$0F` | `$0E` |
+| CTRL | `5` | — | `$10` | `$0C` | — | — | `$1B` | `$00` | — |
+| CTRL | `6` | `$1C` | — | `$1D` | — | mod | `$1F` | `$1E` | — |
+| CTRL | `7` | `$90` | `$06` | mod | `$05` | — | mod | `$11` | — |
 
 ## constraints
 - Code MUST NOT treat matrix scancodes, PETSCII output bytes, and KERNAL `GETIN` bytes as identical without a stated conversion.
-- Direct matrix scans SHOULD set CIA1 DDR (`$DC02 = $FF`, `$DC03 = $00`) before reading, then drive column via `$DC00` and read row from `$DC01`.
+- Direct matrix scans SHOULD set CIA1 DDR (`$DC02 = $FF`, `$DC03 = $00`) before reading, then select a table row via `$DC00` and read the table columns from `$DC01`.
 - Code that calls `GETIN` SHOULD NOT also reprogram CIA1 DDR/ports unless the KERNAL IRQ scan is disabled.
 - Joystick port 2 input MUST be considered when reading keyboard rows; a pressed joystick direction reads as a key in the same matrix position.
+
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 64 key positions and the four decode tables.
+- Which port selects and which is read was checked by hand against the matrix drawing in `c64io_mapc64.txt`.
+
+## unverified
+- The modifiers table's `role` column, the joystick statements, and `## constraints`.
 
 ## links
 
@@ -72,3 +99,5 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 
 - charset index: [INDEX.md](INDEX.md)
 - CIA1: [../io/cia1.md](../io/cia1.md)
+- c64ref: [charset/keyboard_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/keyboard_c64.txt)
+- c64ref: [c64io/c64io_mapc64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64io/c64io_mapc64.txt)

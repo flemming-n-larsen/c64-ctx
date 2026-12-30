@@ -2,6 +2,7 @@
 type: reference
 domain: charset
 granularity: code-space
+verified: source
 summary: "The PETSCII encoding used by CHROUT and GETIN; not the screen-code encoding."
 keywords: [PETSCII, character encoding, printable range, code space]
 ---
@@ -10,8 +11,8 @@ keywords: [PETSCII, character encoding, printable range, code space]
 - PETSCII is the byte encoding used by KERNAL `CHROUT` (`$FFD2`) for output and `CHRIN`/`GETIN` (`$FFCF`/`$FFE4`) for input; it is NOT the screen-code encoding stored in screen matrix RAM.
 - Two character-set modes are selectable at runtime via PETSCII controls `$0E` (lower/upper) and `$8E` (upper/graphics); printable letter codes map to different glyphs in each mode.
 - Codes `$00-$1F` and `$80-$9F` are control ranges; `$20-$7F` and `$A0-$FF` are printable (graphics, letters, and reverse-area glyphs).
-- Codes `$60-$7F` and `$E0-$FF` are unused/aliased for KERNAL output but ARE valid input bytes from `GETIN` (shifted graphics keys).
-- Convert PETSCII letter to screen code: `$40-$5F` → subtract `$40`; `$60-$7F` → subtract `$20`; `$20-$3F` → unchanged; `$A0-$BF` → subtract `$40`; `$C0-$FF` → subtract `$80`.
+- Codes `$60-$7F` print as `$C0-$DF`, and `$E0-$FE` print as `$A0-$BE`. No key produces a code in either range.
+- Convert PETSCII letter to screen code: `$40-$5F` → subtract `$40`; `$60-$7F` → subtract `$20`; `$20-$3F` → unchanged; `$A0-$BF` → subtract `$40`; `$C0-$FE` → subtract `$80`; `$FF` → `$5E`.
 
 ## lookup — control codes `$00-$1F`
 | code | name | use |
@@ -45,12 +46,13 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$5D` | `]` | Right square bracket. |
 | `$5E` | `↑` | Upwards arrow. |
 | `$5F` | `←` | Leftwards arrow. |
-| `$60-$7F` | graphics block | Aliases for `$A0-$BF` on output; valid as input from shifted graphics keys. |
+| `$60-$7F` | graphics block | Aliases for `$C0-$DF` on output; no key produces them. |
 
 ## lookup — control codes `$80-$9F`
 | code | name | use |
 |---:|---|---|
 | `$81` | `COL_ORANGE` | Set output color orange. |
+| `$83` | `RUN` | SHIFT + RUN/STOP key. |
 | `$85-$8C` | `KEY_F1`-`KEY_F8` | Function-key input codes (F1, F3, F5, F7 are unshifted; F2, F4, F6, F8 are shifted). |
 | `$8D` | `SHIFT_RETURN` | Shifted return (no program-line tokenization). |
 | `$8E` | `UPPER_CASE` | Switch to upper/graphics character set. |
@@ -61,11 +63,11 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$94` | `INST` | Insert blank (SHIFT + INST/DEL). |
 | `$95` | `COL_BROWN` | Set output color brown. |
 | `$96` | `COL_LIGHT_RED` | Set output color light red / pink. |
-| `$97` | `COL_DARK_GREY` | Set output color dark grey. |
-| `$98` | `COL_GREY` | Set output color medium grey. |
+| `$97` | `COL_DARK_GRAY` | Set output color dark grey. |
+| `$98` | `COL_MEDIUM_GRAY` | Set output color medium grey. |
 | `$99` | `COL_LIGHT_GREEN` | Set output color light green. |
 | `$9A` | `COL_LIGHT_BLUE` | Set output color light blue. |
-| `$9B` | `COL_LIGHT_GREY` | Set output color light grey. |
+| `$9B` | `COL_LIGHT_GRAY` | Set output color light grey. |
 | `$9C` | `COL_PURPLE` | Set output color purple. |
 | `$9D` | `CRSR_LEFT` | Cursor left. |
 | `$9E` | `COL_YELLOW` | Set output color yellow. |
@@ -78,7 +80,7 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$A1-$BF` | CBM graphics block | Suits, lines, blocks, shaded patterns; see [chargen-primary.md](chargen-primary.md). |
 | `$C0-$DF` | graphics / letter variants | In upper/graphics mode: graphics. In lower/upper mode: uppercase letters. |
 | `$DE` | `π` | PI symbol (also reachable as `$FF`). |
-| `$E0-$FE` | graphics block | Aliases of `$A0-$BE` on output; reverse-area glyphs. |
+| `$E0-$FE` | graphics block | Aliases of `$A0-$BE` on output; no key produces them. |
 | `$FF` | `π` | Alias for `$DE`. |
 
 ## constraints
@@ -86,6 +88,14 @@ keywords: [PETSCII, character encoding, printable range, code space]
 - Output examples using KERNAL `CHROUT` SHOULD use PETSCII names from this page.
 - Code SHOULD route glyph/Unicode questions to [screen-codes.md](screen-codes.md) and [chargen-primary.md](chargen-primary.md).
 - Code MUST NOT assume a PETSCII letter byte maps to the same glyph in both case modes; mode is selected by `$0E`/`$8E` controls or `$D018`.
+
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: the names of all listed control codes.
+- The conversion to screen codes: every code in `$20-$7F` and `$A0-$FF` was printed with `CHROUT` in VICE 3.11 and the byte read back from `$0400`; all 192 agreed. One-off run, not repeated by the script.
+- That no key produces `$60-$7F` or `$E0-$FE` was read from the decode tables in [keyboard-matrix.md](keyboard-matrix.md).
+
+## unverified
+- Descriptions in the `use` and `notes` columns, and `## constraints`.
 
 ## links
 
@@ -99,3 +109,6 @@ keywords: [PETSCII, character encoding, printable range, code space]
 - charset index: [INDEX.md](INDEX.md)
 - control codes: [control-codes.md](control-codes.md)
 - primary chargen: [chargen-primary.md](chargen-primary.md)
+- c64ref: [charset/control_codes_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/control_codes_c64.txt)
+- c64ref: [charset/keyboard_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/keyboard_c64.txt)
+- c64ref: [charset/generate.py](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/generate.py)
