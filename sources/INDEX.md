@@ -108,6 +108,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `www.nesdev.org` | `check` | Wiki for another machine with the same instruction set. |
 | `tass64.sourceforge.net` | `primary` | The tool's own manual: authority on that tool only. |
 | `codebase.c64.org` | `check` | Older address of the same wiki. |
+| `commons.wikimedia.org` | `check` | Drawings by volunteers. Used for the shape of the C= sign. |
 | `www.c64-wiki.com` | `check` | Wiki. Often the only description of a rare display mode. |
 | `pc.sux.org` | `check` | Copy of Christian Bauer's VIC-II article: measurements by its author, not a Commodore document. |
 | `www.pepto.de` | `check` | One author's color model and measurements. |

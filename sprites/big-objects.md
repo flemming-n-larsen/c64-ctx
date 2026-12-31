@@ -16,13 +16,13 @@ keywords: [big sprite object, sprite rows, seamless sprites, sprite grid, large 
 ## pictures
 | what the viewer sees | with a grid along the sprite edges |
 |---|---|
-| ![A smooth yellow balloon with the C= sign over gray text](../images/big-object-1-zoom.png) | ![The same balloon divided by dotted lines into 4 x 4 fields](../images/big-object-2-zoom.png) |
+| ![A smooth yellow balloon with the C= sign over gray dots](../images/big-object-1-zoom.png) | ![The same balloon divided by dotted lines into 4 x 4 fields](../images/big-object-2-zoom.png) |
 
 The whole screen:
 
-![The balloon at the right side of a screen full of text](../images/big-object-1.png)
+![The balloon at the right side of a screen full of dots](../images/big-object-1.png)
 
-16 sprite images, 4 hardware sprites. The object is ![yellow](../images/color-7.png) yellow yellow and moves over ![dark gray](../images/color-b.png) dark gray dark gray text. The program shows the grid half of the time: it has a second set of 16 images.
+16 sprite images, 4 hardware sprites. The object is ![yellow](../images/color-7.png) yellow yellow and moves over ![dark gray](../images/color-b.png) dark gray dark gray dots. The program shows the grid half of the time: it has a second set of 16 images.
 
 ## facts — the seam
 A sprite with Y = `n` is seen on lines `n+1` to `n+21`. The next row has Y = `n+21`.
@@ -50,7 +50,7 @@ With sprites 0–3 that leaves cycles 3–54 on line `n+21`. Four times `LDA` fr
 ## examples
 ```kickass
 // One big balloon, 96 x 84 pixels, made of 4 x 4 sprites from only four hardware sprites.
-// It swings over a text screen. Half of the time a grid shows the sprites (PAL).
+// It swings over a screen of dots. Half of the time a grid shows the sprites (PAL).
 BasicUpstart2(start)
 //! run: cycles=8000000
 
@@ -66,14 +66,13 @@ BasicUpstart2(start)
     .if (y > 73) .return dx < 8 && y < 83 && !(y == 76) ? 1 : 0             // basket
     .if (y > 64) .return abs(dx - 8.5 + (y - 64)*0.15) < 1 ? 1 : 0          // ropes
     .if (r > 32.5 && (y < 48 || dx > 28.5 - (y - 48)*1.17)) .return 0       // outside
-    .var lx = x - 45                                                        // the C= sign
-    .var ly = abs(y - 31.5)
-    .var lr = sqrt(lx*lx + ly*ly)
-    .if (lr < 15 && lr > 8 && lx < 5) .return 0
-    .if (lx >= 7 && ly > 0.6 && ly < 7 && lx < 19 - ly) .return 0
-    .if (lr < 21) .return 1
+    .var u = (x - 47.5)/0.28 + 65                                           // the C= sign, 130 x 122 units:
+    .var v = abs(y - 31.5)/0.28                                             // u from its left edge, v from its middle
+    .var c = sqrt(pow(u - 61, 2) + pow(v, 2))
+    .if (c > 32 && c < 61 && u < 78) .return 0                              // the C
+    .if (u >= 78 && v > 3 && v < 27 && u < 103 + v) .return 0               // two flags, longest at the outside
     .var w = y < 48 ? sqrt(max(0, 1056 - pow(y - 32.5, 2))) : 28.5 - (y - 48)*1.17
-    .if (abs(dx - w*0.62) < 0.5) .return 0                                  // seams in the cloth
+    .if (abs(dx - w*0.75) < 0.5) .return 0                                  // seams in the cloth
     .return 1
 }
 // The grid: dots along the left and upper edge of every sprite, and around the whole object
@@ -105,8 +104,7 @@ start:
     lda #>nmi
     sta $fffb
     ldx #0
-!:  txa                         // a screen full of characters
-    and #$3f
+!:  lda #'.'                    // a screen full of dots
     sta $0400,x
     sta $0500,x
     sta $0600,x
@@ -256,3 +254,4 @@ PARTS:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- shape of the C= sign: Wikimedia Commons, [Commodore C= logo.svg](https://commons.wikimedia.org/wiki/File:Commodore_C%3D_logo.svg)
