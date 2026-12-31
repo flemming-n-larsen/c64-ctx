@@ -18,6 +18,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - Information from a source rated `check` or `unreliable` in [sources/INDEX.md](sources/INDEX.md) `## source-trust` MUST be tested or compared with a primary source before it is added to a page as fact. This includes everything from wikis.
 - This repository is a lookup index and MUST hold facts only. After a page has been read and checked, wrong content MUST be deleted, or replaced by tested content, without a note that it was wrong. A page MUST NOT be deleted only because nobody has checked it yet.
 - Agents MUST NOT read [sources/INDEX.md](sources/INDEX.md) to answer a question. It is a provenance and maintenance artifact; consult it only when a user asks where a fact came from, when two local pages conflict, or when exact upstream wording is required.
+- Agents MUST look up how a graphics mode or picture file is built in the RECOIL source before describing it, and MUST NOT guess it from its name; see [tools/graphics-converters.md](tools/graphics-converters.md).
 - Agents MUST NOT invent C64 addresses, symbols, register bits, KERNAL entry points, or opcode behavior without a citation.
 - Agents MAY combine task recipes with domain pages when a user asks for code sequences or practical workflows.
 

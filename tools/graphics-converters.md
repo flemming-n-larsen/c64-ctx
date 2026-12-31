@@ -19,9 +19,15 @@ keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 | [NUFLIX Studio](https://github.com/cobbpg/nuflix-studio) | Converting | Any image | Runnable NUFLIX picture |
 | [retropixels](https://github.com/micheldebree/retropixels) | Converting | Any image | C64 formats. Archived: no further development. |
 | Mufflon V3.0 | Converting | — | CSDb [237617](https://csdb.dk/release/?id=237617). |
-| [RECOIL](https://recoil.sourceforge.net/formats.html) | Viewing | More than 100 C64 picture formats | — |
+| [RECOIL](https://recoil.sourceforge.net/formats.html) | Viewing, and looking up file layouts | More than 100 C64 picture formats | — |
+
+## sequence — look up a picture format in RECOIL
+1. Find the file extension in the [format list](https://recoil.sourceforge.net/formats.html), for example `.afl`.
+2. Search the [source, `recoil.fu`](https://sourceforge.net/p/recoil/code/ci/master/tree/recoil.fu) for `Decode` + the extension, for example `DecodeAfl`. The code is open source (MIT).
+3. Read the offsets: where the file holds the bitmap, the screens, color RAM, the background color and the sprites, and how a pixel gets its color.
 
 ## constraints
+- The RECOIL source shows how a **file** is built. It does not show the C64 code or the timing that puts the picture on the screen: write that and test it in VICE.
 - png2prg reads VICE screenshots of 384 × 272 and expects the picture at x=32, y=35. This matches our own PAL measurements with VICE 3.11.
 
 ## links
@@ -38,4 +44,5 @@ keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 - project page: https://github.com/cobbpg/nuflix-studio
 - project page: https://github.com/micheldebree/retropixels
 - [RECOIL formats](https://recoil.sourceforge.net/formats.html)
+- [RECOIL source](https://sourceforge.net/p/recoil/code/ci/master/tree/recoil.fu), MIT, by Piotr Fusik
 - release data: https://csdb.dk/
