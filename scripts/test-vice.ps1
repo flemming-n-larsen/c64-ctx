@@ -22,7 +22,8 @@ may be left out when only the line matters.
 `image:` stands under a label that runs once per frame, after the picture is drawn. It holds
 the first 16 hex digits of the SHA-256 of the pixels at the last hit, and locks a picture that
 was checked when the claim was written. A picture that alternates between a few frames lists
-them all, separated by commas, because the run may end on any of them.
+them all, separated by commas. The block is then run again, one frame longer each time, until
+every listed picture has been seen; a picture that is not listed fails.
 
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
 user's VICE settings are neither read nor written. Colors are those of colors/palette.md. Local only; not run in CI.
@@ -155,10 +156,12 @@ try {
                 $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
                 # Take the picture at the label: when the run ends, VICE may be halfway through a frame.
                 if ($image) { 'command {0} "screenshot \"{1}\" 2"' -f ([array]::IndexOf($labels, $image.Label) + 1), $picture.Replace('\', '/') })
-            [void](Invoke-X64sc (@(
-                    '-default', '-silent', '-warp', "-$standard", '-limitcycles', $spec.Cycles) + $palette + @(
-                    '-moncommands', $commands, '-monlog', '-monlogname', $log,
-                    '-autostartprgmode', '1', $program)) (Join-Path $dir "$standard.out"))
+            $arguments = {
+                param([int]$Cycles, [string]$Log)
+                @('-default', '-silent', '-warp', "-$standard", '-limitcycles', $Cycles) + $palette + @(
+                    '-moncommands', $commands, '-monlog', '-monlogname', $Log, '-autostartprgmode', '1', $program)
+            }
+            [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard.out"))
             if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
 
             $hits = @{}
@@ -173,10 +176,18 @@ try {
             if ($image) {
                 $claimCount++
                 $hash = if (Test-Path -LiteralPath $picture) { Get-ImageHash $picture } else { 'no picture' }
-                if ($hash -in $image.Hash) { Write-Host "PASS $($image.Where)  image ${standard}: $hash" }
+                $frame = if ($standard -eq 'pal') { 19656 } else { 17095 }
+                $seen = @($hash)
+                for ($extra = 1; $extra -lt 4 * $image.Hash.Count -and $hash -in $image.Hash -and $seen.Count -lt $image.Hash.Count; $extra++) {
+                    Remove-Item -LiteralPath $picture
+                    [void](Invoke-X64sc (& $arguments ($spec.Cycles + $extra * $frame) (Join-Path $dir 'extra.log')) (Join-Path $dir 'extra.out'))
+                    $hash = if (Test-Path -LiteralPath $picture) { Get-ImageHash $picture } else { 'no picture' }
+                    if ($hash -notin $seen) { $seen += $hash }
+                }
+                if ($hash -in $image.Hash -and $seen.Count -eq $image.Hash.Count) { Write-Host "PASS $($image.Where)  image ${standard}: $($seen -join ',')" }
                 else {
                     $failures++
-                    Write-Host "FAIL $($image.Where)  image ${standard}: claimed $($image.Hash -join ','), got $hash" -ForegroundColor Red
+                    Write-Host "FAIL $($image.Where)  image ${standard}: claimed $($image.Hash -join ','), got $($seen -join ',')" -ForegroundColor Red
                 }
             }
 

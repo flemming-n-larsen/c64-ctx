@@ -20,6 +20,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | A pointer in zero page costs 1 cycle more per byte than an address written into the instruction. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
 | X = X + 8 takes 4 cycles with an undocumented opcode, and 8 without. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | The KERNAL takes almost two frames to clear the screen. Your own loop takes a quarter of one. | [../optimization/speed.md](../optimization/speed.md) |
+| Color RAM is read on bad lines only. All of it can be rewritten in the lines between, even twice per character row. | [../display-modes/hcb.md](../display-modes/hcb.md) |
 | A bad line with 8 sprites leaves the CPU 1 cycle on PAL. | [../vic/timing.md](../vic/timing.md) |
 
 ## lookup — picture
@@ -27,6 +28,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 |---|---|
 | The 16 colors have 9 brightness levels. Two colors on the same level blend well and contrast badly. | [../colors/luma-clusters.md](../colors/luma-clusters.md) |
 | In multicolor, pair `01` counts as background: sprites go in front of it and do not collide with it. | [../sprites/collisions.md](../sprites/collisions.md) |
+| In the FLI bug area, the opcode of the next instruction sets the third color. | [../display-modes/fli-background.md](../display-modes/fli-background.md) |
+| Two multicolor pictures in turn, half a pixel apart, give 320 wide steps and more colors for two writes per frame. | [../display-modes/interlace.md](../display-modes/interlace.md) |
 | A sprite behind the picture hides sprites with higher numbers, also where the picture covers it. | [../sprites/priority.md](../sprites/priority.md) |
 | Sprites collide under the closed border too. | [../sprites/collisions.md](../sprites/collisions.md) |
 

@@ -37,7 +37,6 @@ keywords: [megatext, big text, oversized glyphs, logo text]
 
 - graphics: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 - tasks: [../tasks/custom-charset.md](../tasks/custom-charset.md)
-- effects: [prs.md](prs.md)
 
 ## sources
 

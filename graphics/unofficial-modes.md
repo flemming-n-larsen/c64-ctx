@@ -2,15 +2,15 @@
 type: reference
 domain: graphics
 granularity: atomic
-summary: "Names and abbreviations for 31 software display techniques that exploit VIC-II timing."
+summary: "Names and abbreviations for 30 software display techniques that exploit VIC-II timing."
 keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 ---
 
 ## facts
 - Unofficial modes are software techniques that exploit VIC-II timing behavior, not hardware register states.
 - Timing-sensitive techniques require raster IRQ precision; most of those require cycle-exact timing.
-- "FLI" in a name means the `$D018` per-line trick is used (color RAM re-read every raster line instead of every 8).
-- "I" / "Interlaced" in a name means two frames alternate per PAL field (25 fps each) to blend perceived colors.
+- "FLI" in a name means that the program makes extra bad lines, so colors are read more often than once per character row.
+- "I" / "Interlaced" in a name means two pictures in turn, one per frame, 25 times a second each on PAL.
 - "U" / "Underlay" in a name means sprites are placed behind the bitmap layer to add independent color planes.
 - "MU" / "Multicolor Underlay" means multicolor-mode sprites (3 colors each) are used as the underlay.
 - "MUCS" means multicolor sprite underlay specifically (shares `$D025`/`$D026` shared colors).
@@ -22,13 +22,13 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 
 | abbreviation | full name | first seen | core techniques | spec | notes |
 |---|---|---|---|---|---|
-| `AFLI` | Advanced Flexible Line Interpretation | Apr 1990 | FLI + advanced color layout | [afli.md](../display-modes/afli.md) | per-line color RAM via `$D018`; improved cell color assignment |
+| `AFLI` | Advanced Flexible Line Interpretation | Apr 1990 | hires FLI | [afli.md](../display-modes/afli.md) | two new colors in every 8 × 1 pixels |
 | `AH` | Advanced HiRes | Dec 1996 | hires bitmap tricks | [sh.md](../display-modes/sh.md) | pixel-level color tricks beyond standard SBM |
-| `AIFLI` | Advanced Interlaced Flexible Line Interpretation | — | FLI + interlace | [afli.md](../display-modes/afli.md) | AFLI with frame alternation |
+| `AIFLI` | Advanced Interlaced Flexible Line Interpretation | — | hires FLI + two frames | [eci.md](../display-modes/eci.md) | AFLI with frame alternation |
 | `ASSLACE` | Alternating Sprite Sieve (Inter)lace | Apr 2004 | sprites + interlace | [asslace.md](../display-modes/asslace.md) | sprite grid interleaved with interlaced frame data |
-| `ECI` | Extended Colors with Interlace | Jun 1988 | ECM + interlace | [eci.md](../display-modes/eci.md) | uses `$D011` ECM bit and frame alternation for expanded BG colors |
-| `IAFLI` | Interlaced Advanced Flexible Line Interpretation | Apr 1990 | FLI + interlace | [afli.md](../display-modes/afli.md) | interlaced variant of AFLI |
-| `IH` | Interlaced HiRes | — | hires + interlace | [sh.md](../display-modes/sh.md) | alternating hires frames; flicker-based color blend |
+| `ECI` | Extended Colors with Interlace | Jun 1988 | hires FLI + two frames | [eci.md](../display-modes/eci.md) | two AFLI pictures in turn; four mixes in 8 × 1 pixels |
+| `IAFLI` | Interlaced Advanced Flexible Line Interpretation | Apr 1990 | hires FLI + two frames | [eci.md](../display-modes/eci.md) | AFLI with frame alternation |
+| `IH` | Interlaced HiRes | — | hires + two frames | [interlace.md](../display-modes/interlace.md) | two hires pictures in turn |
 | `MRFLI` | Multi Resolution Flexible Line Interpretation | Feb 2010 | FLI + multiple resolutions | [mrfli.md](../display-modes/mrfli.md) | mixes hires and multicolor regions via per-line mode switching |
 | `MUCSUFLI` | Multicolor Sprite Underlay Flexible Line Interpretation | May 2011 | FLI + multicolor sprite underlay | [mucsufli.md](../display-modes/mucsufli.md) | multicolor sprites (`$D025`/`$D026`) beneath FLI bitmap |
 | `MUCSUH` | Multicolor Sprite Underlay HiRes | Feb 2009 | hires + multicolor sprite underlay | [mucsufli.md](../display-modes/mucsufli.md) | no FLI; multicolor sprites under standard hires bitmap |
@@ -51,10 +51,10 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 
 | abbreviation | full name | first seen | core techniques | spec | notes |
 |---|---|---|---|---|---|
-| `FLI` | Flexible Line Interpretation | Jul 1989 | per-line `$D018` | [fli.md](../display-modes/fli.md) | writes `$D011` each raster line to force a bad line, and `$D018` to pick a new screen matrix; implies multicolor mode; 160×200; FLI bug: leftmost 24 px show light gray (`$FF`) |
-| `HCB` | Half Char Bitmap | Oct 2008 | character cell halving | [hcb.md](../display-modes/hcb.md) | splits 8×8 char cells into 8×4 blocks for finer vertical color resolution |
-| `IFLI` | Interlaced Flexible Line Interpretation | 1991 | FLI + interlace | [ifli.md](../display-modes/ifli.md) | two FLI frames alternate per PAL field; `$D016` XSCROLL toggles 0/1 each frame to shift pixel phase; ~128 perceived blended colors; flickery |
-| `MCI` | Multicolor Interlace | — | MCM + interlace | [mucsu.md](../display-modes/mucsu.md) | alternating multicolor frames for blended color illusion |
+| `FLI` | Flexible Line Interpretation | Jul 1989 | bad line on every line | [fli.md](../display-modes/fli.md) | multicolor; new colors for `01` and `10` on every line |
+| `HCB` | Half Char Bitmap | Oct 2008 | one extra bad line per character row | [hcb.md](../display-modes/hcb.md) | new colors every four lines |
+| `IFLI` | Interlaced Flexible Line Interpretation | 1991 | FLI + two frames | [ifli.md](../display-modes/ifli.md) | second picture one hires pixel to the right; 136 mixes |
+| `MCI` | Multicolor Interlace | — | multicolor + two frames | [interlace.md](../display-modes/interlace.md) | second picture one hires pixel to the right |
 | `MUCSU` | Multicolor Sprite Underlay | — | multicolor sprite underlay | [mucsu.md](../display-modes/mucsu.md) | multicolor sprites beneath non-FLI display; adds up to 3 sprite colors |
 
 ### Low-resolution techniques
@@ -62,11 +62,9 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 | abbreviation | full name | first seen | core techniques | spec | notes |
 |---|---|---|---|---|---|
 | (none) | Megatext | Jul 2004 | bitmap font rendering | [megatext.md](../display-modes/megatext.md) | oversized text rendered into bitmap; no special VIC trick |
-| `PRS` | Permanent Raster Split | Feb 2011 | stable raster split | [prs.md](../display-modes/prs.md) | maintains a stable `$D011`/`$D016` split every frame, effectively combining two independent display configurations on one screen |
 
 ## constraints
-- All FLI variants MUST write `$D018` (and trigger a bad line) every raster line within the display window; missing a line produces a visible color error.
-- Interlaced modes MUST synchronize frame alternation to the PAL 50 Hz field rate; use `$D011` RST8/`$D012` raster compare for frame-phase detection.
+- Modes with two frames MUST change picture once per frame, outside the visible picture; see [../display-modes/interlace.md](../display-modes/interlace.md).
 - Sprite underlay modes MUST set `$D01B` priority bits for underlay sprites so they render behind the bitmap plane.
 - NUFLI sprite-stretching MUST update `$D017` (Y expand) and sprite pointers each raster line; see `concepts/color-mixing.md` for the sprite-stretch mechanism.
 - Sprite X positions beyond 255 MUST set the corresponding bit in `$D010`; see [../sprites/display.md](../sprites/display.md).

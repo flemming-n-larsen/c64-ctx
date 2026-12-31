@@ -15,10 +15,11 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 |---|---|---|
 | `$0000` | [io/processor-port.md](io/processor-port.md) | memory/symbols.md, charset/chargen-primary.md, memory/hidden-ram.md, io/cia2.md |
 | `$0001` | [io/processor-port.md](io/processor-port.md) | memory/symbols.md, memory/basic-rom.md, memory/hidden-ram.md, memory/kernal-rom.md |
-| `$0002` | [memory/zero-page.md](memory/zero-page.md) | memory/map.md, asm/ca65.md |
+| `$0002` | [memory/zero-page.md](memory/zero-page.md) | display-modes/eci.md, display-modes/afli.md, memory/map.md, asm/ca65.md |
 | `$0003` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
 | `$0005` | [memory/symbols.md](memory/symbols.md) |  |
 | `$0007` | [memory/symbols.md](memory/symbols.md) |  |
+| `$0012` | [display-modes/ifli.md](display-modes/ifli.md) |  |
 | `$001A` | [asm/ca65.md](asm/ca65.md) |  |
 | `$002B` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/program-structure.md, tasks/program-entrypoints.md |
 | `$002D` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/variables.md |
@@ -109,15 +110,15 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ufli.md |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) | tasks/game-loop.md |
-| `$D010` | [io/vic-ii.md](io/vic-ii.md) | concepts/screen-geometry.md, effects/sprite-multiplexer.md, graphics/unofficial-modes.md, display-modes/nufli.md |
-| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, display-modes/prs.md, concepts/vic-bad-lines.md, effects/fld.md |
+| `$D010` | [io/vic-ii.md](io/vic-ii.md) | concepts/screen-geometry.md, effects/sprite-multiplexer.md, graphics/unofficial-modes.md, concepts/color-mixing.md |
+| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, concepts/vic-bad-lines.md, effects/fld.md, display-modes/hires-color-mixing.md |
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, sid/model-detect.md, concepts/good-to-know.md, effects/no-bad-lines.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsufli.md, display-modes/nufli.md, display-modes/ufli.md |
-| `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, display-modes/prs.md, effects/dycp.md |
-| `$D017` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, effects/dysp.md, display-modes/mufli.md |
-| `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, display-modes/mrfli.md, display-modes/prs.md |
+| `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mrfli.md, effects/dycp.md, display-modes/sh.md, display-modes/trifli.md |
+| `$D017` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, effects/dysp.md, graphics/unofficial-modes.md |
+| `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, display-modes/mrfli.md, display-modes/xfli.md |
 | `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md, tasks/game-loop.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
@@ -125,14 +126,14 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, display-modes/rgbx.md, sprites/display.md |
 | `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md, memory/hidden-ram.md |
-| `$D020` | [io/vic-ii.md](io/vic-ii.md) | display-modes/prs.md, asm/buddy.md, asm/mads.md, asm/rosetta.md |
-| `$D021` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, display-modes/prs.md, display-modes/xfli.md, display-modes/rgbx.md |
-| `$D022` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/fire.md, display-modes/xfli.md, graphics/screen-modes.md |
-| `$D023` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, effects/fire.md, display-modes/xfli.md, graphics/screen-modes.md |
-| `$D024` | [io/vic-ii.md](io/vic-ii.md) | display-modes/eci.md, display-modes/xfli.md, graphics/screen-modes.md, display-modes/ecm.md |
+| `$D020` | [io/vic-ii.md](io/vic-ii.md) | asm/buddy.md, asm/mads.md, asm/rosetta.md, examples/ca65-minimal-prg.md |
+| `$D021` | [io/vic-ii.md](io/vic-ii.md) | display-modes/xfli.md, display-modes/rgbx.md, examples/ca65-minimal-prg.md, display-modes/afli.md |
+| `$D022` | [io/vic-ii.md](io/vic-ii.md) | effects/fire.md, display-modes/ecm.md, display-modes/xfli.md, graphics/screen-modes.md |
+| `$D023` | [io/vic-ii.md](io/vic-ii.md) | effects/fire.md, display-modes/ecm.md, display-modes/xfli.md, graphics/screen-modes.md |
+| `$D024` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ecm.md, display-modes/xfli.md, graphics/screen-modes.md, concepts/color-mixing.md |
 | `$D025` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
 | `$D026` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
-| `$D027` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md, display-modes/mucsufli.md |
+| `$D027` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md, concepts/color-mixing.md |
 | `$D028` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D029` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D02A` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -274,8 +275,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ACIA` | [io/midi.md](io/midi.md) |  |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md, concepts/good-to-know.md |
-| `AFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md, tools/graphics-editors.md |
-| `AIFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
+| `AFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/afli.md, tools/graphics-editors.md |
+| `AIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `AIN` | [sid/noise-reduction.md](sid/noise-reduction.md) |  |
 | `ANC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `ARR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -292,7 +293,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `BCD` | [game/scoring.md](game/scoring.md) | math/fixed-point.md |
 | `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `BEQ` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `BIT` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `BIT` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | display-modes/fli-background.md |
 | `BMI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BNE` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `BPL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
@@ -342,7 +343,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `DWORD` | [asm/mads.md](asm/mads.md) |  |
 | `DYSP` | [effects/no-bad-lines.md](effects/no-bad-lines.md) |  |
 | `ECI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `ECM` | [graphics/screen-modes.md](graphics/screen-modes.md) | display-modes/ecm.md, effects/no-bad-lines.md, basic/graphics-sound.md |
+| `ECM` | [graphics/screen-modes.md](graphics/screen-modes.md) | effects/no-bad-lines.md, basic/graphics-sound.md |
 | `ELSE` | [asm/mads.md](asm/mads.md) |  |
 | `END` | [basic/keywords.md](basic/keywords.md) |  |
 | `ENDIF` | [asm/mads.md](asm/mads.md) |  |
@@ -354,7 +355,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `EXP` | [math/float.md](math/float.md) | basic/functions.md |
 | `EXROM` | [concepts/cartridge-modes.md](concepts/cartridge-modes.md) |  |
 | `FDIV` | [math/float.md](math/float.md) |  |
-| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md, display-modes/mufli.md, display-modes/nufli.md |
+| `FLI` | [display-modes/afli.md](display-modes/afli.md) | display-modes/hcb.md, graphics/unofficial-modes.md, concepts/color-mixing.md, tools/graphics-editors.md |
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FRE` | [basic/functions.md](basic/functions.md) |  |
 | `FSUB` | [math/float.md](math/float.md) |  |
@@ -363,8 +364,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `GETIN` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | io/keyboard-text-io.md |
 | `GOSUB` | [basic/keywords.md](basic/keywords.md) |  |
 | `GOTO` | [basic/keywords.md](basic/keywords.md) |  |
-| `HCB` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `IAFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
+| `HCB` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/hcb.md |
+| `IAFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `IDA` | [tools/disassemblers.md](tools/disassemblers.md) |  |
 | `IFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
 | `INC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
@@ -373,7 +374,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INIT` | [asm/ca65.md](asm/ca65.md) |  |
 | `INPUT` | [basic/io.md](basic/io.md) | basic/keywords.md |
 | `INT` | [math/float.md](math/float.md) | basic/functions.md |
-| `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/self-modifying-code.md |
+| `INX` | [display-modes/fli-background.md](display-modes/fli-background.md) | cpu/6502/instruction-set.md, optimization/advanced.md, optimization/self-modifying-code.md |
 | `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `IOBASE` | [kernal/memory.md](kernal/memory.md) |  |
 | `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, asm/common-patterns.md, tasks/game-loop.md |
@@ -423,7 +424,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `NEXT` | [basic/keywords.md](basic/keywords.md) |  |
 | `NMI` | [irq/overview.md](irq/overview.md) |  |
 | `NMOS` | [cpu/detect-cpu.md](cpu/detect-cpu.md) |  |
-| `NOP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md |
+| `NOP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | display-modes/fli-background.md, cpu/6502/instruction-set.md |
 | `NUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, tools/graphics-editors.md |
 | `NUFLIX` | [tools/graphics-converters.md](tools/graphics-converters.md) | tools/graphics-editors.md |
 | `NUIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
@@ -441,7 +442,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `POS` | [basic/functions.md](basic/functions.md) |  |
 | `PRINT` | [basic/io.md](basic/io.md) | basic/keywords.md |
 | `PROC` | [asm/mads.md](asm/mads.md) |  |
-| `PRS` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `RAMTAS` | [kernal/memory.md](kernal/memory.md) |  |
 | `RDTIM` | [kernal/time-irq.md](kernal/time-irq.md) |  |
 | `READ` | [basic/keywords.md](basic/keywords.md) | basic/machine-code-bridge.md |
@@ -534,6 +534,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `XAA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `XFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
 | `XIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `XSCROLL` | [display-modes/shfli.md](display-modes/shfli.md) |  |
+| `XSCROLL` | [display-modes/shfli.md](display-modes/shfli.md) | display-modes/ifli.md |
 | `YSCROLL` | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) |  |
 | `ZEROPAGE` | [asm/ca65.md](asm/ca65.md) |  |

@@ -60,12 +60,11 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 
 ### Technique 3 — Frame interlacing
 
-- Two (or three) complete display frames alternate every PAL field (50 Hz total; 25 fps per sub-frame for 2-frame, 16.7 fps for 3-frame).
-- Frame phase detected at raster `$00`; `$D016` XSCROLL toggled 0↔1 to shift pixel phase by 1, selecting a different screen RAM column and thus a different color dataset.
-- Human visual persistence merges the alternating frames into a perceived blend.
-- 2-frame (IFLI): ~128 perceived color combinations. 3-frame (TRIFLI): ~200–300.
-- Flicker is visible, especially on LCD displays; NUFLI was developed to eliminate this for static images.
-- See [../display-modes/ifli.md](../display-modes/ifli.md), [../display-modes/trifli.md](../display-modes/trifli.md).
+- Two complete pictures are shown in turn, one per frame, 25 times a second each on PAL. The eye mixes the two colors of every pixel.
+- 16 colors give 136 mixes: 120 pairs and the 16 plain colors.
+- In multicolor the second picture is often moved one hires pixel, half a multicolor pixel, with XSCROLL. Edges can then lie on every hires pixel.
+- Without FLI it costs two register writes per frame.
+- Tested pages: [../display-modes/interlace.md](../display-modes/interlace.md), [../display-modes/ifli.md](../display-modes/ifli.md), [../display-modes/eci.md](../display-modes/eci.md).
 
 ### Technique 4 — Sprite underlay
 
@@ -95,15 +94,8 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 
 - A single-pixel chequerboard pattern places Color A on even pixels and Color B on odd pixels; the pattern swaps A↔B every frame via a raster IRQ handler.
 - Frame-rate temporal blending partially masks luma mismatches, so DCM can mix colors from **different** luma clusters more successfully than ALM — though same-cluster pairs still produce cleaner results.
-- Example swap kernel (two adjacent color RAM or bitmap bytes):
-  ```asm
-  LDY $7DB0      ; load even-pixel color
-  LDX $7DB0+1   ; load odd-pixel color
-  STY $7DB0+1   ; write even → odd position
-  STX $7DB0     ; write odd → even position
-  ; repeat for further pairs in the row
-  ```
-- Effective color range is similar to frame interlacing (~C(16,2) perceived blends) but spatially localised per pixel rather than screen-wide.
+- The swap needs no change of the bitmap: a second screen with the two nibbles exchanged, and one `$D018` write per frame. Tested in [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md).
+- Effective color range is similar to frame interlacing (136 mixes) but spatially localised per pixel rather than screen-wide.
 - See [../colors/luma-clusters.md](../colors/luma-clusters.md).
 
 ### Sprites in border regions
@@ -115,7 +107,6 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 ## constraints
 - Raster color changes MUST happen within the active visible portion of the raster line; writes after the right edge affect the next line.
 - FLI bad-line forcing leaves 23 nominal bus-free cycles per PAL line; the BA lead-in can add CPU stall, so per-line code MUST be scheduled against the exact bad-line timing.
-- Frame interlacing flicker SHOULD be treated as a design constraint; artwork intended for IFLI must be evaluated on CRT or accurate emulator.
 - Sprite underlay `$D01B` affects sprite vs. display-area priority only; an active screen border has higher priority.
 - Spatial dithering effectiveness degrades at close viewing distance; intended for artwork viewed at ~0.5–1 m on CRT.
 

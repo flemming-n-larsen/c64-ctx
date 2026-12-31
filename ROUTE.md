@@ -63,21 +63,22 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [cpu/6510.md](cpu/6510.md) | How the C64's 6510 differs from a plain 6502: the on-chip I/O port and clock speed. | 6510, processor port, CPU identity, clock speed |
 | [cpu/detect-cpu.md](cpu/detect-cpu.md) | Identify NMOS 6502, 65C02, or 65816 at runtime from opcode behavior differences. | CPU detection, 65C02, 65816, NMOS, runtime probe, detect cpu |
 | [cpu/pitfalls.md](cpu/pitfalls.md) | Silent 6502 coding mistakes: missing #, DOKE byte order, self-modifying label offsets. | pitfalls, DOKE, self-modifying code, silent bug, immediate mode |
-| [display-modes/afli.md](display-modes/afli.md) | Advanced FLI: smarter color cell assignment to reduce errors at FLI block boundaries. | AFLI, advanced FLI, IAFLI, AIFLI, color cell assignment |
+| [display-modes/afli.md](display-modes/afli.md) | Hires FLI: two new colors in every 8 x 1 pixels, with tested code. | AFLI, advanced FLI, hires FLI, HFLI, AFL, per-line color |
 | [display-modes/asslace.md](display-modes/asslace.md) | Alternating sprite sieve interlace: a sprite grid toggled between frames to mix colors. | ASSLACE, sprite sieve, alternating frames, interlace |
-| [display-modes/eci.md](display-modes/eci.md) | Extended colors with interlace: ECM plus frame alternation for doubled background colors. | ECI, extended color interlace, frame alternation |
-| [display-modes/ecm.md](display-modes/ecm.md) | Extended Color Mode: four background registers, 64 usable glyphs, and its game uses. | ECM, extended color mode, extended background, 64 glyphs |
+| [display-modes/eci.md](display-modes/eci.md) | ECI: two hires FLI pictures in turn, four mixed colors per 8 x 1 pixels, with tested code. | ECI, IAFLI, AIFLI, hires FLI interlace, two-frame hires, flicker |
+| [display-modes/ecm.md](display-modes/ecm.md) | Extended Color Mode: a choice of four backgrounds for every character, with tested code. | ECM, extended color mode, extended background, 64 characters, D022, highlight, text window |
+| [display-modes/fli-background.md](display-modes/fli-background.md) | FLI with a new background color on every line: three free colors per line, with tested code. | FLI background, FLI bars, FED, Gunpaint, Flash FLI, FLI bug color, D021 per line |
 | [display-modes/fli.md](display-modes/fli.md) | Flexible Line Interpretation: new bitmap colors on every raster line, with tested code. | FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle loop, per-line color |
-| [display-modes/hcb.md](display-modes/hcb.md) | Half Char Bitmap: split each cell into independent top and bottom 8x4 halves. | HCB, half char bitmap, half cell, custom charset trick |
+| [display-modes/hcb.md](display-modes/hcb.md) | Half Char Bitmap: four new colors in every 4 x 4 pixels, also from color RAM; tested code. | HCB, half char bitmap, color RAM per half row, 4x4 colors, forced bad line |
 | [display-modes/hires-color-mixing.md](display-modes/hires-color-mixing.md) | Four ways to mix hires bitmap colors: checkerboard, inverted, line pairs, four colors. | DCM, ALM, checkerboard dither, RGBA demo, 136 colors, PAL delay line, frame blending, hires color mixing |
-| [display-modes/ifli.md](display-modes/ifli.md) | Interlaced FLI: two alternating FLI frames blending to roughly 128 perceived colors. | IFLI, interlaced FLI, flicker, perceived colors |
+| [display-modes/ifli.md](display-modes/ifli.md) | Interlaced FLI: two FLI pictures in turn, shifted one hires pixel, with tested code. | IFLI, interlaced FLI, Gunpaint, Funpaint, Pixel Perfect, flicker, color mixing |
+| [display-modes/interlace.md](display-modes/interlace.md) | Two multicolor pictures in turn, half a pixel apart: 320 wide steps for almost no CPU time. | MCI, multicolor interlace, Drazlace, True Paint, hires interlace, frame flipping, half pixel shift, interlace |
 | [display-modes/megatext.md](display-modes/megatext.md) | Oversized text drawn straight into a bitmap; no VIC trick involved. | megatext, big text, oversized glyphs, logo text |
 | [display-modes/mrfli.md](display-modes/mrfli.md) | Multi Resolution FLI: toggle multicolor per raster line to mix hires and multicolor regions. | MRFLI, multi resolution, mixed resolution, per-line MCM |
-| [display-modes/mucsu.md](display-modes/mucsu.md) | Multicolor sprite underlay behind any standard mode, plus the MCI interlace variant. | MUCSU, MCI, multicolor interlace, sprite underlay |
+| [display-modes/mucsu.md](display-modes/mucsu.md) | Multicolor sprite underlay behind any standard mode. | MUCSU, sprite underlay, multicolor sprites |
 | [display-modes/mucsufli.md](display-modes/mucsufli.md) | Multicolor sprite underlay beneath an FLI bitmap, with the simpler MUCSUH base. | MUCSUFLI, MUCSUH, sprite underlay FLI, shared sprite colors |
 | [display-modes/mufli.md](display-modes/mufli.md) | Multicolor Underlayed FLI: multicolor sprites give three pixel colors each under FLI. | MUFLI, MUIFLI, multicolor underlay, sprite underlay |
 | [display-modes/nufli.md](display-modes/nufli.md) | New Underlayed FLI: six double-wide hires sprites give flicker-free color mixing. | NUFLI, NUIFLI, flicker free, double-wide sprites |
-| [display-modes/prs.md](display-modes/prs.md) | Permanent Raster Split: a stable per-frame split showing two independent display regions. | PRS, raster split, screen split, status bar, split screen |
 | [display-modes/rgbx.md](display-modes/rgbx.md) | RGBX: 64 mixed colors in text mode, colored sprites seen through black characters. | RGBX, XRGB, RGB mode, CMY, shadow mask, sprite underlay, frame blending, Colors demo |
 | [display-modes/sh.md](display-modes/sh.md) | Super, Advanced and Interlaced HiRes: beat 320x200 without an FLI layer. | SH, AH, IH, super hires, advanced hires, interlaced hires |
 | [display-modes/shfli.md](display-modes/shfli.md) | Super HiRes FLI family: sub-pixel and multi-frame tricks on the FLI base. | SHFLI, SHI, SHIFLI, SHIFXL, super hires FLI, sub-pixel |
@@ -112,7 +113,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [game/scrolling.md](game/scrolling.md) | Multidirectional scrolling built on the VIC-II fine-scroll registers. | scrolling, fine scroll, smooth scroll, multidirectional, map scroll |
 | [game/tilemaps.md](game/tilemaps.md) | Tile map data layout using 8-bit block indices, and how to draw it. | tile maps, tiles, block indices, level data, map drawing, tilemaps |
 | [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources. | screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM |
-| [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Names and abbreviations for 31 software display techniques that exploit VIC-II timing. | unofficial modes, FLI family, technique names, mode abbreviations |
+| [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Names and abbreviations for 30 software display techniques that exploit VIC-II timing. | unofficial modes, FLI family, technique names, mode abbreviations |
 | [io/cia1.md](io/cia1.md) | CIA1 registers: keyboard matrix scan, joystick ports, timers, and the system IRQ. | CIA1, 6526, timers, keyboard scan, joystick port, TOD clock |
 | [io/cia2.md](io/cia2.md) | CIA2 registers: VIC bank select, serial bus lines, user port, and NMI. | CIA2, 6526, VIC bank select, serial bus, user port, NMI |
 | [io/color-ram.md](io/color-ram.md) | The 4-bit-per-cell color RAM: where it lives and what the upper nibble does. | color RAM, nibble, cell color, upper nibble garbage |

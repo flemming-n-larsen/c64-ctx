@@ -22,7 +22,7 @@ keywords: [FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle
 | columns 0–2 on line 0 | Depends on the start cycle: `DELAY` 42 gives no gray column, 43 one, 44 two |
 | lines 197–199 | Repeat the colors of line 196: raster lines 248–250 are past the last possible bad line, 247 |
 
-- The matrix value seen in columns 0–2 is `$FF`.
+- The matrix value seen in columns 0–2 is `$FF`. Bit pair `11` gets its color there from the next opcode; see [fli-background.md](fli-background.md).
 - Give those three columns a fixed look, or cover them.
 
 ## pictures
