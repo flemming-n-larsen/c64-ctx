@@ -39,11 +39,13 @@ The display is off in line 48, so the frame has no bad lines; see [../effects/no
 
 ## constraints
 - **No text and no bitmap** in the frame.
-- **The CPU is busy** from line 303 until line 253, or until the object ends. In the frame, only about 50 lines are left for music and other work, and fewer when the object is far down.
+- **The CPU is busy** from line 303 until line 253, or until the object ends. In the frame, only about 50 lines are left for a music player and other work, and fewer when the object is far down. The player must be finished before line 303.
 - **All eight sprites** are used on the lines of the object.
 - **Everything before the object MUST take the same number of cycles in every frame.** So the X positions come from tables, not from additions with branches. Of the delays 363–367 only 365 gave a right picture.
 - **Y goes from 8 to 150.** At 8, the top 7 lines are above the picture that VICE shows. At 150, the last 10 lines are below it. To leave the picture completely, rows must be left out: the example does not do that.
 - **X to the right:** a sprite with X from 357 to about 376 shows 8 extra dots one line above its first line. The example keeps that sprite black until its first real line. Only one of the eight can be there at a time.
+  - The early line is how the VIC-II works: from X = 356 on, a sprite is switched on (cycle 58) before the beam reaches it. The VIC-II article says the same.
+  - Which dots are seen there is only known from VICE. It has not been compared with a real C64.
 - **X to the left:** a line has 504 places. 20 pixels left of 0 is X = 484.
 - The timing is for PAL.
 
@@ -341,4 +343,5 @@ xhigh:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- sprites right of X = 356: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf), section 3.8.1
 - shape of the C= sign: Wikimedia Commons, [Commodore C= logo.svg](https://commons.wikimedia.org/wiki/File:Commodore_C%3D_logo.svg)
