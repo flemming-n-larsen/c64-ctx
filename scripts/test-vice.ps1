@@ -25,6 +25,8 @@ was checked when the claim was written. A picture that alternates between a few 
 them all, separated by commas. The block is then run again, one frame longer each time, until
 every listed picture has been seen; a picture that is not listed fails.
 
+`disk: empty` puts a newly formatted disk in drive 8, a 1541 with true drive emulation.
+
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
 user's VICE settings are neither read nor written. Colors are those of colors/palette.md. Local only; not run in CI.
 #>
@@ -81,7 +83,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Disk = $false; Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -90,6 +92,7 @@ function Get-Directives($Block) {
         $directive = $matches[1]
         $where = "$($Block.File):$($Block.Line + $i + 1)"
         if ($directive -match '^run:\s*cycles=(\d+)$') { $spec.Cycles = [int]$matches[1]; continue }
+        if ($directive -eq 'disk: empty') { $spec.Disk = $true; continue }
         if ($directive -match '^image:\s*(pal|ntsc)=([0-9a-f]{16}(?:,[0-9a-f]{16})*)$') {
             if (-not $label) { throw "${where}: image: has no label above it" }
             $spec.Images[$matches[1]] = @{ Hash = $matches[2] -split ','; Where = $where; Label = $label }
@@ -158,7 +161,13 @@ try {
                 if ($image) { 'command {0} "screenshot \"{1}\" 2"' -f ([array]::IndexOf($labels, $image.Label) + 1), $picture.Replace('\', '/') })
             $arguments = {
                 param([int]$Cycles, [string]$Log)
-                @('-default', '-silent', '-warp', "-$standard", '-limitcycles', $Cycles) + $palette + @(
+                $drive = @()
+                if ($spec.Disk) {
+                    $image8 = Join-Path $dir 'disk.d64'
+                    & (Join-Path (Split-Path $X64sc -Parent) 'c1541.exe') -format 'test,01' d64 $image8 *> $null
+                    $drive = @('-drive8truedrive', '-drive8type', '1541', '-8', $image8)
+                }
+                @('-default', '-silent', '-warp', "-$standard", '-limitcycles', $Cycles) + $drive + $palette + @(
                     '-moncommands', $commands, '-monlog', '-monlogname', $Log, '-autostartprgmode', '1', $program)
             }
             [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard.out"))

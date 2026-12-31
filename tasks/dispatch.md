@@ -1,96 +1,119 @@
 ---
 type: reference
 domain: tasks
-source: codebase64.net
 granularity: recipe
-summary: "Route a byte value to one of N handlers: jump table, stack dispatch, self-mod."
-keywords: [dispatch, jump table, stack dispatch, handler table, indirect jump]
+verified: vice
+summary: "Jump to handler number A, three ways, in 11 to 24 cycles."
+keywords: [dispatch, jump table, RTS trick, indirect jump, state machine]
 ---
 
 ## facts
-- Dispatch on a byte routes execution to one of N handlers based on a byte value (0–255).
-- All techniques except stack dispatch use self-modifying code; they require RAM.
-- Zero-page resident dispatch routines execute 1 cycle faster and occupy 1 byte less per instruction.
-- Stack dispatch is the fastest (8–10 cycles) but limits stack use in handlers.
+- A table of addresses replaces a row of `CMP` and `BEQ`. The time is the same for every number.
+- The fastest way puts the number in the address of `JMP (table)`.
+- The RTS trick pushes the address and lets `RTS` jump. It needs the address minus 1, because `RTS` adds 1. It is the only one of the three that does not change its own code.
 
 ## lookup
+| routine | does | in | changes | bytes | cycles |
+|---|---|---|---|---:|---:|
+| `byindirect` | number in `JMP (table)` | A = 0 to 127 | A | 7 | 11 |
+| `bypatch` | address in `JMP` | A = 0 to 127 | A, X | 17 | 23 |
+| `bystack` | RTS trick | A = 0 to 127 | A, X | 11 | 24 |
 
-### Dispatch method comparison
-| Method | Cycles | Max entries | Constraint |
-|---|---|---|---|
-| General table (≤128) | 9 (8 ZP) | 128 | Table must be word-aligned |
-| General table (>128) | 13–14 (12–13 ZP) | 256 | Split into two half-tables |
-| Stack dispatch | 8–10 | 128 | Handlers cannot use stack without repositioning SP |
-| Low-address dispatch | 7 (6 ZP) | 256 | All handlers on same page |
-| High-address dispatch | 7 (6 ZP) | 256 | Each handler on separate page, same low byte |
-| Relative branch dispatch | 7 (6 ZP) | ±127 bytes | Branch range limited |
+The cycles are from the first instruction to the first instruction of the handler. The test measures 2 more, for the `LDY #` in its handlers. Tables are not counted in the bytes.
 
-## sequence
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
 
-### General table dispatch — up to 128 entries
-```asm
-    sta dispatch+1       ; patch low byte of pointer
-dispatch
-    jmp (table)          ; indirect through table[value*2]
+```kickass
+BasicUpstart2(start)
+//! run: cycles=7000000
 
-table
-    .word handler0, handler1, handler2  ; ... up to 128 entries
-```
+* = $0810
+// Each routine jumps to handler number A, 0 to 127. The caller uses JSR; the handler ends with RTS.
 
-### General table dispatch — more than 128 entries
-```asm
-    asl                  ; value * 2 → carry set if >= 128
-    bcs high_half
-    sta dispatch_lo+1
-dispatch_lo
-    jmp (table)
-high_half
-    sta dispatch_hi+1
-dispatch_hi
-    jmp (table + $0100)
-
-table
-    .word handler0, ..., handler127
-    .word handler128, ..., handler255
-```
-
-### Stack dispatch
-```asm
+// 1: the address is put in the JMP
+bypatch: {
+    asl
     tax
-    txs                  ; S = handler index
-    rts                  ; pull PC from $0100 + S+1
-; Vector table at $0100: word per entry (address − 1)
-```
+    lda addresses,x
+    sta to+1
+    lda addresses+1,x
+    sta to+2
+to: jmp $ffff
+}
+bypatch_end:
 
-### Low-address dispatch (all handlers on same page)
-```asm
-    sta dispatch+1       ; patch low byte of JMP
-dispatch
-    jmp $xx00            ; high byte fixed; low byte = value
-; All handlers at $xx00 + value
-```
+// 2: the address is pushed, and RTS jumps to it. Needs address - 1 in the table. No change in code.
+bystack: {
+    asl
+    tax
+    lda minus1+1,x
+    pha
+    lda minus1,x
+    pha
+    rts
+}
+bystack_end:
 
-### High-address dispatch (each handler on a separate page)
-```asm
-    sta dispatch+2       ; patch high byte of JMP
-dispatch
-    jmp $0000            ; low byte fixed; high byte = value
-; handler_N at ($N_page_base + fixed_low_byte)
+// 3: the number is put in JMP (table). The table must start on a page.
+byindirect: {
+    asl
+    sta to+1
+to: jmp (addresses)
+}
+byindirect_end:
+
+.align $100
+addresses: .fillword 128, handlers + i * 3
+minus1:    .fillword 128, handlers + i * 3 - 1
+
+// ---- test: 128 handlers that return their own number ----
+.errorif bypatch_end - bypatch != 17, "size"
+.errorif bystack_end - bystack != 11, "size"
+.errorif byindirect_end - byindirect != 7, "size"
+handlers:
+    .fill 128, [$a0, i, $60]    // LDY #number, RTS
+
+.macro Try(routine, c) {
+    lda #0
+    sta $02
+next:
+    lda $02
+    Timed(routine)
+    cpy $02
+    Equal()
+    inc $02
+    bpl next
+    Cycles(c, c)
+}
+start:
+    TestInit()
+    Try(bypatch, 25)
+    Try(bystack, 26)
+    Try(byindirect, 13)
+    jsr test_frame
+passed:                         //! pal: line=100 hits>=100
+    jmp *-3
+
+#import "measure.asm"
 ```
 
 ## constraints
-- Self-modifying dispatch cannot reside in ROM.
-- Stack dispatch: vector table entries must be `address − 1` (RTS increments PC after pull).
-- Stack dispatch handlers must not push/pop without adjusting SP back; the stack "base" is the vector table.
-- General table: value must be pre-scaled (×2) to index the word table; the self-mod approach handles this when value ≤ 127.
+- For `byindirect` the table MUST start on a page. This also avoids the bug of the 6502, where `JMP ($xxFF)` takes its high byte from the wrong page.
+- For `bystack` the table MUST hold the addresses minus 1.
+- A MUST be 0 to 127, because it is doubled.
+- `byindirect` and `bypatch` change their own code, so they MUST be in RAM, and an interrupt MUST NOT use the same copy.
+
+## verification
+- Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
+- All 128 numbers, with 128 handlers that each return their own number.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy without the minus 1 for `RTS`.
 
 ## links
-
-- self-modifying code: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
-- bitstream decoding (common dispatch consumer): [bitstream.md](bitstream.md)
-- advanced optimization: [../optimization/advanced.md](../optimization/advanced.md)
-- illegal opcodes (ASR, LAX useful in dispatch prep): [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md)
+- code that changes itself: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
+- a handler for each kind of data: [bitstream.md](bitstream.md)
 
 ## sources
-
-- https://codebase64.net/doku.php?id=base:dispatch_on_a_byte — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- idea: codebase64.net, [Dispatch on a byte](https://codebase64.net/doku.php?id=base:dispatch_on_a_byte) — CC BY-NC-SA 4.0. The code is this repository's own.

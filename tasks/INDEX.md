@@ -11,26 +11,24 @@ source: c64ref
 | Display a sprite | [../sprites/display.md](../sprites/display.md) | Sprite pointer, data block, X/Y position, enable, color. |
 | SID chip sound (play notes, freq table, filter, digis) | [../sid/INDEX.md](../sid/INDEX.md) | Hardware-facing SID domain: registers, waveforms, tables, effects, chip detection. |
 | Music playback / tune integration | [../music/INDEX.md](../music/INDEX.md) | IRQ players, banking/load-address constraints, music patterns, hard restart. |
-| Install a custom character set | [custom-charset.md](custom-charset.md) | Bank in char ROM, copy, modify, point VIC-II `$D018`. |
+| Install a custom character set | [custom-charset.md](custom-charset.md) | Copy the character ROM, draw own characters, set `$D018`. Tested code. |
 | Game-loop skeleton | [game-loop.md](game-loop.md) | init → input → update → draw → sync → loop. |
-| Choose program entrypoint shape | [program-entrypoints.md](program-entrypoints.md) | BASIC, SYS loader, standalone `.prg`, cartridge. |
-| Load or save a file | [load-save-file.md](load-save-file.md) | Uses KERNAL file I/O and device setup calls. |
-| Print text or characters | [print-to-screen.md](print-to-screen.md) | Uses `CHROUT`, screen memory, PETSCII, colors. |
-| Read keyboard input | [read-keyboard.md](read-keyboard.md) | Uses KERNAL input and keyboard matrix routes. |
+| Choose program entrypoint shape | [program-entrypoints.md](program-entrypoints.md) | The `SYS` line and what the machine is like at the start. Tested code. |
+| Load or save a file | [load-save-file.md](load-save-file.md) | KERNAL calls, errors and speed. Tested code. |
+| Print text or characters | [print-to-screen.md](print-to-screen.md) | `CHROUT`, `PLOT` and direct writing. Tested code. |
+| Read keyboard input | [read-keyboard.md](read-keyboard.md) | `GETIN`, the buffer, the key that is down. Tested code. |
 | Create raster interrupt | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | Canonical IRQ recipe with VIC-II raster registers, vectors, and coexistence rules. |
-| Switch ROM/RAM/I/O banks | [bank-switch-rom-ram.md](bank-switch-rom-ram.md) | Uses processor port and memory banking constraints. |
-| Move a block of memory | [memory-move.md](memory-move.md) | MOVEDOWN (to higher) and MOVEUP (to lower) with overlap handling. |
-| Clear / zero a memory region | [memory-clear.md](memory-clear.md) | Index-loop and optimized Y-only variants; up to 256 bytes per call. |
+| Switch ROM/RAM/I/O banks | [bank-switch-rom-ram.md](bank-switch-rom-ram.md) | All eight values of `$01`; interrupts with the KERNAL off. Tested code. |
+| Move a block of memory | [memory-move.md](memory-move.md) | Which end to start from when areas overlap; cycles. Tested code. |
+| Clear / zero a memory region | [memory-clear.md](memory-clear.md) | Any length, or a whole screen; cycles. Tested code. |
 | Decimal digit counter with screen display | [counter.md](counter.md) | Digit table, carry propagation, PETSCII conversion. |
 | Cooperative multitasking / multiple threads | [../irq/cooperative-threads.md](../irq/cooperative-threads.md) | Canonical IRQ-driven threading/scheduler route. |
-| Dispatch to handler based on a byte value | [dispatch.md](dispatch.md) | Jump table, stack dispatch, self-mod variants; cycle comparison table. |
-| Decode variable-length bitfields from a byte stream | [bitstream.md](bitstream.md) | Sentinel shifter pattern; decision-tree decoder for Huffman/LZ. |
+| Dispatch to handler based on a byte value | [dispatch.md](dispatch.md) | Three jump tables, 11 to 24 cycles. Tested code. |
+| Decode variable-length bitfields from a byte stream | [bitstream.md](bitstream.md) | Fields of 1 to 8 bits. Tested code. |
 
 ## pages
 <!-- GENERATED:routes -->
-| answers | read | terms |
-|---|---|---|
-| Redirect stub: the raster interrupt recipe now lives in the irq domain. | [raster-interrupt.md](raster-interrupt.md) | raster interrupt, redirect, moved page |
+_Every page in this domain is reached from `## routes` above._
 <!-- /GENERATED:routes -->
 
 ## related

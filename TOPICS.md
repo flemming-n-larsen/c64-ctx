@@ -14,6 +14,9 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | GCR decoding while the disk turns | decoding that keeps up with the disk | [lft: GCR decoding on the fly](https://www.linusakesson.net/programming/gcr-decoding) |
 | Own IRQ loader | loading while music and an effect run | Cadaver, above |
 | Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
+| Loading a picture while another part runs | a packed Koala or FLI picture loaded behind the effect, unpacked, and shown on one frame; seconds from start to picture, with the KERNAL and with a fast loader | Cadaver, above |
+| Packers compared | the same picture, code and tune through ZX0, Exomizer, ByteBoozer, TSCrunch, LZSA and RLE: size, cycles to unpack, bytes of unpacker | [tools/crunchers.md](tools/crunchers.md) |
+| Unpacking while loading | time from start to picture when the data is unpacked as it arrives | — |
 | Multi-part demos | hiding the load between parts, memory plan, disk change | — |
 
 ## Screen tricks
@@ -27,6 +30,16 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
 | Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |
+
+## Scrolling
+| topic | what a tested page would show | where to start |
+|---|---|---|
+| Large map in all directions | a level of many screens, tiles, two screens in turn, color RAM in time | [game/scrolling.md](game/scrolling.md) |
+| Color RAM while scrolling | it cannot be switched like the screen: what fits in the border, and maps that avoid the copy | — |
+| Parallax by lines | bands with their own speed: a new `$D016` for each band | [effects/scrolltext.md](effects/scrolltext.md) |
+| Parallax inside characters | a background that moves inside the character set while the screen scrolls the other way | — |
+| Layers with sprites | sprites in front of or behind a scrolling screen, at another speed | [sprites/layers.md](sprites/layers.md) |
+| Status line that stands still | a split between a scrolling field and a fixed panel | — |
 
 ## Hardware
 | topic | what a tested page would show | where to start |

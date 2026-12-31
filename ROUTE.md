@@ -192,19 +192,18 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [sprites/masking.md](sprites/masking.md) | Cut other sprites off with a sprite: rise from nowhere, or fly through a frame; tested. | sprite mask, masking, clipping, invisible sprite, hide behind, fly through |
 | [sprites/open-sides-over-text.md](sprites/open-sides-over-text.md) | Sprites over text and through open side borders at the same time: at most four; tested. | side border with text, open side border, bad line side border, four sprites, sprite 0, hyperscreen text, open sides over text |
 | [sprites/priority.md](sprites/priority.md) | Which sprite pixel is seen: sprite order, $D01B, multicolor backgrounds; tested. | sprite priority, $D01B, sprite behind background, sprite order, sprite masking, underlay, priority |
-| [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | Switch ROM, RAM and I/O in and out safely, including the IRQ hazard. | bank switching, ROM to RAM, banking recipe, IRQ hazard, bank switch rom ram |
-| [tasks/bitstream.md](tasks/bitstream.md) | Decode variable-length bitfields from a byte stream with a sentinel shifter. | bitstream, getbit, sentinel shifter, Huffman, bit reader |
+| [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | What each value of `$01` shows, and how to use the RAM under ROM and I/O. | bank switching, processor port, RAM under ROM, KERNAL off, bank switch rom ram |
+| [tasks/bitstream.md](tasks/bitstream.md) | Read fields of 1 to 8 bits from packed data, with one byte of state. | bitstream, bit reader, getbit, variable length, end mark |
 | [tasks/counter.md](tasks/counter.md) | A decimal digit counter with carry propagation and on-screen display. | score counter, digit table, carry propagation, decimal display, counter |
-| [tasks/custom-charset.md](tasks/custom-charset.md) | Install a custom character set: copy from ROM, edit, and repoint the VIC-II. | custom charset, character set, charset base, 2KB alignment |
-| [tasks/dispatch.md](tasks/dispatch.md) | Route a byte value to one of N handlers: jump table, stack dispatch, self-mod. | dispatch, jump table, stack dispatch, handler table, indirect jump |
+| [tasks/custom-charset.md](tasks/custom-charset.md) | Copy the character ROM to RAM, change characters, and show them with `$D018`. | custom charset, own characters, character ROM, font |
+| [tasks/dispatch.md](tasks/dispatch.md) | Jump to handler number A, three ways, in 11 to 24 cycles. | dispatch, jump table, RTS trick, indirect jump, state machine |
 | [tasks/game-loop.md](tasks/game-loop.md) | Game loop skeleton: init, input, update, draw, frame sync. | game loop, main loop, frame sync, update draw |
-| [tasks/load-save-file.md](tasks/load-save-file.md) | Load or save a file from machine code using the KERNAL call sequence. | load file, save file, SETLFS, SETNAM, device number, load save file |
-| [tasks/memory-clear.md](tasks/memory-clear.md) | Clear or fill a memory region, from three stores up to optimized index loops. | memory clear, fill memory, zero fill, clear screen |
-| [tasks/memory-move.md](tasks/memory-move.md) | Copy a memory block, choosing forward or reverse order for overlapping regions. | memory move, block copy, overlap, MOVEUP, MOVEDOWN |
-| [tasks/print-to-screen.md](tasks/print-to-screen.md) | Print characters via KERNAL output or by writing screen memory directly. | print text, CHROUT, screen writes, cursor position, print to screen |
-| [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Pick a delivery shape: BASIC stub, SYS loader, standalone prg, or cartridge. | entry point, load address, SYS stub, prg layout, autostart, program entrypoints |
-| [tasks/raster-interrupt.md](tasks/raster-interrupt.md) | Redirect stub: the raster interrupt recipe now lives in the irq domain. | raster interrupt, redirect, moved page |
-| [tasks/read-keyboard.md](tasks/read-keyboard.md) | Read the keyboard by KERNAL polling or by scanning the matrix directly. | read keyboard, GETIN, key polling, matrix scan, keypress |
+| [tasks/load-save-file.md](tasks/load-save-file.md) | Load and save a file with the KERNAL, check errors, and how long it takes. | load file, save file, SETLFS, SETNAM, disk speed, load save file |
+| [tasks/memory-clear.md](tasks/memory-clear.md) | Fill any number of bytes, or a whole screen, with one value; bytes and cycles. | memory clear, fill memory, clear screen, zero fill |
+| [tasks/memory-move.md](tasks/memory-move.md) | Copy memory, also when the areas overlap: which end to start from, and cycles. | memory copy, block copy, overlap, memmove, memory move |
+| [tasks/print-to-screen.md](tasks/print-to-screen.md) | Write text with `CHROUT`, set the cursor with `PLOT`, or write to the screen directly. | print text, CHROUT, PLOT, cursor position, screen codes, print to screen |
+| [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Start machine code with RUN: the BASIC line, and what the machine is like at the start. | entry point, SYS line, BasicUpstart2, load address, autostart, program entrypoints |
+| [tasks/read-keyboard.md](tasks/read-keyboard.md) | Get a key with `GETIN`, wait for one, and see which key is down now. | read keyboard, GETIN, wait for key, keyboard buffer |
 | [toolchains/64tass-workflow.md](toolchains/64tass-workflow.md) | Build a prg with 64tass and run it in VICE. | 64tass workflow, build and run, command line, prg header |
 | [toolchains/acme-workflow.md](toolchains/acme-workflow.md) | Build a prg with ACME and run it in VICE. | ACME workflow, build and run, command line, cbm output |
 | [toolchains/ca65-workflow.md](toolchains/ca65-workflow.md) | Build a prg with the two-stage ca65 and ld65 flow, then run it in VICE. | ca65 workflow, ld65, two-stage build, build and run |

@@ -21,12 +21,12 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$0007` | [memory/symbols.md](memory/symbols.md) |  |
 | `$0012` | [display-modes/ifli.md](display-modes/ifli.md) |  |
 | `$001A` | [asm/ca65.md](asm/ca65.md) |  |
-| `$002B` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/program-structure.md, tasks/program-entrypoints.md |
+| `$002B` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/program-structure.md |
 | `$002D` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/variables.md |
 | `$002F` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/variables.md |
 | `$0031` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/variables.md |
 | `$0033` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md |
-| `$0037` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/machine-code-bridge.md, tasks/program-entrypoints.md |
+| `$0037` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/machine-code-bridge.md |
 | `$0039` | [basic/vectors.md](basic/vectors.md) |  |
 | `$003B` | [basic/vectors.md](basic/vectors.md) |  |
 | `$003D` | [basic/vectors.md](basic/vectors.md) |  |
@@ -176,9 +176,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md |
 | `$D41C` | [sid/registers.md](sid/registers.md) | sid/play-note.md, basic/graphics-sound.md |
 | `$D4E7` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
-| `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md, tasks/custom-charset.md |
+| `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, display-modes/fli.md |
-| `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md, concepts/screen-memory.md, tasks/print-to-screen.md, tasks/game-loop.md |
+| `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md, concepts/screen-memory.md, tasks/game-loop.md, basic/graphics-sound.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md |
 | `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, io/keyboard-with-joysticks.md |
 | `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
@@ -234,7 +234,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FF96` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md |
 | `$FF99` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/memory.md |
 | `$FF9C` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/memory.md |
-| `$FF9F` | [kernal/jump-table.md](kernal/jump-table.md) | charset/keyboard-matrix.md, kernal/keyboard-screen.md, tasks/read-keyboard.md |
+| `$FF9F` | [kernal/jump-table.md](kernal/jump-table.md) | charset/keyboard-matrix.md, kernal/keyboard-screen.md |
 | `$FFA2` | [kernal/jump-table.md](kernal/jump-table.md) |  |
 | `$FFA5` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md |
 | `$FFA8` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md |
@@ -242,34 +242,34 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFAE` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md |
 | `$FFB1` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md |
 | `$FFB4` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md |
-| `$FFB7` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md, kernal/file-io.md, tasks/load-save-file.md |
+| `$FFB7` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/serial-bus.md, kernal/file-io.md |
 | `$FFBA` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
 | `$FFBD` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
-| `$FFC0` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
-| `$FFC3` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
+| `$FFC0` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
+| `$FFC3` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
 | `$FFC6` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
 | `$FFC9` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
-| `$FFCC` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
+| `$FFCC` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
 | `$FFCF` | [kernal/jump-table.md](kernal/jump-table.md) | charset/petscii.md, charset/keyboard-matrix.md, kernal/keyboard-screen.md, kernal/file-io.md |
 | `$FFD2` | [kernal/jump-table.md](kernal/jump-table.md) | charset/control-codes.md, charset/petscii.md, kernal/keyboard-screen.md, kernal/file-io.md |
 | `$FFD5` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, game/hiscore.md, tasks/load-save-file.md |
 | `$FFD8` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, game/hiscore.md, tasks/load-save-file.md |
 | `$FFDB` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md |
 | `$FFDE` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md |
-| `$FFE1` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md, charset/keyboard-matrix.md, kernal/keyboard-screen.md |
-| `$FFE4` | [kernal/jump-table.md](kernal/jump-table.md) | examples/kickassembler-sprite.md, charset/petscii.md, charset/keyboard-matrix.md, kernal/keyboard-screen.md |
-| `$FFE7` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
+| `$FFE1` | [kernal/jump-table.md](kernal/jump-table.md) | tasks/read-keyboard.md, kernal/time-irq.md, charset/keyboard-matrix.md, kernal/keyboard-screen.md |
+| `$FFE4` | [kernal/jump-table.md](kernal/jump-table.md) | examples/kickassembler-sprite.md, tasks/read-keyboard.md, charset/petscii.md, charset/keyboard-matrix.md |
+| `$FFE7` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
 | `$FFEA` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md |
-| `$FFED` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, tasks/print-to-screen.md |
+| `$FFED` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md |
 | `$FFF0` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, tasks/print-to-screen.md |
 | `$FFF3` | [kernal/jump-table.md](kernal/jump-table.md) | memory/kernal-rom.md, kernal/memory.md, rom/kernal-disassembly.md |
 | `$FFF5` | [asm/common-patterns.md](asm/common-patterns.md) |  |
 | `$FFF9` | [memory/map.md](memory/map.md) |  |
-| `$FFFA` | [memory/symbols.md](memory/symbols.md) | memory/kernal-rom.md, memory/map.md, irq/nmi.md, tasks/program-entrypoints.md |
+| `$FFFA` | [memory/symbols.md](memory/symbols.md) | memory/kernal-rom.md, memory/map.md, irq/nmi.md, tasks/bank-switch-rom-ram.md |
 | `$FFFB` | [memory/map.md](memory/map.md) | irq/nmi.md |
 | `$FFFC` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/addressing-modes.md |
 | `$FFFD` | [memory/map.md](memory/map.md) |  |
-| `$FFFE` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/instruction-set.md, tasks/program-entrypoints.md, irq/overview.md |
+| `$FFFE` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/instruction-set.md, tasks/bank-switch-rom-ram.md, irq/overview.md |
 | `$FFFF` | [io/processor-port.md](io/processor-port.md) | memory/kernal-rom.md, sid/model-detect.md, io/cia2.md, memory/map.md |
 | `ABC` | [algorithms/rng.md](algorithms/rng.md) |  |
 | `ABS` | [basic/functions.md](basic/functions.md) | math/float.md |
@@ -306,7 +306,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `BYG` | [tools/native-tools.md](tools/native-tools.md) |  |
 | `C64GFX` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `CFLI` | [tools/graphics-editors.md](tools/graphics-editors.md) |  |
-| `CHAREN` | [tasks/custom-charset.md](tasks/custom-charset.md) |  |
 | `CHKIN` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `CHKOUT` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `CHR` | [basic/functions.md](basic/functions.md) | examples/basic-read-key.md, examples/basic-border-background.md |
@@ -401,7 +400,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LFSR` | [algorithms/rng.md](algorithms/rng.md) |  |
 | `LIST` | [basic/keywords.md](basic/keywords.md) |  |
 | `LISTEN` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
-| `LOAD` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, tasks/program-entrypoints.md |
+| `LOAD` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, tasks/load-save-file.md |
 | `LOCAL` | [asm/mads.md](asm/mads.md) |  |
 | `LOCK` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `LOG` | [basic/functions.md](basic/functions.md) | math/float.md |
@@ -473,7 +472,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md, asm/common-patterns.md |
 | `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md |
 | `RUN` | [basic/keywords.md](basic/keywords.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
-| `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, game/hiscore.md |
+| `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, tasks/load-save-file.md, game/hiscore.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md, optimization/advanced.md |
 | `SBX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -484,8 +483,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SECOND` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `SED` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
 | `SEI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md, asm/common-patterns.md |
-| `SETLFS` | [kernal/file-io.md](kernal/file-io.md) |  |
-| `SETNAM` | [kernal/file-io.md](kernal/file-io.md) |  |
+| `SETLFS` | [kernal/file-io.md](kernal/file-io.md) | tasks/load-save-file.md |
+| `SETNAM` | [kernal/file-io.md](kernal/file-io.md) | tasks/load-save-file.md |
 | `SETTIM` | [kernal/time-irq.md](kernal/time-irq.md) |  |
 | `SGN` | [basic/functions.md](basic/functions.md) |  |
 | `SHA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
