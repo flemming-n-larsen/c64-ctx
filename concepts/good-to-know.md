@@ -32,6 +32,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | One sine from the BASIC ROM takes more than a whole PAL frame. Make a table. | [../math/float.md](../math/float.md) |
 | `JMP (table)` with the number written into its address is the fastest way to one of 128 routines: 11 cycles. | [../tasks/dispatch.md](../tasks/dispatch.md) |
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
+| Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
 
 ## lookup — picture

@@ -7,21 +7,23 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 ## 1. Content
 | step | status |
 |---|---|
-| Effects, interrupts, colors, VIC-II, sprites, optimization | done |
-| Display modes: FLI, AFLI, IFLI, ECI, HCB, interlace, ECM, hires mixing, RGBX | done |
-| Display modes with sprites: SH, SHFLI, UFLI, NUFLI, MUFLI, XFLI | now |
-| The remaining display modes, and a table of picture file formats | next |
-| Disk drive: own code in the drive, loaders | after that |
-| Math, tasks, SID, music | later |
-| Lookup domains, then game and BASIC | later |
-| Pages with code that does not assemble | later |
+| Effects, interrupts, colors, VIC-II, sprites, optimization, display modes, math, tasks | done |
+| Game: scrolling and tile maps | now |
+| Algorithms, SID, music | next |
+| Lookup domains: I/O, KERNAL, memory, CPU, ROM, assemblers, concepts | then |
+| Tools, toolchains, examples, BASIC | then |
+| Merge to `main`, see below | when every page is verified |
+| Large examples as files: move long programs from the pages to `.asm` files in `examples/`, with a link and the few important lines left on the page. Small routines stay. The test scripts must read the files too | before the web site |
+| Data files: pictures, character sets, sprites, tunes and levels as files beside the example, read with `.import binary`, `LoadPicture` or `LoadSid`. Only our own work, or work with a license that allows it. Tables that a formula makes stay in the code | together with the examples |
+| Disk drive: own code in the drive, loaders; packers compared; parallax | after the merge |
 
 ## 2. Make it easy to find
-Do this when the display modes are done, so visitors do not meet untested pages about them.
+Do this when every page is verified.
 
 | step | why |
 |---|---|
 | Merge `verified-code` into `main` | Visitors see `main`, which lacks all the tested work. |
+| Enable the workflow `Documentation audit` again, and run the link check once | GitHub disabled it because the repository was inactive. It is off for pushes too, and does not start again by itself. |
 | New README: one picture, what is special here, three example pages | It is the first thing people read. |
 | GitHub topics: `c64`, `commodore-64`, `demoscene`, `6502`, `vic-ii`, `kick-assembler` | The repository has none, so it does not show up in topic lists. |
 | Web site with GitHub Pages, built from the same Markdown files | People can browse and search engines can find it. No second copy of the text. |

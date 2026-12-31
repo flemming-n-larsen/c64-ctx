@@ -34,12 +34,11 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Scrolling
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Large map in all directions | a level of many screens, tiles, two screens in turn, color RAM in time | [game/scrolling.md](game/scrolling.md) |
-| Color RAM while scrolling | it cannot be switched like the screen: what fits in the border, and maps that avoid the copy | — |
+| Levels larger than memory | only the new row or column drawn from the tiles; speeds over 2 pixels per frame; NTSC | [game/scrolling.md](game/scrolling.md) |
+| Free colors while scrolling | a color of its own for every place in the level, copied in time | [game/scrolling.md](game/scrolling.md) |
 | Parallax by lines | bands with their own speed: a new `$D016` for each band | [effects/scrolltext.md](effects/scrolltext.md) |
 | Parallax inside characters | a background that moves inside the character set while the screen scrolls the other way | — |
 | Layers with sprites | sprites in front of or behind a scrolling screen, at another speed | [sprites/layers.md](sprites/layers.md) |
-| Status line that stands still | a split between a scrolling field and a fixed panel | — |
 
 ## Hardware
 | topic | what a tested page would show | where to start |

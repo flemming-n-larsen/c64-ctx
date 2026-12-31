@@ -7,8 +7,8 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| Tile-based map encoding, block addressing, world coordinates | [tilemaps.md](tilemaps.md) | Block structure, decode loop, coordinate methods; sourced from Cadaver Rant 4. |
-| Multidirectional scrolling, fine/coarse scroll pipeline, doublebuffering | [scrolling.md](scrolling.md) | VIC-II scroll registers, IRQ-staged shifts, color-RAM update; Rant 4 + 4 Ways Scroll. |
+| Level built from tiles; what is at a place | [tilemaps.md](tilemaps.md) | Level of 160 × 96 characters from 960 bytes; collisions. Tested code. |
+| Scroll a large level in all directions | [scrolling.md](scrolling.md) | Two screens, color RAM in the same frame, fixed panel. Tested code. |
 | High score comparison, persistence, and display | [hiscore.md](hiscore.md) | Insert in a sorted table of five. Tested code. |
 | Scoring mechanics: BCD decimal mode, ASCII digit mode | [scoring.md](scoring.md) | BCD, or a counter on the screen; cycles. Tested code. |
 | Game loop, frame sync, lost frames | [../tasks/game-loop.md](../tasks/game-loop.md) | Keeps its speed when frames are lost. Tested code. |

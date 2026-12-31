@@ -105,8 +105,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | The smallest Kick Assembler program that shows a sprite; tested. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
 | [game/hiscore.md](game/hiscore.md) | Put a score in the right place in a high score table and move the rest down. | high score, score table, insert, ranking, hiscore |
 | [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
-| [game/scrolling.md](game/scrolling.md) | Multidirectional scrolling built on the VIC-II fine-scroll registers. | scrolling, fine scroll, smooth scroll, multidirectional, map scroll |
-| [game/tilemaps.md](game/tilemaps.md) | Tile map data layout using 8-bit block indices, and how to draw it. | tile maps, tiles, block indices, level data, map drawing, tilemaps |
+| [game/scrolling.md](game/scrolling.md) | Scroll a level of many screens in all directions, with colors and a fixed panel. | scrolling, multidirectional, double buffer, color RAM scroll, status panel |
+| [game/tilemaps.md](game/tilemaps.md) | Build a level from tiles, and ask what is at a place, for collisions. | tile map, tiles, level data, background collision, map, tilemaps |
 | [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources. | screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM |
 | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Names and abbreviations for 30 software display techniques that exploit VIC-II timing. | unofficial modes, FLI family, technique names, mode abbreviations |
 | [io/cia1.md](io/cia1.md) | CIA1 registers: keyboard matrix scan, joystick ports, timers, and the system IRQ. | CIA1, 6526, timers, keyboard scan, joystick port, TOD clock |
