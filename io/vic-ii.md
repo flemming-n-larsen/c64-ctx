@@ -216,15 +216,13 @@ ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
 - VIC memory and banking: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - VIC timing: [../vic/timing.md](../vic/timing.md)
 - sprite hub: [../sprites/INDEX.md](../sprites/INDEX.md)
-- sprite registers: [../sprites/registers.md](../sprites/registers.md)
+- sprite registers: [vic-ii.md](vic-ii.md)
 - sprite display: [../sprites/display.md](../sprites/display.md)
-- sprite techniques: [../sprites/advanced.md](../sprites/advanced.md)
 - screen modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 - VIC bank select: [cia2.md](cia2.md)
 - interrupts: [../irq/overview.md](../irq/overview.md)
 - screen memory: [../concepts/screen-memory.md](../concepts/screen-memory.md)
 - colors: [../colors/palette.md](../colors/palette.md)
-- sprite task: [../tasks/sprite-display.md](../tasks/sprite-display.md)
 - raster IRQ task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 
 ## sources

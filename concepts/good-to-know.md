@@ -1,0 +1,39 @@
+---
+type: reference
+domain: concepts
+granularity: atomic
+summary: "Short facts for demos and games that save cycles or hours, each with its tested page."
+keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
+---
+
+## lookup — cycles
+| good to know | page |
+|---|---|
+| Display off only in line 48: no bad lines in the frame, and sprites are still seen. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
+| Line 48 alone decides if a frame has bad lines. Display off later does not stop them. | [vic-bad-lines.md](vic-bad-lines.md) |
+| Use sprites with neighboring numbers: 0–3 cost 11 cycles on a line, but 0, 2, 4, 6 cost 17. | [../sprites/cost.md](../sprites/cost.md) |
+| A sprite off the screen costs as much as one in view. Clear its bit in `$D015`. | [../sprites/cost.md](../sprites/cost.md) |
+| A sprite with Y 0–55 costs twice on PAL: it starts again 256 lines later. | [../sprites/cost.md](../sprites/cost.md) |
+| A bad line with 8 sprites leaves the CPU 1 cycle on PAL. | [../vic/timing.md](../vic/timing.md) |
+
+## lookup — picture
+| good to know | page |
+|---|---|
+| The 16 colors have 9 brightness levels. Two colors on the same level blend well and contrast badly. | [../colors/luma-clusters.md](../colors/luma-clusters.md) |
+| In multicolor, pair `01` counts as background: sprites go in front of it and do not collide with it. | [../sprites/collisions.md](../sprites/collisions.md) |
+| A sprite behind the picture hides sprites with higher numbers, also where the picture covers it. | [../sprites/priority.md](../sprites/priority.md) |
+| Sprites collide under the closed border too. | [../sprites/collisions.md](../sprites/collisions.md) |
+
+## lookup — pitfalls
+| good to know | page |
+|---|---|
+| `$D012` has the low 8 bits only: 46 also matches line 302. Check bit 7 of `$D011` too. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
+| `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
+| Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
+
+## links
+- all effects: [../effects/INDEX.md](../effects/INDEX.md)
+- all sprite pages: [../sprites/INDEX.md](../sprites/INDEX.md)
+
+## sources
+- the tested pages in the tables above, for example [vic-bad-lines.md](vic-bad-lines.md)

@@ -8,7 +8,7 @@ source: c64ref
 | need | read | notes |
 |---|---|---|
 | Sprite discovery hub | [../sprites/INDEX.md](../sprites/INDEX.md) | VIC-II sprite routes for registers, display setup, and advanced techniques. |
-| Display a sprite | [sprite-display.md](sprite-display.md) | Sprite pointer, data block, X/Y position, enable, color. |
+| Display a sprite | [../sprites/display.md](../sprites/display.md) | Sprite pointer, data block, X/Y position, enable, color. |
 | SID chip sound (play notes, freq table, filter, digis) | [../sid/INDEX.md](../sid/INDEX.md) | Hardware-facing SID domain: registers, waveforms, tables, effects, chip detection. |
 | Music playback / tune integration | [../music/INDEX.md](../music/INDEX.md) | IRQ players, banking/load-address constraints, music patterns, hard restart. |
 | Install a custom character set | [custom-charset.md](custom-charset.md) | Bank in char ROM, copy, modify, point VIC-II `$D018`. |

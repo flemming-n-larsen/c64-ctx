@@ -73,7 +73,7 @@ Full 320 px coverage needs 14 sprites (not possible with 8); typical UFLI covers
 - effects: [nufli.md](nufli.md)
 - effects: [mufli.md](mufli.md)
 - concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
-- tasks: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- tasks: [../sprites/display.md](../sprites/display.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources

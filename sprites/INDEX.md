@@ -7,11 +7,18 @@ source: c64ref
 ## routes
 | need | read | notes |
 |---|---|---|
-| Sprite register families, colors, collisions, priority | [registers.md](registers.md) | Sprite-focused register route over the raw VIC-II table in [../io/vic-ii.md](../io/vic-ii.md). |
-| Basic sprite setup: data, pointer, position, enable flow | [display.md](display.md) | Consolidates the setup recipe, visible-range notes, and pointer placement rules. |
-| Visible ranges, borders, priority, multicolor behavior | [display.md](display.md) | Routes onward to geometry and border-technique pages when placement reaches the borders. |
-| DYSP, multiplexers, sprite starfields, border usage, underlay | [advanced.md](advanced.md) | Curated route into the main sprite-heavy `effects/` and `display-modes/` pages. |
-| Runnable example | [../examples/kickassembler-sprite.md](../examples/kickassembler-sprite.md) | Minimal buildable KickAssembler sprite program. |
+| Show a sprite: data, pointer, position, color, size | [display.md](display.md) | All modes in one picture. Tested code. |
+| Smallest program with a sprite | [../examples/kickassembler-sprite.md](../examples/kickassembler-sprite.md) | Ready to build. Tested code. |
+| In front of or behind the picture and other sprites | [priority.md](priority.md) | `$D01B`, and how a sprite cuts holes in another. Tested code. |
+| Has a sprite hit something | [collisions.md](collisions.md) | `$D01E` and `$D01F` in sixteen situations. Tested code. |
+| What sprites cost, also when hidden | [cost.md](cost.md) | Choose numbers and Y to save cycles. Tested code. |
+| All sprite registers | [../io/vic-ii.md](../io/vic-ii.md) | Addresses and bits. |
+| Where a sprite is seen | [../concepts/screen-geometry.md](../concepts/screen-geometry.md) | Corners and edges. Tested code. |
+| More than 8 sprites | [../effects/sprite-multiplexer.md](../effects/sprite-multiplexer.md) | 24 objects, sorted by Y. Tested code. |
+| Sprites in the border | [../effects/open-borders.md](../effects/open-borders.md) | Top, bottom and sides. Tested code. |
+| A row of sprites at different heights | [../effects/dysp.md](../effects/dysp.md) | DYSP in open side borders. Tested code. |
+| Sprites without bad lines | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | The same timing on every line. Tested code. |
+| Sprites as extra colors under a picture | [../display-modes/ufli.md](../display-modes/ufli.md) | Also [../display-modes/nufli.md](../display-modes/nufli.md) and [../display-modes/mufli.md](../display-modes/mufli.md). |
 
 ## pages
 <!-- GENERATED:routes -->

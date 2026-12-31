@@ -185,6 +185,8 @@ high: .fill 256, >(21*lost(i))
 - The test was seen to fail on a copy where one sprite costs one cycle more.
 
 ## links
+- a frame without bad lines: [../effects/no-bad-lines.md](../effects/no-bad-lines.md)
+- cost of hidden sprites: [../sprites/cost.md](../sprites/cost.md)
 - when a line is a bad line: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - chips and frame lengths: [variants.md](variants.md)
 - borders and positions: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)

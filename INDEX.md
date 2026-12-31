@@ -27,8 +27,10 @@ source: c64ref
 | Interrupts, IRQ/NMI vectors | [irq/overview.md](irq/overview.md) | [irq/raster-interrupt.md](irq/raster-interrupt.md) | Canonical route for interrupt-generic guidance. |
 | Install a raster interrupt | [irq/raster-interrupt.md](irq/raster-interrupt.md) | [irq/stable-timing.md](irq/stable-timing.md) | Setup, acknowledge rules, KERNAL coexistence. |
 | Stable raster / remove jitter | [irq/stable-timing.md](irq/stable-timing.md) | [irq/raster-interrupt.md](irq/raster-interrupt.md) | Double-IRQ sync and cycle-budget constraints. |
-| Sprite setup, positioning, color | [tasks/sprite-display.md](tasks/sprite-display.md) | [sprites/registers.md](sprites/registers.md) | 9-bit X; data MUST be 64-byte aligned. |
-| More than 8 sprites (multiplexer) | [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) | [sprites/advanced.md](sprites/advanced.md) | Reuse sprite slots down the raster. |
+| Sprite setup, positioning, color | [sprites/display.md](sprites/display.md) | [io/vic-ii.md](io/vic-ii.md) | 9-bit X; data MUST be 64-byte aligned. |
+| No bad lines, sprites still seen | [effects/no-bad-lines.md](effects/no-bad-lines.md) | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) | Display off only in line 48. |
+| Short facts that save cycles | [concepts/good-to-know.md](concepts/good-to-know.md) | [vic/timing.md](vic/timing.md) | Demo and game pitfalls. |
+| More than 8 sprites (multiplexer) | [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) | [sprites/INDEX.md](sprites/INDEX.md) | Reuse sprite slots down the raster. |
 | CIA timers, keyboard scan, joystick | [io/cia1.md](io/cia1.md) | [io/joystick.md](io/joystick.md) | CIA1 IRQ; CIA2 NMI and VIC bank. |
 | Read the keyboard | [tasks/read-keyboard.md](tasks/read-keyboard.md) | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | KERNAL `GETIN` vs direct matrix scan. |
 | Keyboard and joysticks in one game, extra buttons | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | [io/joystick.md](io/joystick.md) | Port 1 disturbs the keyboard; nine keys are safe. |

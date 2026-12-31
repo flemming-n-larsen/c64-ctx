@@ -22,7 +22,7 @@ keywords: [game loop, main loop, frame sync, update draw]
 | Raster line `$D012`, raster IRQ `$D019`/`$D01A` | [../io/vic-ii.md](../io/vic-ii.md) | Polling is simplest; raster IRQ gives jitter-free sync |
 | Keyboard via KERNAL | [../kernal/keyboard-screen.md](../kernal/keyboard-screen.md) | `GETIN` returns 0 if no key |
 | Joystick / direct keyboard matrix | [../io/cia1.md](../io/cia1.md) | Active-low; port 2 = `$DC00`, port 1 = `$DC01` |
-| Sprite setup | [sprite-display.md](sprite-display.md) | Pointer, X/Y, MSB, color, enable |
+| Sprite setup | [../sprites/display.md](../sprites/display.md) | Pointer, X/Y, MSB, color, enable |
 | Screen codes for tiles/text | [../charset/screen-codes.md](../charset/screen-codes.md) | Screen RAM stores screen codes, not PETSCII |
 | Raster interrupt setup | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | Required for jitter-sensitive timing or multi-split frames |
 | BASIC equivalent for prototyping | [../basic/examples.md](../basic/examples.md) | BASIC `WAIT 53266,128` waits for raster ≥ 256; useful sync primitive |
@@ -63,7 +63,7 @@ wait_vbl_out:
 ## links
 
 - KERNAL keyboard/screen: [../kernal/keyboard-screen.md](../kernal/keyboard-screen.md)
-- sprite display: [sprite-display.md](sprite-display.md)
+- sprite display: [../sprites/display.md](../sprites/display.md)
 - read keyboard: [read-keyboard.md](read-keyboard.md)
 - play SID: [../sid/play-note.md](../sid/play-note.md)
 

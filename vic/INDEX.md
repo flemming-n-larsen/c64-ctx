@@ -13,11 +13,12 @@ source: c64ref
 | Modes made with timing (FLI and others) | [../display-modes/INDEX.md](../display-modes/INDEX.md) | One page for each technique. |
 | Cycles per line, cost of sprites and bad lines | [timing.md](timing.md) | All 256 sprite combinations. Tested code. |
 | When a line is a bad line | [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md) | The three conditions. Tested code. |
+| Avoid all bad lines and keep sprites | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | Display off only in line 48. Tested code. |
 | Borders, raster lines, sprite coordinates | [../concepts/screen-geometry.md](../concepts/screen-geometry.md) | Corners and edges. Tested code. |
 | PAL, NTSC, old NTSC, PAL-N | [variants.md](variants.md) | Lines, cycles, detection. Tested code. |
 | Raster interrupt | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | With and without the KERNAL. Tested code. |
 | Color values and palette naming | [../colors/palette.md](../colors/palette.md) | Pair with `io/vic-ii.md` when a register stores a color index. |
-| Sprite setup and sprite-specific behavior | [../sprites/INDEX.md](../sprites/INDEX.md) | Dedicated sprite hub for setup, visibility, collisions, and advanced techniques. |
+| Sprite setup and sprite-specific behavior | [../sprites/INDEX.md](../sprites/INDEX.md) | Setup, priority, collisions, cost. |
 
 ## pages
 <!-- GENERATED:routes -->

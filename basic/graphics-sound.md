@@ -24,10 +24,10 @@ keywords: [POKE graphics, POKE sound, BASIC graphics, BASIC sound]
 | Background 3 (ECM only) | `53284` | `$D024` | `0-15` | [../io/vic-ii.md](../io/vic-ii.md) |
 | Screen RAM start (default) | `1024` | `$0400` | screen-code bytes | [../charset/screen-codes.md](../charset/screen-codes.md) |
 | Color RAM start | `55296` | `$D800` | low nybble `0-15` | [../io/color-ram.md](../io/color-ram.md), [../colors/palette.md](../colors/palette.md) |
-| Sprite enable bitmap | `53269` | `$D015` | bit `n` per sprite | [../io/vic-ii.md](../io/vic-ii.md), [../tasks/sprite-display.md](../tasks/sprite-display.md) |
-| Sprite 0 X | `53248` | `$D000` | `0-255` (+ MSB in `$D010`) | [../tasks/sprite-display.md](../tasks/sprite-display.md) |
-| Sprite 0 Y | `53249` | `$D001` | `0-255` | [../tasks/sprite-display.md](../tasks/sprite-display.md) |
-| Sprite 0 color | `53287` | `$D027` | `0-15` | [../tasks/sprite-display.md](../tasks/sprite-display.md) |
+| Sprite enable bitmap | `53269` | `$D015` | bit `n` per sprite | [../io/vic-ii.md](../io/vic-ii.md), [../sprites/display.md](../sprites/display.md) |
+| Sprite 0 X | `53248` | `$D000` | `0-255` (+ MSB in `$D010`) | [../sprites/display.md](../sprites/display.md) |
+| Sprite 0 Y | `53249` | `$D001` | `0-255` | [../sprites/display.md](../sprites/display.md) |
+| Sprite 0 color | `53287` | `$D027` | `0-15` | [../sprites/display.md](../sprites/display.md) |
 | VIC memory pointers (screen/charset bank) | `53272` | `$D018` | bit-packed | [../io/vic-ii.md](../io/vic-ii.md), `../tasks/custom-charset.md` (planned) |
 | Raster line (read/compare) | `53266` | `$D012` | `0-255` (+ MSB in `$D011` bit 7) | [../io/vic-ii.md](../io/vic-ii.md), [../irq/raster-interrupt.md](../irq/raster-interrupt.md) |
 | SID volume + filter mode | `54296` | `$D418` | low nybble = volume `0-15` | [../sid/registers.md](../sid/registers.md), [../sid/play-note.md](../sid/play-note.md) |
@@ -42,7 +42,7 @@ keywords: [POKE graphics, POKE sound, BASIC graphics, BASIC sound]
 - SID writes are write-only (except `$D419-$D41C`); `PEEK` returns last write or `0`.
 - SID volume `$D418` (`POKE 54296,15`) MUST be set before gating a voice or no sound is heard.
 - `POKE` to `$D018` changes screen + charset base together; recompute when relocating either.
-- Sprite operations require multiple register writes; see [../tasks/sprite-display.md](../tasks/sprite-display.md).
+- Sprite operations require multiple register writes; see [../sprites/display.md](../sprites/display.md).
 
 ## examples
 
@@ -74,7 +74,7 @@ Beep voice 1 (triangle, gate on, then off):
 - color RAM: [../io/color-ram.md](../io/color-ram.md)
 - palette: [../colors/palette.md](../colors/palette.md)
 - screen codes: [../charset/screen-codes.md](../charset/screen-codes.md)
-- sprite task: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- sprite task: [../sprites/display.md](../sprites/display.md)
 - raster IRQ task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - memory map: [../memory/map.md](../memory/map.md)
 

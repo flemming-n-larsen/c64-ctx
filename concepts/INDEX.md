@@ -14,6 +14,8 @@ source: c64ref
 | Screen matrix and color RAM relationship | [screen-memory.md](screen-memory.md) | Use with VIC-II and color RAM pages. |
 | PETSCII vs screen code vs keyboard matrix | [character-sets.md](character-sets.md) | Agents MUST NOT conflate code spaces. |
 | VIC-II bad lines and CPU cycle theft | [vic-bad-lines.md](vic-bad-lines.md) | Use before writing cycle-exact or raster-timed code. |
+| Avoid all bad lines and keep sprites | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | Display off only in line 48. Tested code. |
+| Good to know: short facts that save cycles and time | [good-to-know.md](good-to-know.md) | Each links to the tested page. |
 | Color mixing — raster tricks, FLI, interlacing, sprite underlay, dithering | [color-mixing.md](color-mixing.md) | The 5 fundamental techniques for expanding beyond 16 hardware colors. |
 | Optimization — speedcoding, tables, zero-page, self-modifying code | [optimization.md](optimization.md) | Cycle-exact technique reference; loop unrolling, runtime speedcode generation, page alignment. |
 

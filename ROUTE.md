@@ -50,6 +50,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [concepts/cartridge-modes.md](concepts/cartridge-modes.md) | How the EXROM and GAME expansion-port lines combine with $0001 to pick a memory map. | cartridge, EXROM, GAME, PLA, expansion port, memory config, cartridge modes |
 | [concepts/character-sets.md](concepts/character-sets.md) | The four distinct character code spaces and why they must never be conflated. | code spaces, PETSCII vs screen code, character sets, conflation |
 | [concepts/color-mixing.md](concepts/color-mixing.md) | Techniques for appearing to exceed the fixed 16-color palette. | color mixing, color expansion, interlacing, dithering, sprite underlay |
+| [concepts/good-to-know.md](concepts/good-to-know.md) | Short facts for demos and games that save cycles or hours, each with its tested page. | good to know, tips, tricks, pitfalls, demo coding, game coding |
 | [concepts/interrupts.md](concepts/interrupts.md) | Redirect stub: interrupt material now lives in the irq domain. | interrupts, redirect, moved page |
 | [concepts/memory-banking.md](concepts/memory-banking.md) | How $0001 processor-port bits decide which ROM, RAM, I/O or character ROM the CPU sees. | banking, LORAM, HIRAM, CHAREN, memory configuration, memory banking |
 | [concepts/optimization.md](concepts/optimization.md) | Cycle-exact technique reference: unrolling, tables, zero page, self-modifying code. | speedcoding, loop unrolling, self-modifying code, page alignment, tables, optimization |
@@ -91,6 +92,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [effects/dysp.md](effects/dysp.md) | Different Y Sprite Position: eight sprites at different heights in open side borders. | DYSP, sprite stretching, D017, side border sprites, different y sprite position |
 | [effects/fire.md](effects/fire.md) | Fire in multicolor text mode: each cell is the mean of four cells below it, tested code. | fire, flames, heat, neighbour mean, multicolor characters, dithering |
 | [effects/fld.md](effects/fld.md) | Flexible Line Distance: push the screen down by delaying the next bad line. | FLD, flexible line distance, vertical movement, bad line delay, bounce |
+| [effects/no-bad-lines.md](effects/no-bad-lines.md) | Remove all bad lines from a frame and still see sprites and raster bars; tested. | no bad lines, avoid bad lines, DEN trick, line 48, $3FFF, idle graphics, sprites without bad lines |
 | [effects/open-borders.md](effects/open-borders.md) | Open the top, bottom and side borders and show sprites there, with tested code. | open borders, border removal, side border, sprites in border, 24 rows, 38 columns |
 | [effects/plasma.md](effects/plasma.md) | Full-screen plasma in text mode, 50 updates per second, with tested code. | plasma, sine sum, dither characters, text mode effect, double buffer |
 | [effects/rasterbars.md](effects/rasterbars.md) | Color bars: a new border and background color on every raster line, with tested code. | rasterbars, color bars, copper bars, raster splits, border color |
@@ -105,7 +107,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [examples/basic-read-key.md](examples/basic-read-key.md) | Complete BASIC program that polls the keyboard and acts on the keypress. | BASIC example, GET keypress, keyboard polling, basic read key |
 | [examples/basic-sys-loader.md](examples/basic-sys-loader.md) | Complete BASIC loader that POKEs machine code from DATA and SYSes it. | BASIC example, DATA loader, SYS loader, machine code from BASIC, basic sys loader |
 | [examples/ca65-minimal-prg.md](examples/ca65-minimal-prg.md) | Minimal buildable cc65 program assembled with ca65 and linked with ld65. | ca65 example, cc65 example, minimal prg, buildable, ca65 minimal prg |
-| [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | Minimal buildable KickAssembler program that displays one sprite. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
+| [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | The smallest Kick Assembler program that shows a sprite; tested. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
 | [game/frameskip.md](game/frameskip.md) | Split IRQ work from frame logic so the game degrades gracefully under load. | frameskip, frame update, IRQ split, variable frame rate |
 | [game/hiscore.md](game/hiscore.md) | Compare and store a high score with multi-byte comparison. | high score, score table, multi-byte compare, score entry, hiscore |
 | [game/scoring.md](game/scoring.md) | Three ways to keep score: BCD, hex with conversion, or ASCII digits. | scoring, BCD, decimal mode, score display, points |
@@ -183,9 +185,10 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [sid/registers.md](sid/registers.md) | All 29 SID registers with bit fields, control-register breakdown and envelope rates. | SID registers, 6581, 8580, control register, ADSR rates, registers |
 | [sid/waveforms.md](sid/waveforms.md) | The four SID waveforms, their quirks, and the combined-waveform cautions. | waveforms, triangle, sawtooth, pulse, noise, ring modulation |
 | [sources/scene-sites.md](sources/scene-sites.md) | C64 demoscene and game-making sites: databases, forums, archives, video, radio and streams. | demoscene, game development, forum, CSDb, Demozoo, Pouet, YouTube, streaming radio, scene sites |
-| [sprites/advanced.md](sprites/advanced.md) | Runtime sprite techniques combining raster IRQ timing with per-line register updates. | DYSP, multiplexer, sprite stretching, sprite underlay, border sprites, advanced |
-| [sprites/display.md](sprites/display.md) | Getting a sprite on screen: 64-byte alignment, pointer, position, color, enable order. | sprite setup, sprite pointer, visible range, multicolor sprite, display |
-| [sprites/registers.md](sprites/registers.md) | Sprite register families: position, enable, color, expand, priority, collision. | sprite registers, collision, priority, expansion, X MSB, registers |
+| [sprites/collisions.md](sprites/collisions.md) | What $D01E and $D01F report in sixteen situations, and what they do not; tested. | sprite collision, $D01E, $D01F, hit detection, collision latch, multicolor collision, collisions |
+| [sprites/cost.md](sprites/cost.md) | Cycles sprites take, also when hidden, and how to choose numbers and Y; tested. | sprite DMA, sprite cycles, off-screen sprite, sprite cost, Y position, sprite numbers, cost |
+| [sprites/display.md](sprites/display.md) | Show a sprite: data, pointer, position, colors, multicolor and double size; tested. | sprite setup, sprite pointer, 64-byte alignment, multicolor sprite, sprite expansion, sprite position, enable sprite, display |
+| [sprites/priority.md](sprites/priority.md) | Which sprite pixel is seen: sprite order, $D01B, multicolor backgrounds; tested. | sprite priority, $D01B, sprite behind background, sprite order, sprite masking, underlay, priority |
 | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | Switch ROM, RAM and I/O in and out safely, including the IRQ hazard. | bank switching, ROM to RAM, banking recipe, IRQ hazard, bank switch rom ram |
 | [tasks/bitstream.md](tasks/bitstream.md) | Decode variable-length bitfields from a byte stream with a sentinel shifter. | bitstream, getbit, sentinel shifter, Huffman, bit reader |
 | [tasks/counter.md](tasks/counter.md) | A decimal digit counter with carry propagation and on-screen display. | score counter, digit table, carry propagation, decimal display, counter |
@@ -199,7 +202,6 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Pick a delivery shape: BASIC stub, SYS loader, standalone prg, or cartridge. | entry point, load address, SYS stub, prg layout, autostart, program entrypoints |
 | [tasks/raster-interrupt.md](tasks/raster-interrupt.md) | Redirect stub: the raster interrupt recipe now lives in the irq domain. | raster interrupt, redirect, moved page |
 | [tasks/read-keyboard.md](tasks/read-keyboard.md) | Read the keyboard by KERNAL polling or by scanning the matrix directly. | read keyboard, GETIN, key polling, matrix scan, keypress |
-| [tasks/sprite-display.md](tasks/sprite-display.md) | Six-step sprite setup: data alignment, pointer, position, color, enable last. | sprite setup, sprite pointer, 64-byte alignment, enable sprite, sprite display |
 | [toolchains/64tass-workflow.md](toolchains/64tass-workflow.md) | Build a prg with 64tass and run it in VICE. | 64tass workflow, build and run, command line, prg header |
 | [toolchains/acme-workflow.md](toolchains/acme-workflow.md) | Build a prg with ACME and run it in VICE. | ACME workflow, build and run, command line, cbm output |
 | [toolchains/ca65-workflow.md](toolchains/ca65-workflow.md) | Build a prg with the two-stage ca65 and ld65 flow, then run it in VICE. | ca65 workflow, ld65, two-stage build, build and run |

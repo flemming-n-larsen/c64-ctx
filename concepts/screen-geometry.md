@@ -131,7 +131,7 @@ cols: .byte 2, 5, 6, 7, 8, 10, 13, 4
 ## links
 - lines per frame for PAL and NTSC: [../vic/variants.md](../vic/variants.md)
 - sprites in the border: [../effects/open-borders.md](../effects/open-borders.md)
-- sprite setup: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- sprite setup: [../sprites/display.md](../sprites/display.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.

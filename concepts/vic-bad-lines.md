@@ -27,7 +27,8 @@ keywords: [bad lines, badline, cycle theft, DMA steal, YSCROLL, DEN]
 ## lookup — use
 | goal | how | page |
 |---|---|---|
-| most CPU time | switch the display off before line 48; sprites still work | [../vic/timing.md](../vic/timing.md) |
+| no bad lines, but sprites and raster bars | display off in line 48, on again from line 49 | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
+| no bad lines, nothing to show | display off all the time; the border then covers sprites too | [../vic/timing.md](../vic/timing.md) |
 | move the screen down | keep YSCROLL different from the line number | [../effects/fld.md](../effects/fld.md) |
 | new colors on every line | make every line a bad line | [../display-modes/fli.md](../display-modes/fli.md) |
 | free time beside the picture | work in lines 248–311 and 0–47 | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) |
@@ -157,6 +158,7 @@ none: .word 0
 - The test was seen to fail on copies that write in line 47 instead of 48, and that expect 24 bad lines.
 
 ## links
+- a frame without bad lines: [../effects/no-bad-lines.md](../effects/no-bad-lines.md)
 - cycles per line, with sprites: [../vic/timing.md](../vic/timing.md)
 - registers: [../io/vic-ii.md](../io/vic-ii.md)
 

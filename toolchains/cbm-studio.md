@@ -32,7 +32,7 @@ keywords: [CBM prg Studio, Windows IDE, project setup]
 |---|---|---|
 | Assembler syntax (built-in) | CBM prg Studio docs | TASM-style; many ACME/64tass conventions overlap. |
 | External-assembler reference | [../asm/INDEX.md](../asm/INDEX.md) | When configuring ACME/KickAssembler/CA65/64tass as project assembler. |
-| Sprite data placement | [../tasks/sprite-display.md](../tasks/sprite-display.md) | 64-byte alignment, VIC bank constraints. |
+| Sprite data placement | [../sprites/display.md](../sprites/display.md) | 64-byte alignment, VIC bank constraints. |
 | Custom-character data placement | [../tasks/custom-charset.md](../tasks/custom-charset.md) | Charset RAM target via `$D018`. |
 | Program-shape choice | [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md) | BASIC vs SYS-stub vs standalone `.prg`. |
 | VICE launch options | [vice.md](vice.md) | Emulator settings live outside the IDE. |

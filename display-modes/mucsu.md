@@ -47,7 +47,7 @@ keywords: [MUCSU, MCI, multicolor interlace, sprite underlay]
 - effects: [fli.md](fli.md)
 - effects: [mufli.md](mufli.md)
 - effects: [ifli.md](ifli.md)
-- tasks: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- tasks: [../sprites/display.md](../sprites/display.md)
 - concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)
 

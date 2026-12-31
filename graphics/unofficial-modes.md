@@ -69,7 +69,7 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 - Interlaced modes MUST synchronize frame alternation to the PAL 50 Hz field rate; use `$D011` RST8/`$D012` raster compare for frame-phase detection.
 - Sprite underlay modes MUST set `$D01B` priority bits for underlay sprites so they render behind the bitmap plane.
 - NUFLI sprite-stretching MUST update `$D017` (Y expand) and sprite pointers each raster line; see `concepts/color-mixing.md` for the sprite-stretch mechanism.
-- Sprite X positions beyond 255 MUST set the corresponding bit in `$D010`; see `tasks/sprite-display.md`.
+- Sprite X positions beyond 255 MUST set the corresponding bit in `$D010`; see [../sprites/display.md](../sprites/display.md).
 - FLI bug region (leftmost ~3 character columns) SHOULD be treated as a design constraint, not an error to suppress.
 
 ## links
@@ -79,7 +79,7 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 - color-mixing concept: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - official screen modes: [screen-modes.md](screen-modes.md)
 - open borders: [../effects/open-borders.md](../effects/open-borders.md)
-- sprite display: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- sprite display: [../sprites/display.md](../sprites/display.md)
 - raster IRQ: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)

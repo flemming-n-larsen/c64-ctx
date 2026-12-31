@@ -84,7 +84,7 @@ keywords: [NUFLI, NUIFLI, flicker free, double-wide sprites]
 - effects: [mufli.md](mufli.md)
 - effects: [mucsufli.md](mucsufli.md)
 - concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
-- tasks: [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- tasks: [../sprites/display.md](../sprites/display.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)
 - graphics: [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md)
 

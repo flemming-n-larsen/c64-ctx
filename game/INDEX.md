@@ -13,7 +13,7 @@ source: codebase64.net
 | High score comparison, persistence, and display | [hiscore.md](hiscore.md) | Multi-byte compare, zero-page persistence, KERNAL SAVE/LOAD. |
 | Scoring mechanics: BCD decimal mode, ASCII digit mode | [scoring.md](scoring.md) | Three score methods; decimal-mode IRQ caveat; digit display. |
 | Game-loop skeleton (init → input → update → draw → sync) | [../tasks/game-loop.md](../tasks/game-loop.md) | Canonical frame loop recipe. |
-| Starfield rendering | [../effects/starfield.md](../effects/starfield.md) | ROL-based or sprite-based; speed tiers. |
+| Starfield rendering | [../effects/starfield.md](../effects/starfield.md) | Four speeds with `ROL` in 16 characters. Tested code. |
 | Sprite movement, collision, projectiles | [../sprites/INDEX.md](../sprites/INDEX.md) | Sprite discovery hub: hardware setup, collisions, advanced effects. |
 | PRNG / pseudo-random number generator | [../effects/rng.md](../effects/rng.md) | X-ABC PRNG; 38 cycles; 8/16-bit output. |
 | Speed optimization (cycle budget, loop unrolling, speedcode) | [../optimization/INDEX.md](../optimization/INDEX.md) | Critical for game engines within rastertime budgets. |

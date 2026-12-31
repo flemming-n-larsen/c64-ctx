@@ -94,7 +94,7 @@ Notes: `49152` = `$C000`, a 4 KiB RAM block outside BASIC's working area, safe a
 - [../charset/petscii.md](../charset/petscii.md)
 - [../charset/screen-codes.md](../charset/screen-codes.md)
 - [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
-- [../tasks/sprite-display.md](../tasks/sprite-display.md)
+- [../sprites/display.md](../sprites/display.md)
 - [../memory/map.md](../memory/map.md)
 
 ## sources
