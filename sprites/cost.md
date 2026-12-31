@@ -4,7 +4,7 @@ domain: sprites
 granularity: atomic
 verified: vice
 summary: "Cycles sprites take, also when hidden, and how to choose numbers and Y; tested."
-keywords: [sprite DMA, sprite cycles, off-screen sprite, sprite cost, Y position, sprite numbers]
+keywords: [sprite DMA, sprite cycles, off-screen sprite, sprite cost, Y position, sprite numbers, after a bad line]
 ---
 
 ## facts
@@ -52,10 +52,25 @@ Both lower bars show four balloons. Only their numbers differ.
 
 All 256 combinations are measured in [../vic/timing.md](../vic/timing.md).
 
+## lookup — free cycles right after a bad line
+The CPU stops in cycle 12 of a bad line and gets the bus back in cycle 55, unless a sprite takes it first. A sprite with a higher number is read later:
+
+| lowest sprite on the next line | free cycles between bad line and sprites |
+|---|---:|
+| 0 | 0 |
+| 1 | 2: cycles 55–56 |
+| 2 | 4: cycles 55–58 |
+| 3 | 6: cycles 55–60 |
+| 4 | 8: cycles 55–62 |
+
+- The cycles are moved, not won. Sprites 1–6 give back two cycles later than 0–5, so both sets cost the same in total.
+- Used in [../display-modes/mufli.md](../display-modes/mufli.md): a register is written just before the beam reaches the first sprite.
+
 ## lookup — use
 | goal | how |
 |---|---|
 | four sprites on the same lines | numbers 0–3, not 0, 2, 4, 6: 11 cycles instead of 17 |
+| a write that must be done early on the line after a bad line | leave out sprite 0: numbers 1–6 instead of 0–5 |
 | hide a sprite | clear its bit in `$D015` |
 | hide a sprite without `$D015` | Y 250–255: not seen, and only one round |
 | no line with 1 cycle left | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
@@ -273,6 +288,122 @@ tall:   .byte 0,       0,    0,    0,    0,    0,    0,    1,    0,    0,    0, 
 expect: .byte 5*LINE,5*LINE,5*LINE,5*LINE,5*LINE,10*LINE,5*LINE,10*LINE,7*LINE,9*LINE,9*LINE,0
 ```
 
+## examples — cycles after a bad line
+Six sprites twice, with a `NOP` that starts in cycle 11 of a bad line. The next `NOP` starts in cycle 8 of the next line with sprites 0–5, but already in cycle 56 of the same line with sprites 1–6. Both programs are at the same place in cycle 10:
+
+```kickass
+// The first cycles after a bad line, with six sprites: numbers 0-5, then 1-6.
+BasicUpstart2(start)
+//! run: cycles=6000000
+.const LINE  = 88              // irq1; stable point two lines later
+.const WAIT1 = 432             // to line 99, cycle 11
+.const WAIT2 = 1100             // to a line below the first six sprites
+.const WAIT3 = 2229             // to line 163, cycle 11
+.macro wait(n) {
+    .if (mod(n, 2) == 1) { bit $00 }
+    .fill floor((n - mod(n, 2) * 3) / 2), $ea
+}
+* = $0810
+start:
+    sei
+    lda #$35
+    sta $01
+    lda #$7f
+    sta $dc0d
+    sta $dd0d
+    lda $dc0d
+    lda $dd0d
+    lda #<irq1
+    sta $fffe
+    lda #>irq1
+    sta $ffff
+    ldx #7
+!:  txa
+    asl
+    tay
+    lda xs,x
+    sta $d000,y
+    dex
+    bpl !-
+    lda #0
+    sta $d010
+    sta $d015
+    sta $d017
+    lda #$1b
+    sta $d011
+    lda #LINE
+    sta $d012
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+main:
+    inc count
+    bne main
+    jmp main
+count: .byte 0
+xs: .byte 40,70,100,130,160,190,220,250
+    .align $100
+irq1:
+    pha
+    txa
+    pha
+    lda #<irq2
+    sta $fffe
+    lda #>irq2
+    sta $ffff
+    inc $d012
+    asl $d019
+    tsx
+    cli
+    .fill 14, $ea
+irq2:
+    txs
+    ldx #$08
+!:  dex
+    bne !-
+    bit $00
+    lda $d012
+    cmp $d012
+    beq stable
+stable:
+    lda #95                     // line 99 is a bad line inside the sprites
+    .for (var i = 0; i < 8; i++) sta $d001 + i*2
+    lda #%00111111              // sprites 0-5
+    sta $d015
+    wait(WAIT1)
+low:                            //! pal: line=99 cycle=11 hits>=100
+    nop                         // the bad line stops this one half way
+low2:                           //! pal: line=100 cycle=8 hits>=100
+    nop
+low3:                           //! pal: line=100 cycle=10 hits>=100
+    wait(WAIT2)
+    lda #%01111110              // sprites 1-6, on lower lines
+    sta $d015
+    lda #159
+    .for (var i = 0; i < 8; i++) sta $d001 + i*2
+    wait(WAIT3)
+high:                           //! pal: line=163 cycle=11 hits>=100
+    nop                         // the bad line stops this one half way
+high2:                          //! pal: line=163 cycle=56 hits>=100
+    nop
+high3:                          //! pal: line=164 cycle=10 hits>=100
+    wait(20)
+    lda #0
+    sta $d015
+    lda #<irq1
+    sta $fffe
+    lda #>irq1
+    sta $ffff
+    lda #LINE
+    sta $d012
+    asl $d019
+    pla
+    tax
+    pla
+    rti
+```
+
 ## constraints
 - Exact timing MUST count every sprite that is on, also the ones that are not seen.
 
@@ -281,6 +412,8 @@ expect: .byte 5*LINE,5*LINE,5*LINE,5*LINE,5*LINE,10*LINE,5*LINE,10*LINE,7*LINE,9
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The test was seen to fail on a copy that expects 105 cycles for Y 4.
+- A copy of the last example with sprites 0–5 in both places was seen to fail.
+- The rows for lowest sprite 0–4 were measured with sprites up to number 5, 6 or 7.
 - Y 0, 10, 29, 30, 35, 54 and 55 were seen to cost twice, and 56, 57, 100, 150, 200, 229, 250, 254 and 255 once.
 
 ## links

@@ -23,7 +23,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Color RAM is read on bad lines only. All of it can be rewritten in the lines between, even twice per character row. | [../display-modes/hcb.md](../display-modes/hcb.md) |
 | A bad line with 8 sprites leaves the CPU 1 cycle on PAL. Start the bad line late, at column 12, and there are 16. | [../display-modes/shfli.md](../display-modes/shfli.md) |
 | `LDA #` + `STA` takes 6 cycles, and the beam draws 48 pixels meanwhile: one double-wide sprite. Six sprites can get new colors on one line. | [../display-modes/nufli.md](../display-modes/nufli.md) |
-| Sprites 1–6 leave two more cycles after a bad line than sprites 0–5. | [../display-modes/mufli.md](../display-modes/mufli.md) |
+| Leave out sprite 0: with sprites 1–6 the CPU gets cycles 55–56 right after a bad line, before the sprites are read. With 0–5 it gets them only after the sprites. The total is the same. | [../sprites/cost.md](../sprites/cost.md) |
 | Every matrix has its own sprite pointers. One `$D018` write changes all eight. | [../display-modes/sh.md](../display-modes/sh.md) |
 
 ## lookup — picture

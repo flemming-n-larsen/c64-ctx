@@ -38,7 +38,7 @@ Sprite 1, columns 3–8. `$D025` is ![white](../images/color-1.png) white and `$
 
 ## facts — two cycles for the right numbers
 - The six sprites have numbers 1–6, not 0–5. The VIC-II reads sprite 1 two cycles later than sprite 0, so the CPU gets cycles 55 and 56 between the bad line and the sprites.
-- With them, the `$D01C` write is done before the beam reaches the first sprite.
+- The cycles are moved, not won: see [../sprites/cost.md](../sprites/cost.md). With them, the `$D01C` write is done before the beam reaches the first sprite.
 
 | work in 50 cycles | cycles |
 |---|---:|
