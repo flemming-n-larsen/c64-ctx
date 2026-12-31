@@ -37,7 +37,7 @@ keywords: [giant sprite, huge sprite object, sprite bad line, flying object, spr
 - The assembler works out which images are needed: 16 rows instead of 7.
 
 ## constraints
-- **Side borders are closed.** To open them, a write must come on an exact cycle in every line, and on a bad line with eight sprites the CPU stands still then. The object can go behind the side borders, but is not seen there.
+- **Side borders are closed.** To open them, a write must come on an exact cycle in every line, and on a bad line with eight sprites the CPU stands still then. The object can go behind the side borders, but is not seen there. Without text it can: [giant-object-borders.md](giant-object-borders.md).
 - **Two screens** with the same text are needed, 2 KB. Color RAM is shared.
 - **Memory:** 128 images take 8 KB, `$2000`–`$3FFF`.
 - **All eight sprites** are used on the lines of the object. No other sprites fit there.

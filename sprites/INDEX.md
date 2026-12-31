@@ -13,6 +13,7 @@ source: c64ref
 | Hide a part of a sprite: rise from nowhere, fly through a frame | [masking.md](masking.md) | Masks in the background color, or behind the picture. Tested code. |
 | One large object from many sprites | [big-objects.md](big-objects.md) | 4 × 4 sprites from four hardware sprites, no gap. Tested code. |
 | A giant object that flies over text | [giant-object.md](giant-object.md) | 56 sprites from eight, over bad lines, with all limits. Tested code. |
+| A giant object out over all borders and corners | [giant-object-borders.md](giant-object-borders.md) | No text possible. Tested code. |
 | Cover the whole picture and the borders with sprites | [full-screen.md](full-screen.md) | 88 fields, no text possible. Tested code. |
 | Several layers of depth, parallax | [layers.md](layers.md) | Behind and in front of text, with different speeds. Tested code. |
 | Has a sprite hit something | [collisions.md](collisions.md) | `$D01E` and `$D01F` in sixteen situations. Tested code. |
