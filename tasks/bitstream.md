@@ -91,7 +91,7 @@ done
 
 - dispatch techniques (common consumer of decoded values): [dispatch.md](dispatch.md)
 - algorithms/compression: [../algorithms/INDEX.md](../algorithms/INDEX.md)
-- advanced optimization (self-modifying code patterns): [../optimization/advanced.md](../optimization/advanced.md)
+- self-modifying code: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
 
 ## sources
 

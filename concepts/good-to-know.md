@@ -17,6 +17,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | A loop gets slower when its branch goes to another page, for example because code above it grew. Let the assembler check it. | [../optimization/speed.md](../optimization/speed.md) |
 | Copying 1,024 bytes in whole pages is faster than 1,000 bytes across pages. | [../optimization/speed.md](../optimization/speed.md) |
 | A loop in zero page is not faster. Only data and code that changes itself are. | [../optimization/advanced.md](../optimization/advanced.md) |
+| A pointer in zero page costs 1 cycle more per byte than an address written into the instruction. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
 | The KERNAL takes almost two frames to clear the screen. Your own loop takes a quarter of one. | [../optimization/speed.md](../optimization/speed.md) |
 | A bad line with 8 sprites leaves the CPU 1 cycle on PAL. | [../vic/timing.md](../vic/timing.md) |
 
@@ -34,6 +35,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | `$D012` has the low 8 bits only: 46 also matches line 302. Check bit 7 of `$D011` too. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 | To measure without bad lines, switch the display off and wait for the next frame. The current one keeps its bad lines. | [../optimization/speed.md](../optimization/speed.md) |
 | `CMP` changes the carry. Between the two halves of a 16-bit addition or subtraction it gives wrong results. | [../optimization/advanced.md](../optimization/advanced.md) |
+| Many `ADC` in a row: when the sum passes 255, the carry adds 1 to the next one. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
 

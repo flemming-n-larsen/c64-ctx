@@ -273,7 +273,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ABS` | [basic/functions.md](basic/functions.md) |  |
 | `ACIA` | [io/midi.md](io/midi.md) |  |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
-| `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md, concepts/good-to-know.md |
 | `AFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md, tools/graphics-editors.md |
 | `AIFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
 | `AIN` | [sid/noise-reduction.md](sid/noise-reduction.md) |  |
@@ -335,7 +335,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
 | `DEF` | [basic/keywords.md](basic/keywords.md) |  |
-| `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md |
 | `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `DIM` | [basic/keywords.md](basic/keywords.md) |  |
 | `DMC` | [tools/music-editors.md](tools/music-editors.md) |  |
@@ -373,7 +373,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INIT` | [asm/ca65.md](asm/ca65.md) |  |
 | `INPUT` | [basic/io.md](basic/io.md) | basic/keywords.md |
 | `INT` | [math/float.md](math/float.md) | basic/functions.md |
-| `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
+| `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/self-modifying-code.md |
 | `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `IOBASE` | [kernal/memory.md](kernal/memory.md) |  |
 | `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, asm/common-patterns.md, tasks/game-loop.md |
@@ -381,11 +381,11 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | toolchains/vice.md |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/sizecoding.md, irq/overview.md |
-| `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, examples/64tass-hello.md, examples/acme-hello.md |
+| `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md, examples/64tass-hello.md |
 | `LAS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `LAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `LDA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, optimization/speedcode.md, irq/nmi.md |
-| `LDX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `LDA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, optimization/self-modifying-code.md, optimization/speedcode.md |
+| `LDX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md |
 | `LDY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `LEFT` | [basic/functions.md](basic/functions.md) |  |
 | `LEN` | [basic/functions.md](basic/functions.md) |  |
@@ -462,7 +462,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `RRA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md, asm/common-patterns.md |
-| `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md |
+| `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md |
 | `RUN` | [basic/keywords.md](basic/keywords.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, game/hiscore.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -498,12 +498,12 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SPOT` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `SQR` | [math/float.md](math/float.md) | basic/functions.md |
 | `SRE` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md, optimization/speedcode.md, irq/raster-interrupt.md |
+| `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md, optimization/self-modifying-code.md, optimization/speedcode.md, irq/raster-interrupt.md |
 | `STARTUP` | [asm/ca65.md](asm/ca65.md) |  |
 | `STEP` | [basic/keywords.md](basic/keywords.md) |  |
 | `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/keyboard-screen.md, basic/keywords.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `STR` | [basic/functions.md](basic/functions.md) |  |
-| `STX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `STX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md |
 | `STY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `SYS` | [basic/keywords.md](basic/keywords.md) | basic/machine-code-bridge.md, toolchains/kickassembler-workflow.md, examples/64tass-hello.md, examples/acme-hello.md |
 | `TAB` | [basic/keywords.md](basic/keywords.md) | basic/functions.md |

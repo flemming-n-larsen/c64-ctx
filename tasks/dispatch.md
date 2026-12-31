@@ -86,6 +86,7 @@ dispatch
 
 ## links
 
+- self-modifying code: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
 - bitstream decoding (common dispatch consumer): [bitstream.md](bitstream.md)
 - advanced optimization: [../optimization/advanced.md](../optimization/advanced.md)
 - illegal opcodes (ASR, LAX useful in dispatch prep): [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md)

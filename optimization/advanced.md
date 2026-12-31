@@ -21,7 +21,7 @@ keywords: [cycle saving, countdown loop, tail call, LAX, SBX, DCP, 16-bit compar
 | fact | why |
 |---|---|
 | **A loop in zero page is not faster.** Here both take 573 cycles. | An opcode is read in 1 cycle everywhere. Only the *data* in zero page is faster. |
-| Code that changes itself does gain in zero page. | `INC` is 5 cycles there instead of 6. |
+| Code that changes itself does gain in zero page. | `INC` is 5 cycles there instead of 6: [self-modifying-code.md](self-modifying-code.md). |
 | `CMP` destroys the carry. | In a 16-bit subtraction, do not compare between the two `SBC`. |
 | After `CMP` and `BCS`, the carry is 0. | `ADC` needs no `CLC`. |
 | `CMP` low, `SBC` high compares two 16-bit numbers. | Carry is 1 when the first is larger or equal. Nothing is stored. |
@@ -187,6 +187,11 @@ failed:
 !:
 }
 
+.macro Begin2() {               // as Begin, but keeps A
+    pha
+    Begin()
+    pla
+}
 .macro Begin() {
     lda #$ff
     sta $dd04

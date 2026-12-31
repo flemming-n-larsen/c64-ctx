@@ -82,6 +82,7 @@ MU5 RTS
 
 ## links
 
+- self-modifying code: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
 - memory clear: [memory-clear.md](memory-clear.md)
 - bank switch (ROM/RAM): [bank-switch-rom-ram.md](bank-switch-rom-ram.md)
 - sizecoding copy routines: [../optimization/sizecoding.md](../optimization/sizecoding.md)

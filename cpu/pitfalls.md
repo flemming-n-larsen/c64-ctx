@@ -78,7 +78,7 @@ irq                      ; label 'irq' = $1100
 
 ## links
 
-- self-modifying code in optimization: [../optimization/advanced.md](../optimization/advanced.md)
+- self-modifying code: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
 - illegal opcodes (another source of subtle behavior): [6502/illegal-opcodes.md](6502/illegal-opcodes.md)
 - addressing modes reference: [6502/addressing-modes.md](6502/addressing-modes.md)
 

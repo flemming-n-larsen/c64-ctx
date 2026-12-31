@@ -7,8 +7,9 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| Fill or copy fast, unroll a loop, keep a loop inside a page | [speed.md](speed.md) | Eight methods measured, 37,547 to 4,014 cycles. Tested code. |
+| Fill or copy fast, unroll a loop, keep a loop inside a page | [speed.md](speed.md) | Eleven methods measured, 37,547 to 4,014 cycles. Tested code. |
 | Save a few cycles in a small piece of code | [advanced.md](advanced.md) | Each trick next to the plain way. Tested code. |
+| Let code change itself (self-modifying code) | [self-modifying-code.md](self-modifying-code.md) | Number, address, opcode, jump, register. Tested code. |
 | Let a program write fast code | [speedcode.md](speedcode.md) | 91 bytes write 6,001. Tested code. |
 | Make a program small | [sizecoding.md](sizecoding.md) | ROM routines and what they change. Tested code. |
 | Get the cycles of the bad lines back | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | 1,075 cycles per PAL frame. Tested code. |

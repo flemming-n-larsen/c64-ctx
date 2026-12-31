@@ -55,6 +55,7 @@ source: c64ref
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/INDEX.md](math/INDEX.md) | No native multiply/divide on 6502. |
 | Algorithms: sort, RNG, conversion, compression, 3D | [algorithms/INDEX.md](algorithms/INDEX.md) | Matching algorithm page | PRNG, sorting, hex/decimal, LZ/RLE, 3D math. |
 | Speed optimization, cycle counting, unrolling | [optimization/speed.md](optimization/speed.md) | [optimization/advanced.md](optimization/advanced.md) | KERNAL avoidance, cycle table, speedcode. |
+| Self-modifying code | [optimization/self-modifying-code.md](optimization/self-modifying-code.md) | [optimization/speedcode.md](optimization/speedcode.md) | Change number, address, opcode or jump. |
 | Size optimization / sizecoding | [optimization/sizecoding.md](optimization/sizecoding.md) | [optimization/speedcode.md](optimization/speedcode.md) | ROM routine reuse and byte-saving tricks. |
 | Assembler syntax and directives | [asm/rosetta.md](asm/rosetta.md) | [asm/common-patterns.md](asm/common-patterns.md) | ACME, KickAssembler, CA65, 64tass, Buddy, MADS. |
 | Build/run a `.prg` on PC | [toolchains/vice.md](toolchains/vice.md) | [toolchains/INDEX.md](toolchains/INDEX.md) | Editor-neutral per-assembler build workflows. |

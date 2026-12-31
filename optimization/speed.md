@@ -12,6 +12,7 @@ keywords: [speed optimization, rastertime, loop unrolling, unrolled loop, screen
 |---|---:|---:|---|
 | KERNAL `$E544` (also sets the colors) | 37,547 | 1.91 | 3 bytes |
 | pointer: `STA ($FB),Y`, 1024 bytes | 11,315 | 0.58 | small |
+| self-modifying: `STA $xxxx,X`, 1024 bytes | 10,291 | 0.52 | small |
 | one loop, 4 stores | 6,253 | 0.32 | small |
 | one loop, 25 stores | 5,203 | 0.26 | 82 bytes |
 | no loop, 1000 stores | 4,014 | 0.20 | 3,003 bytes |
@@ -19,6 +20,8 @@ keywords: [speed optimization, rastertime, loop unrolling, unrolled loop, screen
 ## lookup — copy 1000 bytes
 | method | cycles | code |
 |---|---:|---|
+| two pointers, 1024 bytes | 16,463 | small |
+| self-modifying, 1024 bytes | 14,415 | small |
 | one loop, 4 bytes in each round | 11,215 | small |
 | the same, but 1,024 bytes in whole pages | 10,497 | small |
 | no loop | 8,012 | 6,001 bytes |
@@ -28,6 +31,7 @@ A PAL frame has 19,656 cycles. All numbers are without bad lines and sprites.
 ## facts
 - The first step gives the most: more stores in one loop. 25 stores in a loop are only 1,189 cycles slower than no loop, with 82 bytes instead of 3,003.
 - `STA` with an index is 5 cycles, without 4. That and `DEX` + `BNE` are all that unrolling removes.
+- If the address is known only while the program runs, write it into the instruction: 1 cycle less for each byte filled and 2 for each byte copied. See [self-modifying-code.md](self-modifying-code.md).
 - **More bytes can be faster.** The loop for 1000 bytes reads across pages, and each such `LDA` costs 1 cycle more. Four whole pages do not.
 - **A loop can get slower because code above it changed.** If the branch jumps to another page, every round costs 1 cycle more. The macro `SamePage` in the program stops the assembler when that happens.
 
@@ -39,7 +43,7 @@ A PAL frame has 19,656 cycles. All numbers are without bad lines and sprites.
 5. Unroll completely, or let a generator do it: [speedcode.md](speedcode.md).
 
 ## examples
-The program measures all eight and reaches `passed` only when every number is right:
+The program measures all eleven and reaches `passed` only when every number is right:
 
 ```kickass
 // The same job done in several ways. The timer counts the cycles.
@@ -82,6 +86,22 @@ loop1:
     End(11315)
 
     Begin()
+    lda #>SCREEN                // self-modifying: the address is in the code
+    sta fill + 2
+    ldx #0
+    ldy #4
+    lda #32
+fill:
+    sta SCREEN,x
+    inx
+    bne fill
+    inc fill + 2
+    dey
+    bne fill
+    SamePage(fill)
+    End(10291)
+
+    Begin()
     lda #32                     // four stores in one loop
     ldx #250
 loop2:
@@ -110,8 +130,51 @@ loop3:
 
     // --- copy 1000 bytes ---
     Begin()
-    ldx #250
+    lda #<$4000                 // two pointers in zero page
+    sta $fb
+    lda #>$4000
+    sta $fc
+    lda #<SCREEN
+    sta $fd
+    lda #>SCREEN
+    sta $fe
+    ldx #4
+    ldy #0
 loop4:
+    lda ($fb),y
+    sta ($fd),y
+    iny
+    bne loop4
+    inc $fc
+    inc $fe
+    dex
+    bne loop4
+    SamePage(loop4)
+    End(16463)
+
+    Begin()
+    lda #>$4000                 // self-modifying: both addresses are in the code
+    sta from + 2
+    lda #>SCREEN
+    sta to + 2
+    ldx #0
+    ldy #4
+from:
+    lda $4000,x
+to:
+    sta SCREEN,x
+    inx
+    bne from
+    inc from + 2
+    inc to + 2
+    dey
+    bne from
+    SamePage(from)
+    End(14415)
+
+    Begin()
+    ldx #250
+loop5:
     lda $4000-1,x
     sta SCREEN-1,x
     lda $4000+249,x
@@ -121,13 +184,13 @@ loop4:
     lda $4000+749,x
     sta SCREEN+749,x
     dex
-    bne loop4
-    SamePage(loop4)
+    bne loop5
+    SamePage(loop5)
     End(11215)
 
     Begin()
     ldx #0                      // whole pages, 1024 bytes: nothing is crossed
-loop5:
+loop6:
     lda $4000,x
     sta SCREEN,x
     lda $4100,x
@@ -137,8 +200,8 @@ loop5:
     lda $4300,x
     sta SCREEN+$300,x
     dex
-    bne loop5
-    SamePage(loop5)
+    bne loop6
+    SamePage(loop6)
     End(10497)
 
     Begin()
