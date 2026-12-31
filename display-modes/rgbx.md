@@ -251,7 +251,6 @@ b2:     .fill 3, bottom.get(mod(i + 2, 3))
 
 ## links
 - sprites under a bitmap: [ufli.md](ufli.md), [nufli.md](nufli.md)
-- three-frame rotation: [trifli.md](trifli.md)
 - mixing in a hires bitmap: [hires-color-mixing.md](hires-color-mixing.md)
 - color mixing: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - sprite multiplexing: [../sprites/INDEX.md](../sprites/INDEX.md)

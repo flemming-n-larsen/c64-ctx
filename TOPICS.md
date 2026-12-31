@@ -22,8 +22,8 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Line crunch | text rows squeezed to one line, scrolling a bitmap upwards | [VIC article](https://cebix.net/VIC-Article.txt) |
 | VSP / DMA delay | the whole picture moved sideways, and the crash on some machines | VIC article |
 | AGSP | any-direction bitmap scrolling from the two above | — |
-| Music together with full-screen sprite effects | a player called in the free lines, and what happens when it takes too long | [sprites/full-screen.md](sprites/full-screen.md) |
-| MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found | a program that shows them, taken apart |
+| Music together with full-screen sprite effects | cycles a player takes per frame, and what fits: the player in the free lines; a tune written for a call every 2nd, 3rd or 4th frame; the player split over several frames; SID registers recorded in advance and only copied | [sprites/full-screen.md](sprites/full-screen.md) |
+| TRIFLI, MRFLI, ASSLACE, Megatext, MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found. George Taylor describes TRI-FLI in 1996 as an idea, not as a finished mode ([disC=overy 1](http://www.devili.iki.fi/pub/Commodore/docs/magazines/discovery/issue1.txt)) | a program that shows them, taken apart |
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
 | Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |

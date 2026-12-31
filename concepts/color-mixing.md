@@ -2,128 +2,45 @@
 type: reference
 domain: concepts
 granularity: atomic
-summary: "Techniques for appearing to exceed the fixed 16-color palette."
-keywords: [color mixing, color expansion, interlacing, dithering, sprite underlay]
+summary: "Ways to show more than the 16 colors, or more of them close together; each with tested code."
+keywords: [color mixing, color expansion, more than 16 colors, interlacing, dithering, sprite underlay]
 ---
 
 ## facts
-- The VIC-II hardware palette is fixed at 16 colors; all color expansion techniques use software or timing tricks to create the perception of more colors.
-- This page distinguishes raster color changes, the FLI per-line trick, frame interlacing, sprite underlay layers, spatial dithering, alternate-line mixing, and dynamic color mixing.
-- Techniques can be combined; names of unofficial modes encode their combination (e.g., NUIFLI = New Underlay + Interlaced + FLI).
+- The VIC-II has 16 fixed colors. More colors can only be seen when the eye mixes them, in space or in time.
+- The other limit is where colors may stand: two or four in a cell of 8 × 8 pixels. FLI and sprites give more colors in a small place, but no new ones.
+- 16 colors give 136 mixes of two: 120 pairs and the 16 plain colors.
+- Colors of the same brightness mix best: [../colors/luma-clusters.md](../colors/luma-clusters.md).
 
-## lookup
+## lookup — new colors by mixing
+| technique | how | flicker | tested code |
+|---|---|:---:|---|
+| checkerboard | two colors in turn, pixel by pixel | no | [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md) |
+| ALM, alternate lines | one color on even lines, the other on odd lines | no | the same page |
+| DCM, changing checkerboard | the two colors change places in every frame | yes | the same page |
+| two pictures in turn | each is shown 25 times a second on PAL | yes | [../display-modes/interlace.md](../display-modes/interlace.md)<br>[../display-modes/ifli.md](../display-modes/ifli.md)<br>[../display-modes/eci.md](../display-modes/eci.md) |
+| three pictures in turn | colored sprites behind black characters | yes | [../display-modes/rgbx.md](../display-modes/rgbx.md) |
 
-### Fundamental techniques
-
-| # | technique | key mechanism | effective colors | flicker |
-|:---:|---|---|:---:|:---:|
-| 1 | Raster color changes | Write `$D021`/`$D020`/color RAM mid-frame in raster IRQ | 16/band | no |
-| 2 | FLI per-line | Write `$D018` + `$D011` YSCROLL each raster line; forces VIC bad line every line | 16 independent pairs/raster line | no |
-| 3 | Frame interlacing | Alternate 2–3 complete frames; eye blends colors between frames | ~128 (IFLI), ~200–300 (TRIFLI) | yes |
-| 4 | Sprite underlay | Hires or multicolor sprites behind bitmap add independent color planes | +2–4 colors/area (UFLI/NUFLI) | no |
-| 5 | Spatial dithering | Checkerboard/stripe bitmap patterns perceived as blended color ([example](../display-modes/hires-color-mixing.md)) | ~120 intermediate shades | no |
-| 6 | ALM (Alternate Line Method) | Even raster lines use Color A, odd lines Color B — same luma cluster only | ~7 pairs (common VIC-II), more on first revision | no |
-| 7 | DCM (Dynamic Chequerboard Method) | Single-pixel chequerboard swapped A↔B every frame via raster IRQ | ~120 perceived blends, spatially localised | yes (subtle) |
-
-- Tested code for 5, 6, 7 and a four-color combination: [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md).
-- Sprites behind black characters over three frames: [../display-modes/rgbx.md](../display-modes/rgbx.md).
-
-### Effective color count comparison
-
-| mode / technique | effective colors/screen | flicker | notes |
-|---|:---:|:---:|---|
-| Standard (SCM / SBM) | 16 | no | hardware limit |
-| Raster color split | 16 per horizontal band | no | different set per band |
-| FLI | 16 pairs per raster line | no | colors `01`/`10` change every line |
-| FLI + `$D021` writes (XFLI) | + 1 more per line | no | third per-line changeable color |
-| IFLI | ~128 perceived | yes | 25 fps per half-frame (PAL) |
-| TRIFLI | ~200–300 perceived | yes | 16.7 fps per sub-frame (PAL) |
-| UFLI | FLI + 2–3 colors/area | no | sprite underlay adds extra layer |
-| NUFLI | 3 colors per 8×2 px | no | flicker-free; replaces IFLI for many uses |
-| Spatial dither | ~120 perceived shades | no | works in any mode; distance-dependent |
-
-### Technique 1 — Raster color changes
-
-- Write `$D021`, `$D020`, `$D022`–`$D024`, or color RAM entries during the raster IRQ handler while the beam is drawing.
-- Color changes take effect on the current raster line; write early in the line for full-line effect.
-- Used by rasterbars (`$D020`), ECI (`$D021`–`$D024` per frame).
-- See [../effects/rasterbars.md](../effects/rasterbars.md).
-
-### Technique 2 — FLI (`$D018` per-line)
-
-- VIC-II reads screen RAM once per character row (every 8 lines) during a bad line.
-- FLI forces a bad line every raster line by writing `$D011` YSCROLL = `raster_line mod 8` each line.
-- Simultaneously writes `$D018` to point screen RAM to one of 8 different 1 KB blocks → 8000 bytes of per-line color data.
-- Effect: colors `01` and `10` (in MCBM) or the two cell colors (in SBM) can be different on every raster line.
-- FLI bug: the three leftmost columns (24 pixels) show `$FF` (light gray); measured in [../display-modes/fli.md](../display-modes/fli.md).
-- See [../display-modes/fli.md](../display-modes/fli.md).
-
-### Technique 3 — Frame interlacing
-
-- Two complete pictures are shown in turn, one per frame, 25 times a second each on PAL. The eye mixes the two colors of every pixel.
-- 16 colors give 136 mixes: 120 pairs and the 16 plain colors.
-- In multicolor the second picture is often moved one hires pixel, half a multicolor pixel, with XSCROLL. Edges can then lie on every hires pixel.
-- Without FLI it costs two register writes per frame.
-- Tested pages: [../display-modes/interlace.md](../display-modes/interlace.md), [../display-modes/ifli.md](../display-modes/ifli.md), [../display-modes/eci.md](../display-modes/eci.md).
-
-### Technique 4 — Sprite underlay
-
-- Sprites with their `$D01B` bit set are seen where the bitmap shows its background: `0` pixels in hires.
-- In hires bitmap modes a group of pixels then has the two bitmap colors and the sprite's color.
-- A sprite can get a new color while the picture is drawn. `LDA #` + `STA` takes as long as the beam needs for 48 pixels, the width of a double sprite.
-- Tested pages: [../display-modes/ufli.md](../display-modes/ufli.md), [../display-modes/nufli.md](../display-modes/nufli.md), [../display-modes/mufli.md](../display-modes/mufli.md), [../display-modes/xfli.md](../display-modes/xfli.md). Sprites in front of the bitmap: [../display-modes/sh.md](../display-modes/sh.md).
-
-### Technique 5 — Spatial dithering
-
-- Alternating pixel patterns (e.g., checkerboard of color A and color B) are perceived as an intermediate color at normal viewing distance.
-- Works in any display mode; no raster timing required.
-- Effective for smooth gradients in artwork; approximately 120 perceived shades from 16 palette colors.
-- Combined with FLI: dithered bitmap pixels with per-line FLI color changes give very dense apparent color ranges.
-
-### Technique 6 — ALM (Alternate Line Method)
-
-- Fill even horizontal raster lines with Color A and odd lines with Color B; both colors MUST be from the same VIC-II luma cluster.
-- The eye blends the two hues at normal viewing distance, producing an intermediate perceived color — analogous to spatial dithering but oriented horizontally.
-- No raster timing is required; static bitmap data in alternating rows is sufficient.
-- Constraint: cross-cluster pairs produce visible horizontal banding on real hardware and PAL-accurate emulators; see [../colors/luma-clusters.md](../colors/luma-clusters.md) for valid pairs.
-- The first-revision VIC-II's 5 coarser luma steps allow more valid ALM pairs than the common 9-step revision.
-
-### Technique 7 — DCM (Dynamic Chequerboard Method)
-
-- A single-pixel chequerboard pattern places Color A on even pixels and Color B on odd pixels; the pattern swaps A↔B every frame via a raster IRQ handler.
-- Frame-rate temporal blending partially masks luma mismatches, so DCM can mix colors from **different** luma clusters more successfully than ALM — though same-cluster pairs still produce cleaner results.
-- The swap needs no change of the bitmap: a second screen with the two nibbles exchanged, and one `$D018` write per frame. Tested in [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md).
-- Effective color range is similar to frame interlacing (136 mixes) but spatially localised per pixel rather than screen-wide.
-- See [../colors/luma-clusters.md](../colors/luma-clusters.md).
-
-### Sprites in border regions
-
-- **Top/bottom edge**: for normal-height sprites, Y=`$1E-$31` or `$E6-$F9` gives partial visibility at the standard display-area edge; sprite Y coordinates are not raster-line numbers.
-- **Side edge**: X=`$01-$17` (left) or `$141-$157` (right, with `$D010` MSB) gives partial visibility at the standard display-area edge.
-- **Opened border**: display content and sprite pixels require the relevant open-border timing; see [../effects/open-borders.md](../effects/open-borders.md).
+## lookup — more colors in a small place
+| technique | how | tested code |
+|---|---|---|
+| raster colors | write a color register while the picture is drawn | [../effects/rasterbars.md](../effects/rasterbars.md) |
+| FLI | a bad line on every line, with another screen each time | [../display-modes/fli.md](../display-modes/fli.md)<br>[../display-modes/afli.md](../display-modes/afli.md) |
+| FLI with a new background | `$D021` on every line too | [../display-modes/fli-background.md](../display-modes/fli-background.md) |
+| half rows | new colors every four lines | [../display-modes/hcb.md](../display-modes/hcb.md) |
+| sprites under the bitmap | seen where the bitmap has `0` pixels | [../display-modes/ufli.md](../display-modes/ufli.md)<br>[../display-modes/nufli.md](../display-modes/nufli.md)<br>[../display-modes/mufli.md](../display-modes/mufli.md)<br>[../display-modes/xfli.md](../display-modes/xfli.md) |
+| sprites over the bitmap | two layers add two colors at full resolution | [../display-modes/sh.md](../display-modes/sh.md)<br>[../display-modes/shfli.md](../display-modes/shfli.md) |
 
 ## constraints
-- Raster color changes MUST happen within the active visible portion of the raster line; writes after the right edge affect the next line.
-- Spatial dithering effectiveness degrades at close viewing distance; intended for artwork viewed at ~0.5–1 m on CRT.
+- Two pictures in turn MUST change once per frame, outside the visible picture.
+- A screenshot shows one frame. To see a mix of two, blend two screenshots.
 
 ## links
-
-- luma clusters: [../colors/luma-clusters.md](../colors/luma-clusters.md)
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
+- brightness: [../colors/luma-clusters.md](../colors/luma-clusters.md)
+- names of the modes: [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md)
 - official modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
-- unofficial modes: [../graphics/unofficial-modes.md](../graphics/unofficial-modes.md)
-- FLI: [../display-modes/fli.md](../display-modes/fli.md)
-- IFLI: [../display-modes/ifli.md](../display-modes/ifli.md)
-- NUFLI: [../display-modes/nufli.md](../display-modes/nufli.md)
-- open borders: [../effects/open-borders.md](../effects/open-borders.md)
 - bad lines: [vic-bad-lines.md](vic-bad-lines.md)
-- screen geometry: [screen-geometry.md](screen-geometry.md)
 
 ## sources
-
-- codebase64.net: [FLI](https://codebase64.net/doku.php?id=base:fli) — CC BY-NC-SA 4.0
-- c64-wiki.com: [Graphics Modes](https://www.c64-wiki.com/wiki/Graphics_Modes) — GFDL
-- c64-wiki.com: [NUFLI](https://www.c64-wiki.com/wiki/NUFLI) — GFDL
-- kodiak64.co.uk: [Luma-driven graphics on C64](https://kodiak64.co.uk/blog/luma-driven-graphics-on-c64) — ALM and DCM techniques
-- aaronbell.com: [Secret colours of the Commodore 64](https://www.aaronbell.com/secret-colours-of-the-commodore-64/) — equal-brightness constraint for frame-alternation mixing
-- Codebase64: [Sprite Introduction](https://codebase.c64.org/doku.php?id=base:spriteintro) — sprite and border priority
+- the tested pages in the tables above
+- names ALM and DCM: kodiak64.co.uk, [Luma-driven graphics on C64](https://kodiak64.co.uk/blog/luma-driven-graphics-on-c64)
