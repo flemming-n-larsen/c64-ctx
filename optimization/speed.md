@@ -42,6 +42,12 @@ A PAL frame has 19,656 cycles. All numbers are without bad lines and sprites.
 4. Count down to 0: [advanced.md](advanced.md).
 5. Unroll completely, or let a generator do it: [speedcode.md](speedcode.md).
 
+## lookup — what the assembler does for you
+| assembler | help |
+|---|---|
+| Kick Assembler | Removes and changes nothing: what you write is what you get. It takes the short zero-page form only when the label is defined *before* the line. `.errorif` stops on a slow loop, and macros can write unrolled code. |
+| 64tass | `.page` and `.endp` stop on a page crossing. `-Wbranch-page` warns of such branches, and `-Woptimize` of code that could be shorter. |
+
 ## examples
 The program measures all eleven and reaches `passed` only when every number is right:
 
@@ -263,6 +269,7 @@ copy:
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The test was seen to fail on a copy that expects 6,503 cycles for the loop with four stores.
+- Kick Assembler: two equal `LDA #0`, two `CLC` and a `JMP` to the next line came out unchanged.
 - The page guard was seen to stop the assembler with the program at `$0810`.
 
 ## links
@@ -274,3 +281,4 @@ copy:
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
 - background: codebase64.net, [Speeding up and optimising demo routines](https://codebase64.net/doku.php?id=base:speeding_up_and_optimising_demo_routines) — CC BY-NC-SA 4.0
+- 64tass options: [64tass manual](https://tass64.sourceforge.net/)

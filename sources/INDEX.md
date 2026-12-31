@@ -105,6 +105,8 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |
 | `deepsid.chordian.net` | `check` | Online SID player. |
 | `codebase64.net` | `check` | Wiki with many authors and no common review. Most used source in this repository. |
+| `www.nesdev.org` | `check` | Wiki for another machine with the same instruction set. |
+| `tass64.sourceforge.net` | `primary` | The tool's own manual: authority on that tool only. |
 | `codebase.c64.org` | `check` | Older address of the same wiki. |
 | `www.c64-wiki.com` | `check` | Wiki. Often the only description of a rare display mode. |
 | `pc.sux.org` | `check` | Copy of Christian Bauer's VIC-II article: measurements by its author, not a Commodore document. |

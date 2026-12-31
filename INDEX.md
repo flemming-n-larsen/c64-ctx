@@ -17,7 +17,7 @@ source: c64ref
 | KERNAL calls, jump table, file I/O | [kernal/jump-table.md](kernal/jump-table.md) | [kernal/file-io.md](kernal/file-io.md) | Call contracts include inputs, outputs, errors, clobbers. |
 | Load or save a file from machine code | [tasks/load-save-file.md](tasks/load-save-file.md) | [kernal/file-io.md](kernal/file-io.md) | `SETLFS`/`SETNAM`/`LOAD`/`SAVE` sequence. |
 | CPU registers, flags, opcodes | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | [cpu/6502/registers-flags.md](cpu/6502/registers-flags.md) | `6502` data is CPU-family scoped, not C64-only. |
-| Undocumented / illegal opcodes | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | [optimization/advanced.md](optimization/advanced.md) | NMOS-only; unstable on 65C02/65816. |
+| Undocumented / illegal opcodes | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | [optimization/secret-opcodes.md](optimization/secret-opcodes.md) | NMOS-only; unstable on 65C02/65816. |
 | Common 6502 coding pitfalls | [cpu/pitfalls.md](cpu/pitfalls.md) | — | DOKE byte order, `#` omission, self-mod label offsets. |
 | Detect CPU type at runtime | [cpu/detect-cpu.md](cpu/detect-cpu.md) | — | Uses `$1A`/`XBA`/`$3A` opcode behavior differences. |
 | VIC-II registers and bit fields | [io/vic-ii.md](io/vic-ii.md) | [vic/INDEX.md](vic/INDEX.md) | Account for banking at `$D000-$DFFF`. |

@@ -92,7 +92,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$01DE` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
 | `$01F0` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FA` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
-| `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, cpu/6502/instruction-set.md |
+| `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, optimization/secret-opcodes.md, cpu/6502/instruction-set.md |
 | `$D000` | [io/vic-ii.md](io/vic-ii.md) | io/processor-port.md, memory/io-area.md, memory/map.md, asm/64tass.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md, display-modes/ufli.md, basic/graphics-sound.md |
 | `$D002` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ufli.md |
@@ -118,7 +118,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, display-modes/prs.md, effects/dycp.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, effects/dysp.md, display-modes/mufli.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, display-modes/mrfli.md, display-modes/prs.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, effects/sprite-multiplexer.md, display-modes/prs.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md, tasks/game-loop.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
@@ -475,7 +475,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SDI` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `SEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `SECOND` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
-| `SED` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `SED` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
 | `SEI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md, asm/common-patterns.md |
 | `SETLFS` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `SETNAM` | [kernal/file-io.md](kernal/file-io.md) |  |

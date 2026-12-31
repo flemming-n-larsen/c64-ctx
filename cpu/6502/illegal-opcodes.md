@@ -129,6 +129,7 @@ counter: .byte 0
 - Kick Assembler's names were tested by assembling each one.
 
 ## links
+- creative uses, with cycles saved: [../../optimization/secret-opcodes.md](../../optimization/secret-opcodes.md)
 
 - instruction set: [instruction-set.md](instruction-set.md)
 - addressing modes: [addressing-modes.md](addressing-modes.md)

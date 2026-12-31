@@ -18,6 +18,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying 1,024 bytes in whole pages is faster than 1,000 bytes across pages. | [../optimization/speed.md](../optimization/speed.md) |
 | A loop in zero page is not faster. Only data and code that changes itself are. | [../optimization/advanced.md](../optimization/advanced.md) |
 | A pointer in zero page costs 1 cycle more per byte than an address written into the instruction. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
+| X = X + 8 takes 4 cycles with an undocumented opcode, and 8 without. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | The KERNAL takes almost two frames to clear the screen. Your own loop takes a quarter of one. | [../optimization/speed.md](../optimization/speed.md) |
 | A bad line with 8 sprites leaves the CPU 1 cycle on PAL. | [../vic/timing.md](../vic/timing.md) |
 
@@ -36,6 +37,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | To measure without bad lines, switch the display off and wait for the next frame. The current one keeps its bad lines. | [../optimization/speed.md](../optimization/speed.md) |
 | `CMP` changes the carry. Between the two halves of a 16-bit addition or subtraction it gives wrong results. | [../optimization/advanced.md](../optimization/advanced.md) |
 | Many `ADC` in a row: when the sum passes 255, the carry adds 1 to the next one. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
+| Decimal mode (`SED`) goes into interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
 
