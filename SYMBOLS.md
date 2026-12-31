@@ -536,5 +536,5 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `XFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
 | `XIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `XSCROLL` | [display-modes/ifli.md](display-modes/ifli.md) |  |
-| `YSCROLL` | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) |  |
+| `YSCROLL` | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) | effects/text-without-bad-lines.md, concepts/good-to-know.md |
 | `ZEROPAGE` | [asm/ca65.md](asm/ca65.md) |  |

@@ -10,6 +10,7 @@ source: codebase64.net
 | Sprite-heavy effect route | [../sprites/INDEX.md](../sprites/INDEX.md) | DYSP, multiplexer, borders, priority, cost, underlay. |
 | Stable raster synchronization | [../irq/stable-timing.md](../irq/stable-timing.md) | Needed by effects that write registers at an exact cycle. Tested code. |
 | Avoid all bad lines and keep sprites | [no-bad-lines.md](no-bad-lines.md) | Display off only in line 48. Tested code. |
+| Text on 25 rows with one bad line | [text-without-bad-lines.md](text-without-bad-lines.md) | One row shown again with other character sets, and 80 balloons over it. Tested code. |
 | Open top/bottom or side borders | [open-borders.md](open-borders.md) | Which lines and cycles work, sprites in the border. Tested code. |
 | Music playback, tune integration, player timing | [../music/INDEX.md](../music/INDEX.md) | IRQ player, music patterns, hard restart, PAL/NTSC timing, tune placement. |
 | SID chip sound primitives and filter sweep | [../sid/INDEX.md](../sid/INDEX.md) | Raw SID registers, waveforms, note tables, filter sweep, chip detection. |

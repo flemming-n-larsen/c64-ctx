@@ -138,6 +138,7 @@ positions:
 - when a line is a bad line: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - cycles per line: [../vic/timing.md](../vic/timing.md)
 - delay the bad lines instead: [fld.md](fld.md)
+- text with only one bad line: [text-without-bad-lines.md](text-without-bad-lines.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.

@@ -25,6 +25,7 @@ source: c64ref
 | Sprites in the border | [../effects/open-borders.md](../effects/open-borders.md) | Top, bottom and sides. Tested code. |
 | A row of sprites at different heights | [../effects/dysp.md](../effects/dysp.md) | DYSP in open side borders. Tested code. |
 | Sprites without bad lines | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | The same timing on every line. Tested code. |
+| Eight sprites over text without bad lines | [../effects/text-without-bad-lines.md](../effects/text-without-bad-lines.md) | 80 balloons over 25 rows. Tested code. |
 | Sprites as extra colors under a picture | [../display-modes/ufli.md](../display-modes/ufli.md) | Also [../display-modes/nufli.md](../display-modes/nufli.md) and [../display-modes/mufli.md](../display-modes/mufli.md). |
 
 ## pages

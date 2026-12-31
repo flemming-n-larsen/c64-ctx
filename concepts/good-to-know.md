@@ -10,6 +10,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | good to know | page |
 |---|---|
 | Display off only in line 48: no bad lines in the frame, and sprites are still seen. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
+| Text without bad lines: set YSCROLL to the line in cycle 55 of the last line of a row. The row is shown again, and a new character set makes it another text. | [../effects/text-without-bad-lines.md](../effects/text-without-bad-lines.md) |
 | Line 48 alone decides if a frame has bad lines. Display off later does not stop them. | [vic-bad-lines.md](vic-bad-lines.md) |
 | Use sprites with neighboring numbers: 0–3 cost 11 cycles on a line, but 0, 2, 4, 6 cost 17. | [../sprites/cost.md](../sprites/cost.md) |
 | A sprite off the screen costs as much as one in view. Clear its bit in `$D015`. | [../sprites/cost.md](../sprites/cost.md) |
