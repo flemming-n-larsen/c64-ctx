@@ -23,8 +23,9 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | VSP / DMA delay | the whole picture moved sideways, and the crash on some machines | VIC article |
 | AGSP | any-direction bitmap scrolling from the two above | — |
 | Doubled text lines | the same row shown twice | VIC article |
+| MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found | a program that shows them, taken apart |
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
-| FLI bug area covered with sprites | a full 320 pixel wide FLI picture | RECOIL |
+| FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
 | Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |
 
 ## Hardware

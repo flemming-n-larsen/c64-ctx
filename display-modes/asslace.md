@@ -36,7 +36,6 @@ keywords: [ASSLACE, sprite sieve, alternating frames, interlace]
 ## links
 
 - effects: [ifli.md](ifli.md)
-- effects: [mucsu.md](mucsu.md)
 - concepts: [../concepts/color-mixing.md](../concepts/color-mixing.md)
 - tasks: [../sprites/display.md](../sprites/display.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)

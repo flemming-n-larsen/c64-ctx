@@ -21,7 +21,10 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | X = X + 8 takes 4 cycles with an undocumented opcode, and 8 without. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | The KERNAL takes almost two frames to clear the screen. Your own loop takes a quarter of one. | [../optimization/speed.md](../optimization/speed.md) |
 | Color RAM is read on bad lines only. All of it can be rewritten in the lines between, even twice per character row. | [../display-modes/hcb.md](../display-modes/hcb.md) |
-| A bad line with 8 sprites leaves the CPU 1 cycle on PAL. | [../vic/timing.md](../vic/timing.md) |
+| A bad line with 8 sprites leaves the CPU 1 cycle on PAL. Start the bad line late, at column 12, and there are 16. | [../display-modes/shfli.md](../display-modes/shfli.md) |
+| `LDA #` + `STA` takes 6 cycles, and the beam draws 48 pixels meanwhile: one double-wide sprite. Six sprites can get new colors on one line. | [../display-modes/nufli.md](../display-modes/nufli.md) |
+| Sprites 1–6 leave two more cycles after a bad line than sprites 0–5. | [../display-modes/mufli.md](../display-modes/mufli.md) |
+| Every matrix has its own sprite pointers. One `$D018` write changes all eight. | [../display-modes/sh.md](../display-modes/sh.md) |
 
 ## lookup — picture
 | good to know | page |

@@ -250,7 +250,7 @@ b2:     .fill 3, bottom.get(mod(i + 2, 3))
 - *Colors*, side 1, was traced in VICE at three points (40, 70 and 100 million cycles). All three had seven sprites behind the text, multicolor and double width; color RAM 0 in all 1000 cells; one `$D021` write per frame; and `$D018` cycling through three charsets every 8 lines. The colors were 2, 5, 6 in two parts and 3, 4, 8 in one.
 
 ## links
-- sprites under a bitmap: [mucsu.md](mucsu.md), [ufli.md](ufli.md)
+- sprites under a bitmap: [ufli.md](ufli.md), [nufli.md](nufli.md)
 - three-frame rotation: [trifli.md](trifli.md)
 - mixing in a hires bitmap: [hires-color-mixing.md](hires-color-mixing.md)
 - color mixing: [../concepts/color-mixing.md](../concepts/color-mixing.md)

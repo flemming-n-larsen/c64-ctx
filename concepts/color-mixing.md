@@ -68,12 +68,10 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 
 ### Technique 4 — Sprite underlay
 
-- Sprites rendered behind the bitmap layer (`$D01B` priority bit = 1) are visible through `00`-pixel areas of the bitmap.
-- Hires underlay sprites (UFLI): each sprite contributes 1 independent color from `$D027+n`.
-- Multicolor underlay sprites (MUFLI/NUFLI): sprites use 3 colors: `$D025` (shared A), `$D026` (shared B), `$D027+n` (per-sprite); pixels wider than hires.
-- NUFLI: 6 double-wide hires sprites with per-line pointer updates (sprite stretching) cover columns 4–39; flicker-free.
-- `$D01B` controls sprite priority against display graphics only; it does not override an active screen border.
-- See [../display-modes/ufli.md](../display-modes/ufli.md), [../display-modes/nufli.md](../display-modes/nufli.md).
+- Sprites with their `$D01B` bit set are seen where the bitmap shows its background: `0` pixels in hires.
+- In hires bitmap modes a group of pixels then has the two bitmap colors and the sprite's color.
+- A sprite can get a new color while the picture is drawn. `LDA #` + `STA` takes as long as the beam needs for 48 pixels, the width of a double sprite.
+- Tested pages: [../display-modes/ufli.md](../display-modes/ufli.md), [../display-modes/nufli.md](../display-modes/nufli.md), [../display-modes/mufli.md](../display-modes/mufli.md), [../display-modes/xfli.md](../display-modes/xfli.md). Sprites in front of the bitmap: [../display-modes/sh.md](../display-modes/sh.md).
 
 ### Technique 5 — Spatial dithering
 
@@ -106,8 +104,6 @@ keywords: [color mixing, color expansion, interlacing, dithering, sprite underla
 
 ## constraints
 - Raster color changes MUST happen within the active visible portion of the raster line; writes after the right edge affect the next line.
-- FLI bad-line forcing leaves 23 nominal bus-free cycles per PAL line; the BA lead-in can add CPU stall, so per-line code MUST be scheduled against the exact bad-line timing.
-- Sprite underlay `$D01B` affects sprite vs. display-area priority only; an active screen border has higher priority.
 - Spatial dithering effectiveness degrades at close viewing distance; intended for artwork viewed at ~0.5–1 m on CRT.
 
 ## links
