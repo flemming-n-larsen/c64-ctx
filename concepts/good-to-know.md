@@ -34,6 +34,9 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| One table of n² / 256 multiplies two signed bytes in 10–12 cycles when one of them stays the same: 8 corners of a cube turn in 2050 cycles. | [../algorithms/3d-math.md](../algorithms/3d-math.md) |
+| Random bytes masked with `AND` and thrown away when too large are fair. The rest of a division is not. | [../algorithms/rng.md](../algorithms/rng.md) |
+| LZ with a copy from one byte back is RLE. A packed file can be unpacked over itself with a few bytes of space. | [../algorithms/compression.md](../algorithms/compression.md) |
 
 ## lookup — picture
 | good to know | page |

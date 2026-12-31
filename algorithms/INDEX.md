@@ -7,11 +7,12 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| Sort an array of values | [sort.md](sort.md) | Bubble, shell, quicksort — 8-bit and 16-bit elements |
-| Pseudo-random number generator | [rng.md](rng.md) | LFSR, xorshift, tinyrand; X-ABC detail → [../effects/rng.md](../effects/rng.md) |
-| Convert between hex and decimal | [number-conversion.md](number-conversion.md) | Hex↔decimal, int→string, sign extension, bit reversal |
-| Compress or decompress data | [compression.md](compression.md) | RLE, LZW, LZ77/LZMPI, dictionary; benchmark summary |
-| 3D rotation, perspective, backface culling | [3d-math.md](3d-math.md) | Matrix math |
+| Sort bytes | [sort.md](sort.md) | Insertion, Shell and counting sort with cycles for 16, 64 and 255 bytes |
+| Random numbers | [rng.md](rng.md) | 8 and 16 bit shift registers, xorshift, a fair range, a start value; longer row → [../effects/rng.md](../effects/rng.md) |
+| Numbers as text and back | [number-conversion.md](number-conversion.md) | Decimal, BCD, hexadecimal, text to number, bits reversed |
+| Pack and unpack data | [compression.md](compression.md) | RLE and LZ, with packers in Kick Assembler script |
+| Draw a line | [line.md](line.md) | Bresenham in a picture of characters |
+| Turn and show an object in 3D | [3d-math.md](3d-math.md) | Turning cube, perspective, hidden sides |
 
 ## pages
 <!-- GENERATED:routes -->

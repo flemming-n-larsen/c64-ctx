@@ -53,7 +53,7 @@ source: c64ref
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |
 | Game loop, tile maps, scrolling, score | [game/INDEX.md](game/INDEX.md) | [tasks/game-loop.md](tasks/game-loop.md) | Routes to game/, effects/, sprites/, tasks/. |
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/INDEX.md](math/INDEX.md) | No native multiply/divide on 6502. |
-| Algorithms: sort, RNG, conversion, compression, 3D | [algorithms/INDEX.md](algorithms/INDEX.md) | Matching algorithm page | PRNG, sorting, hex/decimal, LZ/RLE, 3D math. |
+| Algorithms: sort, RNG, conversion, compression, lines, 3D | [algorithms/INDEX.md](algorithms/INDEX.md) | Matching algorithm page | PRNG, sorting, hex/decimal, LZ/RLE, 3D math. |
 | Speed optimization, cycle counting, unrolling | [optimization/speed.md](optimization/speed.md) | [optimization/advanced.md](optimization/advanced.md) | KERNAL avoidance, cycle table, speedcode. |
 | Self-modifying code | [optimization/self-modifying-code.md](optimization/self-modifying-code.md) | [optimization/speedcode.md](optimization/speedcode.md) | Change number, address, opcode or jump. |
 | Size optimization / sizecoding | [optimization/sizecoding.md](optimization/sizecoding.md) | [optimization/speedcode.md](optimization/speedcode.md) | ROM routine reuse and byte-saving tricks. |

@@ -13,11 +13,12 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 ## route
 | page | answers | terms |
 |---|---|---|
-| [algorithms/3d-math.md](algorithms/3d-math.md) | 3D rotation, perspective projection and backface culling in fixed point. | 3D math, rotation matrix, perspective, backface culling, Q8.8 |
-| [algorithms/compression.md](algorithms/compression.md) | RLE, LZ and dictionary compression for prg files and in-memory data. | compression, RLE, LZ77, LZW, decompression, packing |
-| [algorithms/number-conversion.md](algorithms/number-conversion.md) | Convert between hex, decimal and strings, plus sign extension and bit reversal. | number conversion, hex to decimal, int to string, bit reversal |
-| [algorithms/rng.md](algorithms/rng.md) | Pseudo-random generators for 6502: LFSR, xorshift and tinyrand. | RNG, PRNG, LFSR, xorshift, random seed |
-| [algorithms/sort.md](algorithms/sort.md) | Bubble, shell and quicksort for 8- and 16-bit arrays in RAM. | sorting, bubble sort, shell sort, quicksort, sprite Y sort, sort |
+| [algorithms/3d-math.md](algorithms/3d-math.md) | A turning cube: 8 corners in 2050 cycles, perspective and hidden sides. | 3D, rotation, perspective, hidden sides, cube, wireframe, 3d math |
+| [algorithms/compression.md](algorithms/compression.md) | Pack data in Kick Assembler and unpack it on the C64: RLE and a simple LZ. | compression, RLE, LZ77, unpack, decruncher, packed data |
+| [algorithms/line.md](algorithms/line.md) | Draw a line between two dots: 175 bytes, 36 to 50 cycles per dot. | line, Bresenham, wireframe, vector graphics, draw line |
+| [algorithms/number-conversion.md](algorithms/number-conversion.md) | Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed. | decimal, hexadecimal, BCD, number to text, text to number, bit reversal, number conversion |
+| [algorithms/rng.md](algorithms/rng.md) | Random numbers from shift registers: 5 to 30 cycles, their periods, and a fair range. | random number, LFSR, xorshift, random seed, random range, rng |
+| [algorithms/sort.md](algorithms/sort.md) | Sort bytes: insertion, Shell and counting sort compared, 298 to 816750 cycles. | sort, insertion sort, shell sort, counting sort, sorted list |
 | [asm/64tass.md](asm/64tass.md) | 64tass directives, output options and label scoping. | 64tass, directives, output options, label scoping |
 | [asm/acme.md](asm/acme.md) | ACME directives, expressions and output formats. | ACME, directives, pseudo opcodes, output formats |
 | [asm/buddy.md](asm/buddy.md) | Buddy, a resident C64 assembler: directives and its label and macro limits. | Buddy assembler, resident assembler, native assembler, label limit, buddy |

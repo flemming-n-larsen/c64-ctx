@@ -37,7 +37,7 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `effects` | [effects/INDEX.md](effects/INDEX.md) | Rasterbars, scrollers, FLD, DYCP, fire, plasma, starfield, vectors |
 | `game` | [game/INDEX.md](game/INDEX.md) | Tile maps, scrolling, frameskip, high scores, scoring |
 | `math` | [math/INDEX.md](math/INDEX.md) | 6502 arithmetic: multiply, divide, trig, fixed-point, float, log, exp |
-| `algorithms` | [algorithms/INDEX.md](algorithms/INDEX.md) | Sort, PRNG, number conversion, compression, 3D math |
+| `algorithms` | [algorithms/INDEX.md](algorithms/INDEX.md) | Sort, PRNG, number conversion, compression, lines, 3D |
 | `optimization` | [optimization/INDEX.md](optimization/INDEX.md) | Cycle reduction, loop unrolling, speedcode, sizecoding, KERNAL avoidance |
 | `asm` | [asm/INDEX.md](asm/INDEX.md) | ACME, KickAssembler, CA65, 64tass, Buddy, MADS syntax and directives |
 | `toolchains` | [toolchains/INDEX.md](toolchains/INDEX.md) | VICE and per-assembler source-to-`.prg` build workflows |

@@ -185,7 +185,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DC02` | [io/cia1.md](io/cia1.md) | charset/keyboard-matrix.md |
 | `$DC03` | [io/cia1.md](io/cia1.md) | io/keyboard-text-io.md, charset/keyboard-matrix.md |
 | `$DC04` | [io/cia1.md](io/cia1.md) | algorithms/rng.md |
-| `$DC05` | [io/cia1.md](io/cia1.md) | algorithms/rng.md |
+| `$DC05` | [io/cia1.md](io/cia1.md) |  |
 | `$DC06` | [io/cia1.md](io/cia1.md) |  |
 | `$DC07` | [io/cia1.md](io/cia1.md) |  |
 | `$DC08` | [io/cia1.md](io/cia1.md) |  |
@@ -271,7 +271,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFFD` | [memory/map.md](memory/map.md) |  |
 | `$FFFE` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/instruction-set.md, tasks/bank-switch-rom-ram.md, irq/overview.md |
 | `$FFFF` | [io/processor-port.md](io/processor-port.md) | memory/kernal-rom.md, sid/model-detect.md, io/cia2.md, memory/map.md |
-| `ABC` | [algorithms/rng.md](algorithms/rng.md) |  |
 | `ABS` | [basic/functions.md](basic/functions.md) | math/float.md |
 | `ACIA` | [io/midi.md](io/midi.md) |  |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
@@ -396,7 +395,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LEFT` | [basic/functions.md](basic/functions.md) |  |
 | `LEN` | [basic/functions.md](basic/functions.md) |  |
 | `LET` | [basic/keywords.md](basic/keywords.md) |  |
-| `LFSR` | [algorithms/rng.md](algorithms/rng.md) |  |
 | `LIST` | [basic/keywords.md](basic/keywords.md) |  |
 | `LISTEN` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `LOAD` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, tasks/load-save-file.md |
@@ -405,13 +403,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LOG` | [basic/functions.md](basic/functions.md) | math/float.md |
 | `LOWCODE` | [asm/ca65.md](asm/ca65.md) |  |
 | `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
-| `LZ77` | [algorithms/compression.md](algorithms/compression.md) |  |
-| `LZMPI` | [algorithms/compression.md](algorithms/compression.md) |  |
-| `LZW` | [algorithms/compression.md](algorithms/compression.md) |  |
 | `MACRO` | [asm/mads.md](asm/mads.md) |  |
 | `MCI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MCM` | [basic/graphics-sound.md](basic/graphics-sound.md) |  |
-| `MDG` | [algorithms/compression.md](algorithms/compression.md) |  |
 | `MEMBOT` | [kernal/memory.md](kernal/memory.md) |  |
 | `MEMTOP` | [kernal/memory.md](kernal/memory.md) |  |
 | `MID` | [basic/functions.md](basic/functions.md) |  |
@@ -462,8 +456,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RGCD` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `RIGHT` | [basic/functions.md](basic/functions.md) |  |
 | `RLA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `RLE` | [algorithms/compression.md](algorithms/compression.md) |  |
-| `RND` | [basic/functions.md](basic/functions.md) | algorithms/rng.md |
+| `RLE` | [algorithms/compression.md](algorithms/compression.md) | concepts/good-to-know.md |
+| `RND` | [basic/functions.md](basic/functions.md) |  |
 | `RODATA` | [asm/ca65.md](asm/ca65.md) |  |
 | `ROL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
