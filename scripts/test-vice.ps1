@@ -131,7 +131,7 @@ try {
         $source = Join-Path $dir 'block.asm'
         $program = Join-Path $dir 'block.prg'
         Set-Content -LiteralPath $source -Value $block.Body
-        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols 2>&1) -join "`n"
+        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') 2>&1) -join "`n"
         if ($LASTEXITCODE -ne 0) {
             Write-Host "FAIL $($block.File):$($block.Line)  does not assemble" -ForegroundColor Red
             $failures++

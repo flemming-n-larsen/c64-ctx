@@ -98,7 +98,7 @@ try {
         [void](New-Item -ItemType Directory -Path $dir)
         $source = Join-Path $dir 'block.asm'
         Set-Content -LiteralPath $source -Value $block.Body
-        $output = (& java -jar $using:KickAss $source -o (Join-Path $dir 'block.prg') 2>&1) -join "`n"
+        $output = (& java -jar $using:KickAss $source -o (Join-Path $dir 'block.prg') -libdir (Join-Path $using:PSScriptRoot 'lib') 2>&1) -join "`n"
         $ok = $LASTEXITCODE -eq 0
         $message = ''
         $errorLine = 0

@@ -87,7 +87,7 @@ try {
             $dir = Join-Path $work ([guid]::NewGuid().ToString('n'))
             [void](New-Item -ItemType Directory -Path $dir)
             Set-Content -LiteralPath (Join-Path $dir 'block.asm') -Value $block.Body
-            $log = (& java -jar $KickAss (Join-Path $dir 'block.asm') -o (Join-Path $dir 'block.prg') -vicesymbols 2>&1) -join "`n"
+            $log = (& java -jar $KickAss (Join-Path $dir 'block.asm') -o (Join-Path $dir 'block.prg') -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') 2>&1) -join "`n"
             if ($LASTEXITCODE -ne 0) { throw "$($block.File):$($block.Line) does not assemble`n$log" }
             $symbols = @{}
             foreach ($line in Get-Content -LiteralPath (Join-Path $dir 'block.vs')) {

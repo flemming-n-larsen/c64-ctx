@@ -114,7 +114,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 
 | item | rule |
 |---|---|
-| Code fence tag `kickass` | A complete Kick Assembler source. `scripts/test-code.ps1` assembles it exactly as written. |
+| Code fence tag `kickass` | A complete Kick Assembler source. It MAY import `measure.asm`, and nothing else. `scripts/test-code.ps1` assembles it exactly as written. |
 | `//!` directive | A measured claim inside a `kickass` block. `scripts/test-vice.ps1` runs the block in x64sc and fails unless the measurement equals the claim. |
 | `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
 | `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have a `## verification` section. The source MUST be rated `primary` in [sources/INDEX.md](sources/INDEX.md) `## source-trust`. |
@@ -124,6 +124,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - `//! image: pal=<hash>[,<hash>...]` locks the picture. It stands under a label that runs once per frame, after the picture is drawn, and lists one hash per frame the picture alternates between. The picture MUST first be compared with an independent model, and `## verification` MUST say so; a hash alone only proves that nothing changed.
 - Timing and cycle numbers on a verified page MUST be measured. A number that was calculated MUST NOT be stated.
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.
+- Pages with routines that calculate something SHOULD test all inputs, or many random ones, and MUST measure cycles with [scripts/lib/measure.asm](scripts/lib/measure.asm). The block imports it with `#import "measure.asm"`; the scripts know where it is. The program reaches the label `passed:` only when every result and every cycle number is right.
 - Test programs for interrupt timing MUST use irregular main-program load. A main loop of fixed length can lock to the frame and hide jitter; see [irq/stable-timing.md](irq/stable-timing.md).
 - When a source itself is shown to be wrong, add the claim and the evidence to `## known-source-errors` in [sources/INDEX.md](sources/INDEX.md) and rate the site `unreliable`.
 - A verified page MUST NOT have a `## unverified` section. Every part is confirmed, corrected or deleted before the marker is set.

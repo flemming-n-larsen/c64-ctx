@@ -137,16 +137,16 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [kernal/memory.md](kernal/memory.md) | KERNAL calls that report or move the memory boundaries used by BASIC and the OS. | MEMBOT, MEMTOP, memory boundaries, KERNAL memory calls, memory |
 | [kernal/serial-bus.md](kernal/serial-bus.md) | Low-level IEC serial bus calls for talking to drives and printers directly. | serial bus, IEC, LISTEN, TALK, ACPTR, CIOUT |
 | [kernal/time-irq.md](kernal/time-irq.md) | KERNAL jiffy clock, timer, IRQ restoration and stop-key services. | jiffy clock, RDTIM, SETTIM, stop key, IRQ restore, time irq |
-| [math/add-sub.md](math/add-sub.md) | Multi-byte addition and subtraction chained from ADC and SBC. | 16-bit add, 16-bit subtract, multi-byte arithmetic, carry chain, add sub |
-| [math/compare.md](math/compare.md) | Compare 8- and 16-bit values, signed and unsigned, and read the flags right. | compare, signed comparison, 16-bit compare, flag results |
-| [math/divide.md](math/divide.md) | Software division on 6502: shift-and-subtract, and divide by a constant. | divide, division routine, shift and subtract, divide by constant |
-| [math/exponentiation.md](math/exponentiation.md) | Integer powers by repeated multiplication or table-assisted methods. | exponentiation, power function, raise to power |
-| [math/fixed-point.md](math/fixed-point.md) | Fixed-point arithmetic, two's complement, and signed versus unsigned representation. | fixed point, two's complement, fractional arithmetic, signed values |
-| [math/float.md](math/float.md) | The 5-byte KERNAL/BASIC floating-point library and its ROM entry points. | floating point, FAC, ROM float routines, Rankin library, float |
-| [math/logarithm.md](math/logarithm.md) | Generate and use an 8-bit logarithm table, or call the ROM LOG entry. | logarithm, log table, table generator |
-| [math/multiply.md](math/multiply.md) | Software multiplication: shift-add, and the fast square-table identity. | multiply, multiplication routine, square table, shift and add |
-| [math/sqrt.md](math/sqrt.md) | Integer square root by iteration or table lookup, 16- and 24-bit. | square root, sqrt, Newton-Raphson, table lookup |
-| [math/trig.md](math/trig.md) | Sine and cosine tables, 8-bit atan2, CORDIC, and distance approximation. | sine table, cosine, atan2, CORDIC, distance approximation, trig |
+| [math/add-sub.md](math/add-sub.md) | Add and subtract 16-bit numbers, and mix signed bytes with 16-bit numbers. | 16-bit add, 16-bit subtract, carry chain, sign extension, add sub |
+| [math/compare.md](math/compare.md) | Compare 8- and 16-bit numbers, signed or unsigned, and which branch to use. | signed comparison, 16-bit compare, range check, branch, compare |
+| [math/cordic.md](math/cordic.md) | CORDIC: the direction of a point with only shifts and additions, 211 bytes. | CORDIC, atan2, shift and add, vector rotation |
+| [math/divide.md](math/divide.md) | Divide 8- and 16-bit numbers with remainder, by any number or by 3, 5, 7 and 10. | division, remainder, modulo, divide by constant, arithmetic shift, divide |
+| [math/fixed-point.md](math/fixed-point.md) | Numbers with a fraction in two bytes (8.8), for speeds, positions and rotation. | fixed point, 8.8, fraction, subpixel, negative numbers |
+| [math/float.md](math/float.md) | Use BASIC's floating-point routines from assembly: addresses, format and cycles. | floating point, FAC, ARG, BASIC ROM math, power, float |
+| [math/logarithm.md](math/logarithm.md) | Rough products and ratios in at most 22 cycles, with two 256-byte logarithm tables. | logarithm, log table, fast division, perspective |
+| [math/multiply.md](math/multiply.md) | Multiply 8- and 16-bit numbers: 38-42 cycles with tables, 128-160 without. | multiplication, square table, shift and add, signed multiply, multiply |
+| [math/sqrt.md](math/sqrt.md) | Square root of a 16-bit number, rounded down, in 268-348 cycles without big tables. | square root, integer root, distance, sqrt |
+| [math/trig.md](math/trig.md) | Sine table, angle from dx and dy (atan2) in 47-89 cycles, and a quick distance. | sine table, cosine, atan2, direction, distance, trig |
 | [memory/basic-rom.md](memory/basic-rom.md) | The BASIC ROM window and what it hides when banked in. | BASIC ROM, banking, LORAM, RAM under ROM |
 | [memory/hidden-ram.md](memory/hidden-ram.md) | Reach the RAM cells beneath the processor port: read via VIC sprite, write via bus residue. | hidden RAM, RAM under I/O, bus residue, sprite read trick |
 | [memory/io-area.md](memory/io-area.md) | The I/O and character ROM window, and how CHAREN/HIRAM/LORAM decide what appears there. | I/O area, CHAREN, character ROM, banking window, io area |
