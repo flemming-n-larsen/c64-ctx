@@ -26,6 +26,13 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | `LDA #` + `STA` takes 6 cycles, and the beam draws 48 pixels meanwhile: one double-wide sprite. Six sprites can get new colors on one line. | [../display-modes/nufli.md](../display-modes/nufli.md) |
 | Leave out sprite 0: with sprites 1–6 the CPU gets cycles 55–56 right after a bad line, before the sprites are read. With 0–5 it gets them only after the sprites. The total is the same. | [../sprites/cost.md](../sprites/cost.md) |
 | Every matrix has its own sprite pointers. One `$D018` write changes all eight. | [../display-modes/sh.md](../display-modes/sh.md) |
+| Many numbers times the same number: with a square table, all but the first take 20–24 cycles. | [../math/multiply.md](../math/multiply.md) |
+| Dividing by 10 takes 30 cycles with shifts. A general 8-bit division takes 168–200. | [../math/divide.md](../math/divide.md) |
+| The direction to a point (atan2) takes 47–89 cycles with logarithm tables. | [../math/trig.md](../math/trig.md) |
+| One sine from the BASIC ROM takes more than a whole PAL frame. Make a table. | [../math/float.md](../math/float.md) |
+| `JMP (table)` with the number written into its address is the fastest way to one of 128 routines: 11 cycles. | [../tasks/dispatch.md](../tasks/dispatch.md) |
+| Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
+| The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
 
 ## lookup — picture
 | good to know | page |

@@ -103,9 +103,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [examples/basic-sys-loader.md](examples/basic-sys-loader.md) | Complete BASIC loader that POKEs machine code from DATA and SYSes it. | BASIC example, DATA loader, SYS loader, machine code from BASIC, basic sys loader |
 | [examples/ca65-minimal-prg.md](examples/ca65-minimal-prg.md) | Minimal buildable cc65 program assembled with ca65 and linked with ld65. | ca65 example, cc65 example, minimal prg, buildable, ca65 minimal prg |
 | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | The smallest Kick Assembler program that shows a sprite; tested. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
-| [game/frameskip.md](game/frameskip.md) | Split IRQ work from frame logic so the game degrades gracefully under load. | frameskip, frame update, IRQ split, variable frame rate |
-| [game/hiscore.md](game/hiscore.md) | Compare and store a high score with multi-byte comparison. | high score, score table, multi-byte compare, score entry, hiscore |
-| [game/scoring.md](game/scoring.md) | Three ways to keep score: BCD, hex with conversion, or ASCII digits. | scoring, BCD, decimal mode, score display, points |
+| [game/hiscore.md](game/hiscore.md) | Put a score in the right place in a high score table and move the rest down. | high score, score table, insert, ranking, hiscore |
+| [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
 | [game/scrolling.md](game/scrolling.md) | Multidirectional scrolling built on the VIC-II fine-scroll registers. | scrolling, fine scroll, smooth scroll, multidirectional, map scroll |
 | [game/tilemaps.md](game/tilemaps.md) | Tile map data layout using 8-bit block indices, and how to draw it. | tile maps, tiles, block indices, level data, map drawing, tilemaps |
 | [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources. | screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM |
@@ -194,10 +193,9 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [sprites/priority.md](sprites/priority.md) | Which sprite pixel is seen: sprite order, $D01B, multicolor backgrounds; tested. | sprite priority, $D01B, sprite behind background, sprite order, sprite masking, underlay, priority |
 | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | What each value of `$01` shows, and how to use the RAM under ROM and I/O. | bank switching, processor port, RAM under ROM, KERNAL off, bank switch rom ram |
 | [tasks/bitstream.md](tasks/bitstream.md) | Read fields of 1 to 8 bits from packed data, with one byte of state. | bitstream, bit reader, getbit, variable length, end mark |
-| [tasks/counter.md](tasks/counter.md) | A decimal digit counter with carry propagation and on-screen display. | score counter, digit table, carry propagation, decimal display, counter |
 | [tasks/custom-charset.md](tasks/custom-charset.md) | Copy the character ROM to RAM, change characters, and show them with `$D018`. | custom charset, own characters, character ROM, font |
 | [tasks/dispatch.md](tasks/dispatch.md) | Jump to handler number A, three ways, in 11 to 24 cycles. | dispatch, jump table, RTS trick, indirect jump, state machine |
-| [tasks/game-loop.md](tasks/game-loop.md) | Game loop skeleton: init, input, update, draw, frame sync. | game loop, main loop, frame sync, update draw |
+| [tasks/game-loop.md](tasks/game-loop.md) | A game loop with a frame interrupt that keeps its speed when a frame is lost. | game loop, frame sync, frameskip, main loop, joystick |
 | [tasks/load-save-file.md](tasks/load-save-file.md) | Load and save a file with the KERNAL, check errors, and how long it takes. | load file, save file, SETLFS, SETNAM, disk speed, load save file |
 | [tasks/memory-clear.md](tasks/memory-clear.md) | Fill any number of bytes, or a whole screen, with one value; bytes and cycles. | memory clear, fill memory, clear screen, zero fill |
 | [tasks/memory-move.md](tasks/memory-move.md) | Copy memory, also when the areas overlap: which end to start from, and cycles. | memory copy, block copy, overlap, memmove, memory move |

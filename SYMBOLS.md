@@ -110,18 +110,18 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00C` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) |  |
-| `$D00F` | [io/vic-ii.md](io/vic-ii.md) | tasks/game-loop.md |
+| `$D00F` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D010` | [io/vic-ii.md](io/vic-ii.md) | graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
-| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, concepts/vic-bad-lines.md, effects/fld.md, display-modes/hires-color-mixing.md |
+| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, concepts/vic-bad-lines.md, effects/fld.md, tasks/game-loop.md |
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, sid/model-detect.md, effects/no-bad-lines.md, effects/sprite-multiplexer.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
-| `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, concepts/good-to-know.md, sprites/display.md, tasks/game-loop.md |
+| `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, concepts/good-to-know.md, sprites/display.md, basic/graphics-sound.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | effects/dycp.md, sprites/open-sides-over-text.md, effects/open-borders.md, effects/scrolltext.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mufli.md, display-modes/rgbx.md, charset/chargen-alternate.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
-| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md, tasks/game-loop.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md, irq/overview.md |
+| `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/rgbx.md, sprites/priority.md, sprites/masking.md, graphics/unofficial-modes.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mufli.md, display-modes/rgbx.md, sprites/display.md |
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | sprites/big-objects.md, sprites/layers.md, display-modes/rgbx.md, sprites/display.md |
@@ -178,7 +178,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D4E7` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
 | `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, display-modes/fli.md |
-| `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md, concepts/screen-memory.md, tasks/game-loop.md, basic/graphics-sound.md |
+| `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md, concepts/screen-memory.md, basic/graphics-sound.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md |
 | `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, io/keyboard-with-joysticks.md |
 | `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
@@ -252,8 +252,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFCC` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md |
 | `$FFCF` | [kernal/jump-table.md](kernal/jump-table.md) | charset/petscii.md, charset/keyboard-matrix.md, kernal/keyboard-screen.md, kernal/file-io.md |
 | `$FFD2` | [kernal/jump-table.md](kernal/jump-table.md) | charset/control-codes.md, charset/petscii.md, kernal/keyboard-screen.md, kernal/file-io.md |
-| `$FFD5` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, game/hiscore.md, tasks/load-save-file.md |
-| `$FFD8` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, game/hiscore.md, tasks/load-save-file.md |
+| `$FFD5` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
+| `$FFD8` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/file-io.md, tasks/load-save-file.md |
 | `$FFDB` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md |
 | `$FFDE` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md |
 | `$FFE1` | [kernal/jump-table.md](kernal/jump-table.md) | tasks/read-keyboard.md, kernal/time-irq.md, charset/keyboard-matrix.md, kernal/keyboard-screen.md |
@@ -292,7 +292,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
 | `BAM` | [io/disk-formats.md](io/disk-formats.md) |  |
 | `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `BCD` | [game/scoring.md](game/scoring.md) |  |
 | `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `BEQ` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BIT` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | display-modes/fli-background.md |
@@ -383,11 +382,11 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INX` | [display-modes/fli-background.md](display-modes/fli-background.md) | cpu/6502/instruction-set.md, optimization/advanced.md, optimization/self-modifying-code.md |
 | `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `IOBASE` | [kernal/memory.md](kernal/memory.md) |  |
-| `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, asm/common-patterns.md, tasks/game-loop.md |
+| `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, asm/common-patterns.md |
 | `ISC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | toolchains/vice.md |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/sizecoding.md, irq/overview.md |
+| `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/sizecoding.md, concepts/good-to-know.md, irq/overview.md |
 | `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md, examples/64tass-hello.md |
 | `LAS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `LAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -472,7 +471,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md, asm/common-patterns.md |
 | `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md |
 | `RUN` | [basic/keywords.md](basic/keywords.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
-| `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, tasks/load-save-file.md, game/hiscore.md |
+| `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, tasks/load-save-file.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md, optimization/advanced.md |
 | `SBX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |

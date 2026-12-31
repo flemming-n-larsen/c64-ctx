@@ -12,7 +12,7 @@ source: c64ref
 | SID chip sound (play notes, freq table, filter, digis) | [../sid/INDEX.md](../sid/INDEX.md) | Hardware-facing SID domain: registers, waveforms, tables, effects, chip detection. |
 | Music playback / tune integration | [../music/INDEX.md](../music/INDEX.md) | IRQ players, banking/load-address constraints, music patterns, hard restart. |
 | Install a custom character set | [custom-charset.md](custom-charset.md) | Copy the character ROM, draw own characters, set `$D018`. Tested code. |
-| Game-loop skeleton | [game-loop.md](game-loop.md) | init → input → update → draw → sync → loop. |
+| Game-loop skeleton | [game-loop.md](game-loop.md) | Once per frame, and what to do when a frame is lost. Tested code. |
 | Choose program entrypoint shape | [program-entrypoints.md](program-entrypoints.md) | The `SYS` line and what the machine is like at the start. Tested code. |
 | Load or save a file | [load-save-file.md](load-save-file.md) | KERNAL calls, errors and speed. Tested code. |
 | Print text or characters | [print-to-screen.md](print-to-screen.md) | `CHROUT`, `PLOT` and direct writing. Tested code. |
@@ -21,7 +21,7 @@ source: c64ref
 | Switch ROM/RAM/I/O banks | [bank-switch-rom-ram.md](bank-switch-rom-ram.md) | All eight values of `$01`; interrupts with the KERNAL off. Tested code. |
 | Move a block of memory | [memory-move.md](memory-move.md) | Which end to start from when areas overlap; cycles. Tested code. |
 | Clear / zero a memory region | [memory-clear.md](memory-clear.md) | Any length, or a whole screen; cycles. Tested code. |
-| Decimal digit counter with screen display | [counter.md](counter.md) | Digit table, carry propagation, PETSCII conversion. |
+| Decimal digit counter with screen display | [../game/scoring.md](../game/scoring.md) | BCD, or directly on the screen. Tested code. |
 | Cooperative multitasking / multiple threads | [../irq/cooperative-threads.md](../irq/cooperative-threads.md) | Canonical IRQ-driven threading/scheduler route. |
 | Dispatch to handler based on a byte value | [dispatch.md](dispatch.md) | Three jump tables, 11 to 24 cycles. Tested code. |
 | Decode variable-length bitfields from a byte stream | [bitstream.md](bitstream.md) | Fields of 1 to 8 bits. Tested code. |

@@ -41,14 +41,13 @@ keywords: [scrolling, fine scroll, smooth scroll, multidirectional, map scroll]
 ## constraints
 - Screen memory MUST NOT be shifted in a single pass during active display; split across frames or restrict to blanking period.
 - Color memory SHOULD be updated with a per-block lookup table, not shifted byte-by-byte; only 1 in 4 columns changes per horizontal scroll step.
-- IRQ code MUST only write VIC registers and play music; scrolling (memory shift) belongs in the frame-update layer — see [frameskip.md](frameskip.md).
+- IRQ code MUST only write VIC registers and play music; scrolling (memory shift) belongs in the frame-update layer.
 - NTSC builds MUST split color memory updates across the frame boundary to stay within the ~20-line blanking window.
 - Doublebuffer swap MUST occur before the raster reaches the top of the visible area to avoid tearing.
 
 ## links
 
 - game: [tilemaps.md](tilemaps.md)
-- game: [frameskip.md](frameskip.md)
 - effects: [../effects/fld.md](../effects/fld.md)
 - effects: [../effects/scrolltext.md](../effects/scrolltext.md)
 - io: [../io/vic-ii.md](../io/vic-ii.md)
