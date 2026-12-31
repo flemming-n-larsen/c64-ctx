@@ -173,7 +173,7 @@ sine:   .fill 256, round(63.5 + 63.5*sin(toRadians(i*360/256)))
 ## links
 - fire in the same style: [fire.md](fire.md)
 - custom characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
-- faster loops: [../concepts/optimization.md](../concepts/optimization.md)
+- faster loops: [../optimization/INDEX.md](../optimization/INDEX.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.

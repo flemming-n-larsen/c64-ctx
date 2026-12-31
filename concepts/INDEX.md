@@ -17,14 +17,12 @@ source: c64ref
 | Avoid all bad lines and keep sprites | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | Display off only in line 48. Tested code. |
 | Good to know: short facts that save cycles and time | [good-to-know.md](good-to-know.md) | Each links to the tested page. |
 | Color mixing — raster tricks, FLI, interlacing, sprite underlay, dithering | [color-mixing.md](color-mixing.md) | The 5 fundamental techniques for expanding beyond 16 hardware colors. |
-| Optimization — speedcoding, tables, zero-page, self-modifying code | [optimization.md](optimization.md) | Cycle-exact technique reference; loop unrolling, runtime speedcode generation, page alignment. |
 
 ## pages
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
 | How the EXROM and GAME expansion-port lines combine with $0001 to pick a memory map. | [cartridge-modes.md](cartridge-modes.md) | cartridge, EXROM, GAME, PLA, expansion port, memory config |
-| Redirect stub: interrupt material now lives in the irq domain. | [interrupts.md](interrupts.md) | interrupts, redirect, moved page |
 <!-- /GENERATED:routes -->
 
 ## related

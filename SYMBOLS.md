@@ -118,7 +118,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ifli.md, display-modes/mrfli.md, display-modes/prs.md, effects/dycp.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | display-modes/nufli.md, display-modes/ufli.md, effects/dysp.md, display-modes/mufli.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/shfli.md, display-modes/mrfli.md, display-modes/prs.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, effects/sprite-multiplexer.md, optimization/speed.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, effects/sprite-multiplexer.md, display-modes/prs.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md, tasks/game-loop.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/mucsu.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mucsu.md, display-modes/mufli.md, display-modes/mucsufli.md, display-modes/nufli.md |
@@ -176,7 +176,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D4E7` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
 | `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md, tasks/custom-charset.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, display-modes/fli.md |
-| `$DBE7` | [io/color-ram.md](io/color-ram.md) | concepts/screen-memory.md, tasks/print-to-screen.md, tasks/game-loop.md, basic/graphics-sound.md |
+| `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md, concepts/screen-memory.md, tasks/print-to-screen.md, tasks/game-loop.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/io-area.md, memory/map.md, concepts/screen-memory.md |
 | `$DC00` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-text-io.md, io/keyboard-with-joysticks.md |
 | `$DC01` | [io/cia1.md](io/cia1.md) | io/io-programming.md, io/joystick.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
@@ -263,11 +263,11 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFF3` | [kernal/jump-table.md](kernal/jump-table.md) | memory/kernal-rom.md, kernal/memory.md, rom/kernal-disassembly.md |
 | `$FFF5` | [asm/common-patterns.md](asm/common-patterns.md) |  |
 | `$FFF9` | [memory/map.md](memory/map.md) |  |
-| `$FFFA` | [memory/symbols.md](memory/symbols.md) | memory/kernal-rom.md, memory/map.md, irq/nmi.md, optimization/speed.md |
+| `$FFFA` | [memory/symbols.md](memory/symbols.md) | memory/kernal-rom.md, memory/map.md, irq/nmi.md, tasks/program-entrypoints.md |
 | `$FFFB` | [memory/map.md](memory/map.md) | irq/nmi.md |
 | `$FFFC` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/addressing-modes.md |
 | `$FFFD` | [memory/map.md](memory/map.md) |  |
-| `$FFFE` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/instruction-set.md, optimization/speed.md, tasks/program-entrypoints.md |
+| `$FFFE` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/instruction-set.md, tasks/program-entrypoints.md, irq/overview.md |
 | `$FFFF` | [io/processor-port.md](io/processor-port.md) | memory/kernal-rom.md, sid/model-detect.md, io/cia2.md, memory/map.md |
 | `ABC` | [algorithms/rng.md](algorithms/rng.md) |  |
 | `ABS` | [basic/functions.md](basic/functions.md) |  |
@@ -278,23 +278,23 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `AIFLI` | [display-modes/afli.md](display-modes/afli.md) | graphics/unofficial-modes.md |
 | `AIN` | [sid/noise-reduction.md](sid/noise-reduction.md) |  |
 | `ANC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `ARR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
+| `ARR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `ASC` | [basic/functions.md](basic/functions.md) | examples/basic-read-key.md |
 | `ASL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
-| `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | math/divide.md, optimization/advanced.md |
+| `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | math/divide.md |
 | `ASSLACE` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `ATDCY` | [sid/play-note.md](sid/play-note.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `ATN` | [math/float.md](math/float.md) | basic/functions.md, tools/irq-loaders.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
 | `BAM` | [io/disk-formats.md](io/disk-formats.md) |  |
-| `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
+| `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BCD` | [game/scoring.md](game/scoring.md) | math/fixed-point.md |
-| `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
-| `BEQ` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
+| `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
+| `BEQ` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BIT` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BMI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `BNE` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
+| `BNE` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `BPL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BRK` | [irq/overview.md](irq/overview.md) | cpu/6502/instruction-set.md |
 | `BSS` | [asm/ca65.md](asm/ca65.md) |  |
@@ -323,20 +323,20 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `CLV` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `CMD` | [basic/keywords.md](basic/keywords.md) | basic/io.md |
 | `CMOS` | [cpu/detect-cpu.md](cpu/detect-cpu.md) |  |
-| `CMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
+| `CMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, concepts/good-to-know.md |
 | `CODE` | [asm/ca65.md](asm/ca65.md) |  |
 | `CONT` | [basic/keywords.md](basic/keywords.md) |  |
 | `CORDIC` | [math/trig.md](math/trig.md) |  |
 | `COS` | [math/float.md](math/float.md) | basic/functions.md |
-| `CPX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
-| `CPY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
+| `CPX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
+| `CPY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `CTRL` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `DATA` | [basic/keywords.md](basic/keywords.md) | asm/ca65.md, basic/machine-code-bridge.md, basic/examples.md |
-| `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
-| `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
+| `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
+| `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
 | `DEF` | [basic/keywords.md](basic/keywords.md) |  |
-| `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
-| `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md |
+| `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `DIM` | [basic/keywords.md](basic/keywords.md) |  |
 | `DMC` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `DWORD` | [asm/mads.md](asm/mads.md) |  |
@@ -373,18 +373,18 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INIT` | [asm/ca65.md](asm/ca65.md) |  |
 | `INPUT` | [basic/io.md](basic/io.md) | basic/keywords.md |
 | `INT` | [math/float.md](math/float.md) | basic/functions.md |
-| `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
-| `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
+| `INX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
+| `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `IOBASE` | [kernal/memory.md](kernal/memory.md) |  |
-| `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, optimization/speed.md, asm/common-patterns.md, tasks/game-loop.md |
-| `ISC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
+| `IRQ` | [irq/overview.md](irq/overview.md) | rom/kernal-disassembly.md, asm/common-patterns.md, tasks/game-loop.md |
+| `ISC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | toolchains/vice.md |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/overview.md |
-| `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md, examples/64tass-hello.md, examples/acme-hello.md |
+| `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/sizecoding.md, irq/overview.md |
+| `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, examples/64tass-hello.md, examples/acme-hello.md |
 | `LAS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `LAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
-| `LDA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, cpu/pitfalls.md, irq/nmi.md, optimization/speed.md |
+| `LAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
+| `LDA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, optimization/speedcode.md, irq/nmi.md |
 | `LDX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `LDY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `LEFT` | [basic/functions.md](basic/functions.md) |  |
@@ -398,7 +398,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LOCK` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `LOG` | [math/float.md](math/float.md) | basic/functions.md |
 | `LOWCODE` | [asm/ca65.md](asm/ca65.md) |  |
-| `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
+| `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
 | `LZ77` | [algorithms/compression.md](algorithms/compression.md) |  |
 | `LZMPI` | [algorithms/compression.md](algorithms/compression.md) |  |
 | `LZW` | [algorithms/compression.md](algorithms/compression.md) |  |
@@ -462,18 +462,18 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `RRA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md, asm/common-patterns.md |
-| `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md |
+| `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md |
 | `RUN` | [basic/keywords.md](basic/keywords.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `SAVE` | [kernal/file-io.md](kernal/file-io.md) | basic/keywords.md, game/hiscore.md |
-| `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md |
-| `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md |
+| `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
+| `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md, optimization/advanced.md |
 | `SBM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
-| `SBX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | optimization/advanced.md, optimization/loop-unrolling.md |
+| `SBX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SCM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
 | `SCNKEY` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) |  |
 | `SCREEN` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) |  |
 | `SDI` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `SEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `SEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `SECOND` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `SED` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `SEI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md, asm/common-patterns.md |
@@ -498,7 +498,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SPOT` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `SQR` | [math/float.md](math/float.md) | basic/functions.md |
 | `SRE` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/optimization.md, optimization/speed.md, irq/raster-interrupt.md |
+| `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md, optimization/speedcode.md, irq/raster-interrupt.md |
 | `STARTUP` | [asm/ca65.md](asm/ca65.md) |  |
 | `STEP` | [basic/keywords.md](basic/keywords.md) |  |
 | `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/keyboard-screen.md, basic/keywords.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
@@ -510,13 +510,13 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `TALK` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `TAN` | [basic/functions.md](basic/functions.md) |  |
 | `TASM` | [tools/native-tools.md](tools/native-tools.md) |  |
-| `TAX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `TAY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/sizecoding.md |
+| `TAX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
+| `TAY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `THEN` | [basic/keywords.md](basic/keywords.md) |  |
 | `TKSA` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `TRIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md |
 | `TSX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `TXA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `TXA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `TXS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `TYA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `UDTIM` | [kernal/time-irq.md](kernal/time-irq.md) |  |

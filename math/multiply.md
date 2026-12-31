@@ -74,14 +74,13 @@ Multiply by constant (example: A × 5 = A×4 + A):
 - Table MUST be aligned to a page boundary for the indexed addressing to work correctly.
 - 16×16→32 result accumulates carry across four partial products; intermediate overflows MUST be handled with `ADC #0` carry propagation.
 - Multiplying signed values requires sign handling before or after the unsigned multiply (negate result if signs differ).
-- See [../concepts/optimization.md](../concepts/optimization.md) for the square-table layout used in this project's optimization reference.
 
 ## links
 
 - math: [add-sub.md](add-sub.md)
 - math: [divide.md](divide.md)
 - math: [fixed-point.md](fixed-point.md)
-- concepts: [../concepts/optimization.md](../concepts/optimization.md)
+- concepts: [../optimization/INDEX.md](../optimization/INDEX.md)
 
 ## sources
 

@@ -1,137 +1,268 @@
 ---
 type: reference
 domain: optimization
-source: codebase64.net
 granularity: atomic
-summary: "Advanced cycle savers: branch cost, illegal opcodes, carry reuse, page alignment."
-keywords: [advanced optimization, cycle saving, page crossing, register conservation]
+verified: vice
+summary: "Small tricks next to the plain way: same result, fewer cycles; all measured."
+keywords: [cycle saving, countdown loop, tail call, LAX, SBX, DCP, 16-bit compare, zero page loop]
 ---
 
-## facts
-- Branch not-taken = 2 cycles; taken = 3 cycles; taken + page cross = 4 cycles.
-- Place frequently-executed code in the not-taken branch path.
-- Zero-page addressing saves 1 cycle and 1 byte vs. absolute on load/store.
-- Counting down to zero eliminates a `CMP` instruction per iteration.
-- The carry flag persists across many operations; track its state to avoid redundant `CLC`/`SEC`.
-- `EOR`, `ORA`, `AND` do not affect carry; safe to use between carry-dependent operations.
-- Page-crossing penalties apply to indexed reads (+1 cycle when index crosses a page boundary).
-- Aligning hot loops and lookup tables to page boundaries avoids crossing penalties.
-- The stack pointer can serve as a 4th index register at the cost of stack management overhead.
-
 ## lookup
+| plain | cycles | trick | cycles |
+|---|---:|---|---:|
+| 40 rounds up: `INX` `CPX #40` `BNE` | 481 | down: `DEX` `BPL` | 401 |
+| `LDA` abs, `TAX` | 6 | `LAX` abs | 4 |
+| X − 5: `TXA` `SEC` `SBC #5` `TAX` | 8 | `TXA` `SBX #5` | 4 |
+| `DEC` zp, `LDA #`, `CMP` zp | 10 | `LDA #`, `DCP` zp | 7 |
+| last call: `JSR` `RTS` | 24 | `JMP` | 15 |
+| branch to another page, 40 rounds | 252 | same page | 213 |
 
-### Addressing mode cycle savings
-| Technique | Savings | Notes |
-|---|---|---|
-| Zero-page store/load | −1 cycle, −1 byte | vs. absolute 16-bit address |
-| Count down to zero | −3 cycles/iter | Eliminates `CMP` + separate branch |
-| Absolute indirect dispatch | −4 cycles | Avoids save/restore of X/Y |
-| Encode index in address | varies | Use self-mod to avoid indexed penalty |
-| Stack as 4th register | −2–3 cycles | Free one index register; costs SP management |
+## lookup — good to know
+| fact | why |
+|---|---|
+| **A loop in zero page is not faster.** Here both take 573 cycles. | An opcode is read in 1 cycle everywhere. Only the *data* in zero page is faster. |
+| Code that changes itself does gain in zero page. | `INC` is 5 cycles there instead of 6. |
+| `CMP` destroys the carry. | In a 16-bit subtraction, do not compare between the two `SBC`. |
+| After `CMP` and `BCS`, the carry is 0. | `ADC` needs no `CLC`. |
+| `CMP` low, `SBC` high compares two 16-bit numbers. | Carry is 1 when the first is larger or equal. Nothing is stored. |
+| `LSR` on `$80` gives eight rounds without X or Y. | The bit falls into the carry in round 8, and `ROR` puts it back. |
 
-### Stable illegal opcodes useful for optimization
-| Opcode | Operation | Advantage |
-|---|---|---|
-| `LAX addr` | `A = X = M[addr]` | Load same value into A and X in one instruction (saves TAX) |
-| `SAX addr` | `M[addr] = A & X` | AND-then-store without separate AND + store |
-| `SBX #imm` | `X = (A & X) − imm` | Masked subtract, ignores carry in; carry out set |
-| `DCP addr` | `M[addr]−−; CMP M[addr]` | Decrement and compare in one instruction |
-| `ISC addr` | `M[addr]++; SBC M[addr]` | Increment and subtract in one instruction |
-| `ASR #imm` | `A = (A & imm) >> 1` | AND + LSR in one; carry = bit 0 before shift |
-| `ARR #imm` | `A = (A & imm) ROR` | AND + ROR; bit 7 = old carry, bit 6 = new carry |
+## examples
+Every trick is run, its result checked and its cycles counted. The program reaches `passed` only when all are right:
 
-## sequence
+```kickass
+// Tricks and the plain way, side by side: same result, fewer cycles.
+BasicUpstart2(start)
 
-### Arithmetic branch optimization
-```asm
-; Inefficient: branch over expensive block (8 cycles typical)
-    bcs skip
-    expensive_block   ; runs rarely
-    jmp done
-skip:
-done:
+.const zp = $fb
+.const cases = 5
+.const as = List().add($1234, $1234, $1234, $00ff, $8000)
+.const bs = List().add($1234, $1235, $1134, $0100, $7fff)
 
-; Better: expensive block in taken path (frequent path avoids jump)
-    bcc expensive_block
-done:
-    jmp end
-expensive_block:
-end:
-```
+* = $0810
+start:
+    sei
+    lda #$0b                    // display off: no bad lines,
+    sta $d011                   // but only from the next frame
+!:  bit $d011
+    bpl !-
+!:  bit $d011
+    bmi !-
+    ldx #loopEnd-loopHere
+!:  lda loopHere-1,x            // a copy of the loop in zero page
+    sta $20-1,x
+    dex
+    bne !-
+again:
+    // count down to 0: no compare
+    Begin()
+    ldx #0
+!:  sta $4000,x
+    inx
+    cpx #40
+    bne !-
+    End(481)
+    Begin()
+    ldx #39
+!:  sta $4000,x
+    dex
+    bpl !-
+    End(401)
 
-### Count down to zero
-```asm
-; Old: CMP each iteration (+3 cycles)
-    ldy #$18
-loop
-    sta $1000,y
-    dey
-    cpy #$10
-    bne loop
+    // a loop in zero page is not faster
+    Begin()
+    jsr loopHere
+    End(573)
+    Begin()
+    jsr $20
+    End(573)
 
-; New: pre-calculate delta, count to zero
-    ldy #$08        ; $18 - $10 = 8 iterations
-loop
-    sta $1017,y     ; adjust base address accordingly
-    dey
-    bne loop
-```
+    // the same loop, but its branch goes to another page
+    Begin()
+    jsr inside
+    End(213)
+    Begin()
+    jsr across
+    End(252)
 
-### Bit counter (count to 8 via shift)
-```asm
-    lda #$80
-    sta bitcnt
-loop
-    ; ... process one bit ...
-    lsr bitcnt
-    bcc loop       ; loops 8 times; after 8th shift, carry set
-    ror bitcnt     ; restore $80 for next round
-```
+    // last call in a routine: JMP instead of JSR + RTS
+    Begin()
+    jsr outer1
+    End(24)
+    Begin()
+    jsr outer2
+    End(15)
 
-### LAX: load A and X simultaneously
-```asm
-    lax $1000,y    ; A = X = M[$1000+Y]
-    eor #$80       ; modify A
-    sta output
-    txa            ; retrieve original value in X
-```
-
-### SAX: AND A with X, store result
-```asm
-    ldx #$f0       ; high nibble mask
+    // same value in A and X
+    Begin()
     lda value
-    sax result     ; M[result] = A & X; single instruction
-```
+    tax
+    End(6)
+    Begin()
+    lax value
+    End(4)
+    lax value
+    cpx #$c5
+    jne failed
+    cmp #$c5
+    jne failed
 
-### Page alignment for lookup tables
-```asm
-; Force table to page boundary (ACME syntax)
-    !align 255, 0
-table
-    !byte $00, $01, ...   ; no page-cross penalty on indexed reads
-```
+    // X = X - 5
+    ldx #20
+    Begin()
+    txa
+    sec
+    sbc #5
+    tax
+    End(8)
+    ldx #20
+    txa
+    sbx #5
+    cpx #15
+    jne failed
+    Begin()
+    txa
+    sbx #5
+    End(4)
 
-### Carry reuse across operations
-```asm
-; Carry clear from prior CMP result — no CLC needed before ADC
-    cmp threshold
-    bcs high_path
-    adc delta      ; carry already clear from CMP
+    // count down in memory and compare
+    lda #10
+    sta zp
+    Begin()
+    dec zp
+    lda #9
+    cmp zp
+    End(10)
+    Begin()
+    lda #8
+    dcp zp
+    End(7)
+    lda #7
+    dcp zp
+    jne failed
+
+    // eight rounds without a register
+    lda #$80
+    sta zp
+    ldx #0
+!:  inx
+    lsr zp
+    bcc !-
+    ror zp                      // back to $80 for the next time
+    cpx #8
+    jne failed
+    lda zp
+    cmp #$80
+    jne failed
+
+    // CMP leaves the carry clear when A is smaller: no CLC
+    lda #10
+    cmp #20
+    bcs failed
+    adc #5
+    cmp #15
+    bne failed
+
+    // compare two 16-bit numbers: CMP the low bytes, SBC the high bytes
+    ldy #cases-1
+!:  lda aLow,y
+    cmp bLow,y
+    lda aHigh,y
+    sbc bHigh,y
+    lda #0
+    rol                         // 1 when a >= b
+    cmp larger,y
+    bne failed
+    dey
+    bpl !-
+passed:                         //! pal: line=0-311 hits>=50
+    jmp again
+failed:
+    inc $d020
+    jmp failed
+
+.pseudocommand jne target {
+    beq !+
+    jmp target
+!:
+}
+
+.macro Begin() {
+    lda #$ff
+    sta $dd04
+    sta $dd05
+    lda #$11
+    sta $dd0e
+}
+.macro End(expected) {          // stop the timer and compare
+    lda #0
+    sta $dd0e
+    lda $dd04
+    ldx $dd05
+    cmp #<($ffff - 5 - expected)
+    beq !+
+    jmp failed
+!:  cpx #>($ffff - 5 - expected)
+    beq !+
+    jmp failed
+!:
+}
+
+inner:
+    rts
+outer1:
+    jsr inner
+    rts
+outer2:
+    jmp inner
+
+value:  .byte $c5
+
+.align $100
+loopHere:
+    ldx #40
+!:  lda $4000,x
+    sta $4100,x
+    dex
+    bne !-
+    rts
+loopEnd:
+inside:
+    ldx #40
+!:  dex
+    bne !-
+    rts
+    .align $100
+    .fill $fc, 0
+across:
+    ldx #40
+!:  dex                         // the last byte of the page
+    bne !-
+    rts
+
+aLow:   .fill cases, <as.get(i)
+aHigh:  .fill cases, >as.get(i)
+bLow:   .fill cases, <bs.get(i)
+bHigh:  .fill cases, >bs.get(i)
+larger: .fill cases, as.get(i) >= bs.get(i) ? 1 : 0
 ```
 
 ## constraints
-- `SBX` always ignores carry on input; do not use it where carry state matters.
-- `LAX`, `SAX`, `DCP`, `ISC`, `ASR`, `ARR` are NMOS-only; behavior undefined on CMOS 65C02.
-- `ARR` carry behavior differs from `ROR`: bit 6 of result sets carry, bit 5 sets overflow.
-- Loop must not cross a page boundary or BNE/BCC incurs an extra cycle.
-- Stack pointer reuse requires careful bookkeeping; any interrupt must not corrupt the data region.
+- `LAX`, `SBX` and `DCP` are not documented by MOS. They work on every C64, but not on a 65C02 or 65816: [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md).
+- Loops with `BPL` MUST start at 127 or lower.
+- `SBX` subtracts from A **and** X. With `TXA` before it, they are equal.
+
+## verification
+- Covers: PAL in VICE. Real hardware has not been run.
+- `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
+- Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that expects a faster loop in zero page.
 
 ## links
-
-- illegal opcode stability reference: [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md)
-- loop unrolling detail: [loop-unrolling.md](loop-unrolling.md)
-- general speed overview: [speed.md](speed.md)
+- big savings first: [speed.md](speed.md)
+- tables for multiplication: [../math/multiply.md](../math/multiply.md)
+- jump tables: [../tasks/dispatch.md](../tasks/dispatch.md)
 
 ## sources
-
-- https://codebase64.net/doku.php?id=base:advanced_optimizing — CC BY-NC-SA 4.0 (author: Bitbreaker/Performers^Nuance)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- background: codebase64.net, [Advanced optimizing](https://codebase64.net/doku.php?id=base:advanced_optimizing) — CC BY-NC-SA 4.0
