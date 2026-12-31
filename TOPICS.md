@@ -22,8 +22,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Line crunch | text rows squeezed to one line, scrolling a bitmap upwards | [VIC article](https://cebix.net/VIC-Article.txt) |
 | VSP / DMA delay | the whole picture moved sideways, and the crash on some machines | VIC article |
 | AGSP | any-direction bitmap scrolling from the two above | — |
-| Doubled text lines | the same row shown twice | VIC article |
-| Side borders open beside text, with sprites 1–7 | a whole screen. One bad line was opened in VICE with sprites 1–7 (`STA $D016` with its write in cycle 56), and never with 0–7 | [sprites/cost.md](sprites/cost.md), [sprites/giant-object-borders.md](sprites/giant-object-borders.md) |
+| Doubled text lines | the same row shown twice without a new bad line, and other text by changing the character set | VIC article, 3.14.5 |
 | Music together with full-screen sprite effects | a player called in the free lines, and what happens when it takes too long | [sprites/full-screen.md](sprites/full-screen.md) |
 | MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found | a program that shows them, taken apart |
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |

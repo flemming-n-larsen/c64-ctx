@@ -64,6 +64,7 @@ The CPU stops in cycle 12 of a bad line and gets the bus back in cycle 55, unles
 | 4 | 8: cycles 55–62 |
 
 - The cycles are moved, not won. Sprites 1–6 give back two cycles later than 0–5, so both sets cost the same in total.
+- Open side borders on a bad line need cycle 55, so sprite 0 must be off: [open-sides-over-text.md](open-sides-over-text.md).
 - Used in [../display-modes/mufli.md](../display-modes/mufli.md): a register is written just before the beam reaches the first sprite.
 
 ## lookup — use

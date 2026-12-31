@@ -239,6 +239,7 @@ finished:                       //! pal: line=275 hits>=100
 ## constraints
 - The side border loop must take exactly one raster line. Eight sprites use 17 of the 63 cycles, so the loop above has 46. Another number of sprites needs another loop.
 - The first `DEC $D016` must also start at the right cycle. With `DELAY` 57 or 59 the side borders are not open on all lines.
+- Beside text, at most four sprites can be used: [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md).
 - There are no bad lines below line 247, so the bottom border is the easiest place. In the text area, bad lines must be moved away first; see [fld.md](fld.md).
 - The timing is for PAL.
 

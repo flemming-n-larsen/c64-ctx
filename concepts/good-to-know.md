@@ -39,6 +39,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | A sprite row that starts on a bad line cannot get its pointers in time. Change them 1–2 lines early, and store the end of the old row in the new images. | [../sprites/giant-object.md](../sprites/giant-object.md) |
 | Eight double-wide sprites cover the whole visible PAL width, 384 pixels. | [../sprites/full-screen.md](../sprites/full-screen.md) |
 | Eight sprites over text cannot go out over the side borders. Without bad lines they can, in all corners. | [../sprites/giant-object-borders.md](../sprites/giant-object-borders.md) |
+| Text and open side borders together leave room for four sprites, and never sprite 0: it takes the cycle that opens the border on a bad line. | [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md) |
 | On PAL, sprite X goes from 503 to 0 without a jump: objects leave on the right and come in on the left with no special case. | [../sprites/layers.md](../sprites/layers.md) |
 | Sprites collide under the closed border too. | [../sprites/collisions.md](../sprites/collisions.md) |
 

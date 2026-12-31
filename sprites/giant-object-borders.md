@@ -15,7 +15,7 @@ keywords: [giant sprite, sprite over border, sprite in corner, open all borders,
 ## lookup — which borders
 | behind the object | top and bottom border | side borders |
 |---|---|---|
-| text or bitmap | yes | no, with eight sprites |
+| text | yes | only with four sprites or fewer: [open-sides-over-text.md](open-sides-over-text.md) |
 | nothing: a frame without bad lines | yes | yes, on the lines beside the object |
 
 ## pictures
@@ -337,6 +337,7 @@ xhigh:
 - The test was seen to fail on a copy with `DELAY` = 366.
 
 ## links
+- text and open sides together, with four sprites: [open-sides-over-text.md](open-sides-over-text.md)
 - over text: [giant-object.md](giant-object.md)
 - the whole picture covered: [full-screen.md](full-screen.md)
 - open borders: [../effects/open-borders.md](../effects/open-borders.md)

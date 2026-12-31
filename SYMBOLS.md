@@ -116,7 +116,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, sprites/cost.md, concepts/good-to-know.md, sprites/display.md |
-| `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mrfli.md, effects/dycp.md, display-modes/trifli.md, effects/open-borders.md |
+| `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mrfli.md, effects/dycp.md, sprites/open-sides-over-text.md, display-modes/trifli.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mrfli.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
