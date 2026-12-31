@@ -32,6 +32,8 @@ Solid sprites on two kinds of characters. The top band is `%11110000` in hires, 
 |---|---|
 | walk behind trees, in front of the sky | sky in `00` and `01`, trees in `10` and `11`, bit in `$D01B` set |
 | cut a hole in a sprite | a sprite with a lower number, behind the picture, over it: the picture is seen through |
+| hide a part of an object | a mask: see [masking.md](masking.md) |
+| several layers of depth | see [layers.md](layers.md) |
 | outline over a multicolor sprite | normal sprite with a lower number on top |
 | extra color under a bitmap | sprite behind; see [../display-modes/ufli.md](../display-modes/ufli.md) |
 

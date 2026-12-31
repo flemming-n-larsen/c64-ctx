@@ -252,6 +252,7 @@ finished:                       //! pal: line=275 hits>=100
 ## links
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - sprites at different heights in the side border: [dysp.md](dysp.md)
+- a large object from many sprites: [../sprites/big-objects.md](../sprites/big-objects.md)
 - sprite setup: [../sprites/display.md](../sprites/display.md)
 - screen geometry: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
 

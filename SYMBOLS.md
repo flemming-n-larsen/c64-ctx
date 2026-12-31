@@ -110,20 +110,20 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) | tasks/game-loop.md |
-| `$D010` | [io/vic-ii.md](io/vic-ii.md) | graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, concepts/color-mixing.md |
+| `$D010` | [io/vic-ii.md](io/vic-ii.md) | graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
 | `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, concepts/vic-bad-lines.md, effects/fld.md, display-modes/hires-color-mixing.md |
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, sid/model-detect.md, effects/no-bad-lines.md, effects/sprite-multiplexer.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, sprites/cost.md, concepts/good-to-know.md, sprites/display.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mrfli.md, effects/dycp.md, display-modes/trifli.md, effects/open-borders.md |
-| `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/display.md |
+| `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mrfli.md, display-modes/mufli.md, display-modes/rgbx.md |
 | `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, game/frameskip.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md, tasks/game-loop.md |
-| `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/rgbx.md, sprites/priority.md, graphics/unofficial-modes.md |
+| `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/asslace.md, display-modes/rgbx.md, sprites/priority.md, sprites/masking.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mufli.md, display-modes/rgbx.md, sprites/display.md |
-| `$D01D` | [io/vic-ii.md](io/vic-ii.md) | display-modes/rgbx.md, sprites/display.md |
+| `$D01D` | [io/vic-ii.md](io/vic-ii.md) | sprites/big-objects.md, sprites/layers.md, display-modes/rgbx.md, sprites/display.md |
 | `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md, memory/hidden-ram.md |
 | `$D020` | [io/vic-ii.md](io/vic-ii.md) | asm/buddy.md, asm/mads.md, asm/rosetta.md, examples/ca65-minimal-prg.md |

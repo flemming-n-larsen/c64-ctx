@@ -10,6 +10,9 @@ source: c64ref
 | Show a sprite: data, pointer, position, color, size | [display.md](display.md) | All modes in one picture. Tested code. |
 | Smallest program with a sprite | [../examples/kickassembler-sprite.md](../examples/kickassembler-sprite.md) | Ready to build. Tested code. |
 | In front of or behind the picture and other sprites | [priority.md](priority.md) | `$D01B`, and how a sprite cuts holes in another. Tested code. |
+| Hide a part of a sprite: rise from nowhere, fly through a frame | [masking.md](masking.md) | Masks in the background color, or behind the picture. Tested code. |
+| One large object from many sprites | [big-objects.md](big-objects.md) | 4 × 4 sprites from four hardware sprites, no gap. Tested code. |
+| Several layers of depth, parallax | [layers.md](layers.md) | Behind and in front of text, with different speeds. Tested code. |
 | Has a sprite hit something | [collisions.md](collisions.md) | `$D01E` and `$D01F` in sixteen situations. Tested code. |
 | What sprites cost, also when hidden | [cost.md](cost.md) | Choose numbers and Y to save cycles. Tested code. |
 | All sprite registers | [../io/vic-ii.md](../io/vic-ii.md) | Addresses and bits. |
