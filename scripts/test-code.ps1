@@ -75,7 +75,7 @@ function Get-Symptoms($Block) {
 
 # Root documents about the repository itself are not corpus content (same set audit.ps1 exempts).
 $corpus = Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName | Where-Object {
-    [IO.Path]::GetRelativePath($repoRoot, $_.FullName) -notin @('README.md', 'ATTRIBUTION.md', 'PLAN.md', 'STYLE.md')
+    [IO.Path]::GetRelativePath($repoRoot, $_.FullName) -notin @('README.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'STYLE.md')
 }
 $blocks = foreach ($file in $corpus) { Get-CodeBlocks $file $repoRoot }
 $toAssemble = [System.Collections.Generic.List[object]]::new()

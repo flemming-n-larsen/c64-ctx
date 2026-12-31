@@ -1,0 +1,40 @@
+# TOPICS — candidates we do not cover yet
+
+Not corpus content and not facts: a list to choose from. Agents MUST NOT answer from this file. When a topic gets its tested page, delete its row. Add a row when work on something else turns up a topic without a page.
+
+Scope: the original C64 with a disk drive. Out of scope: special features of the Commodore 64 Ultimate (it is only used for testing), and C compilers.
+
+## Disk drive
+| topic | what a tested page would show | where to start |
+|---|---|---|
+| Drive memory map and its two 6522 chips | registers read back from the drive | 1541 ROM listings |
+| Own code in the drive | upload, run, get a result | [Cadaver: IRQ-loader dissected](https://cadaver.github.io/rants/irqload.html) |
+| Drive as a second CPU | the drive calculates while the C64 shows an effect | — |
+| Two bits at a time | measured speed against the KERNAL | [pagetable: 256-byte fast loader](https://www.pagetable.com/?p=568) |
+| GCR decoding while the disk turns | decoding that keeps up with the disk | [lft: GCR decoding on the fly](https://www.linusakesson.net/programming/gcr-decoding) |
+| Own IRQ loader | loading while music and an effect run | Cadaver, above |
+| Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
+| Multi-part demos | hiding the load between parts, memory plan, disk change | — |
+
+## Screen tricks
+| topic | what a tested page would show | where to start |
+|---|---|---|
+| Line crunch | text rows squeezed to one line, scrolling a bitmap upwards | [VIC article](https://cebix.net/VIC-Article.txt) |
+| VSP / DMA delay | the whole picture moved sideways, and the crash on some machines | VIC article |
+| AGSP | any-direction bitmap scrolling from the two above | — |
+| Doubled text lines | the same row shown twice | VIC article |
+| Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
+| FLI bug area covered with sprites | a full 320 pixel wide FLI picture | RECOIL |
+| Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |
+
+## Hardware
+| topic | what a tested page would show | where to start |
+|---|---|---|
+| REU | copying with DMA, measured; VICE emulates it | — |
+| Cartridges larger than 16 KB | bank switching, for example Magic Desk | — |
+
+## Tools
+| topic | what a tested page would show | where to start |
+|---|---|---|
+| Image converters | the same picture through png2prg, Mufflon and others, checked with RECOIL | [tools/graphics-converters.md](tools/graphics-converters.md) |
+| Comparing two routines | same result for all inputs, with cycles and bytes | — |

@@ -44,4 +44,5 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - New factual pages MUST cite supporting local Markdown pages when the facts are already represented locally.
 - Pages derived directly from an upstream article MUST cite that specific upstream URL in `## sources`.
 - Long prose copied from sources MUST NOT be added when compact tables or bullets are sufficient.
+- A topic without a page that turns up during other work SHOULD be added to [TOPICS.md](TOPICS.md). That file is a list of candidates, never a source of facts.
 - After adding, removing, or re-describing a page, run `scripts/generate-routes.ps1`. [ROUTE.md](ROUTE.md), [SYMBOLS.md](SYMBOLS.md), and the `## pages` block in each directory index are generated; editing them by hand is overwritten and fails the audit.
