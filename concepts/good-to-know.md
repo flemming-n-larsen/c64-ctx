@@ -36,6 +36,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | A sprite behind the picture hides sprites with higher numbers, also where the picture covers it. | [../sprites/priority.md](../sprites/priority.md) |
 | A sprite in the background color is an invisible mask: other sprites rise from nowhere. Behind the picture, a mask lets an object fly through a frame. | [../sprites/masking.md](../sprites/masking.md) |
 | Four hardware sprites can make one large object of any height. Change the pointers on the last line of each row. | [../sprites/big-objects.md](../sprites/big-objects.md) |
+| A sprite row that starts on a bad line cannot get its pointers in time. Change them 1–2 lines early, and store the end of the old row in the new images. | [../sprites/giant-object.md](../sprites/giant-object.md) |
+| Eight double-wide sprites cover the whole visible PAL width, 384 pixels. | [../sprites/full-screen.md](../sprites/full-screen.md) |
 | On PAL, sprite X goes from 503 to 0 without a jump: objects leave on the right and come in on the left with no special case. | [../sprites/layers.md](../sprites/layers.md) |
 | Sprites collide under the closed border too. | [../sprites/collisions.md](../sprites/collisions.md) |
 

@@ -248,6 +248,8 @@ PARTS:
 - The test was seen to fail on a copy with `TOP` = 81, where all seams come one line later.
 
 ## links
+- eight sprites wide, and moving up and down: [giant-object.md](giant-object.md)
+- the whole picture: [full-screen.md](full-screen.md)
 - many loose objects: [../effects/sprite-multiplexer.md](../effects/sprite-multiplexer.md)
 - sprites on a whole picture: [../display-modes/nufli.md](../display-modes/nufli.md)
 - cycles per line: [cost.md](cost.md)
