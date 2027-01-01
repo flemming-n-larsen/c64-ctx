@@ -25,6 +25,9 @@ was checked when the claim was written. A picture that alternates between a few 
 them all, separated by commas. The block is then run again, one frame longer each time, until
 every listed picture has been seen; a picture that is not listed fails.
 
+`run: cycles=N sid=6581,8580` runs the block once with each SID model; without it the SID is a
+6581. `image: pal=<hash> sid=8580` holds the picture for one of them.
+
 `disk: empty` puts a newly formatted disk in drive 8, a 1541 with true drive emulation.
 
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
@@ -83,7 +86,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Disk = $false; Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -91,11 +94,15 @@ function Get-Directives($Block) {
         if ($text -notmatch '//!\s*(.+?)\s*$') { continue }
         $directive = $matches[1]
         $where = "$($Block.File):$($Block.Line + $i + 1)"
-        if ($directive -match '^run:\s*cycles=(\d+)$') { $spec.Cycles = [int]$matches[1]; continue }
+        if ($directive -match '^run:\s*cycles=(\d+)(?:\s+sid=((?:6581|8580)(?:,(?:6581|8580))*))?$') {
+            $spec.Cycles = [int]$matches[1]
+            if ($matches[2]) { $spec.Sids = $matches[2] -split ',' }
+            continue
+        }
         if ($directive -eq 'disk: empty') { $spec.Disk = $true; continue }
-        if ($directive -match '^image:\s*(pal|ntsc)=([0-9a-f]{16}(?:,[0-9a-f]{16})*)$') {
+        if ($directive -match '^image:\s*(pal|ntsc)=([0-9a-f]{16}(?:,[0-9a-f]{16})*)(?:\s+sid=(6581|8580))?$') {
             if (-not $label) { throw "${where}: image: has no label above it" }
-            $spec.Images[$matches[1]] = @{ Hash = $matches[2] -split ','; Where = $where; Label = $label }
+            $spec.Images[$matches[1] + $matches[3]] = @{ Hash = $matches[2] -split ','; Where = $where; Label = $label }
             continue
         }
         if ($directive -match '^(picture|zoom|blend):') { continue }   # scripts/pictures.ps1
@@ -145,16 +152,17 @@ try {
             if ($line -match '^al C:([0-9a-fA-F]+) \.(\w+)$') { $addressOf[$matches[2]] = [Convert]::ToInt32($matches[1], 16) }
         }
 
-        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) {
+        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) { foreach ($sid in $spec.Sids) {
+            $shown = if ($spec.Sids.Count -gt 1) { "$standard SID $sid" } else { $standard }
             $claims = @($spec.Claims | Where-Object { $_.Standard -eq $standard })
-            $image = $spec.Images[$standard]
+            $image = $spec.Images["$standard$sid"] ?? $spec.Images[$standard]
             $labels = @(@($claims | ForEach-Object { $_.Label }) + @(if ($image) { $image.Label }) | Sort-Object -Unique)
             $missing = @($labels | Where-Object { -not $addressOf.ContainsKey($_) })
             if ($missing) { throw "$($block.File):$($block.Line): no such label: $($missing -join ', ')" }
 
-            $commands = Join-Path $dir "$standard.mon"
-            $log = Join-Path $dir "$standard.log"
-            $picture = Join-Path $dir "$standard.png"
+            $commands = Join-Path $dir "$standard$sid.mon"
+            $log = Join-Path $dir "$standard$sid.log"
+            $picture = Join-Path $dir "$standard$sid.png"
             Set-Content -LiteralPath $commands -Value @(
                 $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
                 # Take the picture at the label: when the run ends, VICE may be halfway through a frame.
@@ -167,10 +175,10 @@ try {
                     & (Join-Path (Split-Path $X64sc -Parent) 'c1541.exe') -format 'test,01' d64 $image8 *> $null
                     $drive = @('-drive8truedrive', '-drive8type', '1541', '-8', $image8)
                 }
-                @('-default', '-silent', '-warp', "-$standard", '-limitcycles', $Cycles) + $drive + $palette + @(
+                @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $palette + @(
                     '-moncommands', $commands, '-monlog', '-monlogname', $Log, '-autostartprgmode', '1', $program)
             }
-            [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard.out"))
+            [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard$sid.out"))
             if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
 
             $hits = @{}
@@ -193,10 +201,10 @@ try {
                     $hash = if (Test-Path -LiteralPath $picture) { Get-ImageHash $picture } else { 'no picture' }
                     if ($hash -notin $seen) { $seen += $hash }
                 }
-                if ($hash -in $image.Hash -and $seen.Count -eq $image.Hash.Count) { Write-Host "PASS $($image.Where)  image ${standard}: $($seen -join ',')" }
+                if ($hash -in $image.Hash -and $seen.Count -eq $image.Hash.Count) { Write-Host "PASS $($image.Where)  image ${shown}: $($seen -join ',')" }
                 else {
                     $failures++
-                    Write-Host "FAIL $($image.Where)  image ${standard}: claimed $($image.Hash -join ','), got $($seen -join ',')" -ForegroundColor Red
+                    Write-Host "FAIL $($image.Where)  image ${shown}: claimed $($image.Hash -join ','), got $($seen -join ',')" -ForegroundColor Red
                 }
             }
 
@@ -215,14 +223,14 @@ try {
                     $ok = $actual -eq $expected -and $observed.Count -ge $claim.MinHits
                 }
                 if ($ok) {
-                    Write-Host "PASS $($claim.Where)  $($claim.Label) ${standard}: $actual hits=$($observed.Count)"
+                    Write-Host "PASS $($claim.Where)  $($claim.Label) ${shown}: $actual hits=$($observed.Count)"
                 }
                 else {
                     $failures++
-                    Write-Host "FAIL $($claim.Where)  $($claim.Label) ${standard}: claimed $expected hits>=$($claim.MinHits), measured $actual hits=$($observed.Count)" -ForegroundColor Red
+                    Write-Host "FAIL $($claim.Where)  $($claim.Label) ${shown}: claimed $expected hits>=$($claim.MinHits), measured $actual hits=$($observed.Count)" -ForegroundColor Red
                 }
             }
-        }
+        } }
     }
 }
 finally {

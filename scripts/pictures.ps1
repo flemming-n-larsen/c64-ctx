@@ -11,6 +11,7 @@ per frame, after the picture is drawn:
     //! picture: images/fli.png                     the whole VICE picture, 384 x 272 on PAL
     //! picture: images/rgbx-2.png frame=2          the second hash of the `image:` line
     //! picture: images/dycp-2.png cycles=9100000   a moving picture, at another run length
+    //! picture: images/waves-8580.png sid=8580     with the other SID model
     //! zoom: images/fli-zoom.png from=images/fli.png area=32,35,48,16 scale=8 grid=8x8
     //! blend: images/rgbx-eye.png from=images/rgbx-1.png,images/rgbx-2.png,images/rgbx-3.png
 
@@ -52,10 +53,10 @@ function Get-PictureSpec($Block) {
         if ($text -notmatch '//!\s*(.+?)\s*$') { continue }
         $directive = $matches[1]
         $where = "$($Block.File):$($Block.Line + $i + 1)"
-        if ($directive -match '^run:\s*cycles=(\d+)$') { $spec.Run = [int]$matches[1] }
-        elseif ($directive -match '^image:\s*pal=(\S+)$') { $spec.Hashes[$label] = $matches[1] -split ',' }
-        elseif ($directive -match '^picture:\s*(images/\S+\.png)(?:\s+frame=(\d+))?(?:\s+cycles=(\d+))?$') {
-            $spec.Pictures += @{ File = $matches[1]; Frame = [int]($matches[2] ?? 1); Cycles = $matches[3]; Label = $label; Where = $where }
+        if ($directive -match '^run:\s*cycles=(\d+)') { $spec.Run = [int]$matches[1] }
+        elseif ($directive -match '^image:\s*pal=(\S+)(?:\s+sid=(\d+))?$') { $spec.Hashes[$label + $matches[2]] = $matches[1] -split ',' }
+        elseif ($directive -match '^picture:\s*(images/\S+\.png)(?:\s+frame=(\d+))?(?:\s+cycles=(\d+))?(?:\s+sid=(6581|8580))?$') {
+            $spec.Pictures += @{ Sid = $matches[4]; File = $matches[1]; Frame = [int]($matches[2] ?? 1); Cycles = $matches[3]; Label = $label; Where = $where }
         }
         elseif ($directive -match '^zoom:\s*(images/\S+\.png) from=(\S+) area=(\d+),(\d+),(\d+),(\d+) scale=(\d+)(?: grid=(\d+)x(\d+))?$') {
             $spec.Derived += @{ File = $matches[1]; From = $matches[2]; Area = [int[]]($matches[3..6]); Scale = [int]$matches[7]; Grid = [int[]]@(($matches[8] ?? 0), ($matches[9] ?? 0)); Where = $where }
@@ -68,11 +69,11 @@ function Get-PictureSpec($Block) {
     return $spec
 }
 
-function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string]$Target) {
+function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string]$Target, [string]$Sid) {
     $commands = Join-Path $Dir 'shot.mon'
     Set-Content -LiteralPath $commands -Value @("trace exec `$$Address", ('command 1 "screenshot \"{0}\" 2"' -f $Target.Replace('\', '/')))
     Start-Process -FilePath $X64sc -WorkingDirectory $Dir -Wait -RedirectStandardOutput "$Target.out" -RedirectStandardError "$Target.err" -ArgumentList (@(
-        '-default', '-silent', '-warp', '-pal', '-limitcycles', $Cycles) + $palette + @('-moncommands', $commands,
+        '-default', '-silent', '-warp', '-pal', '-sidenginemodel', ($Sid -eq '8580' ? 257 : 256), '-limitcycles', $Cycles) + $palette + @('-moncommands', $commands,
         '-monlog', '-monlogname', "$Target.log", '-autostartprgmode', '1', $Program))
     if (-not (Test-Path -LiteralPath $Target)) { throw "VICE took no picture for $Program" }
 }
@@ -96,13 +97,13 @@ try {
             foreach ($picture in $spec.Pictures) {
                 $target = Join-Path $repoRoot $picture.File
                 [void](New-Item -ItemType Directory -Force -Path (Split-Path $target))
-                $wanted = $spec.Hashes[$picture.Label]
+                $wanted = $spec.Hashes[$picture.Label + $picture.Sid]
                 # A picture that alternates between frames: try the next frames until the wanted one is there.
                 $tries = if ($wanted) { 8 * $wanted.Count } else { 1 }
                 $done = $wanted -and (Test-Path -LiteralPath $target) -and (Get-ImageHash $target) -eq $wanted[$picture.Frame - 1]
                 for ($try = 0; $try -lt $tries -and -not $done; $try++) {
                     $shot = Join-Path $dir "$([guid]::NewGuid().ToString('n')).png"
-                    Save-ViceScreen $dir (Join-Path $dir 'block.prg') $symbols[$picture.Label] ([int]($picture.Cycles ?? $spec.Run) + $try * 19656) $shot
+                    Save-ViceScreen $dir (Join-Path $dir 'block.prg') $symbols[$picture.Label] ([int]($picture.Cycles ?? $spec.Run) + $try * 19656) $shot $picture.Sid
                     $done = -not $wanted -or (Get-ImageHash $shot) -eq $wanted[$picture.Frame - 1]
                     if ($done) { Copy-Item -LiteralPath $shot -Destination $target -Force }
                 }
@@ -113,7 +114,7 @@ try {
             $count++
             $target = Join-Path $repoRoot $picture.File
             if (-not (Test-Path -LiteralPath $target)) { $failures.Add("$($picture.Where): $($picture.File) is missing; run scripts/pictures.ps1 -Update"); continue }
-            $wanted = $spec.Hashes[$picture.Label]
+            $wanted = $spec.Hashes[$picture.Label + $picture.Sid]
             if ($wanted -and (Get-ImageHash $target) -ne $wanted[$picture.Frame - 1]) {
                 $failures.Add("$($picture.Where): $($picture.File) does not show the picture that image: locks")
             }

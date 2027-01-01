@@ -2,78 +2,160 @@
 type: reference
 domain: sid
 granularity: recipe
-summary: "Make a single note sound: volume, frequency, pulse width, envelope, gate."
-keywords: [play note, gate, ADSR, envelope, pulse width]
+verified: vice
+summary: "Start and end a note on any voice, with sounds from a table."
+keywords: [play note, GATE, chord, sound table, instrument]
 ---
 
-## sequence
-
-1. **Initialize master volume** — write `$0F` to `$D418` (VOL=15, no filter mode). Without this, every voice is silent regardless of envelope or waveform.
-2. **Set frequency** — write the 16-bit oscillator value low/high to `FREQLO`/`FREQHI` (voice 1: `$D400`/`$D401`; voice 2: `$D407`/`$D408`; voice 3: `$D40E`/`$D40F`). Hz ≈ value × 0.0587 (PAL).
-3. **Set pulse width** (only if the pulse waveform is used) — write the 12-bit PW to `PWLO`/`PWHI` nybble (voice 1: `$D402`/`$D403`). Avoid `$000` and `$FFF` — both produce no audible pulse.
-4. **Set ATDCY** — write attack nybble (bits 7-4) and decay nybble (bits 3-0) to `ATDCY` (voice 1: `$D405`).
-5. **Set SUREL** — write sustain level (bits 7-4) and release nybble (bits 3-0) to `SUREL` (voice 1: `$D406`). Sustain is a level 0-15, not a rate.
-6. **Gate ON** — set bit 0 (GATE) of the voice control register `CR` together with the waveform bit (TRI/SAW/PUL/NOI). This starts the attack-decay-sustain phase.
-7. **Gate OFF for release** — after the note duration, clear GATE (keep the waveform bit) to start the release phase. Re-gate the same voice only after release completes, or the envelope re-triggers from the current level.
+## facts
+- A note needs a frequency, an envelope, a waveform with GATE on, and the volume in `$D418`.
+- The voices are 7 bytes apart. With 0, 7 or 14 in X, the same code plays on all three.
+- To end the note, write the same waveform with GATE off. Writing 0 instead cuts the sound at once, because the waveform is gone.
+- A new note on a voice that still sounds needs GATE off first, and a hard restart to start in time: see [../music/hard-restart.md](../music/hard-restart.md).
 
 ## lookup
-
-| need | read | notes |
+| write | to | note |
 |---|---|---|
-| All SID registers `$D400-$D418`, R/W, CR bits, ATDCY rate table | [registers.md](registers.md) | Frequency formula, PW range, OSC3/ENV3 read-only |
-| Voice 1 vs 2 vs 3 register offsets | [registers.md](registers.md) | Same 7-byte layout repeats; RING/SYNC source rotates 3→1→2 |
-| Filter cutoff/resonance/routing `$D415-$D417` | [registers.md](registers.md) | Cutoff is 11-bit, split low/high; route per voice via `$D417` bits 0-2 |
-| BASIC `POKE` equivalents for SID | [../basic/graphics-sound.md](../basic/graphics-sound.md) | Same registers as `54272+offset` |
-| Frequency tables and note values | [frequency-table.md](frequency-table.md) | PAL A440 16-bit register values; 8 octaves |
+| 0 | `$D400`–`$D418` | once, first |
+| 15 | `$D418` | volume, once |
+| frequency | `$D400`, `$D401` | from the table |
+| pulse width | `$D402`, `$D403` | only for pulse; 2048 is the middle |
+| waveform + 1 | `$D404` | GATE on |
+| attack, decay | `$D405` | |
+| sustain, release | `$D406` | |
+| … | | the note is held |
+| waveform | `$D404` | GATE off |
 
-## constraints
-
-- `$D418` master VOL MUST be set to a non-zero value before any sound is audible — power-on state is 0.
-- All SID registers `$D400-$D418` are write-only; reads return unpredictable values. Only `$D419-$D41C` (paddles, OSC3, ENV3) read back.
-- GATE bit MUST be cleared between consecutive notes on the same voice; re-gating without clearing keeps the envelope at sustain.
-- TEST bit (CR bit 3) MUST be cleared during normal play; leaving it set holds the oscillator at 0 and silences the voice.
-- Pulse waveform REQUIRES both PUL bit set in CR and a non-zero, non-`$FFF` PW value.
-- Frequency formula assumes PAL clock (`985248` Hz). NTSC uses `1022727` Hz — same FREQ value produces a slightly different pitch.
-- Multiple waveform bits MAY be combined, but the result is chip-revision-dependent (6581 vs 8580 differ); MIDI-style tunings tuned for one chip may not sound identical on the other.
-- Voice 3 may be silenced from the mixer via `$D418` bit 7 (3OFF) while still running its envelope/oscillator — useful for using ENV3/OSC3 as modulation sources.
-- Code SHOULD NOT touch SID during a raster interrupt that also services player ticks unless the player is re-entrant.
+| sound in the example | waveform | envelope |
+|---|---|---|
+| 0, organ | pulse, 50 % | short attack, full level, short release |
+| 1, bell | triangle | no attack, dies away |
+| 2, bass | sawtooth | no attack, level 10 |
 
 ## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
 
-Minimal one-shot triangle note on voice 1 (assembler-style pseudo-code; addresses written as `$D4xx`):
+```kickass
+BasicUpstart2(start)
+//! run: cycles=9000000 sid=6581,8580
 
-```
-LDA #$0F : STA $D418    ; master volume = 15
-LDA #$30 : STA $D405    ; attack=3 (24 ms), decay=0 (6 ms)
-LDA #$F8 : STA $D406    ; sustain=15, release=8 (240 ms)
-LDA #$10 : STA $D400    ; freq lo
-LDA #$22 : STA $D401    ; freq hi (~mid-range note)
-LDA #$11 : STA $D404    ; TRI + GATE (start ADS)
-; ... wait note duration ...
-LDA #$10 : STA $D404    ; TRI, GATE=0 (start release)
+.const PAL = 985248
+.function Note(n) .return round(440 * pow(2, (n - 57) / 12) * 16777216 / PAL)
+
+* = $0810
+// Start a note: X = voice (0, 7 or 14), Y = number of the sound, A = note, C-0 is 0
+note_on: {
+    sty sound
+    tay
+    lda freq_low,y
+    sta $d400,x
+    lda freq_high,y
+    sta $d401,x
+    ldy sound: #0
+    lda width_low,y
+    sta $d402,x
+    lda width_high,y
+    sta $d403,x
+    lda wave,y                  // GATE first, then the envelope
+    ora #%00000001
+    sta $d404,x
+    lda attack_decay,y
+    sta $d405,x
+    lda sustain_release,y
+    sta $d406,x
+    rts
+}
+// End a note: X = voice, Y = number of the sound
+note_off: {
+    lda wave,y                  // the same waveform, GATE off: release
+    sta $d404,x
+    rts
+}
+silence: {                      // all registers to 0
+    ldx #24
+    lda #0
+!:  sta $d400,x
+    dex
+    bpl !-
+    rts
+}
+//                       organ bell  bass
+wave:            .byte    $40,  $10,  $20
+width_low:       .byte    $00,  $00,  $00
+width_high:      .byte    $08,  $00,  $00
+attack_decay:    .byte    $20,  $0a,  $09
+sustain_release: .byte    $f4,  $0a,  $a8
+freq_low:  .fill 95, <Note(i)
+freq_high: .fill 95, >Note(i)
+
+// ---- a chord: C, E and G, one after another, held, and ended ----
+start:
+    TestInit()
+    jsr silence
+    lda #15                     // volume
+    sta $d418
+    ldx #0
+    ldy #0
+    lda #4 * 12 + 0
+    jsr note_on
+    jsr wait
+    ldx #7
+    ldy #0
+    lda #4 * 12 + 4
+    jsr note_on
+    jsr wait
+    ldx #14
+    ldy #0
+    lda #4 * 12 + 7
+    jsr note_on
+    jsr wait
+
+// ---- test: the envelope of voice 3 ----
+    lda $d41c
+    cmp #255                    // sustain 15
+    Equal()
+    ldx #14
+!:  ldy #0
+    jsr note_off
+    txa
+    sec
+    sbc #7
+    tax
+    bcs !-
+    jsr wait
+    lda $d41c                   // release 4: silent after 114 ms, 6 frames
+    Equal()
+    jsr test_frame
+passed:                         //! pal: line=100 hits>=1
+    jmp *-3
+wait:
+    ldy #25
+!:  jsr test_line
+    dey
+    bne !-
+    rts
+
+#import "measure.asm"
 ```
 
-BASIC `POKE` form of the same first writes:
+## constraints
+- `note_on` changes A and Y. X is kept.
+- The highest note in the table is A#-7, number 94. B-7 does not fit in 16 bits on PAL.
+- The frequencies are for PAL. For NTSC see [frequency-table.md](frequency-table.md).
 
-```
-10 POKE 54296,15        : REM $D418 = volume 15
-20 POKE 54277,48        : REM $D405 = ATTACK=3, DECAY=0
-30 POKE 54278,248       : REM $D406 = SUSTAIN=15, RELEASE=8
-40 POKE 54272,16        : POKE 54273,34   : REM freq lo/hi
-50 POKE 54276,17        : REM TRI + GATE ON
-```
+## verification
+- Covers: the routines and the envelope of voice 3, with both SID models, in VICE. Real hardware has not been run.
+- The envelope of voice 3 is at full level while the chord is held, and at 0 after `note_off`.
+- The sound was recorded from VICE once. Its strongest tones were 262, 329 and 393 Hz: C, E and G are 261.6, 329.6 and 392.0 Hz, and the recording could tell tones 2.2 Hz apart.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the envelope is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that never sets GATE.
 
 ## links
-
-- waveforms: [waveforms.md](waveforms.md)
-- frequency table (PAL A440): [frequency-table.md](frequency-table.md)
-- frequency calculation: [frequency-calculation.md](frequency-calculation.md)
-- hard restart: [../music/hard-restart.md](../music/hard-restart.md)
-- I/O area memory: [../memory/io-area.md](../memory/io-area.md)
-- raster interrupt: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
+- all registers: [registers.md](registers.md)
+- envelope: [envelope.md](envelope.md)
+- a whole tune: [../music/player.md](../music/player.md)
+- in BASIC: [../basic/graphics-sound.md](../basic/graphics-sound.md)
 
 ## sources
-
-- SID registers: [registers.md](registers.md)
-- BASIC graphics/sound: [../basic/graphics-sound.md](../basic/graphics-sound.md)
-- SID index: [INDEX.md](INDEX.md)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- The code is this repository's own.
