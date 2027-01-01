@@ -2,6 +2,7 @@
 type: reference
 domain: concepts
 granularity: atomic
+verified: pages
 summary: "Ways to show more than the 16 colors, or more of them close together; each with tested code."
 keywords: [color mixing, color expansion, more than 16 colors, interlacing, dithering, sprite underlay]
 ---
@@ -16,8 +17,8 @@ keywords: [color mixing, color expansion, more than 16 colors, interlacing, dith
 | technique | how | flicker | tested code |
 |---|---|:---:|---|
 | checkerboard | two colors in turn, pixel by pixel | no | [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md) |
-| ALM, alternate lines | one color on even lines, the other on odd lines | no | the same page |
-| DCM, changing checkerboard | the two colors change places in every frame | yes | the same page |
+| ALM, alternate lines | one color on even lines, the other on odd lines | no | [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md) |
+| DCM, changing checkerboard | the two colors change places in every frame | yes | [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md) |
 | two pictures in turn | each is shown 25 times a second on PAL | yes | [../display-modes/interlace.md](../display-modes/interlace.md)<br>[../display-modes/ifli.md](../display-modes/ifli.md)<br>[../display-modes/eci.md](../display-modes/eci.md) |
 | three pictures in turn | colored sprites behind black characters | yes | [../display-modes/rgbx.md](../display-modes/rgbx.md) |
 
@@ -34,6 +35,9 @@ keywords: [color mixing, color expansion, more than 16 colors, interlacing, dith
 ## constraints
 - Two pictures in turn MUST change once per frame, outside the visible picture.
 - A screenshot shows one frame. To see a mix of two, blend two screenshots.
+
+## verification
+- Covers: nothing is measured here. Every row links to a tested page, and `scripts/audit.ps1` checks that it does.
 
 ## links
 - brightness: [../colors/luma-clusters.md](../colors/luma-clusters.md)

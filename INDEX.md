@@ -33,9 +33,9 @@ source: c64ref
 | CIA timers, keyboard scan, joystick | [io/cia1.md](io/cia1.md) | [io/joystick.md](io/joystick.md) | CIA1 IRQ; CIA2 NMI and VIC bank. |
 | Read the keyboard | [tasks/read-keyboard.md](tasks/read-keyboard.md) | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | KERNAL `GETIN` vs direct matrix scan. |
 | Keyboard and joysticks in one game, extra buttons | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | [io/joystick.md](io/joystick.md) | Port 1 disturbs the keyboard; nine keys are safe. |
-| Mouse, paddles, light pen | [io/pointing-devices.md](io/pointing-devices.md) | [io/mouse-1351.md](io/mouse-1351.md) | 1351 proportional mode vs joystick mode. |
+| Mouse, paddles | [io/mouse-1351.md](io/mouse-1351.md) | [io/joystick.md](io/joystick.md) | Counter from 0 to 63 in the SID registers. |
 | D64/D71/D81 disk image format | [io/disk-formats.md](io/disk-formats.md) | [kernal/file-io.md](kernal/file-io.md) | Track/sector layout, BAM, directory. |
-| Serial bus, fast loaders, tape | [io/disk-tape-io.md](io/disk-tape-io.md) | [io/fast-loaders.md](io/fast-loaders.md) | IEC protocol and custom transfer routines. |
+| Serial bus, drive commands, fast loaders | [kernal/serial-bus.md](kernal/serial-bus.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | KERNAL calls, and loaders that run with music. |
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
@@ -43,7 +43,7 @@ source: c64ref
 | BASIC V2 keywords, functions, tokens | [basic/keywords.md](basic/keywords.md) | [basic/tokens.md](basic/tokens.md) | Distinguish token bytes from PETSCII. |
 | Call machine code from BASIC (`SYS`) | [basic/machine-code-bridge.md](basic/machine-code-bridge.md) | [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Load address, `SYS` stub, parameter passing. |
 | PETSCII, screen codes, control codes | [charset/petscii.md](charset/petscii.md) | [charset/screen-codes.md](charset/screen-codes.md) | PETSCII and screen codes are different code spaces. |
-| Custom character set | [tasks/custom-charset.md](tasks/custom-charset.md) | [concepts/character-sets.md](concepts/character-sets.md) | Charset base via `$D018`; avoid the ROM holes. |
+| Custom character set | [tasks/custom-charset.md](tasks/custom-charset.md) | [charset/INDEX.md](charset/INDEX.md) | Charset base via `$D018`; avoid the ROM holes. |
 | C64 color numbers and palette | [colors/palette.md](colors/palette.md) | [colors/luma-clusters.md](colors/luma-clusters.md) | The 9 brightness levels decide gradients, contrast and mixing. Palettes: [colors/palettes.md](colors/palettes.md). |
 | VIC-II screen modes, enable bits, color sources | [graphics/screen-modes.md](graphics/screen-modes.md) | [io/vic-ii.md](io/vic-ii.md) | All 8 ECM/BMM/MCM combinations. |
 | Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI, PRS…) | [display-modes/INDEX.md](display-modes/INDEX.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |

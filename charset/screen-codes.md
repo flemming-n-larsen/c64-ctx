@@ -57,7 +57,7 @@ keywords: [screen codes, screen matrix, reverse range, glyph index]
 ## sources
 
 - charset index: [INDEX.md](INDEX.md)
-- character-set concept: [../concepts/character-sets.md](../concepts/character-sets.md)
+- the four kinds of numbers: [INDEX.md](INDEX.md)
 - primary chargen: [chargen-primary.md](chargen-primary.md)
 - c64ref: [charset/generate.py](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/generate.py)
 - `$D018` bit 1 was seen to change when the character set was switched in VICE 3.11 x64sc. Glyph names agree with [chargen-primary.md](chargen-primary.md).

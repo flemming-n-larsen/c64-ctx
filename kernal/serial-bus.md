@@ -185,7 +185,7 @@ ok_end:
 ## links
 - with file numbers: [file-io.md](file-io.md)
 - the lines of the bus: [../io/cia2.md](../io/cia2.md)
-- fast loaders: [../io/fast-loaders.md](../io/fast-loaders.md)
+- fast loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.

@@ -40,7 +40,6 @@ source: c64ref
 | VIC-II display and sprite geometry | [Commodore 64 Programmer's Reference Guide — Programming Graphics](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf) | [../concepts/screen-geometry.md](../concepts/screen-geometry.md) |
 | Commodore 1351 mouse protocol | [Commodore 1351 Mouse User's Manual](https://www.vincenzoscarpa.it/biblioteca/manuali/eng/c64/Commodore64-1351-Mouse-Users-Guide.pdf) | [../io/mouse-1351.md](../io/mouse-1351.md) |
 | Passport/Syntech MIDI interface | [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf) | [../io/midi.md](../io/midi.md) |
-| VIC-1541 drive and serial-bus architecture | [Commodore VIC-1541 Floppy Drive User's Manual](https://www.commodore.ca/wp-content/uploads/2018/11/commodore_vic_1541_floppy_drive_users_manual.pdf) | [../io/fast-loaders.md](../io/fast-loaders.md) |
 | PSID/RSID container | [HVSC `SID_file_format.txt`](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt) | [../music/sid-file-format.md](../music/sid-file-format.md) |
 
 ## source-trust
@@ -146,6 +145,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | source | wrong claim | evidence |
 |---|---|---|
 | c64ref, `c64mem/c64mem_mapc64.txt` (Mapping the C64) | a `1` in bit 5 of `$0001` turns the tape motor on; `$0000` is `$EF` after power on | The KERNAL turns the motor off with `ORA #$20` at `$FCCC`. Measured in [../io/processor-port.md](../io/processor-port.md): `$00` is `$2F`, and `$01` has bit 5 set while nothing is loaded. |
+| c64ref, `c64io/c64io_mapc64.txt` (Mapping the C64) | `$DC0E` bit 5 and `$DC0F` bit 7 are described the wrong way round | Measured in [../io/cia1.md](../io/cia1.md): bit 7 of `$DC0F` = `1` sets the alarm. `$DC0E` bit 5 = `1` counts the CNT line: `c64io_prg.txt` in the same folder. |
 | codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) | timer `$4550` for an NTSC tune on PAL | The ratio is used the wrong way round. Measured in [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md): `$4054`. |
 
 ## source-authority

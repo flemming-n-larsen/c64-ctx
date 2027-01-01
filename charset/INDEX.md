@@ -4,6 +4,16 @@ domain: charset
 source: c64ref
 ---
 
+## facts
+- The same letter has different numbers in different places. Do not mix them.
+
+| numbers | where | `A` |
+|---|---|---:|
+| position in the matrix | what the keyboard gives: `$CB` | `$0A` |
+| PETSCII | `CHROUT`, `GETIN`, file names, BASIC strings | `$41` |
+| screen code | bytes in screen RAM | `$01` |
+| glyph | 8 bytes in the character ROM, at 8 × screen code | `$18` … |
+
 ## routes
 | need | read | notes |
 |---|---|---|
@@ -22,7 +32,6 @@ _Every page in this domain is reached from `## routes` above._
 ## related
 | domain | read | why |
 |---|---|---|
-| Concepts | [../concepts/character-sets.md](../concepts/character-sets.md) | Code-space distinctions. |
 | Memory | [../memory/map.md](../memory/map.md) | Screen matrix and character ROM locations. |
 | Colors | [../colors/palette.md](../colors/palette.md) | Color control codes and palette values. |
 | Tasks | [../tasks/print-to-screen.md](../tasks/print-to-screen.md) | Screen output recipe. |

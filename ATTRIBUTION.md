@@ -119,9 +119,6 @@ reproduced:
   1986; used by `io/mouse-1351.md`.
 - **Passport MIDI Interface User's Manual** — Passport Designs, Inc.; used by
   `io/midi.md` for the Passport/Syntech hardware map.
-- **Commodore VIC-1541 Floppy Drive User's Manual** — Commodore Business
-  Machines, Inc.; used by `io/fast-loaders.md` for drive and serial-bus
-  architecture.
 - **SID File Format Description** — HVSC format documentation by Michael
   Schwendt, Simon White, Dag Lem, Wilfred Bos, and LaLa; used by
   `music/sid-file-format.md`.

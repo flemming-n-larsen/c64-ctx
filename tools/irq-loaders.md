@@ -44,8 +44,7 @@ From C64-Wiki's comparison; not tested here.
 
 ## links
 
-- fast loaders: [../io/fast-loaders.md](../io/fast-loaders.md)
-- transfer protocols: [../io/data-transfer-protocols.md](../io/data-transfer-protocols.md)
+- serial bus with the KERNAL: [../kernal/serial-bus.md](../kernal/serial-bus.md)
 - crunchers: [crunchers.md](crunchers.md)
 
 ## sources

@@ -11,7 +11,7 @@ source: c64ref
 | Banking ROM, RAM, I/O, character ROM | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | All eight values of `$01`, tested. |
 | IRQ/NMI vectors and interrupt constraints | [../irq/overview.md](../irq/overview.md) | Canonical interrupt route now lives in `/irq`. |
 | Screen matrix and color RAM relationship | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) | Banks, `$D018` and the character ROM. |
-| PETSCII vs screen code vs keyboard matrix | [character-sets.md](character-sets.md) | Agents MUST NOT conflate code spaces. |
+| PETSCII vs screen code vs keyboard matrix | [../charset/INDEX.md](../charset/INDEX.md) | Agents MUST NOT conflate code spaces. |
 | VIC-II bad lines and CPU cycle theft | [vic-bad-lines.md](vic-bad-lines.md) | Use before writing cycle-exact or raster-timed code. |
 | Avoid all bad lines and keep sprites | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | Display off only in line 48. Tested code. |
 | Good to know: short facts that save cycles and time | [good-to-know.md](good-to-know.md) | Each links to the tested page. |
@@ -21,7 +21,7 @@ source: c64ref
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
-| How the EXROM and GAME expansion-port lines combine with $0001 to pick a memory map. | [cartridge-modes.md](cartridge-modes.md) | cartridge, EXROM, GAME, PLA, expansion port, memory config |
+| Make a cartridge of 8 or 16 KB: start code, and what the CPU sees in each mode. | [cartridge-modes.md](cartridge-modes.md) | cartridge, EXROM, GAME, CBM80, ROML, ROMH, Ultimax, cartridge start |
 <!-- /GENERATED:routes -->
 
 ## related

@@ -10,7 +10,7 @@ keywords: [load file, save file, SETLFS, SETNAM, disk speed]
 ## facts
 - `SETNAM`, `SETLFS`, then `LOAD` or `SAVE`. Afterwards, carry set means an error, with the number in A.
 - The file starts with two bytes: the address it was saved from. `LOAD` can use that address or another one.
-- The KERNAL is slow: a file of 10003 bytes, such as a Koala picture, takes 24 to 27 seconds from a 1541, about 400 bytes per second. For anything bigger, use a fast loader; see [../io/fast-loaders.md](../io/fast-loaders.md).
+- The KERNAL is slow: a file of 10003 bytes, such as a Koala picture, takes 24 to 27 seconds from a 1541, about 400 bytes per second. For anything bigger, use a fast loader; see [../tools/irq-loaders.md](../tools/irq-loaders.md).
 
 ## lookup
 | call | address | in |

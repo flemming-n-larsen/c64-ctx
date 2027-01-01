@@ -30,7 +30,7 @@ source: c64ref
 | Directory index | `type: index`, `domain`, `source` | `domain` MUST match its directory (`cpu/6502` for that nested domain). Indexes MUST NOT declare `summary` or `keywords`. |
 | Factual reference | `type: reference`, `domain`, `granularity`, `summary`, `keywords` | `granularity` SHOULD be `atomic`, `chip`, `device`, or `recipe`. |
 
-- `verified: vice` or `verified: source` MAY be added to a factual reference, and only under the rules in `## verification`. A page without it is unverified.
+- `verified: vice`, `verified: source` or `verified: pages` MAY be added to a factual reference, and only under the rules in `## verification`. A page without it is unverified.
 - `source` MAY be omitted from factual references when the `## sources` section is the more accurate mixed-source authority.
 - When present, `source` MUST use the canonical identifier already used by the repository: `c64ref`, `codebase64.net`, `commodore-manual`, `hvsc`, `6502.org`, `assembler-docs`, `tool-docs`, `cross-domain`, or `mixed`.
 - `summary` MUST state what the page **answers**, not what it contains: `Six-step sprite setup: data alignment, pointer, position, color, enable last.`, not `Covers sprite display.` A summary that restates the heading list is dead weight; a summary that states the answer shape lets an agent reject the page from its first few lines.
@@ -118,9 +118,11 @@ A page is verified when a test reproduces its claims, not when someone has read 
 | `//!` directive | A measured claim inside a `kickass` block. `scripts/test-vice.ps1` runs the block in x64sc and fails unless the measurement equals the claim. |
 | `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
 | `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have a `## verification` section. The source MUST be rated `primary` in [sources/INDEX.md](sources/INDEX.md) `## source-trust`. |
+| `verified: pages` | Front matter of a page that only collects facts from other pages. Every table row MUST link to a page with `verified: vice` or `verified: source`; the audit checks it. |
 | `## verification` | What was measured or compared, how to read the directives, tool versions, and any result the test does not repeat. |
 
 - Directive syntax: `//! pal: line=102 cycle=3 hits>=1000` or `//! ntsc: ...` after a label, on the label's line or on comment lines below it. `line=` and `cycle=` are decimal and MAY be ranges (`cycle=9-15`), meaning the lowest and highest value seen. `cycle=` MAY be left out when only the line matters. `//! run: cycles=N` sets the run length, and `//! run: cycles=N sid=6581,8580` runs the block with each SID model.
+- What is connected: `//! cartridge: 8`, `16` or `ultimax` starts the block as a cartridge. `//! port1: mouse` and `//! port2: paddles` put a device in a port. `//! midi: passport` adds a MIDI cartridge. `//! disk: empty` gives a new disk.
 - `//! image: pal=<hash>[,<hash>...]` locks the picture. It stands under a label that runs once per frame, after the picture is drawn, and lists one hash per frame the picture alternates between. The picture MUST first be compared with an independent model, and `## verification` MUST say so; a hash alone only proves that nothing changed.
 - Timing and cycle numbers on a verified page MUST be measured. A number that was calculated MUST NOT be stated.
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.

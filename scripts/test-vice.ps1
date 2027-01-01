@@ -30,6 +30,12 @@ every listed picture has been seen; a picture that is not listed fails.
 
 `disk: empty` puts a newly formatted disk in drive 8, a 1541 with true drive emulation.
 
+`cartridge: 8` starts the block as a cartridge instead of a program: 8 KB from $8000. `16` is 16 KB
+from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000.
+
+`port1: mouse` or `port2: mouse` connects a 1351 mouse that nobody moves; `paddles` the same with paddles.
+`midi: passport` connects a Passport MIDI interface without instruments.
+
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
 user's VICE settings are neither read nor written. Colors are those of colors/palette.md. Local only; not run in CI.
 #>
@@ -86,7 +92,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -100,6 +106,12 @@ function Get-Directives($Block) {
             continue
         }
         if ($directive -eq 'disk: empty') { $spec.Disk = $true; continue }
+        if ($directive -match '^cartridge:\s*(8|16|ultimax)$') { $spec.Cartridge = $matches[1]; continue }
+        if ($directive -eq 'midi: passport') { $spec.Options += '-midi', '-miditype', '1'; continue }
+        if ($directive -match '^port([12]):\s*(mouse|paddles)$') {
+            $spec.Options += "-controlport$($matches[1])device", @{ mouse = '3'; paddles = '2' }[$matches[2]]
+            continue
+        }
         if ($directive -match '^image:\s*(pal|ntsc)=([0-9a-f]{16}(?:,[0-9a-f]{16})*)(?:\s+sid=(6581|8580))?$') {
             if (-not $label) { throw "${where}: image: has no label above it" }
             $spec.Images[$matches[1] + $matches[3]] = @{ Hash = $matches[2] -split ','; Where = $where; Label = $label }
@@ -147,6 +159,17 @@ try {
             $failures++
             continue
         }
+        $start = @('-autostartprgmode', '1', $program)
+        if ($spec.Cartridge) {
+            # A cartridge image is the memory from $8000 on, without a load address.
+            $prg = [IO.File]::ReadAllBytes($program)
+            $image = [byte[]]::new($(if ($spec.Cartridge -eq '8') { 0x2000 } elseif ($spec.Cartridge -eq '16') { 0x4000 } else { 0x8000 }))
+            [Array]::Copy($prg, 2, $image, $prg[0] + 256 * $prg[1] - 0x8000, $prg.Length - 2)
+            if ($spec.Cartridge -eq 'ultimax') { $image = [byte[]]($image[0..0x1fff] + $image[0x6000..0x7fff]) }
+            $cartridge = Join-Path $dir 'block.bin'
+            [IO.File]::WriteAllBytes($cartridge, $image)
+            $start = @("-cart$($spec.Cartridge)", $cartridge)
+        }
         $addressOf = @{}
         foreach ($line in Get-Content -LiteralPath (Join-Path $dir 'block.vs')) {
             if ($line -match '^al C:([0-9a-fA-F]+) \.(\w+)$') { $addressOf[$matches[2]] = [Convert]::ToInt32($matches[1], 16) }
@@ -175,8 +198,8 @@ try {
                     & (Join-Path (Split-Path $X64sc -Parent) 'c1541.exe') -format 'test,01' d64 $image8 *> $null
                     $drive = @('-drive8truedrive', '-drive8type', '1541', '-8', $image8)
                 }
-                @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $palette + @(
-                    '-moncommands', $commands, '-monlog', '-monlogname', $Log, '-autostartprgmode', '1', $program)
+                @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $spec.Options + $palette + @(
+                    '-moncommands', $commands, '-monlog', '-monlogname', $Log) + $start
             }
             [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard$sid.out"))
             if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }

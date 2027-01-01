@@ -135,8 +135,21 @@ foreach ($file in $markdownFiles) {
             # evidence it promises is at least present. Whether the evidence
             # holds is decided by scripts/test-vice.ps1 and scripts/test-sources.ps1.
             if ($metadata.ContainsKey('verified')) {
-                if ($metadata['verified'] -notin @('vice', 'source')) {
-                    Add-AuditError "${relative}: verified MUST be 'vice', 'source' or absent"
+                if ($metadata['verified'] -notin @('vice', 'source', 'pages')) {
+                    Add-AuditError "${relative}: verified MUST be 'vice', 'source', 'pages' or absent"
+                }
+                # A page that only collects facts from other pages is as good as those pages.
+                if ($metadata['verified'] -eq 'pages') {
+                    foreach ($row in [regex]::Matches($content, '(?m)^\|(?! *:?-).*\|\s*$\n(?!\| *:?-)')) {
+                        $targets = @([regex]::Matches($row.Value, '\]\(([^)#:]+\.md)'))
+                        $bad = @($targets | Where-Object {
+                            $path = Join-Path $file.DirectoryName $_.Groups[1].Value
+                            -not (Test-Path $path) -or (Get-Content -Raw $path) -notmatch '(?m)^verified: (vice|source)'
+                        })
+                        if ($targets.Count -eq 0 -or $bad.Count -gt 0) {
+                            Add-AuditError "${relative}: row without a link to a tested page: $($row.Value.Trim())"
+                        }
+                    }
                 }
                 $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
                 if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0) {

@@ -2,6 +2,7 @@
 type: reference
 domain: concepts
 granularity: atomic
+verified: pages
 summary: "Short facts for demos and games that save cycles or hours, each with its tested page."
 keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 ---
@@ -34,6 +35,13 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| The VIC bank can be changed with `$DD02` alone. Then a loader can write whole bytes to `$DD00`, and the picture stays. | [../io/cia2.md](../io/cia2.md) |
+| A read of color RAM has rubbish in the upper half: the byte the VIC-II has just read. Use `AND #$0F`. | [../io/color-ram.md](../io/color-ram.md) |
+| A timer set to n ends every n + 1 cycles. | [../io/cia1.md](../io/cia1.md) |
+| The clock of the CIA runs at the wrong speed in Europe until bit 7 of `$DC0E` is set. | [../io/cia1.md](../io/cia1.md) |
+| Reading `$DC0D` clears all events, also those you did not ask for. | [../io/cia1.md](../io/cia1.md) |
+| With a 16 KB cartridge, `$01` = `$31` gives RAM at `$D000` and not the character ROM. | [cartridge-modes.md](cartridge-modes.md) |
+| The mouse needs its port chosen for 1.6 milliseconds before the value is right, and the KERNAL changes the port in every interrupt. | [../io/mouse-1351.md](../io/mouse-1351.md) |
 | `INC $D019` clears the waiting interrupt: `INC` writes the old value back first. 6 cycles, and no register is used. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
 | `STA $xxxx,X` takes 5 cycles even inside a page; `LDA $xxxx,X` takes 4, and 5 into the next page. Keep tables inside a page. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
 | An interrupt does not clear decimal mode. If the main program uses `SED`, a handler that adds needs `CLD`. | [../cpu/6502/registers-flags.md](../cpu/6502/registers-flags.md) |
@@ -80,6 +88,9 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Decimal mode (`SED`) goes into interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
+
+## verification
+- Covers: nothing is measured here. Every row links to a tested page, and `scripts/audit.ps1` checks that it does.
 
 ## links
 - all effects: [../effects/INDEX.md](../effects/INDEX.md)
