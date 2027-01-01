@@ -359,6 +359,7 @@ IMAGES:
 - The test was seen to fail on a copy that opens the bottom border on line 247.
 
 ## links
+- pointers changed without a hurry, with two screens: [behind-text.md](behind-text.md)
 - the whole picture covered, side borders too, but without text: [full-screen.md](full-screen.md)
 - a smaller object, four sprites wide: [big-objects.md](big-objects.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)

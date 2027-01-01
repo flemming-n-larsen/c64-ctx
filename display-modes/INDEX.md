@@ -28,7 +28,9 @@ source: c64ref
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Two multicolor character sets in turn: 7 shades from 4 colors with 5 KB instead of 17. | [text-interlace.md](text-interlace.md) | text interlace, multicolor text, flicker, mixed colors, charset, D018, D016 |
 <!-- /GENERATED:routes -->
 
 ## related

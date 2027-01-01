@@ -30,7 +30,9 @@ source: c64ref
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| A multicolor picture on the whole screen: 35 sprites behind ordinary text or a bitmap. | [behind-text.md](behind-text.md) | sprite underlay, sprites behind text, background picture, more colors, D01B, D018 |
 <!-- /GENERATED:routes -->
 
 ## related

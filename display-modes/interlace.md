@@ -147,6 +147,7 @@ irq:                            //! pal: line=251 hits>=200
 - The test was seen to fail on a copy without the XSCROLL change.
 
 ## links
+- the same with character sets, in 5 KB: [text-interlace.md](text-interlace.md)
 - mixing colors inside one hires cell: [hires-color-mixing.md](hires-color-mixing.md)
 - with new colors on every line: [ifli.md](ifli.md)
 - the bitmap modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)

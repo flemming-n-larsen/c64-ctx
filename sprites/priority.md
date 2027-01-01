@@ -140,6 +140,7 @@ positions:
 - Every pixel of the picture was compared with a separate model: no difference.
 
 ## links
+- a whole picture of sprites behind text: [behind-text.md](behind-text.md)
 - collisions use the same foreground rule: [collisions.md](collisions.md)
 - setup: [display.md](display.md)
 - registers: [../io/vic-ii.md](../io/vic-ii.md)

@@ -125,6 +125,7 @@ message:
 - The test was seen to fail on a copy that starts one line later.
 
 ## links
+- large letters as sprites on a wave: [sprite-wave.md](sprite-wave.md)
 - text that moves up: [credits.md](credits.md)
 - text as a wave: [dycp.md](dycp.md)
 - wide sideways movement: [swing.md](swing.md)

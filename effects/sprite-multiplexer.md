@@ -238,6 +238,7 @@ sine:   .fill 256, round(15 + 15*sin(toRadians(i*360/256)))
 - The test was seen to fail on a copy with `LAST` = 252.
 
 ## links
+- a scroller of 15 sprite letters: [sprite-wave.md](sprite-wave.md)
 - sprite setup: [../sprites/display.md](../sprites/display.md)
 - one large object instead of many loose ones: [../sprites/big-objects.md](../sprites/big-objects.md)
 - sprites at different heights: [dysp.md](dysp.md)

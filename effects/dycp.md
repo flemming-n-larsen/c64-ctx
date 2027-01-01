@@ -237,6 +237,8 @@ message:
 - Both checks were seen to fail: the raster test on a copy that starts one line earlier, and the picture check on a copy that uses a wrong offset inside the character.
 
 ## links
+- a logo that bends in both directions: [bent-picture.md](bent-picture.md)
+- large letters as sprites: [sprite-wave.md](sprite-wave.md)
 - vertical positions for sprites: [dysp.md](dysp.md)
 - plain text scroller: [scrolltext.md](scrolltext.md)
 - interrupt setup: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)

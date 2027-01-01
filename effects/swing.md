@@ -270,6 +270,7 @@ sine:   .fill 256, round(31.5 + 31.5*sin(toRadians(i*360/256)))
 - The test was seen to fail on a copy that starts one line later.
 
 ## links
+- up and down at the same time: [bent-picture.md](bent-picture.md)
 - the same up and down: [fpp.md](fpp.md)
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - wave text: [dycp.md](dycp.md)

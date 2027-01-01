@@ -81,6 +81,10 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | One byte can go to both `$D018` and `$DD00`: they use different bits. That chooses between 16 color matrices for one load per line. | [../effects/line-plasma.md](../effects/line-plasma.md) |
 | In the FLI bug area, the opcode of the next instruction sets the third color. | [../display-modes/fli-background.md](../display-modes/fli-background.md) |
 | Two multicolor pictures in turn, half a pixel apart, give 320 wide steps and more colors for two writes per frame. | [../display-modes/interlace.md](../display-modes/interlace.md) |
+| Two screens with the same text and different sprite pointers: one store to `$D018` changes all pointers at once, in any cycle of the last sprite line. | [../sprites/behind-text.md](../sprites/behind-text.md) |
+| Draw only the edges of an object, and EOR each byte with the one above: all sides are filled at the same time. | [../effects/filled-3d.md](../effects/filled-3d.md) |
+| A wave makes room: 15 sprite letters side by side need only 8 hardware sprites when no line meets more than 8. | [../effects/sprite-wave.md](../effects/sprite-wave.md) |
+| A wave in a table of 256 steps that ends where it starts costs nothing per frame: begin at another X. | [../effects/bent-picture.md](../effects/bent-picture.md) |
 | A sprite behind the picture hides sprites with higher numbers, also where the picture covers it. | [../sprites/priority.md](../sprites/priority.md) |
 | A sprite in the background color is an invisible mask: other sprites rise from nowhere. Behind the picture, a mask lets an object fly through a frame. | [../sprites/masking.md](../sprites/masking.md) |
 | Four hardware sprites can make one large object of any height. Change the pointers on the last line of each row. | [../sprites/big-objects.md](../sprites/big-objects.md) |
