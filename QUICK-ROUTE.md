@@ -40,6 +40,7 @@ One table that leads from a question to the page that answers it. It is made for
 | D64/D71/D81 disk image format | [io/disk-formats.md](io/disk-formats.md) | [kernal/file-io.md](kernal/file-io.md) | Track/sector layout, BAM, directory. |
 | Serial bus, drive commands | [kernal/serial-bus.md](kernal/serial-bus.md) | [drive/own-code.md](drive/own-code.md) | KERNAL calls, and your own program in the drive. |
 | Make the normal `LOAD` fast | [drive/fast-load.md](drive/fast-load.md) | [drive/fast-transfer.md](drive/fast-transfer.md) | Through the vector at `$0330`. |
+| A demo in several parts from disk | [effects/multi-part.md](effects/multi-part.md) | [drive/load-picture.md](drive/load-picture.md) | Parts loaded while the one before runs; makes the disk. |
 | Load a picture while another part runs | [drive/load-picture.md](drive/load-picture.md) | [algorithms/packers.md](algorithms/packers.md) | Packed Koala picture, shown on one frame. |
 | Load while music and an effect run | [drive/irq-loader.md](drive/irq-loader.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | A small loader with source, and the finished ones. |
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |

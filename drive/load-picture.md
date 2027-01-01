@@ -163,6 +163,7 @@ show: {
 
 ## links
 - other picture formats: [../display-modes/file-formats.md](../display-modes/file-formats.md)
+- a whole demo that loads its parts this way: [../effects/multi-part.md](../effects/multi-part.md)
 - parts, fades and a script: [../effects/demo.md](../effects/demo.md)
 - colors behind the beam while scrolling: [../game/scrolling.md](../game/scrolling.md)
 

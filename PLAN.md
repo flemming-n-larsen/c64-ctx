@@ -26,6 +26,7 @@ Goal: one place for what is known about programming the original C64, for people
 | Line crunch, VSP and AGSP | done |
 | Sound effects over music | done |
 | Loading a picture while another part runs | done |
+| A demo in several parts from one disk | done |
 | Purpose on the front page, and everybody credited in [ATTRIBUTION.md](ATTRIBUTION.md); the audit checks it | done |
 | The other subjects in [TOPICS.md](TOPICS.md) | next |
 

@@ -7,7 +7,7 @@ source: codebase64.net
 # Effects
 Demo effects, from simple color bars to a turning cube with filled sides. Each page has a complete program that runs, pictures of it, and the limits you will meet when you change it.
 
-If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](scrolltext.md). [A small demo](demo.md) shows how to put several parts together with music. Picture formats such as FLI have their own folder, [display modes](../display-modes/README.md).
+If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](scrolltext.md). [A small demo](demo.md) shows how to put several parts together with music, and [a demo from disk](multi-part.md) loads its parts while it runs. Picture formats such as FLI have their own folder, [display modes](../display-modes/README.md).
 
 ![Blue diagonal bands with dithered edges](../images/plasma-1.png)
 

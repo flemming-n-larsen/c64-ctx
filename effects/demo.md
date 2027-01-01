@@ -30,7 +30,7 @@ Two parts with fades between them, while the music and a scroller run all the ti
 | a part | three routines, one place in `part_low` and `part_high`, and some lines in the script |
 | a split or open border in one part | its own lines and vectors: let the start of the part put them in the chain |
 | a larger tune | `music`, and its start in `setup`: [../music/player.md](../music/player.md) |
-| parts from disk | after `part1_exit`, with a loader that works while interrupts run: [../drive/load-picture.md](../drive/load-picture.md) |
+| parts from disk | while the part before runs: [multi-part.md](multi-part.md) |
 
 ## pictures
 | part 1 | part 2 |

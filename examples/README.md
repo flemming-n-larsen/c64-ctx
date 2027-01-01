@@ -36,6 +36,7 @@ Files that start with `//! cartridge:` are cartridges, not programs; see [../con
 |---|---|---|
 | The smallest sprite program | [kickassembler-sprite.md](kickassembler-sprite.md) | A balloon on the screen, in one short file |
 | A small demo with two parts, music and scroller | [../effects/demo.md](../effects/demo.md) | How parts are put together |
+| A demo in four parts that makes its own disk | [../effects/multi-part.md](../effects/multi-part.md) | Parts loaded while the demo runs |
 | BASIC programs: keys, menu, machine code loader, game | [../basic/examples.md](../basic/examples.md) | Listings to type in |
 | A program about another subject | [../ROUTE.md](../ROUTE.md) | Find its page; the page links to the program and has the facts and limits |
 

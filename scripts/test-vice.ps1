@@ -29,6 +29,8 @@ every listed picture has been seen; a picture that is not listed fails.
 6581. `image: pal=<hash> sid=8580` holds the picture for one of them.
 
 `disk: empty` puts a newly formatted disk in drive 8, a 1541 with true drive emulation.
+`disk: name.d64` is for a source that makes a disk image of that name: the image is put in drive 8,
+and its first program is loaded and run.
 
 `cartridge: 8` starts the block as a cartridge instead of a program: 8 KB from $8000. `16` is 16 KB
 from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000.
@@ -106,6 +108,7 @@ function Get-Directives($Block) {
             continue
         }
         if ($directive -eq 'disk: empty') { $spec.Disk = $true; continue }
+        if ($directive -match '^disk:\s*([\w-]+\.d64)$') { $spec.Disk = $matches[1]; continue }
         if ($directive -match '^cartridge:\s*(8|16|ultimax)$') { $spec.Cartridge = $matches[1]; continue }
         if ($directive -eq 'midi: passport') { $spec.Options += '-midi', '-miditype', '1'; continue }
         if ($directive -match '^port([12]):\s*(mouse|paddles)$') {
@@ -158,7 +161,7 @@ try {
             $failures++
             continue
         }
-        $start = @('-autostartprgmode', '1', $program)
+        $start = $spec.Disk -is [string] ? @('-autostart', (Join-Path $dir $spec.Disk)) : @('-autostartprgmode', '1', $program)
         if ($spec.Cartridge) {
             # A cartridge image is the memory from $8000 on, without a load address.
             $prg = [IO.File]::ReadAllBytes($program)
@@ -193,8 +196,8 @@ try {
                 param([int]$Cycles, [string]$Log)
                 $drive = @()
                 if ($spec.Disk) {
-                    $image8 = Join-Path $dir 'disk.d64'
-                    & (Join-Path (Split-Path $X64sc -Parent) 'c1541.exe') -format 'test,01' d64 $image8 *> $null
+                    $image8 = Join-Path $dir ($spec.Disk -is [string] ? $spec.Disk : 'disk.d64')
+                    if ($spec.Disk -isnot [string]) { & (Join-Path (Split-Path $X64sc -Parent) 'c1541.exe') -format 'test,01' d64 $image8 *> $null }
                     $drive = @('-drive8truedrive', '-drive8type', '1541', '-8', $image8)
                 }
                 @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $spec.Options + $palette + @(

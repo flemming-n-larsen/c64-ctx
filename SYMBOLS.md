@@ -204,7 +204,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DCFF` | [memory/map.md](memory/map.md) |  |
 | `$DD00` | [io/cia2.md](io/cia2.md) | irq/screen-split.md, sid/frequency-table.md, memory/map.md, io/vic-ii.md |
 | `$DD01` | [io/cia2.md](io/cia2.md) |  |
-| `$DD02` | [io/cia2.md](io/cia2.md) | drive/fast-transfer.md, drive/irq-loader.md, effects/line-plasma.md, concepts/good-to-know.md |
+| `$DD02` | [io/cia2.md](io/cia2.md) | drive/fast-transfer.md, drive/irq-loader.md, effects/multi-part.md, effects/line-plasma.md |
 | `$DD03` | [io/cia2.md](io/cia2.md) |  |
 | `$DD04` | [io/cia2.md](io/cia2.md) |  |
 | `$DD0D` | [io/cia2.md](io/cia2.md) | irq/nmi.md, irq/stable-timing.md, irq/overview.md, irq/raster-interrupt.md |
@@ -275,6 +275,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ASC` | [basic/functions.md](basic/functions.md) |  |
 | `ASL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
 | `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
+| `ATLAS` | [effects/multi-part.md](effects/multi-part.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `ATN` | [math/float.md](math/float.md) | basic/functions.md, concepts/good-to-know.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
