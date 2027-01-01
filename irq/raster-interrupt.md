@@ -7,13 +7,16 @@ summary: "Install raster interrupts with and without the KERNAL; two tested prog
 keywords: [raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexistence]
 ---
 
+# Raster interrupts
+A raster interrupt runs your code when the picture reaches a line that you choose. Here are the steps to install one, two complete programs, with and without the KERNAL, and the usual mistakes.
+
 ## sequence
-1. `SEI`.
+1. Use `SEI`, so that no IRQ comes during the setup.
 2. Switch the CIA interrupts off: `$7F` to `$DC0D` (and `$DD0D`), then read the register.
 3. Set the vector: `$0314` with the KERNAL on, `$FFFE` with it off.
 4. Write the line to `$D012`, and bit 8 of the line to bit 7 of `$D011`.
 5. Write 1 to `$D01A`, acknowledge with `ASL $D019`, then `CLI`.
-6. In the handler: work, set the next line and vector, acknowledge, restore the registers, `RTI`.
+6. In the handler: do the work, set the next line and vector, acknowledge, restore the registers, and end with `RTI`.
 
 ## lookup — which way
 | | KERNAL on, `$0314` | KERNAL off, `$FFFE` |
@@ -34,19 +37,19 @@ keywords: [raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexi
 | 100–200 | ![red](../images/color-2.png) 2 | `top` |
 | 200–311 | ![blue](../images/color-6.png) 6 | `bottom` |
 
-The color changes in the middle of a line. For a clean edge see [stable-timing.md](stable-timing.md).
+The color changes in the middle of a line. For a clean edge, see [stable-timing.md](stable-timing.md).
 
 ## examples
-With the KERNAL. BASIC is still running, and `TI` counts one per frame, 50 per second on PAL instead of 60:
+This program keeps the KERNAL. BASIC is still running, and `TI` counts one per frame, 50 per second on PAL instead of 60.
 
-```kickass
-// Raster interrupts beside BASIC: the KERNAL stays on, and its own work runs once per frame.
-BasicUpstart2(start)
+The whole program: [../examples/irq/raster-interrupt-kernal.asm](../examples/irq/raster-interrupt-kernal.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const TOP    = 100             // first interrupt line
 .const BOTTOM = 200             // second interrupt line
-
-* = $0810
+// ...
 start:
     sei                         // no interrupt while the setup is half done
     lda #$7f                    // CIA 1 timer interrupt off
@@ -67,7 +70,7 @@ start:
     cli
     rts                         // back to BASIC
 
-top:                            //! pal: line=100 hits>=1000
+top:
     lda #2                      // red
     sta $d020
     sta $d021
@@ -80,8 +83,7 @@ top:                            //! pal: line=100 hits>=1000
     asl $d019                   // acknowledge
     jmp $ea81                   // short end: restore A, X, Y and return
 
-bottom:                         //! pal: line=200 hits>=1000
-                                //! picture: images/raster-interrupt.png cycles=8000000
+bottom:
     lda #6                      // blue
     sta $d020
     sta $d021
@@ -95,46 +97,17 @@ bottom:                         //! pal: line=200 hits>=1000
     jmp $ea31                   // long end: clock, cursor and keyboard, once per frame
 ```
 
-Without the KERNAL:
+This program works without the KERNAL.
 
-```kickass
-// Raster interrupts with BASIC and KERNAL switched off: the program owns the machine.
-BasicUpstart2(start)
+The whole program: [../examples/irq/raster-interrupt.asm](../examples/irq/raster-interrupt.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const TOP    = 100
 .const BOTTOM = 200
-
-* = $0810
-start:
-    sei
-    lda #$35                    // RAM instead of BASIC and KERNAL, I/O stays
-    sta $01
-    lda #$7f                    // all CIA interrupts off
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<top
-    sta $fffe
-    lda #>top
-    sta $ffff
-    lda #<nmi                   // the RESTORE key still makes an NMI
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    lda #TOP
-    sta $d012
-    lda #$1b                    // text screen, line bit 8 = 0
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:
-    inc $c000,x                 // the main program
-    jmp main
-
-top:                            //! pal: line=100 hits>=1000
+// ...
+top:
     pha                         // the CPU saves only the flags and the address
     txa
     pha
@@ -148,7 +121,7 @@ top:                            //! pal: line=100 hits>=1000
     ldy #BOTTOM
     jmp next
 
-bottom:                         //! pal: line=200 hits>=1000
+bottom:
     pha
     txa
     pha
@@ -185,9 +158,9 @@ nmi:
 | `LDA #0`, `STA $D019` | no |
 
 ## constraints
-- The handler MUST acknowledge. Without it, the handlers ran 24,678 times instead of 451 in the same time.
+- The handler MUST acknowledge the interrupt. Without this, the handlers ran 24,678 times instead of 451 in the same time.
 - The CIA 1 timer MUST be off, unless the handler tests where the interrupt came from. With the timer on, the handlers also ran on other lines: 803 times instead of 451.
-- Bit 7 of `$D011` MUST be 0 for lines 0–255. With the bit set the example waits for line 356, which does not exist, and no interrupt came.
+- Bit 7 of `$D011` MUST be 0 for lines 0–255. With the bit set, the example waited for line 356, which does not exist, and no interrupt came.
 - With `$0314`, use `JMP $EA31` in one handler per frame. The clock and keyboard then run once per frame.
 
 ## verification
@@ -195,7 +168,7 @@ nmi:
 - `scripts/test-vice.ps1` runs both examples in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The ways to acknowledge and the numbers in `## constraints` come from one run each of changed copies, 12,000,000 cycles. The test does not repeat them.
-- The test was seen to fail on copies without the acknowledge.
+- Copies without the acknowledge fail the test, as they should.
 
 ## links
 - a whole demo built on two interrupts: [../effects/demo.md](../effects/demo.md)
@@ -207,5 +180,5 @@ nmi:
 - music in the interrupt: [../music/irq-music-player.md](../music/irq-music-player.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples of this page.
 - c64ref: [KERNAL disassembly](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm/c64disasm_cbm.txt), addresses `$FF48`, `$EA31`, `$EA81` and `$FE43`.

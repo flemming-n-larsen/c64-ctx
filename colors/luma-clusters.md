@@ -7,6 +7,9 @@ summary: "The 9 brightness levels of the 16 colors (5 on 6569R1), and a tested f
 keywords: [luma levels, brightness, luma clusters, gradient, fade to black, contrast, color mixing, 6569R1]
 ---
 
+# How bright the 16 colors are
+Every C64 color has a fixed brightness, and many share theirs with another color. The tables here put the colors in order from dark to bright. Use them to choose colors for gradients, contrast and mixed colors, and take the fade table to fade a screen to black.
+
 ## facts
 - A color on the C64 has a brightness (luma) and a hue (chroma). The 16 colors have only **9 brightness levels**: black, white, and seven levels with two colors each.
 - The two colors of a level differ only in hue. On a black and white screen they are the same gray.
@@ -14,7 +17,7 @@ keywords: [luma levels, brightness, luma clusters, gradient, fade to black, cont
 - The three grays are levels 10, 15 and 20, so every other level can be compared with them.
 
 ## lookup — 9 levels
-The usual VIC-II, all revisions after 6569R1. Scale 0–32.
+For the usual VIC-II, all revisions after 6569R1. The scale goes from 0 to 32.
 
 | level | without color | colors |
 |---:|---|---|
@@ -28,10 +31,10 @@ The usual VIC-II, all revisions after 6569R1. Scale 0–32.
 | 24 | ![gray](../images/rgb-e0e0e0.png) `#E0E0E0` | ![yellow](../images/rgb-edf171.png) `#EDF171` `COL_YELLOW` (`$7`)<br>![light green](../images/rgb-a9ff9f.png) `#A9FF9F` `COL_LIGHT_GREEN` (`$D`) |
 | 32 | ![gray](../images/rgb-ffffff.png) `#FFFFFF` | ![white](../images/rgb-ffffff.png) `#FFFFFF` `COL_WHITE` (`$1`) |
 
-The steps are uneven: 8, 2, 2, 3, 1, 4, 4, 8. Levels 15 and 16 are almost equal; the largest steps are black to 8 and 24 to white.
+The steps are uneven: 8, 2, 2, 3, 1, 4, 4, 8. Levels 15 and 16 are almost equal. The largest steps are from black to 8 and from 24 to white.
 
 ## lookup — 5 levels
-Only the first VIC-II, 6569R1.
+Only for the first VIC-II, 6569R1.
 
 | level | without color | colors |
 |---:|---|---|
@@ -52,7 +55,7 @@ Only the first VIC-II, 6569R1.
 | fade to black | Replace each color with a darker one a few times; see the table in the example. |
 | 6569R1 | Red, blue, brown and dark gray have the same brightness, and so do six of the middle colors. Contrast between them is lost. |
 
-On PAL, the screen averages the hue of neighboring lines. Two colors of one level on alternate lines therefore give one even mixed color.
+On PAL, the screen averages the hue of neighboring lines. If you put two colors of one level on alternate lines, they therefore give one even mixed color.
 
 ## lookup — fades
 The fade table of the example, followed to black:
@@ -74,26 +77,11 @@ Each step takes the color with the nearest hue that is darker by at most 12. Eve
 The top row has all 16 colors in order of brightness. Each row below is the row above after one step in the fade table. After the fourth step everything is black.
 
 ## examples
-```kickass
-// All 16 colors in order of brightness, and four fade steps below.
-BasicUpstart2(start)
-//! run: cycles=6000000
+The whole program: [../examples/colors/luma-clusters.asm](../examples/colors/luma-clusters.asm)
 
-* = $0810
-start:
-    sei
-    lda #0
-    sta $d020
-    sta $d021
-    tax
-!:  lda #$20                    // clear the screen
-    sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    inx
-    bne !-
-    ldx #15
+The most important lines:
+
+```kickass excerpt
 column:
     ldy order,x
     .for (var step = 0; step < 5; step++) {
@@ -118,20 +106,7 @@ column:
     }
     dex
     bmi frame
-    jmp column
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=4ef5a5b5898136b0
-                                //! picture: images/luma-fade.png
-    nop
-!:  lda $d012
-    cmp #252
-    beq !-
-    jmp frame
-
+// ...
 order:                          // dark to bright
     .byte 0, 6, 9, 2, 11, 4, 8, 12, 14, 5, 10, 3, 15, 7, 13, 1
 darker:                         // the next color in a fade, for colors 0-15
@@ -139,23 +114,23 @@ darker:                         // the next color in a fade, for colors 0-15
 ```
 
 ## constraints
-- The levels are the author's idealized values. He writes that single chips differ a little.
-- A fade in needs the same steps in the opposite order: count how many times `darker` is used, from four down to none.
+- The levels are the author's idealized values. The author writes that single chips differ a little.
+- A fade in needs the same steps in the opposite order. Count how many times `darker` is used, from four down to none.
 - The value read from color RAM has random upper bits. Use `AND #$0F` before it becomes an index in `darker`.
 
 ## verification
 - Covers: PAL in VICE. No real VIC-II was measured.
 - `scripts/test-vice.ps1` runs the example in x64sc and compares the picture. The expected picture was calculated by a separate model before the program was run.
 - `scripts/test-sources.ps1` compares both level tables with mist64/c64ref at commit `d9e288a9`, and the grays with the Colodore formula.
-- The test was seen to fail on a copy with one number of `darker` changed.
+- A copy with one number of `darker` changed fails the test, as it should.
 
 ## links
-- the 16 colors: [palette.md](palette.md)
-- palettes: [palettes.md](palettes.md)
+- numbers and names of the 16 colors: [palette.md](palette.md)
+- palettes compared: [palettes.md](palettes.md)
 - mixing colors, tested code: [../display-modes/hires-color-mixing.md](../display-modes/hires-color-mixing.md)
 - color RAM: [../io/color-ram.md](../io/color-ram.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The fade table is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The fade table is this repository's own.
 - c64ref: [colors/script.js](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/colors/script.js) for the levels, [colors/index.html](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/colors/index.html) for 6569R1 and the PAL delay line
 - Philip Timmermann: [Calculating the color palette of the VIC II](https://www.pepto.de/projects/colorvic/), 2017

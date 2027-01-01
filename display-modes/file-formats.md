@@ -7,11 +7,14 @@ summary: "Picture files: Koala, Art Studio, FLI and more with sizes and offsets,
 keywords: [Koala, KLA, Art Studio, OCP, picture file format, file offsets, Drazpaint, picture viewer]
 ---
 
+# Picture files and how to show them
+Where the bitmap, the screen and the colors stand in picture files from Koala Painter, Art Studio and other programs. Look up a format here to find its parts when you write a viewer or a converter. The example is a viewer for Koala pictures.
+
 ## facts
-- A picture file is the memory of the picture, one part after another. Only the order differs from program to program.
-- The first two bytes are the load address. All offsets below count them: subtract 2 for the place in memory.
-- A multicolor picture has 8000 bytes of bitmap, 1000 of screen, 1000 of color RAM and the background color. A hires picture has bitmap and screen only.
-- The extension does not always tell the format. Check the size too.
+- A picture file is a copy of the picture's memory, one part after another. Only the order differs from program to program.
+- The first two bytes are the load address. All offsets below count them, so subtract 2 to get the place in memory.
+- A multicolor picture has 8000 bytes of bitmap, 1000 of screen, 1000 of color RAM and the background color. A hires picture has only the bitmap and the screen.
+- The extension does not always tell you the format. Check the size too.
 
 ## pictures
 ![A yellow and orange balloon with the C= sign over green ground](../images/koala.png)
@@ -20,10 +23,10 @@ A Koala picture, shown by the example. The bits of each pixel choose the color:
 
 | bits | color from | in the picture |
 |---|---|---|
-| `00` | background byte | ![blue](../images/color-6.png) blue blue |
-| `01` | screen, high half | ![yellow](../images/color-7.png) yellow yellow |
-| `10` | screen, low half | ![orange](../images/color-8.png) orange orange |
-| `11` | color RAM | ![green](../images/color-5.png) green green |
+| `00` | background byte | ![blue](../images/color-6.png) blue |
+| `01` | screen, high half | ![yellow](../images/color-7.png) yellow |
+| `10` | screen, low half | ![orange](../images/color-8.png) orange |
+| `11` | color RAM | ![green](../images/color-5.png) green |
 
 ## lookup — multicolor, 160 × 200
 | format | extension | size | bitmap | screen | color RAM | background |
@@ -33,9 +36,9 @@ A Koala picture, shown by the example. The bits of each pixel choose the color:
 | Advanced Art Studio | `.ocp`, `.mpi`, `.mpic` | 10,018 | `$0002` | `$1F42` | `$233A` | `$232B` |
 | Blazing Paddles | `.bpl` | 10,242 | `$0002` | `$2002` | `$2402` | `$1F82` |
 | name not known | `.dol`, `.bed`, `.vid` | 10,242<br>10,241<br>10,050 | `$0802` | `$0402` | `$0002` | `$07EA` |
-| Drazpaint, unpacked | `.drz`, `.drp` | packed | `$0802` | `$0402` | `$0002` | `$2742` |
+| Drazpaint, offsets after unpacking | `.drz`, `.drp` | packed | `$0802` | `$0402` | `$0002` | `$2742` |
 
-Packed Koala: `$FE`, value, count stands for a repeated byte. All other bytes stand for themselves.
+In a packed Koala file, a repeated byte is stored as three bytes: `$FE`, the value, and the count. All other bytes stand for themselves.
 
 ## lookup — hires, 320 × 200
 | format | extension | size | bitmap | screen |
@@ -56,28 +59,27 @@ Packed Koala: `$FE`, value, count stands for a repeated byte. All other bytes st
 | Multicolor interlace | `.mci` | 19,434 | screens `$0002` and `$4402`, bitmaps `$0402` and `$2402`, color RAM `$4802`, background `$03EA`; see [interlace.md](interlace.md) |
 | Hires interlace | `.hle` | 32,770 | bitmaps `$0002` and `$6002`, screens `$2002` and `$4002` |
 
-Files for UFLI, NUFLI, MUFLI and other sprite modes: see their pages in [INDEX.md](INDEX.md).
+For files of UFLI, NUFLI, MUFLI and other modes with sprites, see their pages in [README.md](README.md).
 
 ## constraints
-- The offsets come from the RECOIL decoder. Of these formats, only Koala has been shown on the C64 for this page.
-- Screen and color RAM are 1000 bytes. A loop over 4 × 256 bytes copies 24 bytes too many, among them the sprite pointers.
-- A picture at `$6000` can stay there: use VIC bank 1 with the bitmap at `$6000`.
+- The offsets come from the decoder in RECOIL. Of these formats, only Koala has been shown on the C64 for this page.
+- Screen and color RAM are 1000 bytes each. A loop over 4 × 256 bytes copies 24 bytes too many, and the sprite pointers are among them.
+- A picture that loads at `$6000` can stay there: use VIC bank 1 with the bitmap at `$6000`.
 - Other formats: [how to look them up in RECOIL](../tools/graphics-converters.md).
 
 ## examples
-```kickass
-// Shows a picture in Koala format: the file is loaded to $6000, its usual place.
-BasicUpstart2(start)
-//! run: cycles=5000000
+The whole program: [../examples/display-modes/file-formats.asm](../examples/display-modes/file-formats.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const FILE   = $6000                   // the file without its two-byte load address
 .const BITMAP = FILE                    // 8000 bytes
 .const CODES  = FILE + 8000             // 1000 bytes: colors of the pairs 01 and 10
 .const COLORS = FILE + 9000             // 1000 bytes: color of the pair 11
 .const BACK   = FILE + 10000            // 1 byte: color of the pair 00
 .const SCREEN = $5c00
-
-* = $0810
+// ...
 start:
     sei
     lda #$0b                            // display off while copying
@@ -115,55 +117,16 @@ start:
     lda #250
 !:  cmp $d012
     bne !-
-finished:                       //! pal: line=250 hits>=1
-                                //! image: pal=9d8ac05c556c8823
-                                //! picture: images/koala.png
+finished:
     nop
     jmp *
-
-// Instead of a file: a drawing in the same format. For a real file, load it with
-// .import c64 "picture.kla" at this place.
-.function balloon(x, y) {               // the balloon of the page big-objects.md
-    .var dx = abs(x - 47.5)
-    .var r  = sqrt(pow(dx, 2) + pow(y - 32.5, 2))
-    .if (y > 73) .return dx < 8 && y < 83 && (y < 75.5 || y > 76.5) ? 1 : 0
-    .if (y > 64) .return abs(dx - 8.5 + (y - 64)*0.15) < 0.7 ? 1 : 0
-    .if (r > 32.5 && (y < 48 || dx > 28.5 - (y - 48)*1.17)) .return 0
-    .var u = (x - 47.5)/0.28 + 65
-    .var v = abs(y - 31.5)/0.28
-    .var c = sqrt(pow(u - 61, 2) + pow(v, 2))
-    .if (c > 32 && c < 61 && u < 78) .return 0
-    .if (u >= 78 && v > 3 && v < 27 && u < 103 + v) .return 0
-    .return 1
-}
-
-.function pair(x, y) {                  // x 0-159, y 0-199: the two bits of a pixel
-    .if (y >= 176 + 6*sin(x/18)) .return 3                              // ground
-    .var u = (x*2 + 1 - 160)/1.9 + 47.5
-    .var v = (y - 12)/1.9
-    .if (balloon(u, v) == 1) .return u - v*0.4 + mod(x + y, 2)*9 < 48 ? 1 : 2   // light, shadow
-    .return 0                                                           // sky
-}
-* = FILE
-.for (var row = 0; row < 25; row++) {
-    .for (var col = 0; col < 40; col++) {
-        .for (var l = 0; l < 8; l++) {
-            .var b = 0
-            .for (var p = 0; p < 4; p++) .eval b = b*4 + pair(col*4 + p, row*8 + l)
-            .byte b
-        }
-    }
-}
-.fill 1000, $78                         // 01 = yellow, 10 = orange
-.fill 1000, 5                           // 11 = green
-.byte 6                                 // 00 = blue
 ```
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that reads a 10,003 byte file with the offsets above: 0 wrong pixels.
-- The test was seen to fail on a copy that takes the colors 24 bytes too late.
+- A copy that takes the colors 24 bytes too late fails the test, as it should.
 
 ## links
 - multicolor bitmap: [../graphics/screen-modes.md](../graphics/screen-modes.md)
@@ -171,6 +134,6 @@ finished:                       //! pal: line=250 hits>=1
 - loading a file: [../tasks/load-save-file.md](../tasks/load-save-file.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - file layout: [RECOIL source](https://sourceforge.net/p/recoil/code/ci/master/tree/recoil.fu), decoders for the formats above — MIT
 - shape of the C= sign: Wikimedia Commons, [Commodore C= logo.svg](https://commons.wikimedia.org/wiki/File:Commodore_C%3D_logo.svg)

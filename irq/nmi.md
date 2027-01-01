@@ -7,10 +7,13 @@ summary: "Switch the RESTORE key off by holding the NMI line with CIA 2; tested 
 keywords: [NMI, RESTORE key, NMI lock, disable RESTORE, CIA2 timer]
 ---
 
+# Switch the RESTORE key off
+The RESTORE key can interrupt your program at any time, even after `SEI`. This page shows how to make the key do nothing, with the KERNAL on or off.
+
 ## facts
-- RESTORE makes an NMI, and `SEI` cannot stop it. It can break exact timing, and with the KERNAL on RUN/STOP + RESTORE leaves the program.
-- The CPU starts an NMI when the line goes from high to low. While the line stays low, no new NMI starts.
-- The trick: let a CIA 2 timer make one NMI, and do not read `$DD0D`. CIA 2 then keeps the line low, and RESTORE has no effect.
+- RESTORE makes an NMI, an interrupt that `SEI` cannot stop. It can break exact timing. With the KERNAL on, RUN/STOP + RESTORE leaves the program.
+- The CPU starts an NMI when the NMI line goes from high to low. While the line stays low, no new NMI starts.
+- The trick is to let a CIA 2 timer make one NMI, and not to read `$DD0D`. CIA 2 then keeps the line low, and RESTORE has no effect.
 
 ## lookup — 20 presses on RESTORE
 | program | NMIs from the 20 presses |
@@ -76,9 +79,9 @@ nmis: .byte 0
 - Covers: PAL in VICE. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- `locked` is reached only while exactly one NMI has come.
+- The program only reaches `locked` while exactly one NMI has come.
 - The key presses were sent to the VICE window, 20 for each program, and the NMIs were counted in memory. The test does not repeat this.
-- The test was seen to fail on a copy that does not switch the timer NMI on.
+- A copy that does not switch the timer NMI on fails the test, as it should.
 
 ## links
 - vectors: [overview.md](overview.md)

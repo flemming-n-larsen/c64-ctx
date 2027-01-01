@@ -7,10 +7,13 @@ summary: "C64 emulators for PC, and which one to test raster code with."
 keywords: [emulators, VICE, x64sc, HOXS64, CCS64]
 ---
 
+# Emulators
+Programs that act as a C64 on your PC, and which one to test raster code with.
+
 ## facts
 - Use `x64sc` from VICE. Its makers call it the accurate C64 emulator, and everything measured in this repository was measured with it.
 - `x64` was VICE's fast C64 emulator. Since version 3.4 it is not in the normal downloads.
-- How to start, script and measure with VICE is in [../toolchains/vice.md](../toolchains/vice.md).
+- To start VICE, script it and measure with it, see [../toolchains/vice.md](../toolchains/vice.md).
 
 ## lookup
 | emulator | runs on | notes |
@@ -20,7 +23,7 @@ keywords: [emulators, VICE, x64sc, HOXS64, CCS64]
 | [CCS64](http://www.ccs64.com/) | Windows | Per Håkan Sundell, since 1995. Shareware. |
 
 ## constraints
-- An emulator is not a C64. Analog things differ most: colors, the filters of the SID, and chips that behave differently from machine to machine.
+- An emulator is not a C64. The analog things differ most: colors, the filters of the SID, and chips that behave differently from machine to machine.
 
 ## verification
 - Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01. The programs have not been run. VICE 3.11 is used for all tests in this repository.

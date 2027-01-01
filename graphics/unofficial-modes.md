@@ -7,10 +7,13 @@ summary: "What FLI, IFLI, AFLI, NUFLI, SHFLI and 17 other mode names mean, and w
 keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 ---
 
+# Names of the unofficial picture modes
+FLI, IFLI, NUFLI and 19 more names of picture modes: what each stands for, how the mode is made, and which page explains it.
+
 ## facts
-- These modes are not in the VIC-II. A program makes them by changing registers while the picture is drawn, most of them at an exact cycle.
-- "FLI" in a name means that the program makes extra bad lines, so colors are read more often than once per character row.
-- "I" / "Interlaced" in a name means two pictures in turn, one per frame, 25 times a second each on PAL.
+- These modes are not built into the VIC-II. A program makes them by changing registers while the picture is drawn, most of them at an exact cycle.
+- "FLI" in a name means that the program makes extra [bad lines](../concepts/vic-bad-lines.md), so the VIC-II reads colors more often than once per character row.
+- "I" / "Interlaced" in a name means two pictures in turn, one per frame. On PAL, each is shown 25 times a second.
 - "U" / "Underlay" in a name means that sprites lie under the bitmap and add colors.
 
 ## lookup
@@ -52,12 +55,12 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 - Modes with two frames flicker, and the mixed colors look different on every screen; see [../concepts/color-mixing.md](../concepts/color-mixing.md).
 
 ## verification
-- Every mode in the tables has its own page with a program that runs in VICE. This page only collects the names.
+- Every mode in the tables links to a page with a program that runs in VICE. Modes that are close to each other share a page. This page only collects the names.
 - Names and what they stand for come from C64-Wiki.
 
 ## links
 - the modes built into the chip: [screen-modes.md](screen-modes.md)
-- modes without a name of their own: [../display-modes/INDEX.md](../display-modes/INDEX.md)
+- modes without a name of their own: [../display-modes/README.md](../display-modes/README.md)
 
 ## sources
 - c64-wiki.com: [Graphics Modes](https://www.c64-wiki.com/wiki/Graphics_Modes) — GFDL

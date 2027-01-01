@@ -7,10 +7,13 @@ summary: "Colodore compared with the Commodore 64 Ultimate, VICE and the 2001 pa
 keywords: [Colodore, pepto, palette comparison, VICE palette, Commodore 64 Ultimate, Ultimate 64, VPL file, wrong colors]
 ---
 
+# Why the colors look different: palettes compared
+The same C64 color has different RGB values in Colodore, VICE, the Commodore 64 Ultimate and older pictures. This page puts the values side by side, explains where the differences come from, and shows how to get exactly the same colors in VICE and on the Ultimate.
+
 ## facts
-- The VIC-II makes a video signal, not RGB. Every RGB palette is a calculation of how that signal looks on a screen, so there is no official one.
-- Colodore, by Philip Timmermann (Pepto), is the palette used here. It is the one in most new use: the Commodore 64 Ultimate has it built in, the THEC64 palette in VICE is the same file as VICE's Colodore palette, and c64ref uses it.
-- Colodore is a formula with three controls: brightness, contrast and color (saturation). The author's default is 50, 100, 50. Palettes called Colodore differ because the third number differs.
+- The VIC-II makes a video signal, not RGB. Every RGB palette is a calculation of how that signal looks on a screen, so no palette is the official one.
+- The palette used here is Colodore, by Philip Timmermann (Pepto). It is also the one in most new use: the Commodore 64 Ultimate has it built in, the THEC64 palette in VICE is the same file as VICE's Colodore palette, and c64ref uses it.
+- Colodore is a formula with three controls: brightness, contrast and color (saturation). The author's default is 50, 100, 50. Palettes called Colodore differ because they use another third number.
 
 | palette | brightness, contrast, color | differences |
 |---|---|---|
@@ -39,7 +42,7 @@ keywords: [Colodore, pepto, palette comparison, VICE palette, Commodore 64 Ultim
 | `$F` light gray | `#B2B2B2` ![color field](../images/rgb-b2b2b2.png) | `#B2B2B2` ![color field](../images/rgb-b2b2b2.png) | `#AEAEAE` ![color field](../images/rgb-aeaeae.png) | `#959595` ![color field](../images/rgb-959595.png) |
 
 ## lookup — pepto and Colodore
-The same author made both, with the same model and the same brightness levels.
+Both palettes are by the same author, with the same model and the same brightness levels.
 
 | | pepto (2001) | Colodore (2016) |
 |---|---|---|
@@ -61,7 +64,7 @@ x64sc -VICIIextpal -VICIIpalette colors/colodore.vpl -VICIIsaturation 1000 -VICI
 ```
 
 ## lookup — Commodore 64 Ultimate
-The built-in colors are close to the pictures here, only a little stronger. For exactly the same colors, copy [colodore.vpl](colodore.vpl) to the machine:
+The built-in colors are close to the pictures here, only a little stronger. To get exactly the same colors, copy [colodore.vpl](colodore.vpl) to the machine:
 
 | menu entry on the file | does |
 |---|---|
@@ -70,8 +73,8 @@ The built-in colors are close to the pictures here, only a little stronger. For 
 
 ## constraints
 - Pictures and RGB values in this repository MUST use the first column.
-- A picture with `#68372B` ![color field](../images/rgb-68372b.png) as red has the 2001 palette. Read it with that palette.
-- RGB values MUST NOT be read from a screenshot before its palette is known.
+- If red is `#68372B` ![color field](../images/rgb-68372b.png) in a picture, the picture has the 2001 palette. Read it with that palette.
+- You MUST NOT read RGB values from a screenshot before you know its palette.
 
 ## verification
 - Covers: the tables. The menu entries come from the documentation of the Ultimate 64. No real C64 was measured.

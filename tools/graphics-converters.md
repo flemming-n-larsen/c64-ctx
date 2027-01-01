@@ -7,8 +7,13 @@ summary: "Tools that turn images into C64 bitmaps, charsets, sprites or runnable
 keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 ---
 
+# Turn an image into C64 graphics
+Tools that turn an image file into a C64 bitmap, character set, sprites or a picture that runs as a program. You can also read how to look up the layout of a picture format in the source of RECOIL.
+
 ## facts
-- Two different jobs: **converting** a photo or full-color image (colors are reduced for you) and **wiring** a picture that already follows the C64's color rules.
+- The tools do two different jobs.
+- **Converting** starts from a photo or full-color image, and the tool reduces the colors for you.
+- **Wiring** starts from a picture that already follows the C64's color rules.
 
 ## lookup
 | tool | job | input | output |
@@ -27,7 +32,7 @@ keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 3. Read the offsets: where the file holds the bitmap, the screens, color RAM, the background color and the sprites, and how a pixel gets its color.
 
 ## constraints
-- The RECOIL source shows how a **file** is built. It does not show the C64 code or the timing that puts the picture on the screen: write that and test it in VICE.
+- The RECOIL source shows how a **file** is built. It does not show the C64 code or the timing that puts the picture on the screen. Write that yourself and test it in VICE.
 - png2prg reads VICE screenshots of 384 × 272 and expects the picture at x=32, y=35. This matches our own PAL measurements with VICE 3.11.
 
 ## verification
@@ -36,7 +41,7 @@ keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 ## links
 
 - editors: [graphics-editors.md](graphics-editors.md)
-- display modes: [../display-modes/INDEX.md](../display-modes/INDEX.md)
+- display modes: [../display-modes/README.md](../display-modes/README.md)
 - crunchers: [crunchers.md](crunchers.md)
 
 ## sources

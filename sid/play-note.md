@@ -7,11 +7,14 @@ summary: "Start and end a note on any voice, with sounds from a table."
 keywords: [play note, GATE, chord, sound table, instrument]
 ---
 
+# Play a note
+How to start and end a note on any of the three voices. The example takes its sounds from a table.
+
 ## facts
 - A note needs a frequency, an envelope, a waveform with GATE on, and the volume in `$D418`.
-- The voices are 7 bytes apart. With 0, 7 or 14 in X, the same code plays on all three.
-- To end the note, write the same waveform with GATE off. Writing 0 instead cuts the sound at once, because the waveform is gone.
-- A new note on a voice that still sounds needs GATE off first, and a hard restart to start in time: see [../music/hard-restart.md](../music/hard-restart.md).
+- The registers of the voices are 7 bytes apart. With 0, 7 or 14 in X, the same code plays on all three.
+- To end the note, write the same waveform with GATE off. If you write 0 instead, the sound is cut at once, because the waveform is gone.
+- If a voice still sounds, it needs GATE off before a new note. To start the new note in time, it also needs a hard restart: see [../music/hard-restart.md](../music/hard-restart.md).
 
 ## lookup
 | write | to | note |
@@ -33,13 +36,13 @@ keywords: [play note, GATE, chord, sound table, instrument]
 | 2, bass | sawtooth | no attack, level 10 |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/sid/play-note.asm](../examples/sid/play-note.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000 sid=6581,8580
+The most important lines:
 
+```kickass excerpt
 .const PAL = 985248
+// ...
 .function Note(n) .return round(440 * pow(2, (n - 57) / 12) * 16777216 / PAL)
 
 * = $0810
@@ -79,67 +82,10 @@ silence: {                      // all registers to 0
     bpl !-
     rts
 }
-//                       organ bell  bass
-wave:            .byte    $40,  $10,  $20
-width_low:       .byte    $00,  $00,  $00
-width_high:      .byte    $08,  $00,  $00
-attack_decay:    .byte    $20,  $0a,  $09
-sustain_release: .byte    $f4,  $0a,  $a8
-freq_low:  .fill 95, <Note(i)
-freq_high: .fill 95, >Note(i)
-
-// ---- a chord: C, E and G, one after another, held, and ended ----
-start:
-    TestInit()
-    jsr silence
-    lda #15                     // volume
-    sta $d418
-    ldx #0
-    ldy #0
-    lda #4 * 12 + 0
-    jsr note_on
-    jsr wait
-    ldx #7
-    ldy #0
-    lda #4 * 12 + 4
-    jsr note_on
-    jsr wait
-    ldx #14
-    ldy #0
-    lda #4 * 12 + 7
-    jsr note_on
-    jsr wait
-
-// ---- test: the envelope of voice 3 ----
-    lda $d41c
-    cmp #255                    // sustain 15
-    Equal()
-    ldx #14
-!:  ldy #0
-    jsr note_off
-    txa
-    sec
-    sbc #7
-    tax
-    bcs !-
-    jsr wait
-    lda $d41c                   // release 4: silent after 114 ms, 6 frames
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=1
-    jmp *-3
-wait:
-    ldy #25
-!:  jsr test_line
-    dey
-    bne !-
-    rts
-
-#import "measure.asm"
 ```
 
 ## constraints
-- `note_on` changes A and Y. X is kept.
+- `note_on` changes A and Y, and keeps X.
 - The highest note in the table is A#-7, number 94. B-7 does not fit in 16 bits on PAL.
 - The frequencies are for PAL. For NTSC see [frequency-table.md](frequency-table.md).
 
@@ -148,7 +94,7 @@ wait:
 - The envelope of voice 3 is at full level while the chord is held, and at 0 after `note_off`.
 - The sound was recorded from VICE once. Its strongest tones were 262, 329 and 393 Hz: C, E and G are 261.6, 329.6 and 392.0 Hz, and the recording could tell tones 2.2 Hz apart.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the envelope is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that never sets GATE.
+- A copy that never sets GATE fails the test, as it should.
 
 ## links
 - all registers: [registers.md](registers.md)
@@ -157,5 +103,5 @@ wait:
 - in BASIC: [../basic/graphics-sound.md](../basic/graphics-sound.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

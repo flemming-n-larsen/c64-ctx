@@ -7,14 +7,17 @@ summary: "What $D01E and $D01F report in sixteen situations, and what they do no
 keywords: [sprite collision, $D01E, $D01F, hit detection, collision latch, multicolor collision]
 ---
 
+# Sprite collisions
+The VIC-II can tell you when a sprite touches another sprite or the picture. This page shows what its two registers report in sixteen situations, what they leave out, and how to use them in a game.
+
 ## facts
 - `$D01E` has a bit for every sprite that touched another sprite. `$D01F` has a bit for every sprite that touched the picture.
-- Bits stay set until the register is read. Reading clears all eight.
-- Only pixels count, not boxes. Transparent parts that overlap give nothing.
-- The registers say *who* was hit, not by *whom* or *where*.
+- The bits stay set until you read the register. Reading it clears all eight.
+- Only the pixels that are drawn count. If just the transparent parts of two sprites overlap, nothing is reported.
+- The registers say *who* was hit, but not by *whom* or *where*.
 
 ## pictures
-Each balloon asks the registers whether it was hit. Hit is ![light red](../images/color-a.png) light red, not hit is ![light green](../images/color-d.png) light green:
+The program asks the registers which balloons were hit. A balloon that was hit is ![light red](../images/color-a.png) light red, and the others are ![light green](../images/color-d.png) light green:
 
 ![Eight balloons: two overlap and are red, five are green, and one on a light gray band is red](../images/collisions.png)
 
@@ -55,67 +58,16 @@ Each balloon asks the registers whether it was hit. Hit is ![light red](../image
 | only one question per frame | read once, keep the value in a variable |
 
 ## examples — balloons
-```kickass
-// Balloons that were hit turn red. The VIC-II decides, pixel by pixel.
-BasicUpstart2(start)
+The whole program: [../examples/sprites/collisions.asm](../examples/sprites/collisions.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const SCREEN  = $0400
 .const CHARSET = $2000
 .const HIT     = 10             // light red
 .const FREE    = 13             // light green
-
-* = $0810
-start:
-    sei
-    ldx #0
-!:  lda #0                      // empty screen
-    sta SCREEN,x
-    sta SCREEN+$100,x
-    sta SCREEN+$200,x
-    sta SCREEN+$2e8,x
-    inx
-    bne !-
-    ldx #79
-!:  lda #1                      // rows 11-12: %01 on the left, %10 on the right
-    cpx #20
-    bcc left
-    cpx #40
-    bcc right
-    cpx #60
-    bcc left
-right:
-    lda #2
-left:
-    sta SCREEN + 11*40,x
-    lda #8
-    sta $d800 + 11*40,x
-    dex
-    bpl !-
-    lda #$18                    // characters at $2000
-    sta $d018
-    lda #$18                    // multicolor on
-    sta $d016
-    lda #0
-    sta $d020
-    lda #6
-    sta $d021
-    lda #12                     // 01
-    sta $d022
-    lda #15                     // 10
-    sta $d023
-    ldx #7
-!:  lda #BALLOON/64
-    sta SCREEN + $3f8,x
-    dex
-    bpl !-
-    ldx #16
-!:  lda positions,x
-    sta $d000,x
-    dex
-    bpl !-
-    lda #$ff
-    sta $d015
-
+// ...
 frame:
     lda #252
 !:  cmp $d012
@@ -134,9 +86,7 @@ frame:
     inx
     cpx #8
     bne !--
-finished:                       //! pal: line=255 hits>=20
-                                //! image: pal=3911fd72b0ec8a58
-                                //! picture: images/collisions.png
+finished:
     nop
     lda #252
 !:  cmp $d012
@@ -144,80 +94,16 @@ finished:                       //! pal: line=255 hits>=20
     jmp frame
 
 .var xs = List().add(60, 72, 130, 148, 210, 234, 80, 240)
-.var ys = List().add(70, 78, 70,  86,  70,  70,  132, 132)
-positions:
-    .for (var i = 0; i < 8; i++) .byte <xs.get(i), ys.get(i)
-    .byte 0
-
-* = CHARSET
-    .fill 8, 0
-    .fill 8, %01010101
-    .fill 8, %10101010
-* = $3000
-BALLOON:
-    .byte %00000000, %01111111, %00000000
-    .byte %00000001, %11111111, %11000000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000111, %11011111, %11110000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000010, %11111111, %10100000
-    .byte %00000001, %01111111, %01000000
-    .byte %00000001, %00111110, %01000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00011100, %00000000
 ```
 
 ## examples — all sixteen situations
-The program sets up all sixteen situations, waits a frame for each, and compares both registers with the expected values. It reaches `passed` only when all are right:
+The program sets up the sixteen situations one by one. It waits a frame for each and compares both registers with the expected values. It only reaches `passed` when all of them are right.
 
-```kickass
-// Sixteen situations, and what the two collision registers say about them.
-BasicUpstart2(start)
-//! run: cycles=8000000
-.const CASES = 16
-* = $0810
-start:
-    sei
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    ldx #0
-!:  lda #0
-    sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    lda #9
-    sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $dae8,x
-    inx
-    bne !-
-    ldx #39
-!:  lda #1
-    sta $0400 + 5*40,x
-    lda #2
-    sta $0400 + 10*40,x
-    lda #3
-    sta $0400 + 15*40,x
-    dex
-    bpl !-
-    lda #$1c
-    sta $d018
-    lda #$1b
-    sta $d011
+The whole program: [../examples/sprites/collisions-situations.asm](../examples/sprites/collisions-situations.asm)
+
+The most important lines:
+
+```kickass excerpt
 again:
     lda #0
     sta case
@@ -267,73 +153,19 @@ next:
     lda case
     cmp #CASES
     bne next
-passed:                         //! pal: line=256 hits>=5
-    jmp again
-failed:
-    inc $d020
-    jmp failed
-
-bottom:                         // wait for line 256
-!:  bit $d011
-    bmi !-
-!:  bit $d011
-    bpl !-
-    rts
-case: .byte 0
-sprites:    .byte 3,0,7,0, 3,0,0,0, 0,0,3,3, 0,0,3,3
-background: .byte 0,0,0,0, 0,1,0,1, 1,1,0,0, 3,0,0,3
-
-// the five shapes
-.const A = $80                  // full
-.const L = $81                  // left half
-.const R = $82                  // right half
-.const D = $83                  // %01010101
-.const E = $84                  // empty
-.align $100
-cases:
-// x0 y0 x1 y1 x2 y2  shapes  mc  behind  d016 enable pad
-.byte 100,60, 110,60, 200,60,  A,A,A, 0,0,$08, 3, 0,0,0          // 0 overlap
-.byte 100,60, 100,60, 200,60,  L,R,A, 0,0,$08, 3, 0,0,0          // 1 boxes only
-.byte 100,60, 120,60, 140,60,  A,A,A, 0,0,$08, 7, 0,0,0          // 2 chain
-.byte 100,60, 124,60, 200,60,  A,A,A, 0,0,$08, 3, 0,0,0          // 3 side by side
-.byte 100,60, 100,60, 200,60,  D,D,A, 3,0,$08, 3, 0,0,0          // 4 multicolor 01 on 01
-.byte 100,80, 200,60, 200,60,  A,A,A, 0,0,$08, 1, 0,0,0          // 5 bg hires char 1
-.byte 100,80, 200,60, 200,60,  A,A,A, 0,0,$18, 1, 0,0,0          // 6 bg multicolor 01
-.byte 100,120, 200,60, 200,60, A,A,A, 0,0,$18, 1, 0,0,0          // 7 bg multicolor 10
-.byte 100,160, 200,60, 200,60, A,A,A, 0,0,$18, 1, 0,0,0          // 8 bg multicolor 11
-.byte 100,120, 200,60, 200,60, A,A,A, 0,1,$18, 1, 0,0,0          // 9 behind
-.byte 0,120, 0,120, 200,60,    A,A,A, 0,0,$18, 3, 0,0,0          // 10 left border
-.byte 100,10, 100,10, 200,60,  A,A,A, 0,0,$18, 3, 0,0,0          // 11 top border (and 266)
-.byte 100,120, 200,120, 200,60, A,A,A, 0,0,$18, 3, 0,0,0         // 12 two on bg, apart
-.byte 100,60, 100,60, 100,60,  E,A,A, 0,0,$18, 3, 0,0,0          // 13 empty sprite
-.byte 100,252, 100,252, 200,60,A,A,A, 0,0,$18, 3, 0,0,0          // 14 bottom border
-.byte 100,120, 104,120, 200,60, A,A,A, 0,0,$18, 3, 0,0,0         // 15 both kinds
-* = $2000
-.fill 64, $ff
-.fill 21, [$ff,$f0,$00]
-.byte 0
-.fill 21, [$00,$0f,$ff]
-.byte 0
-.fill 64, $55
-.fill 64, 0
-* = $3000                       // characters: empty, 01, 10, 11
-.fill 8, 0
-.fill 8, $55
-.fill 8, $aa
-.fill 8, $ff
 ```
 
 ## constraints
-- Read each register only once per frame. A second read gives 0, until the sprites are drawn again.
-- After sprites are moved, the register MUST be read once to throw the old bits away.
-- With a multiplexer the bits belong to the hardware sprite. Read them before the sprite is used again.
+- Read each register only once per frame. A second read gives 0 until the sprites are drawn again.
+- After you move sprites, you MUST read the register once to throw the old bits away.
+- A multiplexer uses each hardware sprite for several objects, and the bits belong to the hardware sprite. Read them before that sprite is used again.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects a hit from pair `01`.
-- The hits in the picture equal a calculation with the dots of the balloon.
+- A copy that expects a hit from pair `01` fails the test, as it should.
+- The hits in the picture are the same as those calculated from the dots of the balloon.
 - "Display off" was measured with the same program and `$0B` in `$D011`.
 
 ## links
@@ -342,7 +174,7 @@ cases:
 - registers and collision interrupts: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)
 - the balloon: [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!", lines 200–240
 - the same numbers: [Programmer's Reference Guide, chapter 3](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf), lines 610–640

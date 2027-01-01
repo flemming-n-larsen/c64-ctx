@@ -7,10 +7,13 @@ summary: "Send and receive MIDI with a Passport cartridge: registers and three s
 keywords: [MIDI, Passport, ACIA, 6850, cartridge, play note, synthesizer]
 ---
 
+# MIDI with a Passport cartridge
+With a MIDI cartridge the C64 can play a synthesizer. This page has the registers of the Passport cartridge, and short routines to start the chip, send a byte or a note, and receive a byte.
+
 ## facts
-- The C64 has no MIDI. A cartridge adds it, and each make has its own addresses. This page is for **Passport**.
-- The chip is a 6850. It sends and receives one byte at a time, and the program waits for its status bits.
-- A note is three bytes: `$90` + channel (0 to 15), the note (60 = middle C), and the force (1 to 127). `$80` + channel with the same note and a force ends it.
+- The C64 has no MIDI of its own. A cartridge adds it, and each make has its own addresses. This page is about **Passport**.
+- The chip on the cartridge is a 6850. It sends and receives one byte at a time. The program looks at its status bits to know when.
+- A note is three bytes: `$90` + channel (0 to 15), the note (60 = middle C), and how hard it is played (1 to 127). To end the note, send `$80` + channel, the same note and a force.
 
 ## lookup
 | address | write | read |
@@ -35,17 +38,14 @@ keywords: [MIDI, Passport, ACIA, 6850, cartridge, play note, synthesizer]
 | `$B1` | both |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/io/midi.asm](../examples/io/midi.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000
-//! midi: passport
+The most important lines:
 
+```kickass excerpt
 .const CONTROL = $de08          // write: control, read: status
 .const DATA    = $de09
-
-* = $0810
+// ...
 // Once at the start
 initmidi: {
     lda #$13                    // reset. This must come first.
@@ -85,51 +85,27 @@ noteon: {
     tya
     jmp send
 }
-
-// ---- test ----
-start:
-    TestInit()
-    jsr initmidi
-    lda CONTROL                 // ready to send, nothing received
-    and #%00000011
-    cmp #%00000010
-    Equal()
-    ldx #60                     // the middle C
-    ldy #100
-    jsr noteon
-    cpx #60
-    Equal()
-    cpy #100
-    Equal()
-    jsr receive                 // no instrument: nothing comes
-    bcc !+
-    Fail()
-!:  jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
 - I/O MUST be on: see [processor-port.md](processor-port.md).
-- Without the cartridge `send` can wait for ever, since nothing answers at `$DE08`.
-- `send` waits until the byte before has left. Call it where the time of the frame does not matter.
-- `receive` must be called at least as often as bytes come, or bytes are lost. Use the interrupt when much comes in.
+- Without the cartridge, `send` can wait for ever, because nothing answers at `$DE08`.
+- `send` waits until the byte before it has left. Call it where the time in the frame does not matter.
+- You must call `receive` at least as often as bytes come, or bytes are lost. If many bytes come in, use the interrupt.
 - Other makes, such as DATEL, use other addresses. The program must know which one it runs with.
 
 ## verification
 - Covers: the routines with the Passport cartridge of VICE. Real hardware has not been run.
-- Reset, the status after it, a note sent, and that nothing comes when no instrument is connected.
-- Receiving a byte, the interrupts, the timer chip and the drum clock were not run. They come from the manual.
+- The test checks the reset, the status after it, a note sent, and that nothing comes when no instrument is connected.
+- Receiving a byte, the interrupts, the timer chip and the drum clock have not been tested. They come from the manual.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that waits for the wrong status bit.
+- A copy that waits for the wrong status bit fails the test, as it should.
 
 ## links
 - what else can be at `$DE00`: [../memory/map.md](../memory/map.md)
 - cartridges: [../concepts/cartridge-modes.md](../concepts/cartridge-modes.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - original manual: [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf): registers, control values and the bytes of a note, pages 15–22
 - The code is this repository's own.

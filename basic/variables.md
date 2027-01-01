@@ -7,12 +7,16 @@ summary: "BASIC V2 variables: types, names, memory layout, arrays, and why text 
 keywords: [BASIC variables, arrays, DIM, naming rules, garbage collection]
 ---
 
+# BASIC variables and arrays
+Which types of variables BASIC V2 has, how to name them, and how they are stored in memory. The page also explains why a program with much text can stand still, and what to do about it.
+
 ## facts
-- There are three types: float, integer with `%`, and text with `$`. `A`, `A%`, `A$` and the array `A(0)` are four different variables.
+- There are three types: floating point numbers (floats), integers with `%`, and text with `$`. `A`, `A%`, `A$` and the array `A(0)` are four different variables.
 - Only the first two characters of a name count: `ABC` and `ABD` are the same variable.
-- A name starts with a letter and goes on with letters and digits. It must not contain a keyword: `TOTAL` holds `TO`, `LENGTH` holds `LEN`, and `SCORE` holds `OR`.
+- A name starts with a letter and goes on with letters and digits.
+- A name must not contain a keyword: `TOTAL` holds `TO`, `LENGTH` holds `LEN`, and `SCORE` holds `OR`.
 - A variable that has never been set is 0 or empty. There is no error.
-- `TI`, `TI$` and `ST` belong to the system, see [functions.md](functions.md).
+- `TI`, `TI$` and `ST` belong to the system: see [functions.md](functions.md).
 
 ## lookup
 | type | example | memory | holds |
@@ -33,14 +37,14 @@ keywords: [BASIC variables, arrays, DIM, naming rules, garbage collection]
 | 100 integers against 100 floats, in bytes | `10 A=FRE(0):DIM X%(99):B=FRE(0):DIM X(99)`<br>`20 PRINT A-B;B-FRE(0)` | ` 214  507` |
 
 ### in memory
-Variables stand after the program, arrays after the variables, and the text at the top of memory, growing down. The pointers are in [vectors.md](vectors.md).
+Variables come after the program, and arrays after the variables. Text is at the top of memory and grows down. The pointers are in [vectors.md](vectors.md).
 
 | bytes | float | integer | text | function (`DEF FN`) |
 |---:|---|---|---|---|
 | 0, 1 | name | name, bit 7 set in both | name, bit 7 set in the second | name, bit 7 set in the first |
 | 2–6 | exponent and mantissa, see [../math/float.md](../math/float.md) | value, **high byte first**, then three zeros | length, address low, address high, two zeros | address of the expression, address of its variable, one byte more |
 
-An array starts with the name, its length in bytes (low, high), the number of dimensions, and for each dimension, the last one first, the number of elements (high, low). Then come the elements.
+An array starts with its name, its length in bytes (low, high) and the number of dimensions. Then comes the number of elements (high, low) for each dimension, the last dimension first. The elements follow.
 
 `A=-2.5`, `B%=-2` and `C$="HI"`. The text of `C$` is not copied; its address, $0816, points into the program:
 
@@ -54,7 +58,7 @@ An array starts with the name, its length in bytes (low, high), the number of di
   254  0  0  0  67  128  2  22  8  0  0
 ```
 
-An array of integers, `A%(1)` is 258 = 1 × 256 + 2:
+An array of integers. `A%(1)` is 258 = 1 × 256 + 2:
 
 ```basic
 10 DIM A%(2):A%(1)=258
@@ -68,12 +72,12 @@ An array of integers, `A%(1)` is 258 = 1 × 256 + 2:
 
 ## constraints
 - Integers save memory only in arrays, and they are slower: BASIC turns them into floats to calculate. See [Speed](program-structure.md#speed).
-- Make the variables that are used most first: BASIC looks through them from the beginning.
+- Set the variables that you use most first, because BASIC looks through them from the beginning.
 - Set all simple variables before the arrays. A new variable moves every array up 7 bytes, which takes time.
-- `DIM` comes before the first use; after that it is `?REDIM'D ARRAY`.
-- Text that is joined or cut out leaves the old text behind. When memory is full, BASIC clears it up, and the program stands still meanwhile. `FRE(0)` starts it too.
+- Use `DIM` before the first use of the array. After that it gives `?REDIM'D ARRAY`.
+- When you join text or cut a part out, the old text stays behind in memory. When memory is full, BASIC clears it up (garbage collection), and the program stands still meanwhile. `FRE(0)` starts this too.
 
-Clearing up takes four times as long for twice as many strings. Here 251 strings of one character take 355 / 60 = 6 seconds; 501 take 22 seconds:
+Clearing up takes four times as long for twice as many strings. Here 251 strings of one character take 355 / 60 = 6 seconds. With 501 it takes 22 seconds:
 
 ```basic cycles=14000000
 10 DIM A$(250):FOR I=0 TO 250:A$(I)=CHR$(65):NEXT
@@ -84,11 +88,11 @@ Clearing up takes four times as long for twice as many strings. Here 251 strings
  355
 ```
 
-- So call `FRE(0)` at a time when a pause does no harm, and keep text in few strings.
+- Call `FRE(0)` at a time when a pause does no harm, and keep text in few strings.
 
 ## verification
 - Covers: every row with a `typed` cell and every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. The 22 seconds were measured the same way with 500 in place of 250.
-- The test was seen to fail on a copy where `ABC` is 1.
+- A copy where `ABC` is 1 fails the test, as it should.
 
 ## links
 - keywords that names must not contain: [tokens.md](tokens.md)

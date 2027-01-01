@@ -7,11 +7,14 @@ summary: "Long work in an interrupt that other interrupts can break into, with a
 keywords: [nested interrupts, re-entrant, CLI in interrupt, guard, long work, priority]
 ---
 
+# Long work in an interrupt
+How to do long work in an interrupt and still let other interrupts come on time. A guard keeps the work from starting again before it has ended.
+
 ## facts
 - While an interrupt runs, the CPU lets no other IRQ in. Long work below the picture then delays the split in the next picture.
-- The handler can open the door itself: acknowledge the interrupt, set line and vector for the next one, and then `CLI`. From there on, the next interrupt breaks in, does its short work, and the long work goes on.
-- This gives three levels: short interrupts that must be on time, work for each frame, and a main program with the time that is left.
-- **The guard:** when the work takes longer than a frame, the same interrupt comes again before it has ended. A counter tells this, and the new one leaves at once. One round of work is lost, but nothing breaks.
+- The handler can let the next one in itself. It [acknowledges](overview.md) the interrupt, sets line and vector for the next one, and then uses `CLI`. From there on the next interrupt can break in and do its short work, and then the long work goes on.
+- This gives three levels: short interrupts that must be on time, work for each frame, and a main program that gets the time that is left.
+- **The guard:** when the work takes longer than a frame, the same interrupt comes again before the work has ended. A counter shows this, and the new interrupt leaves at once. One round of work is lost, but nothing breaks.
 - Put A, X and Y on the stack. An interrupt that saves them in fixed places loses them when another one of the same kind breaks in.
 
 ## lookup
@@ -32,45 +35,15 @@ keywords: [nested interrupts, re-entrant, CLI in interrupt, guard, long work, pr
 | splits in these 250 frames | 250, all on line 100 |
 
 ## examples
-The program is complete.
+The whole program: [../examples/irq/nested.asm](../examples/irq/nested.asm)
 
-```kickass
-// Long work in an interrupt that other interrupts can break into. A color split stays in its place.
-BasicUpstart2(start)
-//! run: cycles=14000000
+The most important lines:
 
+```kickass excerpt
 .const SPLIT = 100
 .const BELOW = 251
-
-* = $0810
-start:
-    sei
-    lda #$35                    // no KERNAL
-    sta $01
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<split
-    sta $fffe
-    lda #>split
-    sta $ffff
-    lda #SPLIT
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                           // the lowest level: whatever has time
-    inc idle
-    bne main
-    inc idle+1
-    jmp main
-
-split:                          //! pal: line=100 hits>=500
+// ...
+split:
     pha                         // on the stack, never in fixed places
     lda #BLUE
     sta $d021
@@ -85,7 +58,7 @@ split:                          //! pal: line=100 hits>=500
     pla
     rti
 
-below:                          //! pal: line=251 hits>=500
+below:
     pha
     txa
     pha
@@ -115,75 +88,21 @@ leave:
     tax
     pla
     rti
-
-work:                           // about 15000 cycles, and each fourth time about 30000
-    inc works
-    ldy #12
-    lda works
-    and #3
-    bne !+
-    ldy #24
-!:  ldx #0
-wait:
-    dex
-    bne wait
-    dey
-    bne wait
-    jsr test
-    rts
-
-busy:   .byte 0
-frames: .byte 0
-splits: .byte 0
-works:  .byte 0
-idle:   .word 0
-
-// ---- test: after 200 times of work, 250 frames have gone, and each had its split ----
-test: {
-    lda works
-    cmp #200
-    bne ok
-    lda frames
-    cmp #250
-    bne bad
-    lda splits                  // equal, or one more: the next split has come too
-    sec
-    sbc frames
-    cmp #2
-    bcs bad
-    tsx                         // and the stack is as it was
-    cpx stack
-    bne bad
-    lda #0
-    sta works
-    sta frames
-    sta splits
-passed:                         //! pal: line=147 hits>=2
-    rts
-ok: tsx
-    stx stack
-    rts
-bad:
-    lda #RED
-    sta $d020
-    jmp bad
-stack: .byte 0
-}
 ```
 
 ## constraints
 - The next interrupt MUST be ready before `CLI`: line, vector and `$D019`. Otherwise the old one comes again at once.
-- Work in the interrupt and the main program MUST NOT use the same bytes in page zero, unless one of them saves them.
+- Work in the interrupt and the main program MUST NOT use the same bytes in zero page, unless one of them saves them.
 - The long work MUST NOT write the registers that the short interrupts change. Put the values in a table, and let the short ones copy them.
-- Each level takes at least 6 bytes of the stack: 3 for the interrupt and 3 for A, X and Y, and 2 for each `JSR`.
-- With the KERNAL vector `$0314` it works the same way: A, X and Y are on the stack already.
+- Each level takes at least 6 bytes of the stack: 3 for the interrupt and 3 for A, X and Y. Each `JSR` takes 2 more.
+- With the KERNAL vector `$0314` it works the same way, but A, X and Y are on the stack already.
 - An NMI can break in at any time, with or without `CLI`.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
-- After 200 rounds of work the program checks that 250 frames have gone, that each of them had its split, and that the stack pointer is unchanged.
+- After 200 rounds of work the program checks that 250 frames have passed, that each of them had its split, and that the stack pointer is unchanged.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the counts are right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without the guard.
+- A copy without the guard fails the test, as it should.
 
 ## links
 - a game loop without long interrupts: [../tasks/game-loop.md](../tasks/game-loop.md)
@@ -192,6 +111,6 @@ stack: .byte 0
 - several programs in turn: [cooperative-threads.md](cooperative-threads.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - The code is this repository's own.
 - idea: codebase64.net, [Rant 9](https://codebase64.net/doku.php?id=base:rant9) — CC BY-NC-SA 4.0

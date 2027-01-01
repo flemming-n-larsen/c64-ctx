@@ -7,11 +7,14 @@ summary: "Color bars: a new border and background color on every raster line, wi
 keywords: [rasterbars, color bars, copper bars, raster splits, border color]
 ---
 
+# Raster bars
+Bars of color across the screen and the border, made by changing two color registers on every raster line. You can move the bars by changing one table of colors.
+
 ## facts
-- Raster bars change `$D020` (border) and `$D021` (background) once per raster line, from a table of colors.
-- The borders do not have to be open. `$D020` colors the closed border.
-- To keep the edges clean, both colors must be written while the beam is outside the visible picture.
-- A normal PAL line has 63 cycles for the CPU. On a bad line the code below has only 20, so the two kinds of line need different loops. The example unrolls all lines.
+- To make raster bars, write a new color to `$D020` (border) and `$D021` (background) once per raster line. The colors come from a table.
+- You do not have to open the borders, because `$D020` colors the closed border.
+- To keep the edges clean, write both colors while the beam is outside the visible picture.
+- A normal PAL line has 63 cycles for the CPU. On a bad line, where the VIC-II takes cycles for itself, the code below has only 20. The two kinds of line therefore need different code. The example has no loop: it writes out the code for every line.
 
 ## pictures
 ![Gray bars across screen and border](../images/rasterbars.png)
@@ -23,79 +26,18 @@ keywords: [rasterbars, color bars, copper bars, raster splits, border color]
 The table repeats every 8 lines.
 
 ## examples
-```kickass
-// Raster bars: one colour per raster line, in border and screen.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The whole program: [../examples/effects/rasterbars.asm](../examples/effects/rasterbars.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const LINE  = 41               // stable raster: irq1 here, irq2 on the next line
 .const FIRST = 44               // first coloured line
 .const COUNT = 64
 .const DELAY = 11
 .const PAD   = 1
-
-* = $0810
-start:
-    sei
-    lda #$35
-    sta $01
-    ldx #0
-    lda #$20                    // spaces, so the screen shows only $D021
-!:  sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    inx
-    bne !-
-    lda #$7f                    // CIA interrupts off
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                           // instructions of different length, so jitter shows
-    inc $fb
-    bne main
-    inc $5000,x
-    jmp main
-
-    .align $100
-irq1:
-    pha
-    txa
-    pha
-    tya
-    pha
-    lda #<irq2
-    sta $fffe
-    lda #>irq2
-    sta $ffff
-    inc $d012
-    asl $d019
-    tsx
-    cli
-    .fill 14, NOP
-irq2:
-    txs
-    ldx #8
-!:  dex
-    bne !-
-    bit $00
-    lda $d012
-    cmp $d012
-    beq stable
-stable:                         //! pal: line=43 cycle=3 hits>=100
+// ...
+stable:
     ldx #DELAY
 !:  dex
     bne !-
@@ -123,38 +65,25 @@ stable:                         //! pal: line=43 cycle=3 hits>=100
     lda #LINE
     sta $d012
     asl $d019
-finished:                       //! pal: line=108 hits>=100
-                                //! image: pal=6c6b2a64390f19f1
-                                //! picture: images/rasterbars.png
-    pla
-    tay
-    pla
-    tax
-    pla
-    rti
-
-    .align $100
-colors:
-    .fill COUNT, List().add(0,11,12,15,1,15,12,11).get(i & 7)
 ```
 
 ## constraints
-- Change the color table once per frame to move the bars.
-- The bars start at `FIRST`. The check for bad lines in the `.if` follows YSCROLL 3 and the first bad line 51; change it if `$D011` is changed.
-- With 22 cycles of code on the bad lines instead of 20, the lines after them slide, and colors change in the middle of the picture.
-- Sprites on these lines take cycles too, and need another count.
+- To move the bars, change the color table once per frame.
+- The bars start at `FIRST`. The check for bad lines in the `.if` is made for YSCROLL 3, where the first bad line is 51. Change the check if you change `$D011`.
+- The code on a bad line must take 20 cycles. With 22 cycles the lines after it slide, and colors change in the middle of the picture.
+- Sprites on these lines take cycles too, so you then need to count the cycles again.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the picture was locked, all 64 lines were checked: each line has one color over the full width of 384 pixels, border included, and the colors follow the table.
-- The test was seen to fail on a copy with `DELAY` = 12.
+- A copy with `DELAY` = 12 fails the test, as it should.
 
 ## links
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
-- colors: [../colors/INDEX.md](../colors/INDEX.md)
+- colors: [../colors/README.md](../colors/README.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - technique: Bruce Vrieling, [C= Hacking 3](http://www.ffd2.com/fridge/chacking/c=hacking3.txt), "Rasters - What They Are and How to Use Them"

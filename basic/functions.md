@@ -7,11 +7,14 @@ summary: "Every BASIC V2 function with an example, its limits and the rounding t
 keywords: [BASIC functions, string functions, random numbers, rounding, hex conversion]
 ---
 
+# BASIC functions
+What each function of BASIC V2 gives, with an example to type, its limits and the rounding traps. You can also read how to get random numbers and how to write a number in hexadecimal.
+
 ## facts
-- Functions that end in `$` give text, the others a number.
-- Numbers are floats with about nine digits. Print shows nine digits, a blank or `-` in front and a blank after.
+- A function whose name ends in `$` gives text. The others give a number.
+- Numbers are floats (floating point numbers) with about nine digits. `PRINT` shows nine digits, with a blank or `-` in front and a blank after.
 - `INT` rounds down, so `INT(-1.5)` is -2.
-- `SIN`, `COS`, `TAN` and `ATN` use radians: degrees × `{pi}` / 180. They take 30 milliseconds each, see [Speed](program-structure.md#speed).
+- `SIN`, `COS`, `TAN` and `ATN` use radians: degrees × `{pi}` / 180. They take 30 milliseconds each: see [Speed](program-structure.md#speed).
 
 ## lookup
 | function | gives | typed | shown |
@@ -51,9 +54,9 @@ keywords: [BASIC functions, string functions, random numbers, rounding, hex conv
 ### random numbers
 | call | does |
 |---|---|
-| `RND(1)`, any number above 0 | the next number of a fixed series. The series is the same after every start of the C64 |
+| `RND(1)`, any number above 0 | the next number of a fixed series, which is the same after every start of the C64 |
 | `RND(-x)` | starts the series that belongs to x, and gives its first number |
-| `RND(0)` | makes the number from CIA 1: timer A and the clock. Use it to start with: `X=RND(-RND(0))` |
+| `RND(0)` | makes the number from timer A and the clock of CIA 1. Use it to start with: `X=RND(-RND(0))` |
 
 ## constraints
 | limit | typed | shown |
@@ -66,7 +69,7 @@ keywords: [BASIC functions, string functions, random numbers, rounding, hex conv
 | ten digits or more, and less than .01, print with an exponent | `PRINT 999999999;1000000000;.01;.001` | ` 999999999  1E+09  .01  1E-03` |
 
 - `VAL` does not read hexadecimal numbers; `VAL("$10")` is 0.
-- `GET A$` can give empty text, and `ASC` then stops the program. Write `ASC(A$+CHR$(0))`.
+- `GET A$` can give empty text, and then `ASC` stops the program. Write `ASC(A$+CHR$(0))` to avoid this.
 
 ## examples
 A byte as hexadecimal:
@@ -104,7 +107,7 @@ The same series of random numbers twice:
 
 ## verification
 - Covers: every row with a `typed` cell and every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. What `RND(0)` reads is taken from the ROM listing at `$E09E`.
-- The test was seen to fail on a copy where `INT(-1.5)` is -1.
+- A copy where `INT(-1.5)` is -1 fails the test, as it should.
 
 ## links
 - text and number variables: [variables.md](variables.md)

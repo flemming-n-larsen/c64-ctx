@@ -7,9 +7,12 @@ summary: "IRQ loaders and demo linkers that load from disk while effects and mus
 keywords: [trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d64]
 ---
 
+# Load from disk while the demo runs
+Loaders that read from disk while your effects and music keep running, and tools that make disk images. The table says what each loader brings with it.
+
 ## facts
 - An IRQ loader loads from disk while your interrupts keep music and effects running. A trackmo is a demo that loads this way from start to end.
-- Sparkle, Spindle and Bitfire also build the disk image and unpack data. Krill's loader and Covert Bitops are only loaders; you make the disk yourself.
+- Sparkle, Spindle and Bitfire also build the disk image and unpack data. Krill's loader and Covert Bitops are only loaders, so you make the disk yourself.
 - The demo *Colors* (X'2026) used Sparkle, according to its loader message and credits.
 
 ## lookup
@@ -29,7 +32,7 @@ keywords: [trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d6
 | `c1541` | Command line | Comes with VICE; see [../toolchains/vice.md](../toolchains/vice.md) |
 
 ## constraints
-- The loader's resident code, buffers and zero-page addresses MUST be kept free in every part of the demo.
+- The loader's resident code (the part that stays in memory), its buffers and its zero-page addresses MUST be kept free in every part of the demo.
 - Test on a real drive or with true drive emulation. Our VICE runs of *Colors* used `-drive8truedrive`; other settings were not tried.
 
 ## verification

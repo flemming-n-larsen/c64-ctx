@@ -7,12 +7,15 @@ summary: "What each PETSCII control code does when printed, and which keys produ
 keywords: [control codes, cursor control, color codes, reverse mode, editor state]
 ---
 
+# Control codes
+Some PETSCII codes do not print a character. They move the cursor, change the text color or clear the screen. Look up here what each one does and which keys produce it.
+
 ## facts
 - Control codes are the PETSCII bytes `$00-$1F` and `$80-$9F`. Printing one with `CHROUT` (`$FFD2`) changes the state of the screen editor instead of showing a character.
-- The same byte can also come from the keyboard through `GETIN`. The last column shows the keys that produce it.
-- A color code changes `$0286`, the color given to characters printed afterwards. Characters already on the screen keep theirs.
-- Codes in the two ranges that are not listed changed nothing when printed.
-- Measured outside quote mode, with no inserts pending.
+- The same bytes can also come from the keyboard through `GETIN`. The last column shows the keys that produce them.
+- A color code changes `$0286`, the color of the characters you print afterwards. Characters already on the screen keep their color.
+- Codes in the two ranges that are not in the table changed nothing when printed.
+- All of this was measured outside quote mode, with no inserts pending.
 
 ## lookup
 | code | name | effect of printing it | keys |
@@ -61,12 +64,12 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 | `$9F` | `COL_CYAN` | ![cyan](../images/color-3.png) text color cyan (`$0286` = 3) | `CTRL+4` |
 
 ## constraints
-- Control codes have no screen code. Do not store them in screen RAM.
+- Control codes have no [screen code](screen-codes.md). Do not store them in screen RAM.
 - Print them with `CHROUT`, or change the editor state directly.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: code and name of every C64 control code. The `keys` column was generated from the key tables of the same source.
-- The effects were measured in VICE 3.11 x64sc: all 64 codes were printed from a known state, and color, reverse flag, cursor, `$D018`, `$0291` and the characters around the cursor were compared before and after. One-off run with two different start states.
+- `scripts/test-sources.ps1` compares the code and name of every C64 control code with mist64/c64ref at commit `d9e288a9`. The `keys` column was generated from the key tables of the same source.
+- The effects were measured in VICE 3.11 x64sc. All 64 codes were printed from a known state. Color, reverse flag, cursor, `$D018`, `$0291` and the characters around the cursor were compared before and after. This was a one-off run with two different start states.
 
 ## links
 
@@ -76,6 +79,6 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 
 ## sources
 
-- charset index: [INDEX.md](INDEX.md)
+- charset index: [README.md](README.md)
 - palette: [../colors/palette.md](../colors/palette.md)
 - c64ref: [charset/control_codes_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/control_codes_c64.txt)

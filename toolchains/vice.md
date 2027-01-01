@@ -7,11 +7,15 @@ summary: "Build with Kick Assembler, run in VICE, and find errors with the monit
 keywords: [VICE, x64sc, build and run, monitor, breakpoint, trace, stopwatch, screenshot]
 ---
 
+# Build a program and run it in VICE
+How to build with Kick Assembler, run the program in the emulator VICE, and find errors with its monitor. You can also time a piece of code without changing it.
+
 ## facts
 - Build and run: `java -jar KickAss.jar -vicesymbols game.asm`, then `x64sc -moncommands game.vs game.prg`.
-- `x64sc` is the C64 that is exact to the cycle. The program starts by itself when its file is given.
-- The monitor stops the machine and shows memory, registers and the place of the raster beam. With `-vicesymbols` it knows your labels: write `.loop` for the label `loop`.
-- `.break` in the source becomes a breakpoint in the monitor, and `.break "if x == $10"` one with a condition.
+- `x64sc` is the C64 in VICE that is exact to the cycle. Give it a program file, and the program starts by itself.
+- The monitor stops the machine and shows memory, registers and the place of the raster beam.
+- With `-vicesymbols` the monitor knows your labels: write `.loop` for the label `loop`.
+- `.break` in the source becomes a breakpoint in the monitor: the program stops there. `.break "if x == $10"` becomes one with a condition.
 
 ## lookup
 ### Options of `x64sc`
@@ -20,7 +24,7 @@ keywords: [VICE, x64sc, build and run, monitor, breakpoint, trace, stopwatch, sc
 | `-pal`, `-ntsc` | the video standard |
 | `-model c64c` | another C64. Also `c64`, `c64old`, `ntsc`, `drean`, `ultimax` |
 | `-sidmodel 8580` | the newer SID. `6581` is the old one |
-| `-default` | as a new installation, without your own settings |
+| `-default` | starts like a new installation, without your own settings |
 | `-8 game.d64` | a disk in drive 8 |
 | `-drive8truedrive` | the drive works as a real one. Fast loaders need it |
 | `-autostartprgmode 1` | puts the program straight into memory: quick, and no disk is changed |
@@ -107,18 +111,19 @@ routine: {
 ```
 
 ## constraints
-- The monitor waits for you when it stops. In a script, use `trace` and not `bk`, or VICE never ends.
+- When the monitor stops, it waits for you. In a script, use `trace` and not `bk`, or VICE never ends.
 - A test in a script needs about 3,000,000 cycles before the program starts.
 - On Windows, `x64sc` shows messages only when its output goes to a file.
 - `-autostartprgmode 1` starts with no disk. A program that loads more files needs them on a disk: see `.disk` in [../asm/kickassembler.md](../asm/kickassembler.md).
-- A program that works in VICE should also be tried on a real C64, or on one with the original chips rebuilt.
+- Also try a program that works in VICE on a real C64, or on one with the original chips rebuilt.
 
 ## verification
 - Covers: the number of cycles in the example, measured in two ways.
 - The loop from `begin` to `end` was timed with the stopwatch as shown, and gave 251 each time. The program measures the same with its own code.
-- Tried once with VICE 3.11 on Windows: `ll`, `bk` with and without a condition, `watch`, `trace`, `command`, `sw`, `chis`, `del`, `dis`, `en`, `m`, `>`, `scrsh`, `d`, `io`, `r`, `g`, `.break`, `-keybuf`, `-limitcycles` and `-exitscreenshot`. The other commands are in the list that `help` gives, and the other options in `x64sc -help`.
+- These were tried once with VICE 3.11 on Windows: `ll`, `bk` with and without a condition, `watch`, `trace`, `command`, `sw`, `chis`, `del`, `dis`, `en`, `m`, `>`, `scrsh`, `d`, `io`, `r`, `g`, `.break`, `-keybuf`, `-limitcycles` and `-exitscreenshot`.
+- The other commands are in the list that `help` gives, and the other options in `x64sc -help`.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects 250 cycles.
+- A copy that expects 250 cycles fails the test, as it should.
 
 ## links
 - what the directives make: [../asm/kickassembler.md](../asm/kickassembler.md)

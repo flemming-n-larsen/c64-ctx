@@ -3,20 +3,23 @@ type: reference
 domain: tools
 granularity: transfer
 verified: links
-summary: "Get a program from the PC onto a real C64: network cartridges, Ultimate, SD card, disk."
+summary: "Get a program from the PC onto a real C64: network cartridges, Ultimate, SD card."
 keywords: [file transfer, real hardware, Ultimate, REST API, RR-Net, Codenet, SD2IEC]
 ---
 
+# Get a program onto a real C64
+How to move a program from the PC to a real C64, over the network or on an SD card. With an Ultimate, one web request sends the program and starts it.
+
 ## facts
-- While you program, a network connection is the fastest way: the program is in the C64's memory a moment after it has been assembled.
-- For a last test use a real 1541 disk. Loaders and timing are different on everything else.
+- While you program, a network connection is the fastest way. The program is in the C64's memory a moment after it has been assembled.
+- For a last test, use a real 1541 disk. Loaders and timing are different on everything else.
 
 ## lookup
 | way | needs | how |
 |---|---|---|
 | Ultimate 64, Commodore 64 Ultimate, 1541 Ultimate-II+ | network | Send the program with one web request, below. The machine resets, loads it and runs it. |
 | [The Final Replay](https://www.oxyron.de/html/freplay.html) by Graham / Oxyron | Retro Replay cartridge with RR-Net | A ROM for the cartridge. Its CodeNet server takes programs from the PC; device 6 is a drive on the network. |
-| SD card | SD2IEC or an Ultimate | Copy the PRG or D64 to the card. SD2IEC is not a 1541: only the fast loaders its firmware knows work, all other code for the drive fails. |
+| SD card | SD2IEC or an Ultimate | Copy the PRG or D64 to the card. SD2IEC is not a 1541: only the fast loaders that its firmware knows will work, and all other code for the drive fails. |
 
 | request to an Ultimate | does |
 |---|---|
@@ -25,7 +28,7 @@ keywords: [file transfer, real hardware, Ultimate, REST API, RR-Net, Codenet, SD
 | `POST /v1/runners:run_crt` | starts a cartridge file |
 | `GET /v1/info` | product and firmware version |
 
-With `curl`; the address is that of your own machine:
+Here is the first request with `curl`. The address is that of your own machine:
 
 ```text
 curl --data-binary @demo.prg http://192.168.1.64/v1/runners:run_prg

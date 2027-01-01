@@ -7,12 +7,15 @@ summary: "The PETSCII encoding used by CHROUT and GETIN; not the screen-code enc
 keywords: [PETSCII, character encoding, printable range, code space]
 ---
 
+# PETSCII
+PETSCII is the set of codes that you print with and that the keyboard gives you. Look up a code here, or convert it to the screen code that you need for writing straight to screen memory.
+
 ## facts
-- PETSCII is the byte encoding used by KERNAL `CHROUT` (`$FFD2`) for output and `CHRIN`/`GETIN` (`$FFCF`/`$FFE4`) for input; it is NOT the screen-code encoding stored in screen matrix RAM.
-- Two character-set modes are selectable at runtime via PETSCII controls `$0E` (lower/upper) and `$8E` (upper/graphics); printable letter codes map to different glyphs in each mode.
-- Codes `$00-$1F` and `$80-$9F` are control ranges; `$20-$7F` and `$A0-$FF` are printable.
-- Codes `$60-$7F` print as `$C0-$DF`, and `$E0-$FE` print as `$A0-$BE`. No key produces a code in either range.
-- Convert PETSCII letter to screen code: `$40-$5F` → subtract `$40`; `$60-$7F` → subtract `$20`; `$20-$3F` → unchanged; `$A0-$BF` → subtract `$40`; `$C0-$FE` → subtract `$80`; `$FF` → `$5E`.
+- The KERNAL uses PETSCII for output with `CHROUT` (`$FFD2`) and for input with `CHRIN`/`GETIN` (`$FFCF`/`$FFE4`). Screen RAM does NOT use it: it holds [screen codes](screen-codes.md).
+- There are two character sets, and a program can switch between them by printing `$0E` (lower/upper) or `$8E` (upper/graphics). The same letter code shows a different character in each set.
+- Codes `$00-$1F` and `$80-$9F` are control codes. `$20-$7F` and `$A0-$FF` are printable.
+- Codes `$60-$7F` print the same as `$C0-$DF`, and `$E0-$FE` the same as `$A0-$BE`. No key gives a code in `$60-$7F` or `$E0-$FE`.
+- To convert a printable PETSCII code to a screen code: `$40-$5F` → subtract `$40`; `$60-$7F` → subtract `$20`; `$20-$3F` → unchanged; `$A0-$BF` → subtract `$40`; `$C0-$FE` → subtract `$80`; `$FF` → `$5E`.
 
 ## lookup — control codes `$00-$1F`
 | code | name | use |
@@ -84,14 +87,14 @@ keywords: [PETSCII, character encoding, printable range, code space]
 | `$FF` | `π` | Alias for `$DE`. |
 
 ## constraints
-- Code MUST NOT write PETSCII bytes directly into screen RAM (`$0400-$07E7`); use screen codes or call `CHROUT` instead.
-- Output examples using KERNAL `CHROUT` SHOULD use PETSCII names from this page.
-- Code SHOULD route glyph/Unicode questions to [screen-codes.md](screen-codes.md) and [chargen-primary.md](chargen-primary.md).
-- Code MUST NOT assume a PETSCII letter byte maps to the same glyph in both case modes; mode is selected by `$0E`/`$8E` controls or `$D018`.
+- You MUST NOT write PETSCII bytes directly into screen RAM (`$0400-$07E7`). Use screen codes, or call `CHROUT`.
+- Examples that print with KERNAL `CHROUT` SHOULD use the PETSCII names from this page.
+- For questions about glyphs (the shapes of the characters) or Unicode, you SHOULD look in [screen-codes.md](screen-codes.md) and [chargen-primary.md](chargen-primary.md).
+- You MUST NOT assume that a PETSCII letter looks the same in both character sets. The set is selected by printing `$0E`/`$8E`, or by `$D018`.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: the names of all listed control codes.
-- The conversion to screen codes: every code in `$20-$7F` and `$A0-$FF` was printed with `CHROUT` in VICE 3.11 and the byte read back from `$0400`; all 192 agreed. One-off run, not repeated by the script.
+- `scripts/test-sources.ps1` compares the names of all listed control codes with mist64/c64ref at commit `d9e288a9`.
+- The conversion to screen codes was measured in VICE 3.11. Every code in `$20-$7F` and `$A0-$FF` was printed with `CHROUT`, and the byte was read back from `$0400`. All 192 agreed. This was a one-off run that the script does not repeat.
 - That no key produces `$60-$7F` or `$E0-$FE` was read from the decode tables in [keyboard-matrix.md](keyboard-matrix.md).
 
 ## links
@@ -103,7 +106,7 @@ keywords: [PETSCII, character encoding, printable range, code space]
 
 ## sources
 
-- charset index: [INDEX.md](INDEX.md)
+- charset index: [README.md](README.md)
 - control codes: [control-codes.md](control-codes.md)
 - primary chargen: [chargen-primary.md](chargen-primary.md)
 - c64ref: [charset/control_codes_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/control_codes_c64.txt)

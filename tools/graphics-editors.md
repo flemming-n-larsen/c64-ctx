@@ -7,8 +7,11 @@ summary: "Editors for bitmaps, sprites, charsets and PETSCII, on PC and on the C
 keywords: [pixel editor, CharPad, SpritePad, Pixcen, Multipaint, Petmate, Koala Painter, FLI editor]
 ---
 
+# Graphics editors
+Programs for drawing bitmaps, sprites, character sets and PETSCII, on a PC and on the C64 itself. For the C64 programs the tables also show the file extension and picture size, and link to pages about the extended display modes.
+
 ## facts
-- Pick the display mode first, then an editor that saves that mode. The format decides the memory layout your displayer must use.
+- Pick the display mode first, then an editor that saves that mode. The file format decides how your displayer, the code that shows the picture, must lay out memory.
 - To turn a finished image into C64 data, see [graphics-converters.md](graphics-converters.md).
 
 ## lookup — PC and browser
@@ -28,7 +31,7 @@ keywords: [pixel editor, CharPad, SpritePad, Pixcen, Multipaint, Petmate, Koala 
 | HermIRES | PC | Bitmap painting | Hermit. CSDb [128693](https://csdb.dk/release/?id=128693). |
 
 ## lookup — on the C64, standard bitmaps
-Extension and size are those listed by RECOIL, a picture viewer that reads these formats.
+The extensions and sizes are those listed by RECOIL, a picture viewer that reads these formats.
 
 | tool | saves as | size | CSDb |
 |---|---|---|---|
@@ -47,7 +50,7 @@ Extension and size are those listed by RECOIL, a picture viewer that reads these
 | Interpaint | `IPT` / `IPH` | 160 × 200 / 320 × 200 | [13467](https://csdb.dk/release/?id=13467) |
 
 ## lookup — on the C64, extended modes
-"Frames" is the number of alternating pictures; two frames flicker.
+"Frames" is the number of pictures that alternate. With two frames the picture flickers.
 
 | tool | mode page | saves as | size | frames | CSDb |
 |---|---|---|---|---:|---|
@@ -69,8 +72,8 @@ Extension and size are those listed by RECOIL, a picture viewer that reads these
 
 ## constraints
 - Several C64 programs exist in many patched versions (mouse, REU, NTSC). The CSDb number is one of them, not necessarily the original.
-- CharPad stores attributes apart from character data; check the load order in your displayer.
-- Sprite data MUST be placed at a multiple of 64 bytes in the VIC-II bank.
+- CharPad stores attributes apart from character data. Check the load order in your displayer.
+- You MUST place sprite data at a multiple of 64 bytes in the VIC-II bank.
 
 ## verification
 - Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run. File extensions and sizes are those in the RECOIL list.
@@ -78,9 +81,9 @@ Extension and size are those listed by RECOIL, a picture viewer that reads these
 ## links
 
 - converters: [graphics-converters.md](graphics-converters.md)
-- display modes: [../display-modes/INDEX.md](../display-modes/INDEX.md)
-- sprites: [../sprites/INDEX.md](../sprites/INDEX.md)
-- graphics modes reference: [../graphics/INDEX.md](../graphics/INDEX.md)
+- display modes: [../display-modes/README.md](../display-modes/README.md)
+- sprites: [../sprites/README.md](../sprites/README.md)
+- graphics modes reference: [../graphics/README.md](../graphics/README.md)
 
 ## sources
 

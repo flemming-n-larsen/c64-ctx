@@ -7,6 +7,9 @@ summary: "Named addresses and their aliases: processor port, BASIC and KERNAL wo
 keywords: [symbols, aliases, labels, workspace, vector table]
 ---
 
+# Names of addresses
+BASIC, the KERNAL and the CPU keep their pointers, flags and vectors at fixed addresses, and each has a name. Look up a name here to find its address, or an address to find out what it holds.
+
 ## lookup — processor port and BASIC workspace
 | address | symbol | owner | aliases / notes |
 |---:|---|---|---|
@@ -85,24 +88,24 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 | `$FFFE` | — | CPU | IRQ/BRK vector; KERNAL ROM holds `$FF48`. |
 
 ## constraints
-- Code MUST preserve aliases when source material lists multiple names for one address.
-- Code SHOULD use page-3 RAM vectors (`$0314-$0332`) to intercept KERNAL behavior; direct ROM patching is not possible while KERNAL ROM is banked in.
-- Code MUST NOT clobber `$0003-$008F` BASIC workspace when the BASIC interpreter is still active.
-- Custom IRQ handlers SHOULD write `CINV` (`$0314`) atomically with interrupts disabled (`SEI`/`CLI`).
+- When a source lists several names for one address, you MUST keep them all.
+- To change what the KERNAL does, you SHOULD use the vectors in RAM (`$0314-$0332`). You cannot patch the ROM directly while the KERNAL ROM is banked in.
+- You MUST NOT overwrite the BASIC workspace `$0003-$008F` while the BASIC interpreter is still active.
+- When you install your own IRQ handler, you SHOULD switch interrupts off while you write `CINV` (`$0314`), with `SEI`/`CLI`. No interrupt can then come halfway through the change.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address of every symbol in the workspace, vector and buffer tables.
+- `scripts/test-sources.ps1` compares the address of every symbol in the workspace, vector and buffer tables with mist64/c64ref at commit `d9e288a9`.
 
 ## links
 
 - map: [map.md](map.md)
 - KERNAL file I/O: [../kernal/file-io.md](../kernal/file-io.md)
 - BASIC vectors: [../basic/vectors.md](../basic/vectors.md)
-- IRQ task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
+- set up a raster interrupt: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 
 ## sources
 
-- memory index: [INDEX.md](INDEX.md)
+- memory index: [README.md](README.md)
 - zero page: [zero-page.md](zero-page.md)
 - c64ref: [c64mem/symbols.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/symbols.txt)
 - c64ref: [c64mem/c64mem_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_prg.txt)

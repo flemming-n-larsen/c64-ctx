@@ -7,10 +7,13 @@ summary: "Print, read keys and use disk files from BASIC V2, with the traps of I
 keywords: [PRINT, INPUT, GET, disk files, directory, BASIC file handling]
 ---
 
+# Print, read keys and use files in BASIC
+How to print, ask for input, read keys and use disk files from BASIC V2. The page also shows how to list the directory, and what can go wrong with `INPUT` and with the file status `ST`.
+
 ## facts
-- `PRINT`, `INPUT` and `GET` use the screen and the keyboard. With `#` and a number they use a file that `OPEN` has given this number.
-- `OPEN` of a file that is not on the disk gives no error. Ask the drive through channel 15.
-- `ST` is 64 after the last byte of a file. Keep it in a variable at once: `S=ST`. Every file statement changes it, also `PRINT`.
+- `PRINT`, `INPUT` and `GET` use the screen and the keyboard. With `#` and a number they use a file instead: the one that `OPEN` has given this number.
+- `OPEN` gives no error when the file is not on the disk. To find out, ask the drive through channel 15.
+- `ST` is 64 after the last byte of a file. Copy it to a variable at once: `S=ST`. Every file statement changes it, and so does `PRINT`.
 - The meaning of `ST`, the answers of the drive and the forms of the file name are in [../kernal/file-io.md](../kernal/file-io.md).
 
 ## lookup
@@ -51,12 +54,12 @@ keywords: [PRINT, INPUT, GET, disk files, directory, BASIC file handling]
 | RETURN alone: the variable keeps its value | `10 A$="OLD":INPUT A$:PRINT A$`<br>`RUN`<br>` ` | `?`<br>`OLD` |
 | `GET A` with a letter stops the program; use `GET A$` | `10 GET A:GOTO 10`<br>`RUN`<br>`X` | `?SYNTAX  ERROR` |
 
-- Between values in `PRINT#` a comma writes blanks up to column 10, as on the screen. To read the values one by one later, write a real comma or RETURN between them: `PRINT#1,A","B`.
-- `LOAD` in a program starts the new program from its first line and keeps the variables. Loading machine code therefore needs a flag, see below.
+- A comma between values in `PRINT#` writes blanks up to column 10, as on the screen. To read the values one by one later, write a real comma or RETURN between them: `PRINT#1,A","B`.
+- `LOAD` in a program starts the new program from its first line and keeps the variables. A program that loads machine code therefore needs a flag: see the last example below.
 - Close channel 15 last. Closing it closes all files in the drive, and writing to them afterwards fails.
-- A file that was not closed after writing cannot be read: the drive answers 60, `WRITE FILE OPEN`.
+- If you do not close a file after writing, it cannot be read: the drive answers 60, `WRITE FILE OPEN`.
 - Writing to a file opened for reading gives no error; `ST` becomes -128.
-- `LOAD "name",8,1` typed by hand moves the start of the variables behind what was loaded. After machine code at 49152, the next `A=1` gives `?OUT OF MEMORY  ERROR`; type `NEW` first.
+- When you type `LOAD "name",8,1` by hand, BASIC moves the start of the variables behind what was loaded. After machine code at 49152, the next `A=1` gives `?OUT OF MEMORY  ERROR`. Type `NEW` first.
 
 ```basic
 POKE 44,192:POKE 46,193:POKE 45,0:SAVE "M",8
@@ -159,7 +162,7 @@ The directory, without losing the program in memory:
  664 BLOCKS FREE.
 ```
 
-A program that loads something and goes on. `N` tells that it has been done:
+A program that loads something and goes on. The variable `N` says whether the loading has been done:
 
 ```basic
 10 IF N=0 THEN SAVE "P",8:N=1:PRINT "LOADING":LOAD "P",8
@@ -173,7 +176,7 @@ LOADED
 
 ## verification
 - Covers: every row with a `typed` cell and every listing, typed into a C64 in VICE 3.11 with an emulated 1541 and an empty disk by `scripts/test-basic.ps1`.
-- The test was seen to fail on a copy where the answer `AB: CD` is kept.
+- A copy where the answer `AB: CD` is kept fails the test, as it should.
 
 ## links
 - file errors: [errors.md](errors.md)

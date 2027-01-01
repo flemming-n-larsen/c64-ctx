@@ -7,10 +7,13 @@ summary: "Run machine code from BASIC with SYS and USR: registers, parameters, a
 keywords: [SYS, USR, DATA loader, BASIC to ML, register passing, hybrid program]
 ---
 
+# Call machine code from BASIC
+How to run machine code from BASIC with `SYS` and `USR`, give it values and get the results back. The page also lists the places in memory where your code is safe.
+
 ## facts
 - `SYS addr` runs machine code until its `RTS`. The code may change A, X, Y and the flags.
-- Before the call, A, X, Y and the flags are taken from 780 to 783, and afterwards put back there.
-- `USR(x)` runs the code whose address is in 785 and 786, with x in the float register `FAC`. What is in `FAC` at the `RTS` is the answer.
+- Before the call, `SYS` takes A, X, Y and the flags from addresses 780 to 783. Afterwards it puts them back there.
+- `USR(x)` runs the code whose address is in 785 and 786. The code finds x in `FAC`, BASIC's register for floats. What is in `FAC` at the `RTS` is the answer.
 - `USR` is only useful for calculations. For everything else `SYS` is easier.
 
 ## lookup
@@ -31,11 +34,11 @@ keywords: [SYS, USR, DATA loader, BASIC to ML, register passing, hybrid program]
 | the end of BASIC's memory, after lowering 55 and 56 | as many as you take | |
 
 ## constraints
-- After `POKE 56` comes `CLR`, before any variable is set.
-- `DATA` takes numbers in decimal only.
+- After `POKE 56`, use `CLR` before you set any variable.
+- Numbers in `DATA` can only be decimal.
 - Add the `DATA` bytes up and compare the sum. One wrong number can stop the C64.
-- Code that changes `$01`, or the zero page below `$90`, must put it back before `RTS`. Free for your own use are `$02` and `$FB`–`$FE`.
-- `LOAD` of code in a program starts the program again: see [io.md](io.md).
+- Code that changes `$01`, or the zero page below `$90`, must put it back before `RTS`. You can use `$02` and `$FB`–`$FE` freely.
+- When a program uses `LOAD` to get machine code, the program starts again: see [io.md](io.md).
 
 ## examples
 `LDA #0`, `STA $D020`, `STA $D021`, `RTS`: black screen, with a sum to check the numbers:
@@ -91,7 +94,7 @@ The KERNAL's `PLOT`, `$FFF0`, puts the cursor in row 10, column 5. Carry must be
 -3.5
 ```
 
-8 KB taken from the end of BASIC's memory. The code can then start at 32768:
+Takes 8 KB from the end of BASIC's memory. The code can then start at 32768:
 
 ```basic
 10 POKE 55,0:POKE 56,128:CLR
@@ -104,7 +107,7 @@ The KERNAL's `PLOT`, `$FFF0`, puts the cursor in row 10, column 5. Carry must be
 
 ## verification
 - Covers: every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`.
-- The test was seen to fail on a copy where the sum is 1027.
+- A copy where the sum is 1027 fails the test, as it should.
 
 ## links
 - `10 SYS 2061` in front of a machine code program: [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md)

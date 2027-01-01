@@ -7,9 +7,12 @@ summary: "What each Kick Assembler directive makes, byte by byte, and its pitfal
 keywords: [Kick Assembler, KickAss, directives, macros, pseudo commands, segments, encoding, labels]
 ---
 
+# Kick Assembler
+What each directive of Kick Assembler makes, byte by byte. Use the tables to look up how to place code, write data and text, make macros and build a disk image. The pitfalls are further down.
+
 ## facts
 - Kick Assembler 5.25 needs Java. `java -jar KickAss.jar game.asm` makes `game.prg` with the load address in the first two bytes.
-- It is an assembler with a programming language in it. The language runs on the PC: tables, speed code and pictures are made before the C64 sees anything.
+- It is an assembler with a programming language in it. The language runs on the PC, so tables, speed code and pictures are made before the C64 sees anything.
 - **Text becomes screen codes, not PETSCII,** until `.encoding` says something else.
 - `//` starts a comment. `;` does not: it separates two instructions.
 
@@ -17,9 +20,9 @@ keywords: [Kick Assembler, KickAss, directives, macros, pseudo commands, segment
 ### Memory
 | directive | does |
 |---|---|
-| `* = $1000 "name"` | from here on. The name is shown with `-showmem` |
+| `* = $1000 "name"` | what follows starts here. The name is shown with `-showmem` |
 | `* = $0400 "name" virtual` | labels only, nothing in the file |
-| `.align $100` | on to the next page |
+| `.align $100` | goes on to the next page |
 | `.pseudopc $c000 { }` | stored here, but made to run at `$c000` |
 | `BasicUpstart2(start)` | the BASIC line that starts the program |
 
@@ -79,14 +82,14 @@ keywords: [Kick Assembler, KickAss, directives, macros, pseudo commands, segment
 | `.pseudocommand mov from : to { }` | called as `mov #1 : $0400`, with any addressing mode |
 | `.errorif (>a) != (>b), "text"` | stops with an error |
 | `.print "size " + (end - start)` | shows a text while assembling. `toHexString($c000)` gives `c000` |
-| `.namespace one { a: }` | its own room for names: `one.a` |
+| `.namespace one { a: }` | its own space for names: `one.a` |
 | `.cpu _6502NoIllegals` | no illegal opcodes from here on. `_6502` has them and is the normal one. `_65c02` is another CPU |
 | `/* */` | a comment over several lines. `//` is one to the end of the line |
 | `#import "file.asm"`, `#importonce` | another source file, and only once |
 | `#define DEBUG`, `#if DEBUG`, `#endif` | parts that can be switched off |
 
 ### Segments and files
-Code and data can stand together in the source and lie apart in memory.
+With segments, code and data can stand together in the source and lie apart in memory.
 
 ```
 .segmentdef Code [start=$1000, max=$1fff]
@@ -116,11 +119,13 @@ Code and data can stand together in the source and lie apart in memory.
 A file `KickAss.cfg` next to `KickAss.jar` holds options that are always used.
 
 ## examples
-Each line with what it makes. `want` is the same in plain bytes.
+The program holds each line and what it makes. `want` is the same in plain bytes.
 
-```kickass
-BasicUpstart2(start)            // the line 10 SYS
+The whole program: [../examples/asm/kickassembler.asm](../examples/asm/kickassembler.asm)
 
+The most important lines:
+
+```kickass excerpt
 // ---- what each line makes ----
 .const COLS = 40
 .var   row  = 2
@@ -141,7 +146,6 @@ BasicUpstart2(start)            // the line 10 SYS
     sta to
 }
 
-//! run: cycles=6000000
 * = $1000 "what the directives make"
 made:
     .byte 1, $10, %101, 'a', 'A'          // one byte each
@@ -171,135 +175,25 @@ made:
     .byte Point(3, 4).y
     .byte LDA_IMM, RTS, STA_ABSX, asmCommandSize(STA_ABSX)
 made_end:
-
-want:
-    .byte $01, $10, $05, $01, $41
-    .byte $34, $12
-    .byte $78, $56, $34, $12
-    .byte $01, $42, $31
-    .byte $01, $02, $31
-    .byte $41, $42, $31
-    .byte $41, $c2, $31
-    .byte $01, $ff
-    .byte 0, 3, 6, 9
-    .byte 7, 8, 7, 8
-    .byte $00, $01, $01, $01
-    .byte 40, 3, 1, 16, 3, 3
-    .byte $ff, $13
-    .byte 14, 20, 8, $f0, 2
-    .byte 0, 1, 4
-    .byte 3, 2, 1
-    .byte 1
-    .byte 5
-    .byte 8, 4
-    .byte 4
-    .byte $a9, $60, $9d, 3
-want_end:
-.errorif made_end - made != want_end - want, "size " + (made_end - made) + " " + (want_end - want)
-
-// ---- instructions ----
-* = $1100 "code"
-.label zp = $fb
-code:
-    Poke($d020, 6)                        // macro
-    mov #1 : SCREEN                       // pseudo command
-    mov table,x : SCREEN,y
-    lda zp                                // two bytes: zero page
-    lda.abs zp                            // three bytes, if you need them
-    lda later                             // three bytes: not known yet
-    lda.zp later                          // two bytes
-    jmp [code]                            // [ ] calculates, ( ) means indirect
-    jmp (code)
-!:  dex
-    bne !-                                // the one before
-    beq !+                                // the next one
-    nop
-!:  lda smc: #0                           // a label on the number
-    sta smc
-loop: {
-    inx
-    bne loop                              // the label of the block
-  inner:
-    rts
-}
-    jsr loop.inner                        // a label in the block
-code_end:
-.label later = $fc
-
-codewant:
-    .byte $a9, 6, $8d, $20, $d0
-    .byte $a9, 1, $8d, $00, $04
-    .byte $bd, <table, >table, $99, $00, $04
-    .byte $a5, $fb
-    .byte $ad, $fb, $00
-    .byte $ad, $fc, $00
-    .byte $a5, $fc
-    .byte $4c, $00, $11
-    .byte $6c, $00, $11
-    .byte $ca, $d0, $fd, $f0, $01, $ea
-    .byte $a9, 0, $8d, <smc, >smc
-    .byte $e8, $d0, $fd, $60
-    .byte $20, <loop.inner, >loop.inner
-codewant_end:
-.errorif code_end - code != codewant_end - codewant, "code size " + (code_end - code) + " " + (codewant_end - codewant)
-
-.align $100                               // on to the next page
-table: .lohifill 4, 320 * i               // table.lo and table.hi
-.errorif (<table) != 0, "not aligned"
-.errorif (>table) != (>(table.hi + 3)), "the table crosses a page"
-
-// Stored here, but made to run at $c000
-moved: .pseudopc $c000 {
-    there: jmp there
-}
-
-// ---- test ----
-start:
-    TestInit()
-    ldx #made_end - made - 1
-!:  lda made,x
-    cmp want,x
-    Equal()
-    dex
-    bpl !-
-    ldx #code_end - code - 1
-!:  lda code,x
-    cmp codewant,x
-    Equal()
-    dex
-    bpl !-
-    lda table.lo + 1              // 320 = $0140
-    cmp #$40
-    Equal()
-    lda table.hi + 3              // 960 = $03c0
-    cmp #$03
-    Equal()
-    lda moved + 2                 // jmp $c000
-    cmp #$c0
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
 - **A number that is too big is cut without a warning.** `lda #256` becomes `lda #0`, and `.byte 300` becomes 44. Use `.errorif` where it matters.
-- `lda #0 ; tax` is two instructions. A comment after `;` gives an error, or becomes code.
+- `lda #0 ; tax` is two instructions. If you write a comment after `;`, it gives an error or becomes code.
 - A label without `:` gives `Pseudo command 'loop' not defined`.
-- An address in zero page that is only known further down takes three bytes and one cycle more. Kick Assembler gives a warning. Define zero page first.
+- If an address in zero page is only known further down, the instruction takes three bytes and one cycle more. Kick Assembler gives a warning. Define zero page first.
 - `<$12fe + 1` is the low byte of the **sum**. Inside `.errorif`, `<` and `>` need `( )` around them.
-- Two parts that overlap give an error, and so does a branch that goes too far.
+- Two parts that overlap give an error. So does a branch that goes too far.
 - Without `* =` the code goes to `$2000`.
-- `7 / 2` is 3.5. Only when it becomes a byte is it cut to 3.
+- `7 / 2` is 3.5. It is only cut to 3 when it becomes a byte.
 
 ## verification
 - Covers: the bytes that each directive makes.
 - The bytes of every directive in `made` and every instruction in `code` are compared with a list written by hand, on the C64.
-- Tried once with Kick Assembler 5.25, and not part of the test: segments, `.file`, `.disk`, the three kinds of `.import`, `-define`, `:speed=7`, `-vicesymbols`, and every pitfall. The disk image was read with c1541. The other options come from the manual.
+- These were tried once with Kick Assembler 5.25 and are not part of the test: segments, `.file`, `.disk`, the three kinds of `.import`, `-define`, `:speed=7`, `-vicesymbols`, and every pitfall. The disk image was read with c1541.
+- The other options come from the manual.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every byte is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with one wrong byte in the list.
+- A copy with one wrong byte in the list fails the test, as it should.
 
 ## links
 - the start of a program: [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md)
@@ -308,6 +202,6 @@ passed:                         //! pal: line=100 hits>=100
 - code that changes itself: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - manual: [Kick Assembler, quick reference](http://theweb.dk/KickAssembler/webhelp/content/cpt_QuickReference.html), [directives](http://theweb.dk/KickAssembler/webhelp/content/apas04.html), [segments](http://theweb.dk/KickAssembler/webhelp/content/ch10s17.html)
 - The code is this repository's own.

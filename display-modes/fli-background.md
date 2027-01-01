@@ -7,14 +7,17 @@ summary: "FLI with a new background color on every line: three free colors per l
 keywords: [FLI background, FLI bars, FED, Gunpaint, Flash FLI, FLI bug color, D021 per line]
 ---
 
+# FLI with a new background on every line
+An [FLI](fli.md) picture gets new colors on every raster line, but normally keeps one background. This version changes the background on every line too. The page also shows how to choose a color for the FLI bug, the strip at the left where the colors go wrong.
+
 ## facts
-- FLI leaves 23 cycles per line. Three writes with ready values take 18: `LDA #` and `STA` for `$D021`, `$D018` and `$D011`. So the background can change on every line too, and 5 cycles are left.
-- There is no time for a loop or a table. The code is written out for all 200 lines: 200 × 15 bytes and the padding.
-- Pair `00` then has a new color on every line, the same in the whole width. `01` and `10` have new colors in every cell and line, and `11` stays for a whole cell.
-- After raster line 247 there are no bad lines. The last three lines need 40 cycles more of waiting, or the colors come too early.
+- FLI leaves the CPU 23 cycles per line. Three writes with ready values take 18: one `LDA #` and `STA` each for `$D021`, `$D018` and `$D011`. So the background can change on every line too, and 5 cycles are left.
+- There is no time for a loop or a table. The code is therefore written out for all 200 lines: 200 × 15 bytes, and the padding.
+- Pair `00` then has a new color on every line, the same across the whole width. `01` and `10` have new colors in every cell and on every line. `11` keeps one color for a whole cell.
+- After raster line 247 there are no bad lines. On the last three lines the program must wait 40 cycles more, or the colors come too early.
 
 ## facts — color of the FLI bug
-In the first three columns the VIC-II does not get its data from memory. Pairs `01` and `10` are light gray, 15. Pair `11` takes the **low nibble of the opcode after `STA $D011`**:
+In the first three columns the data that the VIC-II gets does not come from memory. Pairs `01` and `10` are light gray, 15. Pair `11` takes the **low nibble of the opcode after `STA $D011`**:
 
 | next instruction | opcode | color of pair `11` |
 |---|---|---|
@@ -24,12 +27,12 @@ In the first three columns the VIC-II does not get its data from memory. Pairs `
 | `LDA $02` | `$A5` | ![green](../images/color-5.png) green |
 | `LDA #` ([hcb.md](hcb.md)) | `$A9` | ![brown](../images/color-9.png) brown |
 
-So the bug area has three usable colors on each line: light gray, the background, and one chosen by an instruction.
+So the bug area has three usable colors on each line: light gray, the background, and one that you choose with an instruction.
 
 ## pictures
 ![Color stripes, and thin lines in all colors between them](../images/fli-background.png)
 
-Columns 2–4 of the first two rows, ten times larger. Every cell has the pairs `01`, `10`, `11`, `00`:
+Columns 2–4 of the first two rows, ten times larger. Every cell shows the pairs `01`, `10`, `11` and `00`:
 
 ![Gray cell, then two cells with four stripes each](../images/fli-background-zoom.png)
 
@@ -50,94 +53,16 @@ Column 3 in the first row:
 | Gunpaint, `.gun` | 2 | see [ifli.md](ifli.md) |
 
 ## examples
-```kickass
-// FLI with a new background color on every raster line too (PAL).
-BasicUpstart2(start)
-//! run: cycles=9000000
+The whole program: [../examples/display-modes/fli-background.asm](../examples/display-modes/fli-background.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const DELAY = 43                   // measured: 42, 43 and 44 give a correct picture
 .const LINE  = $2d                  // irq1; stable point two lines later
 .const FIRST = 51                   // first FLI line
-
-.macro wait(n) {                    // n cycles, n = 0 or n >= 2
-    .if (mod(n, 2) == 1) { bit $00 }
-    .fill floor((n - mod(n, 2) * 3) / 2), $ea
-}
-
-* = $0810
-start:
-    sei
-    lda #$35
-    sta $01
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #<nmi
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    lda #$02                        // VIC bank $4000-$7FFF
-    sta $dd00
-    lda #0
-    sta $d020
-    sta $d021
-    lda #$18                        // multicolor
-    sta $d016
-    ldx #0                          // color RAM: green
-    lda #5
-!:  sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $db00,x
-    inx
-    bne !-
-    lda #$3c                        // bitmap on; YSCROLL 4 keeps line 51 free
-    sta $d011
-    lda #LINE
-    sta $d012
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                               // irregular load, so jitter is not hidden
-    inc count
-    bne main
-    inc $3000,x
-    jmp main
-count:  .byte 0
-nmi:
-    rti
-
-    .align $100
-irq1:
-    pha
-    txa
-    pha
-    lda #<irq2
-    sta $fffe
-    lda #>irq2
-    sta $ffff
-    inc $d012
-    asl $d019
-    tsx
-    cli
-    .fill 14, $ea
-irq2:
-    txs
-    ldx #$08
-!:  dex
-    bne !-
-    bit $00
-    lda $d012
-    cmp $d012
-    beq stable
-stable:                         //! pal: line=47 cycle=3 hits>=200
+// ...
+stable:
     wait(200 + DELAY)
     .for (var i = 0; i < 200; i++) {    // 23 cycles per line, unrolled
         lda #mod(i, 16)                 // the picture's own background for this line
@@ -152,22 +77,7 @@ stable:                         //! pal: line=47 cycle=3 hits>=200
     sta $d021
     lda #$3c
     sta $d011
-frameend:                       //! pal: line=251 hits>=200
-                                //! image: pal=64e79a2b33b81ec5
-                                //! picture: images/fli-background.png
-                                //! zoom: images/fli-background-zoom.png from=images/fli-background.png area=48,35,24,16 scale=10 grid=8x8
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    asl $d019
-    pla
-    tax
-    pla
-    rti
-
+// ...
 // Test picture: pairs 01, 10, 11, 00 in every cell. In line k, 01 and 10 come from matrix k,
 // 11 from color RAM (the same in all lines) and 00 from the background of the line.
 .for (var k = 0; k < 8; k++) {
@@ -181,13 +91,13 @@ frameend:                       //! pal: line=251 hits>=200
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model: no wrong pixel from column 3 on. The four other rows of the opcode table were run by changing that instruction.
-- The test was seen to fail on a copy with `DELAY` = 48.
+- The picture was compared with a separate model: no wrong pixel from column 3 on. The four other rows of the opcode table were tested by changing that instruction.
+- A copy with `DELAY` = 48 fails the test, as it should.
 
 ## links
 - how FLI works: [fli.md](fli.md)
-- new background every four lines: [hcb.md](hcb.md)
+- a new background every four lines: [hcb.md](hcb.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - file layout: [RECOIL source](https://sourceforge.net/p/recoil/code/ci/master/tree/recoil.fu), `DecodeFed`, `DecodeFfli`, `DecodeGun` — MIT

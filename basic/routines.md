@@ -7,21 +7,25 @@ summary: "BASIC ROM addresses: every statement and function, and routines for yo
 keywords: [BASIC routines, ROM entry points, interpreter routines, print number, SYS parameters]
 ---
 
+# BASIC ROM routines
+Where each BASIC statement and function starts in ROM, and which routines help you to make your own commands. Your code can call them, for example to read the values after a `SYS` or to print a number.
+
 ## facts
-- The BASIC ROM is at `$A000`–`$BFFF` and goes on at `$E000`–`$E4FF`. It can only be called when it is switched on, see [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md).
-- Code started with `SYS` can read its own parameters: `SYS 49152,X,5` needs `CHKCOM` and `GETBYT` for each one.
-- The routines use the zero page below `$90`. An error does not return to your code.
+- The BASIC ROM is at `$A000`–`$BFFF` and goes on at `$E000`–`$E4FF`. You can only call it when it is switched on: see [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md).
+- Code that you start with `SYS` can read its own parameters. For `SYS 49152,X,5`, call `CHKCOM` and `GETBYT` for each one.
+- The routines use the zero page below `$90`.
+- When a routine finds an error, it does not return to your code.
 
 ## lookup — own commands
-Names are those of Microsoft's source.
+The names are those of Microsoft's source. `TXTPTR`, the pointer into the program, is in [vectors.md](vectors.md).
 
 | name | address | does | registers and answer |
 |---|---:|---|---|
 | `ERROR` | `$A437` | prints error number X and returns to direct mode | X = number |
 | `INLIN` | `$A560` | reads a line from the screen editor | answer at `$0200`, ends with 0 |
 | `FNDLIN` | `$A613` | looks for the line with the number in `$14/$15` | carry set: found; address in `$5F/$60` |
-| `LNKPRG` | `$A533` | makes the line addresses anew |  |
-| `SCRATH` | `$A642` | `NEW`; the entry behind its test is `$A644` |  |
+| `LNKPRG` | `$A533` | makes the line addresses again |  |
+| `SCRATH` | `$A642` | `NEW`; the entry after its test is `$A644` |  |
 | `CLEARC` | `$A663` | `CLR` |  |
 | `STXTPT` | `$A68E` | sets `TXTPTR` to the start of the program |  |
 | `NEWSTT` | `$A7AE` | runs statements from `TXTPTR`; after `$A663` and `$A68E` this is `RUN` |  |
@@ -38,7 +42,7 @@ Names are those of Microsoft's source.
 | `FRESTR` | `$B6A3` | takes the text that `FRMEVL` found | A = length, address in `$22/$23` |
 | `GETBYT` | `$B79E` | calculates a number from 0 to 255 | in X |
 | `GETNUM` | `$B7EB` | calculates `address,byte`, as for `POKE` | address in `$14/$15`, byte in X |
-| `GETADR` | `$B7F7` | `FAC` to a whole number from 0 to 65535 | in `$14/$15` |
+| `GETADR` | `$B7F7` | turns `FAC` into a whole number from 0 to 65535 | in `$14/$15` |
 | `LINPRT` | `$BDCD` | prints a whole number from 0 to 65535 | A = high, X = low byte |
 
 Floating point routines, tested and with cycles, are in [../math/float.md](../math/float.md). Short routines that save bytes are in [../optimization/sizecoding.md](../optimization/sizecoding.md).
@@ -76,18 +80,18 @@ The argument is in `FAC`. `USR` jumps through `$0310`.
 ## examples
 `SYS` with parameters: `SYS 49152,row,column,number` prints a number anywhere.
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The whole program: [../examples/basic/routines.asm](../examples/basic/routines.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const CHKCOM = $aefd           // skips a comma, or SYNTAX ERROR
 .const GETBYT = $b79e           // value from 0 to 255 in X
 .const FRMNUM = $ad8a           // any number to FAC
 .const GETADR = $b7f7           // FAC to $14/$15
 .const LINPRT = $bdcd           // prints A * 256 + X
 .const PLOT   = $fff0           // carry clear: cursor to row X, column Y
-
-* = $0810
+// ...
 // Called from BASIC with SYS: what stands after the address is read here.
 print_at:
     jsr CHKCOM
@@ -108,41 +112,13 @@ print_at:
     jmp LINPRT
 row:    .byte 0
 column: .byte 0
-
-// ---- test ----
-#import "measure.asm"
-start:
-    TestInit()
-    lda #<parameters - 1        // as if BASIC stood at ",10,2*3,60000"
-    sta $7a
-    lda #>parameters - 1
-    sta $7b
-    jsr $0073                   // CHRGET
-    jsr print_at
-    ldx #4
-!:  lda $0400 + 10 * 40 + 6,x   // the four digits after the first
-    cmp digits - 1,x
-    bne !+
-    dex
-    bne !-
-    lda $0400 + 10 * 40 + 6
-    cmp #'6'
-!:  Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-parameters:
-    .text ",10,2"
-    .byte $ac                   // token for *
-    .text "3,60000"
-    .byte 0
-digits:
-    .text "0000"
 ```
 
 ## verification
-- Covers: the addresses of all statements and functions, compared with the ROM's own tables at `$A00C` and `$A052`, and name and address of the other routines, compared with Microsoft's source as lined up with the ROM in c64ref, by `scripts/test-sources.ps1`. The example runs in VICE 3.11 x64sc; the label `passed` is reached only if the number stands in the right place.
-- The test was seen to fail on a copy where `GETBYT` is `$B79B`.
+- Covers: the addresses of all statements and functions, and the name and address of the other routines. `scripts/test-sources.ps1` compares them.
+- The statements and functions are compared with the ROM's own tables at `$A00C` and `$A052`. The other routines are compared with Microsoft's source as lined up with the ROM in c64ref.
+- The example runs in VICE 3.11 x64sc. It only reaches the label `passed` if the number stands in the right place.
+- A copy where `GETBYT` is `$B79B` fails the test, as it should.
 
 ## links
 - pointers and vectors: [vectors.md](vectors.md)

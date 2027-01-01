@@ -7,15 +7,20 @@ summary: "BASIC V2 token bytes, the short form of every keyword, and how a line 
 keywords: [BASIC tokens, token table, tokenizer, keyword abbreviations, crunch]
 ---
 
+# BASIC tokens and short forms
+BASIC keeps a keyword in memory as one byte, a token. Here you can look up the token and the short form of every keyword, and see how a typed line is turned into bytes.
+
 ## facts
-- When RETURN is pressed, every keyword in the line becomes one byte from `$80` to `$CB`. Everything else stays PETSCII.
-- The tokenizer looks for keywords everywhere, also inside names, except in quotes, after `REM`, and after `DATA` up to the next `:`.
-- It takes the first keyword in the table that fits. `INPUT#` stands before `INPUT` and `PRINT#` before `PRINT`, so the longer one wins. `GET#` has no token: it is `GET` and a `#`.
-- The short form of a keyword is its first letters, the last one with SHIFT. It must be shorter than the keyword itself: in the last letter of a keyword SHIFT does not work, so `IF`, `TO`, `NEW` and others have no short form. It only saves typing: the line in memory is the same. `?` is short for `PRINT`.
-- A line can be typed with up to 80 characters. Short forms and no blanks make room for more; `LIST` then shows more than 80, and such a line cannot be edited on the screen.
+- When you press RETURN, every keyword in the line becomes one byte from `$80` to `$CB`, and `{pi}` becomes `$FF`. Everything else stays [PETSCII](../charset/petscii.md).
+- The tokenizer, the part of BASIC that does this, looks for keywords everywhere, also inside names. The exceptions are text in quotes, after `REM`, and after `DATA` up to the next `:`.
+- It takes the first keyword in the table that fits. `INPUT#` stands before `INPUT` and `PRINT#` before `PRINT`, so the longer one wins. `GET#` has no token: it is stored as `GET` and a `#`.
+- The short form of a keyword is its first letters, with SHIFT held down for the last one. `?` is short for `PRINT`.
+- The short form must be shorter than the keyword itself, because SHIFT does not work in the last letter of a keyword. `IF`, `TO`, `NEW` and others therefore have no short form.
+- A short form only saves typing: the line in memory is the same.
+- You can type a line of up to 80 characters. With short forms and no blanks, more fits in. `LIST` then shows more than 80 characters, and you cannot edit such a line on the screen.
 
 ## lookup
-`{shift-o}` is the key O with SHIFT, `{up}` the up arrow.
+`{shift-o}` is the key O with SHIFT, and `{up}` is the up arrow.
 
 | token | decimal | keyword | short | kind |
 |---:|---:|---|---|---|
@@ -100,7 +105,7 @@ keywords: [BASIC tokens, token table, tokenizer, keyword abbreviations, crunch]
 `$CC` to `$FE` have no meaning in BASIC V2. Extensions like Simons' BASIC use them.
 
 ## examples
-The bytes of a line in memory. The first two are the address of the next line, then comes the line number, and a zero ends the line; see [program-structure.md](program-structure.md).
+These are the bytes of a line in memory. The first two are the address of the next line, then comes the line number, and a zero ends the line. See [program-structure.md](program-structure.md).
 
 `PRINT` is 153, `GOTO` is 137:
 
@@ -176,7 +181,7 @@ LIST
 
 ## verification
 - Covers: every token, keyword and short form, compared with the keyword table in the ROM at `$A09E` by `scripts/test-sources.ps1`. The listings are typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`.
-- The test was seen to fail on a copy where `$9E` is `OPEN`.
+- A copy where `$9E` is `OPEN` fails the test, as it should.
 
 ## links
 - what the keywords do: [keywords.md](keywords.md), [functions.md](functions.md), [io.md](io.md)

@@ -22,9 +22,9 @@ $orphanAllowList = @('tasks/raster-interrupt.md')
 # has to keep measuring hand-authored and domain-index reachability.
 $generatedRoutingFiles = @('ROUTE.md', 'SYMBOLS.md')
 $errors = [System.Collections.Generic.List[string]]::new()
-# Site -> trust level, from the table in sources/INDEX.md.
+# Site -> trust level, from the table in sources/README.md.
 $sourceTrust = @{}
-$sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/INDEX.md') -Raw
+$sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/README.md') -Raw
 foreach ($m in [regex]::Matches($sourceIndex, '(?m)^\| `([^`]+\.[^`]+)` \| `(primary|check|unreliable)` \|')) {
     $sourceTrust[$m.Groups[1].Value] = $m.Groups[2].Value
 }
@@ -95,7 +95,7 @@ foreach ($file in $markdownFiles) {
                     $site = $m.Groups[1].Value
                     if ($site -eq 'github.com') { $site += $m.Groups[2].Value }
                     if ($sourceTrust.ContainsKey($site)) { $sourceTrust[$site] }
-                    else { Add-AuditError "${relative}: source '$site' has no trust level in sources/INDEX.md" }
+                    else { Add-AuditError "${relative}: source '$site' has no trust level in sources/README.md" }
                 }
                 if ($metadata['verified'] -eq 'source' -and $levels -notcontains 'primary') {
                     Add-AuditError "${relative}: verified: source needs a source rated primary"
@@ -119,8 +119,8 @@ foreach ($file in $markdownFiles) {
 
             # The generic pointer to this repo's own source index is routing
             # boilerplate, not attribution; AGENTS.md says when to consult it.
-            if ($content -match '(?m)^-\s*(local route|provenance|Provenance|source route|attribution)?\s*:?\s*\[[^\]]*\]\(\.\./sources/INDEX\.md\)\s*$') {
-                Add-AuditError "${relative}: bare sources/INDEX.md pointer is boilerplate; cite the actual upstream instead"
+            if ($content -match '(?m)^-\s*(local route|provenance|Provenance|source route|attribution)?\s*:?\s*\[[^\]]*\]\(\.\./sources/README\.md\)\s*$') {
+                Add-AuditError "${relative}: bare sources/README.md pointer is boilerplate; cite the actual upstream instead"
             }
 
             # A reader sees a color, not a number: every color code has its color field.
@@ -154,11 +154,11 @@ foreach ($file in $markdownFiles) {
                         }
                     }
                 }
-                $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
+                $measured = @(@(Get-CodeBlocks $file $repoRoot) + @(Get-LinkedExamples $file | ForEach-Object { Get-ExampleBlock $_ $repoRoot }) | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
                 # BASIC examples are typed by scripts/test-basic.ps1: a listing with its screen, or a table of them.
                 $typed = $content -match '(?ms)^```basic[^\n]*$.*?^```\s*^```screen\s*$' -or $content -match '(?m)^\|.*\| typed \| shown \|\s*$'
                 if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0 -and -not $typed) {
-                    Add-AuditError "${relative}: verified page has no kickass block with //! claims and no BASIC example with its screen"
+                    Add-AuditError "${relative}: verified page has no kickass block and no example file with //! claims, and no BASIC example with its screen"
                 }
                 # These domains are about what is seen on the screen, so a tested page shows it.
                 if ($metadata['verified'] -eq 'vice' -and $metadata['domain'] -in @('effects', 'display-modes', 'sprites', 'graphics') -and $content -notmatch '!\[[^\]]+\]\(\.\./images/') {
@@ -199,12 +199,39 @@ foreach ($file in $markdownFiles) {
             }
         }
 
-        if ($file.Name -eq 'INDEX.md' -and ($metadata.ContainsKey('summary') -or $metadata.ContainsKey('keywords'))) {
+        if ($file.Name -eq 'README.md' -and ($metadata.ContainsKey('summary') -or $metadata.ContainsKey('keywords'))) {
             Add-AuditError "${relative}: index MUST NOT declare summary or keywords; they belong on leaf pages"
         }
 
         if ($metadata.ContainsKey('source') -and $metadata['source'] -notin $allowedSources) {
             Add-AuditError "${relative}: unknown source identifier '$($metadata['source'])'"
+        }
+    }
+
+    # People read the pages too: a title and a few lines under it come before the first section.
+    if ($relative -notin $generatedRoutingFiles -and $scanContent -notmatch '(?ms)\A(---\s.*?^---\s+)?# \S[^\r\n]*\s+(?!#)\S') {
+        Add-AuditError "${relative}: needs a '# Title' and an introduction after the front matter; see STYLE.md ## writing-rules"
+    }
+
+    # Pages show short code only; whole programs are files in examples/.
+    foreach ($long in Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and $_.Body.Count -gt 50 }) {
+        Add-AuditError "${relative}:$($long.Line): code of $($long.Body.Count) lines, limit is 50; see STYLE.md ## example-files"
+    }
+
+    # An excerpt is a copy of lines in an example file, so it must be the same. `// ...` stands for
+    # lines left out, and the `//!` directives are only in the file.
+    $excerpts = @(Get-CodeBlocks $file $repoRoot | Where-Object Info -eq 'excerpt')
+    if ($excerpts) {
+        $plain = { param($lines) "`n" + ((@($lines) | ForEach-Object { ($_ -replace '\s*//!.*$').TrimEnd() } | Where-Object { $_ }) -join "`n") + "`n" }
+        $programs = @(Get-LinkedExamples $file | ForEach-Object { & $plain (Get-Content -LiteralPath $_.FullName) })
+        foreach ($excerpt in $excerpts) {
+            foreach ($part in (($excerpt.Body -join "`n") -split '(?m)^// \.\.\.$')) {
+                if (-not $part.Trim()) { continue }
+                $wanted = & $plain ($part -split "`n")
+                if (-not @($programs | Where-Object { $_.Contains($wanted) })) {
+                    Add-AuditError "${relative}:$($excerpt.Line): excerpt is not in the example file that the page links to"
+                }
+            }
         }
     }
 
@@ -215,7 +242,7 @@ foreach ($file in $markdownFiles) {
     # These tables restated their sibling ## routes and ## related rows; the
     # rule stops them growing back.
     if ($scanContent -match '(?m)^## source-coverage\s*$') {
-        Add-AuditError "${relative}: ## source-coverage is retired; routing lives in ## routes and the generated ## pages block"
+        Add-AuditError "${relative}: ## source-coverage is retired; the pages stand in ## pages and ## related"
     }
 
     # Links inside a generated block are produced from front matter, so they
@@ -225,7 +252,9 @@ foreach ($file in $markdownFiles) {
         @{ Start = $block.Index; End = $block.Index + $block.Length }
     }
 
-    foreach ($match in [regex]::Matches($scanContent, '(?<!\!)\[[^\]]+\]\(([^)]+)\)')) {
+    # Pictures are checked like other links. Inline code is blanked: a link in it is an example.
+    $linkContent = [regex]::Replace($scanContent, '(`+)[^\r\n]*?\1', { param($code) ' ' * $code.Length })
+    foreach ($match in [regex]::Matches($linkContent, '\[[^\]]*\]\(([^)]+)\)')) {
         $target = $match.Groups[1].Value.Trim()
         $inGeneratedBlock = $false
         foreach ($span in $generatedSpans) {
@@ -252,10 +281,20 @@ foreach ($file in $markdownFiles) {
 
 foreach ($file in $markdownFiles) {
     $relative = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-    if ($file.Name -in @('INDEX.md', 'README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md')) { continue }
+    if ($file.Name -in @('README.md', 'QUICK-ROUTE.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md')) { continue }
     if ($relative -in $orphanAllowList) { continue }
     if (-not $linkedFiles.Contains($file.FullName)) {
         Add-AuditError "${relative}: factual page has no inbound local link"
+    }
+}
+
+foreach ($example in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'examples') -Recurse -File | Where-Object Extension -ne '.md') {
+    $name = [IO.Path]::GetRelativePath($repoRoot, $example.FullName).Replace('\', '/')
+    if ($example.Extension -eq '.asm') {
+        if (-not $linkedFiles.Contains($example.FullName)) { Add-AuditError "${name}: no page links to this example" }
+    }
+    elseif (-not (Get-ChildItem -LiteralPath $example.DirectoryName -Filter '*.asm' | Select-String -SimpleMatch $example.Name -List)) {
+        Add-AuditError "${name}: no example in its folder reads this data file"
     }
 }
 
@@ -266,7 +305,7 @@ if (Test-Path -LiteralPath $routePath) {
     $routeContent = Get-Content -LiteralPath $routePath -Raw
     foreach ($file in $markdownFiles) {
         $relative = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-        if ($file.Name -eq 'INDEX.md' -or $relative -in @('README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'ROUTE.md', 'SYMBOLS.md')) { continue }
+        if ($file.Name -eq 'README.md' -or $relative -in @('QUICK-ROUTE.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'ROUTE.md', 'SYMBOLS.md')) { continue }
         $occurrences = ([regex]::Matches($routeContent, '\(' + [regex]::Escape($relative) + '\)')).Count
         if ($occurrences -ne 1) {
             Add-AuditError "${relative}: appears $occurrences times in ROUTE.md, expected exactly 1"

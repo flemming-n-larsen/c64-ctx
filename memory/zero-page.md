@@ -7,11 +7,14 @@ summary: "Who owns which zero-page bytes and which are safe for user code."
 keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 ---
 
+# Zero page: what is free
+Zero page is `$0000-$00FF`, and BASIC and the KERNAL use most of it. Here you can see who uses which bytes, and which ones are safe for your own program.
+
 ## facts
-- `$0000` and `$0001` are 6510 on-chip I/O port registers (DDR and data), NOT ordinary RAM.
-- `$0100-$01FF` is the 6502 stack page; stack pointer `S` indexes inside this page (top-down growth).
-- BASIC and KERNAL together use most of `$0002-$00FF` as workspace, pointers, status, and vectors; safe scratch is rare without taking over the system.
-- Machine-language programs commonly use `$00FB-$00FE` and `$0002` as the most reliably free zero-page bytes when BASIC/KERNAL stay active.
+- `$0000` and `$0001` are NOT ordinary RAM. They are the registers of the 6510's own I/O port: direction and data.
+- The stack of the 6502 is at `$0100-$01FF`. The stack pointer `S` points into this page, and the stack grows from the top down.
+- BASIC and the KERNAL together use most of `$0002-$00FF` for pointers, status, vectors and other work. Few bytes are safe unless your program takes over the system.
+- `$00FB-$00FE` and `$0002` are the bytes that are most reliably free while BASIC and the KERNAL stay active. Machine-language programs commonly use them.
 
 ## lookup — broad allocation
 | range | use | examples |
@@ -49,14 +52,14 @@ keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 | `$00FB-$00FE` | (free) | Conventionally free for user ML code. |
 
 ## constraints
-- Code MUST avoid clobbering BASIC `$0003-$008F` while the BASIC interpreter is active.
-- Code SHOULD prefer `$00FB-$00FE` and `$0002` for short-lived ML scratch when BASIC/KERNAL remain in use.
-- Code that calls KERNAL routines SHOULD assume any KERNAL workspace zero-page field may be read or modified during the call.
-- Code that disables the KERNAL IRQ scan or takes over `CINV` (`$0314`) MAY reuse keyboard/screen workspace at the cost of losing those services.
+- You MUST NOT overwrite BASIC's `$0003-$008F` while the BASIC interpreter is active.
+- For values you only need for a short time, you SHOULD use `$00FB-$00FE` and `$0002` while BASIC and the KERNAL remain in use.
+- If you call KERNAL routines, you SHOULD assume that the call may read or change any byte of the KERNAL workspace in zero page.
+- If you switch off the keyboard scan in the KERNAL IRQ, or take over `CINV` (`$0314`), you MAY reuse the keyboard and screen workspace. You then lose those services.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: start address of every named symbol in the KERNAL workspace table.
-- `$0002` unused and `$00FB-$00FE` free for user programs were read in `c64mem_prg.txt`.
+- `scripts/test-sources.ps1` compares the start address of every named symbol in the KERNAL workspace table with mist64/c64ref at commit `d9e288a9`.
+- That `$0002` is unused and `$00FB-$00FE` are free for user programs was read in `c64mem_prg.txt`.
 
 ## links
 

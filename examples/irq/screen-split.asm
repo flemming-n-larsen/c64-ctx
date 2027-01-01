@@ -1,0 +1,137 @@
+// Explained in irq/screen-split.md: Picture above and text below on one screen: when to write each register for a clean edge.
+// A multicolor picture above, text below. One simple raster interrupt does the change.
+BasicUpstart2(start)
+//! run: cycles=8000000
+
+.const ROWS   = 16                      // rows of the picture
+.const SPLIT  = 51 + ROWS*8 - 1         // its last line
+.const SCREEN = $0400                   // rows 0-15: picture colors, rows 16-24: text
+.const BITMAP = $2000
+
+* = $0810
+start:
+    sei
+    ldx #0
+!:  .for (var p = 0; p < 4; p++) {
+        lda screen + p*250,x
+        sta SCREEN + p*250,x
+        lda colors + p*250,x
+        sta $d800 + p*250,x
+    }
+    inx
+    cpx #250
+    bne !-
+    lda #1
+    sta $fb
+    lda #6                              // one background for both parts
+    sta $d021
+    lda #0
+    sta $d020
+    lda #$7f
+    sta $dc0d
+    lda $dc0d
+    lda #<split
+    sta $0314
+    lda #>split
+    sta $0315
+    lda #SPLIT
+    sta $d012
+    lda #$1b
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+
+main:                                   // test load: instructions of 2 to 7 cycles in an irregular
+    lda $fb                             // order, so the interrupt comes at every possible cycle
+    asl
+    bcc !+
+    eor #$1d
+!:  sta $fb
+    and #3
+    tax
+!:  dex
+    bpl !-
+    inc $c000,x
+    lda ($fc),y
+    pha
+    pla
+    lsr $fd
+    jmp main
+
+split:                                  // starts at cycle 38 to 44
+    lda #$1b                            // text
+    ldx #$15                            // characters in ROM
+    ldy #$c8                            // no multicolor
+    pha                                 // 9 cycles until the line is drawn
+    pla
+    nop
+change:                                 //! pal: line=178 cycle=53-59 hits>=100
+    sta $d011
+    stx $d018
+last:                                   //! pal: line=178-179 hits>=100
+    sty $d016
+    lda #<bottom
+    ldx #>bottom
+    ldy #251
+    jmp next
+
+bottom:                                 //! pal: line=251 hits>=100
+                                        //! image: pal=ac0ca26932366dfb
+                                        //! picture: images/screen-split.png
+    lda #$3b                            // the picture again, for the next frame
+    ldx #$18                            // bitmap at $2000
+    ldy #$d8
+    sta $d011
+    stx $d018
+    sty $d016
+    lda #<split
+    ldx #>split
+    ldy #SPLIT
+next:
+    sta $0314
+    stx $0315
+    sty $d012
+    asl $d019
+    jmp $ea81
+
+// ---- the picture: night sky, moon, mountains with snow, and a hill ----
+.struct Peak { x, top, slope }
+.const peaks = List().add(Peak(30, 34, 1.4), Peak(66, 52, 1.1), Peak(112, 26, 1.5), Peak(146, 58, 1.0))
+.function pixel(x, y) {                 // 0 = blue, 1 = first color of the cell, 2 = gray, 3 = green
+    .if (y > 104 + 7 * sin(x / 21)) .return 3
+    .for (var i = 0; i < peaks.size(); i++) {
+        .var p = peaks.get(i)
+        .var depth = y - p.top - abs(x - p.x) * p.slope
+        .if (depth >= 0) .return y < p.top + 14 + 3 * mod(x, 3) ? 1 : 2
+    }
+    .if (pow((x - 84) * 2, 2) + pow(y - 18, 2) < 150) .return 1
+    .return mod(x * 37 + y * 91, 397) == 0 ? 1 : 0
+}
+.encoding "screencode_upper"
+.const text = List().add(
+    "YOU STAND BY THE OLD ROAD.              ",
+    "THE MOUNTAINS ARE WHITE IN THE MOON.    ",
+    "A LAMP BURNS IN THE HOUSE BELOW.        ",
+    "                                        ",
+    "> GO NORTH                              ",
+    "THE SNOW IS TOO DEEP.                   ",
+    "                                        ",
+    "> LOOK                                  ",
+    "                                        ")
+screen:
+    .for (var r = 0; r < 25; r++) .for (var c = 0; c < 40; c++) {
+        .if (r >= ROWS) .text text.get(r - ROWS).charAt(c)
+        else .byte (r < 5 && c > 17 && c < 25 ? $70 : $10) | 11
+    }
+    .fill 24, 0
+colors:
+    .for (var r = 0; r < 25; r++) .for (var c = 0; c < 40; c++) .byte r >= ROWS ? 1 : 5
+
+* = BITMAP
+    .for (var r = 0; r < ROWS; r++) .for (var c = 0; c < 40; c++) .for (var y = 0; y < 8; y++) {
+        .var b = 0
+        .for (var x = 0; x < 4; x++) .eval b = b * 4 + pixel(c * 4 + x, r * 8 + y)
+        .byte b
+    }

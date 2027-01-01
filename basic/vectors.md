@@ -7,9 +7,12 @@ summary: "BASIC's pointers in zero page and the six vectors that let machine cod
 keywords: [BASIC vectors, interpreter hooks, workspace pointers, wedge, new commands]
 ---
 
+# BASIC's vectors and pointers
+BASIC jumps through six addresses in RAM that your machine code can change, for example to add new commands or to see errors. Its pointers in zero page tell where the program, the variables and the text are.
+
 ## facts
-- Six vectors at `$0300` are jumped through at important points. Machine code can put its own address there, do its work, and go on to the old address.
-- New commands are made with `IGONE` (run a statement), and with `ICRNCH` and `IQPLOP` if they shall have tokens.
+- At important points, BASIC jumps through one of six vectors: addresses in RAM, from `$0300`. Machine code can put its own address there, do its work, and go on to the old address.
+- To make new commands, use `IGONE` (run a statement). If they are to have tokens, use `ICRNCH` and `IQPLOP` too.
 
 ## lookup — vectors
 | address | symbol | goes to | used for |
@@ -39,11 +42,11 @@ Low byte first. The start values are those after power on.
 | `$0041` | 65 | `DATPTR` | next `DATA` item | |
 | `$007A` | 122 | `TXTPTR` | next byte of the program, used by `CHRGET` | |
 
-`CHRGET` at `$0073` is a small routine in RAM. It moves `TXTPTR` on and gives the next byte that is not a blank; carry is clear for a digit, and the zero flag is set at the end of a statement. `CHRGOT` at `$0079` gives the same byte again.
+`CHRGET` at `$0073` is a small routine in RAM. It moves `TXTPTR` on and gives the next byte that is not a blank. Carry is clear for a digit, and the zero flag is set at the end of a statement. `CHRGOT` at `$0079` gives the same byte again.
 
 ## constraints
-- After a machine code program has loaded more data behind itself, set `VARTAB` to its end and call `CLR`; otherwise variables overwrite it.
-- A wedge in `$0300`–`$030B` is removed by RUN/STOP + RESTORE, which sets the vectors again.
+- If a machine code program has loaded more data behind itself, set `VARTAB` to the end of it and call `CLR`. Otherwise variables overwrite the data.
+- RUN/STOP + RESTORE sets the vectors again. This removes a wedge, which is your own code hooked into `$0300`–`$030B`.
 - `PRINT FRE(0)` is `FRETOP` - `STREND`, after the text has been cleared up.
 
 ## examples
@@ -75,8 +78,9 @@ PRINT PEEK(2)
 ```
 
 ## verification
-- Covers: addresses and names, compared with c64ref, and the start addresses of the vectors, compared with the ROM's own table at `$E447`, by `scripts/test-sources.ps1`. The start values of the pointers and the examples were read from a C64 in VICE 3.11 by `scripts/test-basic.ps1`.
-- The test was seen to fail on a copy where `$0308` goes to `$A7AE`.
+- Covers: addresses and names, and the start addresses of the vectors. `scripts/test-sources.ps1` compares the addresses and names with c64ref, and the start addresses with the ROM's own table at `$E447`.
+- `scripts/test-basic.ps1` read the start values of the pointers and the examples from a C64 in VICE 3.11.
+- A copy where `$0308` goes to `$A7AE` fails the test, as it should.
 
 ## links
 - the routines behind the vectors: [routines.md](routines.md)

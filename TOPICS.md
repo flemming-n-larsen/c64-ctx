@@ -8,6 +8,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Drive memory map and its two 6522 chips | registers read back from the drive | 1541 ROM listings |
+| The first `LOAD` that never returns | in about 1 of 100 runs in VICE the KERNAL waits for ever when the drive is used right after the start; where it waits, and if a real C64 does it too | — |
 | Own code in the drive | upload, run, get a result | [Cadaver: IRQ-loader dissected](https://cadaver.github.io/rants/irqload.html) |
 | Drive as a second CPU | the drive calculates while the C64 shows an effect | — |
 | Two bits at a time | measured speed against the KERNAL | [pagetable: 256-byte fast loader](https://www.pagetable.com/?p=568) |

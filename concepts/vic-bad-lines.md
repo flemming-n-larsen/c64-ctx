@@ -7,14 +7,17 @@ summary: "When a line is a bad line, what it costs, and how to avoid or force on
 keywords: [bad lines, badline, cycle theft, DMA steal, YSCROLL, DEN]
 ---
 
+# Bad lines
+On every eighth line of the picture, the VIC-II stops the CPU to read the next row of text. These are the bad lines. They decide how much time a raster effect has, and many effects work by moving them or getting rid of them.
+
 ## facts
-- On a bad line the VIC-II reads 40 character codes and 40 colors for the next eight lines. The CPU loses up to 43 cycles.
-- A line is a bad line when all of this is true:
-  1. it is one of the lines 48–247,
-  2. the lowest three bits of the line number equal YSCROLL, bits 0–2 of `$D011`,
-  3. the display was on (`$D011` bit 4) at some time in line 48 of this frame.
-- A normal screen has 25 bad lines for every value of YSCROLL. With the usual value 3 they are lines 51, 59, 67 … 243.
-- The comparison goes on all the time. A write to YSCROLL can therefore remove a bad line, move it, or make a new one.
+- On a bad line the VIC-II reads 40 character codes and 40 colors, enough for the next eight lines. This costs the CPU up to 43 cycles.
+- A line becomes a bad line when all three of these are true:
+  1. It is one of the lines 48–247.
+  2. The lowest three bits of its number are the same as YSCROLL, bits 0–2 of `$D011`.
+  3. The display was on (`$D011` bit 4) at some point during line 48 of this frame.
+- A normal screen has 25 bad lines whatever YSCROLL is. With the usual value, 3, they are lines 51, 59, 67 … 243.
+- The VIC-II compares the two numbers all the time, so a write to YSCROLL can remove a bad line, move it or make a new one.
 
 ## lookup — one frame, screen part
 | program | bad lines | cycles lost |
@@ -34,78 +37,15 @@ keywords: [bad lines, badline, cycle theft, DMA steal, YSCROLL, DEN]
 | free time beside the picture | work in lines 248–311 and 0–47 | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) |
 
 ## examples
-The program measures the four rows of the table and all eight values of YSCROLL. It reaches `passed` only when every number is right:
+The program measures the four rows of the table and all eight values of YSCROLL. It only reaches `passed` when every number is right.
 
-```kickass
-// When is a line a bad line? The timer counts what a whole screen costs.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The whole program: [../examples/concepts/vic-bad-lines.asm](../examples/concepts/vic-bad-lines.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const time = $fb
-
-* = $0810
-start:
-    sei
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    lda #$ff
-    sta $dc04
-    sta $dc05
-again:
-    lda #$0b                    // display off in the whole frame
-    sta before
-    sta in48
-    sta after
-    jsr measure
-    lda time
-    sta none
-    lda time+1
-    sta none+1
-
-    ldx #7                      // display on, every value of YSCROLL: 25 bad lines
-yscroll:
-    txa
-    ora #$18
-    sta before
-    sta in48
-    sta after
-    jsr check25
-    dex
-    bpl yscroll
-
-    lda #$0b                    // display on only in line 48: still 25 bad lines
-    sta before
-    sta after
-    lda #$1b
-    sta in48
-    jsr check25
-
-    lda #$0b                    // display on, but not in line 48: no bad lines
-    sta in48
-    lda #$1b
-    sta after
-    jsr measure
-    jsr subtract
-    bne failed
-    lda time+1
-    bne failed
-passed:                         //! pal: line=256 hits>=10
-    jmp again
-failed:
-    inc $d020
-    jmp failed
-
-check25:
-    jsr measure
-    jsr subtract
-    cmp #<(25*43)
-    bne failed
-    lda time+1
-    cmp #>(25*43)
-    bne failed
-    rts
-
+// ...
 measure:
     lda #46
 !:  bit $d011
@@ -143,19 +83,17 @@ subtract:
     sta time+1
     lda time
     rts
-
-none: .word 0
 ```
 
 ## constraints
-- To avoid a bad line, YSCROLL MUST be changed before that line starts.
-- Switching the display off after line 48 does not stop the bad lines of that frame.
+- To avoid a bad line, you MUST change YSCROLL before that line starts.
+- Switching the display off after line 48 is too late: that frame still has its bad lines.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on copies that write in line 47 instead of 48, and that expect 24 bad lines.
+- Two faulty copies fail the test, as they should: one writes in line 47 instead of 48, and one expects 24 bad lines.
 
 ## links
 - a frame without bad lines: [../effects/no-bad-lines.md](../effects/no-bad-lines.md)
@@ -163,5 +101,5 @@ none: .word 0
 - registers: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

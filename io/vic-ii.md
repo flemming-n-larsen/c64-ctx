@@ -7,12 +7,15 @@ summary: "Every VIC-II register with its bit fields: raster, screen, sprites, in
 keywords: [VIC-II registers, bit fields, raster register, memory pointers, 6569]
 ---
 
+# VIC-II registers
+The VIC-II is the video chip. This page lists all its registers and what each bit does, for the screen, sprites, raster line, interrupts and colors. It also tells you which bits do not exist and what they read as.
+
 ## facts
-- Chip: MOS 6567 and 8562 (NTSC), 6569 and 8565 (PAL); called VIC-II.
-- 47 registers at `$D000-$D02E`; block mirrored every `$40` bytes through `$D3FF`.
-- VIC-II addresses memory in 16 KB banks; bank selected via CIA2 `$DD00` bits 1-0 (inverted: `11`=bank 0, `10`=bank 1, `01`=bank 2, `00`=bank 3).
-- Default bank: 0 (`$0000-$3FFF`), `$DD00` bits 1-0 = `11`.
-- Character ROM appears to VIC at `$1000-$1FFF` (bank 0) and `$9000-$9FFF` (bank 2) only.
+- The name VIC-II covers the MOS 6567 and 8562 (NTSC) and the 6569 and 8565 (PAL).
+- It has 47 registers at `$D000-$D02E`. The block repeats every `$40` bytes through `$D3FF`.
+- The VIC-II sees memory in banks of 16 KB. Bits 1-0 of `$DD00` in CIA2 select the bank, and they are inverted: `11`=bank 0, `10`=bank 1, `01`=bank 2, `00`=bank 3.
+- The default is bank 0 (`$0000-$3FFF`), with `$DD00` bits 1-0 = `11`.
+- The VIC-II sees the character ROM only at `$1000-$1FFF` (bank 0) and `$9000-$9FFF` (bank 2).
 
 ## lookup
 
@@ -95,9 +98,9 @@ keywords: [VIC-II registers, bit fields, raster register, memory pointers, 6569]
 | 3-1 | CB13-CB11 | char/bitmap base offset = `(bits 3-1) × $0800` within VIC bank |
 | 0 | — | unused |
 
-- Default `$14` = `0001 0100`: VM=1 → `$0400` (screen RAM), CB=2 → `$1000` (char ROM via VIC hole in bank 0).
-- Bitmap mode: only bit 3 of `$D018` selects bitmap start (`0`=`$0000`, `1`=`$2000` within bank); bits 2-1 ignored.
-- VIC bank offset is added to all addresses; CIA2 `$DD00` bits 1-0 (inverted) set the bank.
+- The default `$14` is `0001 0100`. VM=1 puts the screen RAM at `$0400`. CB=2 puts the characters at `$1000`, where the VIC-II sees the character ROM in bank 0.
+- In bitmap mode, only bit 3 of `$D018` selects where the bitmap starts (`0`=`$0000`, `1`=`$2000` within the bank). Bits 2-1 are ignored.
+- The start of the VIC bank is added to all these addresses. Bits 1-0 of CIA2 `$DD00` (inverted) set the bank.
 
 ### $D019 — interrupt flags bits
 
@@ -110,7 +113,7 @@ keywords: [VIC-II registers, bit fields, raster register, memory pointers, 6569]
 | 1 | IMBC | sprite-background collision detected |
 | 0 | RST | raster compare match |
 
-Write `1` to bits 3-0 to clear (acknowledge) the corresponding flag.
+To clear (acknowledge) a flag, write `1` to its bit, 3-0.
 
 ### $D01A — interrupt enable bits
 
@@ -124,7 +127,7 @@ Write `1` to bits 3-0 to clear (acknowledge) the corresponding flag.
 
 ### $D020-$D02E — color register layout
 
-All color registers share the same bit layout:
+All color registers have the same layout:
 
 | bits | description |
 |:---:|---|
@@ -132,7 +135,7 @@ All color registers share the same bit layout:
 | 3-0 | color value 0-15 |
 
 ## lookup — bits that do not exist
-They cannot be written and are always read as 1:
+You cannot change these bits. They always read as 1:
 
 | register | bits read as 1 |
 |---|---|
@@ -143,10 +146,13 @@ They cannot be written and are always read as 1:
 | `$D020`-`$D02E` | 4–7 |
 | `$D02F`-`$D03F` | all |
 
-`$D01E` and `$D01F` cannot be written. All other registers give back what was written, except `$D011` bit 7 and `$D012` (the line now), `$D013` and `$D014` (light pen) and `$D019`.
+You cannot write to `$D01E` and `$D01F`. All other registers give back what was written, except:
+- `$D011` bit 7 and `$D012`, which give the line now
+- `$D013` and `$D014` (light pen)
+- `$D019`
 
 ## examples
-The program writes `$00` and `$FF` to the registers, reads them from two of the copies of the register block, and reaches `passed` only when every value is right:
+The program writes `$00` and `$FF` to the registers and reads them from two of the copies of the register block. It only reaches `passed` when every value is right:
 
 ```kickass
 // What the VIC-II registers give back after $00 and after $FF was written.
@@ -195,39 +201,38 @@ ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
 ```
 
 ## constraints
-- Raster IRQ handlers MUST acknowledge by writing the flag bit back to `$D019` (write `$01` to clear RST).
-- `$D011` bit 7 + `$D012` (8 bits) form the 9-bit raster compare value; both MUST be set for lines > 255.
-- `$D016` bit 5 MUST be kept 0.
-- VIC bank base (from CIA2 `$DD00`) MUST be applied to all `$D018` offset calculations.
-- In bitmap mode, `$D018` bits 2-1 are ignored; only bit 3 selects bitmap base (`$0000` or `$2000` within bank).
-- `$D01E` and `$D01F` collision registers are cleared on read; code MUST save the value immediately after reading.
-- Sprite X coordinate > 255 requires setting the corresponding bit in `$D010` AND writing the low byte to `$D000+n×2`.
+- A raster interrupt handler MUST acknowledge the interrupt by writing the flag bit back to `$D019`. Write `$01` to clear RST.
+- The raster line to compare with has 9 bits: bit 7 of `$D011` and the 8 bits of `$D012`. For lines > 255 you MUST set both.
+- Bit 5 of `$D016` MUST stay 0.
+- When you calculate an address from `$D018`, you MUST add the start of the VIC bank (from CIA2 `$DD00`).
+- In bitmap mode, bits 2-1 of `$D018` are ignored. Only bit 3 selects the start of the bitmap (`$0000` or `$2000` within the bank).
+- Reading a collision register, `$D01E` or `$D01F`, clears it. Your code MUST save the value immediately after reading.
+- For a sprite with an X coordinate > 255, set its bit in `$D010` and also write the low byte to `$D000+n×2`.
 
 ## verification
 - Covers: PAL in VICE. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The bits of `$D019` and the size of the borders come from separate runs. The addresses are compared with mist64/c64ref by `scripts/test-sources.ps1`.
-- The test was seen to fail on a copy that expects bit 6 of `$D016` to be 0.
+- A copy that expects bit 6 of `$D016` to be 0 fails the test, as it should.
 
 ## links
 
-- VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
+- more about the VIC-II: [../vic/README.md](../vic/README.md)
 - VIC memory and banking: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - VIC timing: [../vic/timing.md](../vic/timing.md)
-- sprite hub: [../sprites/INDEX.md](../sprites/INDEX.md)
-- sprite registers: [vic-ii.md](vic-ii.md)
+- all pages about sprites: [../sprites/README.md](../sprites/README.md)
 - sprite display: [../sprites/display.md](../sprites/display.md)
 - screen modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 - VIC bank select: [cia2.md](cia2.md)
 - interrupts: [../irq/overview.md](../irq/overview.md)
 - screen memory: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - colors: [../colors/palette.md](../colors/palette.md)
-- raster IRQ task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
+- set up a raster interrupt: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 
 ## sources
 
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
 - upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
-- I/O index: [INDEX.md](INDEX.md)
+- I/O index: [README.md](README.md)
 - memory I/O area: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)

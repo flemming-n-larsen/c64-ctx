@@ -7,6 +7,9 @@ summary: "Where the picture and the borders are, in raster lines and sprite coor
 keywords: [screen geometry, border, raster lines, visible area, display window, sprite position]
 ---
 
+# Where the picture and the borders are
+Where the picture starts and ends, in raster lines and sprite coordinates. Use the tables to place a sprite in a corner, at an edge or over a character.
+
 ## lookup — the picture
 | setting | lines | sprite X | size |
 |---|---|---|---|
@@ -14,10 +17,10 @@ keywords: [screen geometry, border, raster lines, visible area, display window, 
 | 24 rows (`$D011` bit 3 = 0) | 55–246 | | 192 lines |
 | 38 columns (`$D016` bit 3 = 0) | | 31–334 | 304 pixels |
 
-Everything outside is border. 24 rows take 4 lines away at the top and 4 at the bottom. 38 columns take 7 pixels away at the left and 9 at the right.
+Everything outside is border. With 24 rows, the picture loses 4 lines at the top and 4 at the bottom. With 38 columns, it loses 7 pixels at the left and 9 at the right.
 
 ## lookup — sprites
-A sprite with Y = n is seen on lines n + 1 to n + 21. X is the same as in the table above.
+A sprite with Y = n appears on lines n + 1 to n + 21. X is the same as in the table above.
 
 | place, normal size sprite | X | Y |
 |---|---:|---:|
@@ -25,12 +28,12 @@ A sprite with Y = n is seen on lines n + 1 to n + 21. X is the same as in the ta
 | top right corner | 320 | 50 |
 | bottom left corner | 24 | 229 |
 | bottom right corner | 320 | 229 |
-| last column seen at the left edge | 1 | |
-| first column seen at the right edge | 343 | |
-| last line seen at the top | | 30 |
-| first line seen at the bottom | | 249 |
+| at the left edge, only the last column of the sprite is seen | 1 | |
+| at the right edge, only its first column is seen | 343 | |
+| at the top, only its last line is seen | | 30 |
+| at the bottom, only its first line is seen | | 249 |
 
-Cell (column, row) of the text screen starts at X = 24 + 8 × column, Y = 50 + 8 × row.
+The character at (column, row) of the text screen starts at X = 24 + 8 × column, Y = 50 + 8 × row.
 
 ## pictures
 ![White screen; four sprites fill its corners, four more show thin lines at the edges](../images/screen-geometry.png)
@@ -47,40 +50,11 @@ Cell (column, row) of the text screen starts at X = 24 + 8 × column, Y = 50 + 8
 | ![purple](../images/color-4.png) purple | 200, 249 | one line at the bottom |
 
 ## examples
-```kickass
-// Where the picture starts and ends, shown with sprites.
-BasicUpstart2(start)
-//! run: cycles=15000000
+The whole program: [../examples/concepts/screen-geometry.asm](../examples/concepts/screen-geometry.asm)
 
-.const D011 = $1b               // $13: 24 rows
-.const D016 = $08               // $00: 38 columns
+The most important lines:
 
-* = $0810
-start:
-    sei
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    ldx #0
-!:  lda #$a0                    // screen full of solid characters
-    sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    lda #1
-    sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $dae8,x
-    lda #$ff                    // sprite: solid block
-    sta $3000,x
-    inx
-    bne !-
-    lda #D011
-    sta $d011
-    lda #D016
-    sta $d016
-    ldx #15
+```kickass excerpt
 !:  lda pos,x
     sta $d000,x
     dex
@@ -95,18 +69,7 @@ start:
     dex
     bpl !-
     lda #$ff
-    sta $d015
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=500
-                                //! image: pal=1ee4cb1db704dda9
-                                //! picture: images/screen-geometry.png
-    nop
-!:  cmp $d012
-    beq !-
-    jmp frame
+// ...
 // Four sprites in the corners, and four that show one column or one line
 .var xs = List().add(24, 320, 24, 320, 1, 343, 100, 200)
 .var ys = List().add(50, 50, 229, 229, 100, 100, 30, 249)
@@ -118,15 +81,15 @@ cols: .byte 2, 5, 6, 7, 8, 10, 13, 4
 ```
 
 ## constraints
-- X above 255 needs the sprite's bit in `$D010`.
-- How much border is seen depends on the television or monitor. Do not put anything important there.
+- When X is above 255, set the sprite's bit in `$D010`.
+- How much of the border people see depends on their television or monitor. Do not put anything important there.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The numbers were read from the pixels of the picture, and from a second run with 24 rows and 38 columns.
-- The test was seen to fail on a copy with one sprite moved by one pixel.
+- A copy with one sprite moved by one pixel fails the test, as it should.
 
 ## links
 - lines per frame for PAL and NTSC: [../vic/variants.md](../vic/variants.md)
@@ -134,4 +97,4 @@ cols: .byte 2, 5, 6, 7, 8, 10, 13, 4
 - sprite setup: [../sprites/display.md](../sprites/display.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

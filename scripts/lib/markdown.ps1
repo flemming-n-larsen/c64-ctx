@@ -81,7 +81,8 @@ function Get-CorpusMarkdownFiles([string]$repoRoot) {
 }
 
 # Every fenced code block in a file: path, 1-based line of the opening fence,
-# language tag, nearest heading, and body lines with list indentation removed.
+# language tag, nearest heading, and body lines with list indentation removed. Info is the
+# rest of the fence line: a `kickass excerpt` is a part of an example file, not a program.
 function Get-CodeBlocks([IO.FileInfo]$File, [string]$repoRoot) {
     $relative = [IO.Path]::GetRelativePath($repoRoot, $File.FullName).Replace('\', '/')
     $lines = @(Get-Content -LiteralPath $File.FullName)
@@ -89,13 +90,13 @@ function Get-CodeBlocks([IO.FileInfo]$File, [string]$repoRoot) {
     $open = $null
     for ($i = 0; $i -lt $lines.Count; $i++) {
         $line = $lines[$i]
-        if ($line -match '^(\s*)(```|~~~)\s*([\w+-]*)') {
+        if ($line -match '^(\s*)(```|~~~)\s*([\w+-]*)\s*(.*)$') {
             if ($null -eq $open) {
-                $open = @{ Start = $i + 1; Indent = $matches[1].Length; Lang = $matches[3].ToLowerInvariant(); Body = [System.Collections.Generic.List[string]]::new() }
+                $open = @{ Start = $i + 1; Indent = $matches[1].Length; Lang = $matches[3].ToLowerInvariant(); Info = $matches[4].Trim(); Body = [System.Collections.Generic.List[string]]::new() }
             }
             else {
                 [pscustomobject]@{
-                    File = $relative; Line = $open.Start; Lang = $open.Lang; Heading = $heading
+                    File = $relative; Line = $open.Start; Lang = $open.Lang; Info = $open.Info; Heading = $heading
                     Body = $open.Body.ToArray()
                 }
                 $open = $null
@@ -110,4 +111,38 @@ function Get-CodeBlocks([IO.FileInfo]$File, [string]$repoRoot) {
         elseif ($line -match '^#{2,6}\s+(.*)$') { $heading = $matches[1] }
     }
     if ($null -ne $open) { throw "${relative}:$($open.Start): unterminated code fence" }
+}
+
+# The example files (examples/**/*.asm) that a page links to.
+function Get-LinkedExamples([IO.FileInfo]$File) {
+    $text = Get-ContentWithoutFences (Get-Content -LiteralPath $File.FullName -Raw)
+    foreach ($target in @([regex]::Matches($text, '\]\(([^)#:]+\.asm)\)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)) {
+        $full = [IO.Path]::GetFullPath((Join-Path $File.DirectoryName $target))
+        if ($full -match '[\\/]examples[\\/]' -and (Test-Path -LiteralPath $full)) { Get-Item -LiteralPath $full }
+    }
+}
+
+# An example file as one code block, so the scripts can test it like a block on a page.
+# Folder is where the files that it imports stand.
+function Get-ExampleBlock([IO.FileInfo]$File, [string]$repoRoot) {
+    [pscustomobject]@{
+        File = [IO.Path]::GetRelativePath($repoRoot, $File.FullName).Replace('\', '/'); Line = 0; Lang = 'kickass'; Info = ''
+        Heading = ''; Body = @(Get-Content -LiteralPath $File.FullName); Folder = $File.DirectoryName
+    }
+}
+
+# The programs to test: the blocks of these pages and the example files they link to. Without
+# pages: the whole corpus and every example file. An .asm file may stand in the list itself.
+function Get-Programs([string[]]$Path, [string]$repoRoot) {
+    if ($Path) {
+        $files = @($Path | ForEach-Object { Get-Item -LiteralPath $_ })
+        $pages = @($files | Where-Object Extension -eq '.md')
+        $examples = @($files | Where-Object Extension -eq '.asm') + @($pages | ForEach-Object { Get-LinkedExamples $_ })
+    }
+    else {
+        $pages = @(Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName)
+        $examples = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'examples') -Recurse -Filter '*.asm' -File)
+    }
+    foreach ($page in $pages) { Get-CodeBlocks $page $repoRoot | Where-Object Info -ne 'excerpt' }
+    foreach ($example in @($examples | Sort-Object FullName -Unique)) { Get-ExampleBlock $example $repoRoot }
 }

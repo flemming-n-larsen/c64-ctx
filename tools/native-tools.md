@@ -7,9 +7,12 @@ summary: "Assemblers, packers and linkers that run on the C64 itself, and how to
 keywords: [native tools, Turbo Assembler, Turbo Macro Pro, TMPx, on-machine development]
 ---
 
+# Assemblers and packers on the C64 itself
+Programs for writing, packing and linking code on the C64 itself, and how to get old source code from there to a PC.
+
 ## facts
 - Much old source code is in Turbo Assembler format. It is a binary format, not text.
-- To use it on a PC: TMPview turns it into text, and TMPx assembles that text. Both are by Style, the makers of Turbo Macro Pro.
+- To use it on a PC, turn it into text with TMPview, and assemble that text with TMPx. Both are by Style, the makers of Turbo Macro Pro.
 
 ## lookup — assemblers
 | tool | runs on | notes |
@@ -35,7 +38,7 @@ More packers, also newer ones, are in [crunchers.md](crunchers.md).
 - Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
 
 ## links
-- assembler syntax on PC: [../asm/INDEX.md](../asm/INDEX.md)
+- assembler syntax on PC: [../asm/README.md](../asm/README.md)
 
 ## sources
 - project page: https://turbo.style64.org/

@@ -94,7 +94,7 @@ foreach ($line in Read-Source 'kernal/kernal_prg.txt') {
 }
 foreach ($file in Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName) {
     $page = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-    if ($page -notmatch '/' -or $page -match 'INDEX\.md$') { continue }
+    if ($page -notmatch '/' -or $page -match 'README\.md$') { continue }
     foreach ($row in Get-TableRows $page) {
         # These are BASIC keywords, not symbols; they are compared with the ROM below.
         if ($page -eq 'basic/routines.md' -and $row.Heading -match '(statements|functions)$') { continue }

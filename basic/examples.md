@@ -7,9 +7,12 @@ summary: "Complete small BASIC V2 programs: keys, a menu, DATA loaders, a guessi
 keywords: [BASIC examples, runnable listings, sample programs, GET keypress]
 ---
 
+# Small BASIC programs
+Complete programs to type in: reading keys, a menu, setting colors, a guessing game, a hex dump and sorting. Each one is shown with what it puts on the screen.
+
 ## facts
-- Every program can be typed as it stands, in the normal character set after power on.
-- More examples are on the page of each subject: files and directory in [io.md](io.md), colors, sprites and sound in [graphics-sound.md](graphics-sound.md), machine code in [machine-code-bridge.md](machine-code-bridge.md).
+- You can type every program as it stands, in the normal character set after power on.
+- There are more examples on the page of each subject: files and directory in [io.md](io.md), colors, sprites and sound in [graphics-sound.md](graphics-sound.md), machine code in [machine-code-bridge.md](machine-code-bridge.md).
 
 ## examples
 Shows the code of every key, until Q. Typed here: A, 1, Q.
@@ -29,7 +32,7 @@ KEY 1 CODE 49
 BYE
 ```
 
-A menu. Keys other than 1 to 3 are not taken. Typed here: 7, 2.
+A menu. It ignores every key except 1 to 3. Typed here: 7, 2.
 
 ```basic
 10 PRINT "1 PLAY":PRINT "2 SCORES":PRINT "3 END"
@@ -50,7 +53,7 @@ RUN
 THE SCORES
 ```
 
-Border and background from a number. It writes the color into a small machine code routine. Typed here: 5.
+Asks for a number and sets the border and background to that color. The program writes the color into a small machine code routine. Typed here: 5.
 
 ```basic
 10 FOR I=49152 TO 49160:READ A:POKE I,A:NEXT
@@ -68,7 +71,7 @@ COLOR (0-15)? 5
  5  5
 ```
 
-Guess a number. `RND(-7)` makes the same number every time, for the test; use `X=RND(-RND(0))` in a game. Typed here: 50, 10, 46.
+Guess a number. `RND(-7)` makes the same number every time, which the test needs. In a game, use `X=RND(-RND(0))`. Typed here: 50, 10, 46.
 
 ```basic
 10 X=RND(-7):N=INT(RND(1)*100)+1
@@ -126,7 +129,7 @@ VIC
 
 ## verification
 - Covers: every program, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`, with the answers after `RUN`.
-- The test was seen to fail on a copy where the names come in another order.
+- A copy where the names come in another order fails the test, as it should.
 
 ## links
 - the keyboard: [../tasks/read-keyboard.md](../tasks/read-keyboard.md)

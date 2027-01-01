@@ -7,11 +7,15 @@ summary: "All BASIC V2 error messages with their numbers, causes and a line that
 keywords: [BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY, on error]
 ---
 
+# BASIC error messages
+Every error message of BASIC V2, and what causes it. For all but `LOAD` there is a line you can type to get it. Look up the message on your screen here. The limits of the stack are further down.
+
 ## facts
-- An error prints `?`, the message, two blanks and `ERROR`; in a program also `IN` and the line number. It stops the program, but the variables stay.
-- Numbers 1 to 9 come from the KERNAL and have the same numbers there. The rest are BASIC's own.
-- BASIC V2 cannot catch an error. Machine code can see it first, see [vectors.md](vectors.md).
-- The message does not say what is wrong in a line with several statements. Look for the cause in the whole line.
+- BASIC prints `?`, the message, two blanks and `ERROR`. In a program it adds `IN` and the line number.
+- An error stops the program, but the variables stay.
+- Errors 1 to 9 come from the KERNAL and have the same numbers there. The rest are BASIC's own.
+- A BASIC V2 program cannot catch an error. Machine code can see it first: see [vectors.md](vectors.md).
+- When a line has several statements, the message does not say what is wrong in it. Look for the cause in the whole line.
 
 ## lookup
 | code | message | comes when | typed | shown |
@@ -56,7 +60,7 @@ keywords: [BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY, on erro
 | 9 brackets with something to add in front of each; brackets alone do not count | `PRINT 1+(2+(3+(4+(5+(6+(7+(8+(9+(10+11)))))))))` | ` 66` |
 | | `PRINT 1+(2+(3+(4+(5+(6+(7+(8+(9+(10+(11+12))))))))))` | `?OUT OF MEMORY  ERROR` |
 
-9 `FOR` loops inside each other are the limit. With a tenth one open, nothing can be calculated:
+The limit is 9 `FOR` loops inside each other. With a tenth one open, nothing can be calculated:
 
 ```basic
 10 FOR A=1 TO 2:FOR B=1 TO 2:FOR C=1 TO 2:FOR D=1 TO 2:FOR E=1 TO 2
@@ -72,7 +76,7 @@ keywords: [BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY, on erro
 
 ## verification
 - Covers: every row with a `typed` cell, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. `scripts/test-sources.ps1` compares every number and message with the table in the ROM at `$A328`.
-- The test was seen to fail on a copy where `A(11)=1` gives `REDIM'D ARRAY`.
+- A copy where `A(11)=1` gives `REDIM'D ARRAY` fails the test, as it should.
 
 ## links
 - KERNAL error numbers: [../kernal/file-io.md](../kernal/file-io.md)

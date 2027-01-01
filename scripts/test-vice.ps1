@@ -1,10 +1,10 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-Run every measured Kick Assembler block in VICE and compare the measurement with what the page claims.
+Run every measured Kick Assembler program in VICE and compare the measurement with what the page claims.
 
 .DESCRIPTION
-A code block takes part when it contains `//!` directives. A directive belongs to the
+A code block or a file in examples/ takes part when it contains `//!` directives. A directive belongs to the
 nearest label at or above it and states where VICE must find that label:
 
     stable:                 //! pal: line=102 cycle=3
@@ -43,7 +43,7 @@ param(
     [string]$X64sc = $(if ($env:VICE_X64SC) { $env:VICE_X64SC } else { 'C:\Tools\GTK3VICE-3.11-win64\bin\x64sc.exe' }),
     [string]$KickAss = $(if ($env:KICKASS_JAR) { $env:KICKASS_JAR } else { 'C:\Tools\KickAssembler\KickAss.jar' }),
     [string]$MinimumVice = '3.11',
-    # Test only these Markdown files instead of the whole corpus.
+    # Test only these Markdown files, with the example files they link to, or these .asm files.
     [string[]]$Path
 )
 
@@ -138,8 +138,7 @@ function Format-Range($range) {
     return "$($range.Min)-$($range.Max)"
 }
 
-$files = if ($Path) { $Path | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
-$blocks = @(foreach ($file in $files) { Get-CodeBlocks $file $repoRoot } ) | Where-Object { ($_.Body -join "`n") -match '//!' }
+$blocks = @(Get-Programs $Path $repoRoot) | Where-Object { ($_.Body -join "`n") -match '//!' }
 
 $failures = 0
 $claimCount = 0
@@ -153,7 +152,7 @@ try {
         $source = Join-Path $dir 'block.asm'
         $program = Join-Path $dir 'block.prg'
         Set-Content -LiteralPath $source -Value $block.Body
-        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') 2>&1) -join "`n"
+        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') -libdir ($block.Folder ?? $dir) 2>&1) -join "`n"
         if ($LASTEXITCODE -ne 0) {
             Write-Host "FAIL $($block.File):$($block.Line)  does not assemble" -ForegroundColor Red
             $failures++
@@ -201,16 +200,22 @@ try {
                 @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $spec.Options + $palette + @(
                     '-moncommands', $commands, '-monlog', '-monlogname', $Log) + $start
             }
-            [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard$sid.out"))
-            if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
+            # About 1 run in 100 with a disk drive hangs in the first LOAD of the KERNAL, also in programs without
+            # a fault. Only that, a label that is never reached with a drive, is run once more, and it is shown.
+            for ($attempt = 1; $attempt -le 2; $attempt++) {
+                [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard$sid.out"))
+                if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
 
-            $hits = @{}
-            foreach ($label in $labels) { $hits[$addressOf[$label]] = [System.Collections.Generic.List[object]]::new() }
-            foreach ($line in Get-Content -LiteralPath $log) {
-                if ($line -match '^#\d+ \(Trace\s+exec ([0-9a-f]+)\)\s+(\d+)/\$[0-9a-f]+,\s+(\d+)/') {
-                    $address = [Convert]::ToInt32($matches[1], 16)
-                    if ($hits.ContainsKey($address)) { $hits[$address].Add(@{ Line = [int]$matches[2]; Cycle = [int]$matches[3] }) }
+                $hits = @{}
+                foreach ($label in $labels) { $hits[$addressOf[$label]] = [System.Collections.Generic.List[object]]::new() }
+                foreach ($line in Get-Content -LiteralPath $log) {
+                    if ($line -match '^#\d+ \(Trace\s+exec ([0-9a-f]+)\)\s+(\d+)/\$[0-9a-f]+,\s+(\d+)/') {
+                        $address = [Convert]::ToInt32($matches[1], 16)
+                        if ($hits.ContainsKey($address)) { $hits[$address].Add(@{ Line = [int]$matches[2]; Cycle = [int]$matches[3] }) }
+                    }
                 }
+                if (-not $spec.Disk -or -not @($labels | Where-Object { $hits[$addressOf[$_]].Count -eq 0 })) { break }
+                if ($attempt -eq 1) { Write-Host "AGAIN $($block.File):$($block.Line)  a label was not reached; the program with a drive is run once more" -ForegroundColor Yellow }
             }
 
             if ($image) {

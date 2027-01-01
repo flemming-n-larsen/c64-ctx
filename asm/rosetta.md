@@ -7,11 +7,14 @@ summary: "Read source written for ACME, 64tass or ca65, and turn it into Kick As
 keywords: [ACME, 64tass, ca65, convert source, translate assembler, port source, syntax]
 ---
 
+# Read source for ACME, 64tass and ca65
+How to write the same thing in ACME, 64tass, ca65 and Kick Assembler. Use the tables to find out which assembler a source file was written for, and to turn it into Kick Assembler.
+
 ## facts
 - The instructions of the CPU are written the same way in ACME, 64tass, ca65 and Kick Assembler. Only the directives differ.
 - **Text is where it goes wrong.** The same letters become different bytes in each assembler.
 - In ACME, 64tass and ca65 a comment starts with `;`. In Kick Assembler it starts with `//`, and `;` separates instructions.
-- ca65 has no addresses in the source. A second program, `ld65`, places the parts after a configuration file.
+- ca65 has no addresses in the source. A second program, `ld65`, places the parts as its configuration file says.
 
 ## lookup
 ### How to know which one it is
@@ -49,7 +52,7 @@ keywords: [ACME, 64tass, ca65, convert source, translate assembler, port source,
 | can change | `!set a = a + 1` | `a := a + 1` | `a .set a + 1` | `.var a`, then `.eval a = a + 1` |
 | no name, back and forward | `-` and `+` | `-` and `+` | `:-` and `:+` at `:` | `!-` and `!+` at `!:` |
 | local label | `.loop` inside `!zone`, or `@loop` | `_loop` | `@loop` | `!loop:` with `!loop-`, or `{ }` around it |
-| own room for names | `!zone { }` | `.proc` … `.pend`, `.block` … `.bend` | `.proc` … `.endproc`, `.scope` … `.endscope` | `name: { }` |
+| own space for names | `!zone { }` | `.proc` … `.pend`, `.block` … `.bend` | `.proc` … `.endproc`, `.scope` … `.endscope` | `name: { }` |
 | repeat 0, 1, 2 | `!for i, 0, 2 { }` | `.for i := 0, i < 3, i += 1` … `.next` | `.repeat 3, i` … `.endrepeat` | `.for (var i = 0; i < 3; i++) { }` |
 | which CPU, with illegal opcodes | `!cpu 6510` | `.cpu "6502i"` | `.setcpu "6502X"` | `.cpu _6502`, the normal one |
 | without them | `!cpu 6502`, the normal one | `.cpu "6502"` | `.setcpu "6502"` | `.cpu _6502NoIllegals` |
@@ -66,7 +69,7 @@ keywords: [ACME, 64tass, ca65, convert source, translate assembler, port source,
 | ca65 | `ca65 -t c64 game.s`, then `ld65 -C game.cfg -o game.prg game.o` |
 | Kick Assembler | `java -jar KickAss.jar game.asm` |
 
-`c64-asm.cfg` comes with cc65, so a plain program needs no file of its own: `ld65 -C c64-asm.cfg -o game.prg game.o`. It starts at `$0801`. An own `game.cfg`, made from it, for a program at `$1000`:
+`c64-asm.cfg` comes with cc65, so a plain program needs no file of its own: `ld65 -C c64-asm.cfg -o game.prg game.o`. The program starts at `$0801`. For a program at `$1000`, here is a `game.cfg` made from it:
 
 ```text
 MEMORY {
@@ -91,13 +94,13 @@ The segment `LOADADDR` holds the two bytes at the start of the file: `.segment "
 | Kick Assembler | `-vicesymbols` |
 
 ## examples
-Lines from the two manuals, in Kick Assembler.
+The program has lines for the other assemblers, some of them from the manuals of ACME and 64tass, written in Kick Assembler.
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=6000000
+The whole program: [../examples/asm/rosetta.asm](../examples/asm/rosetta.asm)
 
-* = $1000
+The most important lines:
+
+```kickass excerpt
 made:
 // ACME: !scr "Test"
     .encoding "screencode_mixed"
@@ -143,71 +146,29 @@ ptext_end:
 // 64tass, a macro in the manual: #copy label, $500
     copy(label, 3, $0500)
 label: .byte 1, 2, 3
-made_end:
-
-.macro copy(from, size, to) {
-    ldx #size
-lp: lda from,x
-    sta to,x
-    dex
-    bpl lp
-}
-
-// The bytes that the manuals of ACME and 64tass show
-want:
-    .byte $54, $05, $13, $14
-    .byte $d4, $45, $53, $54
-    .byte $54, $65, $73, $74
-    .byte $4f, $45, $d5
-    .byte $53, $49, $4e, $47, $4c, $45, $20, $53, $54, $52, $49, $4e, $47, $00
-    .byte $0d, $53, $49, $4e, $47, $4c, $45, $20, $53, $54, $52, $49, $4e, $47
-    .byte $13, $03, $12, $05, $05, $0e, $20, $03, $0f, $04, $05, $13
-    .byte $f0, $f1, $f2, $f3
-    .byte $ff, $00
-    .byte 0, 1, 2
-    .byte $a9, $80, $85, $00, $4c, $00, $03
-    .byte $a2, 3, $bd, <label, >label, $9d, $00, $05, $ca, $10, $f7
-    .byte 1, 2, 3
-want_end:
-.errorif made_end - made != want_end - want, "size"
-
-// ---- test ----
-start:
-    TestInit()
-    ldx #made_end - made - 1
-!:  lda made,x
-    cmp want,x
-    Equal()
-    dex
-    bpl !-
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
-- `<address + 1` is the low byte of the sum in ACME and in Kick Assembler. In ca65 it is the low byte plus 1. Write `(<address) + 1` for that one.
+- `<address + 1` is the low byte of the sum in ACME and in Kick Assembler. In ca65 it is the low byte plus 1. To get that result, write `(<address) + 1`.
 - `!align` in ACME fills up with `$EA`, the byte of `NOP`. Kick Assembler fills up with 0.
 - `!binary` in ACME has the size **before** the number of bytes to skip. The others have it after.
-- A file with a load address needs 2 bytes skipped. In Kick Assembler `.import c64` does it.
-- A label of ca65 that is not in the file comes from another file: look for `.import` and `.export`.
+- When you import a file with a load address, you need to skip 2 bytes. In Kick Assembler `.import c64` does it.
+- If a label in ca65 source is not in the file, it comes from another file: look for `.import` and `.export`.
 - In 64tass, code between `.proc` and `.pend` is left out when nothing uses its name.
 
 ## verification
 - Covers: the lines of Kick Assembler in the example.
-- The bytes in `want` for text, `!hex`, `.logical` and `.ptext` are those that the manuals of ACME and 64tass show for the same line. Kick Assembler makes the same ones.
+- The bytes in `want` for text, `!hex`, `.logical` and `.ptext` are those that the manuals of ACME and 64tass show for the same line. Kick Assembler makes the same bytes.
 - ACME, 64tass and ca65 were not run. Their columns were read in the manuals: ACME from 2019, 64tass 1.54, and ca65 on 2027-01-01.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every byte is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with the wrong encoding for `!pet`.
+- A copy with the wrong encoding for `!pet` fails the test, as it should.
 
 ## links
 - what each line of Kick Assembler makes: [kickassembler.md](kickassembler.md)
-- PETSCII and screen codes: [../charset/INDEX.md](../charset/INDEX.md)
+- PETSCII and screen codes: [../charset/README.md](../charset/README.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - ACME: [AllPOs.txt](https://github.com/meonwax/acme/blob/99fae48b1fc44a3fc25b84d51857d36c1d6967e1/docs/AllPOs.txt) and [QuickRef.txt](https://github.com/meonwax/acme/blob/99fae48b1fc44a3fc25b84d51857d36c1d6967e1/docs/QuickRef.txt)
 - 64tass: [README](https://github.com/andrzejsliwa/64tass/blob/7af7d0115f827f5bb8ae763f5391ceeb8bc6e265/README)
 - ca65: [ca65 Users Guide](https://cc65.github.io/doc/ca65.html) and [ld65 Users Guide](https://cc65.github.io/doc/ld65.html)

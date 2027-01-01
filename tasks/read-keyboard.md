@@ -7,10 +7,13 @@ summary: "Get a key with `GETIN`, wait for one, and see which key is down now."
 keywords: [read keyboard, GETIN, wait for key, keyboard buffer]
 ---
 
+# Read the keyboard
+How to get the next key with the KERNAL, wait for a key, and see which key is held down right now.
+
 ## facts
-- `GETIN` at `$FFE4` returns the next key from the keyboard buffer as PETSCII in A, or 0 at once if there is none.
-- The KERNAL's interrupt reads the keyboard about 60 times a second and fills the buffer. Without that interrupt, `GETIN` gets nothing new; read the keys directly instead.
-- Most keys come once per press. To know if a key is held down, look at `$CB`.
+- `GETIN` at `$FFE4` takes the next key from the keyboard buffer and returns its PETSCII code in A. If there is no key, it returns 0 at once.
+- The KERNAL's interrupt reads the keyboard about 60 times a second and fills the buffer. Without that interrupt, `GETIN` gets nothing new. Read the keys directly instead.
+- Most keys come only once per press. To find out if a key is held down, look at `$CB`.
 
 ## lookup
 | address | holds |
@@ -22,62 +25,20 @@ keywords: [read keyboard, GETIN, wait for key, keyboard buffer]
 | `$FFE1` | `STOP`: zero flag is set when the STOP key is down |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/tasks/read-keyboard.asm](../examples/tasks/read-keyboard.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
+```kickass excerpt
 .const GETIN = $ffe4
 .const STOP  = $ffe1
-
-* = $0810
+// ...
 // Wait for a key: PETSCII code in A
 waitkey: {
     jsr GETIN
     beq waitkey                 // 0 = no key
     rts
 }
-
-// ---- test ----
-start:
-    jsr GETIN                   // empty the buffer
-    bne start
-    jsr GETIN
-    cmp #0                      // no key: 0, at once
-    Equal()
-    lda $cb                     // the key that is down now: 64 = none
-    cmp #64
-    Equal()
-    jsr STOP                    // the STOP key is not down
-    bne !+
-    Fail()
-!:  lda #'A'                    // as if A and then RETURN were pressed
-    sta $0277                   // the keyboard buffer, 10 bytes
-    lda #13
-    sta $0278
-    lda #2
-    sta $c6                     // number of keys in it
-    ldx #$12
-    ldy #$34
-    jsr waitkey
-    cmp #$41
-    Equal()
-    lda $c6
-    cmp #1
-    Equal()
-    jsr waitkey
-    cmp #13
-    Equal()
-    jsr GETIN
-    cmp #0
-    Equal()
-    TestInit()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -87,14 +48,14 @@ passed:                         //! pal: line=100 hits>=100
 
 ## verification
 - Covers: the results of every step, in VICE. Real hardware has not been run.
-- Empty buffer, two keys in the buffer in the right order, and an empty buffer again. The keys are put in the buffer by the program; no real key was pressed.
+- The program tests an empty buffer, two keys in the right order, and an empty buffer again. It puts the keys in the buffer itself. No real key was pressed.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with one key less in the buffer.
+- A copy with one key less in the buffer fails the test, as it should.
 
 ## links
 - directly from the chip, several keys at once: [../io/keyboard-with-joysticks.md](../io/keyboard-with-joysticks.md)
 - the matrix: [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

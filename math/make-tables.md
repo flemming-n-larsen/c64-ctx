@@ -7,10 +7,13 @@ summary: "Make tables when the program starts: squares for multiplication, and a
 keywords: [table generator, sine table, square table, smaller file, intro, quarter sine]
 ---
 
+# Make tables when the program starts
+Two routines that fill tables in memory when the program starts, so the tables do not have to be in the file. One makes squares for fast multiplication, the other makes a whole sine from its first quarter.
+
 ## facts
-- Tables make the program file longer, and loading slower. Many of them can be made in less than two frames when the program starts.
-- **Squares:** from (n − 1)² / 4 to n² / 4 it is always n / 2 more, rounded down. So each value is the last one plus half the counter, and nothing is multiplied.
-- **Sine:** the first quarter is enough. The second is the same backwards, and the lower half is the same with the sign changed. 65 bytes become 256.
+- Tables make the program file longer and loading slower. Many of them can be made in less than two frames when the program starts.
+- **Squares:** the step from (n − 1)² / 4 to n² / 4 is always n / 2, rounded down. Each value is therefore the last one plus half the counter, and nothing is multiplied.
+- **Sine:** the first quarter is enough. The second quarter is the same values backwards, and the lower half is the same with the sign changed. This way 65 bytes become 256.
 - A packer does some of this by itself. Compare the packed sizes before you spend time on it.
 
 ## lookup
@@ -19,7 +22,7 @@ keywords: [table generator, sine table, square table, smaller file, intro, quart
 | `make_squares` | the four tables for [multiply.md](multiply.md) |  | 2048 bytes | 84 | 30467 |
 | `make_sine` | a whole sine, −127 to 127 | `quarter`, 65 bytes | `sine`, 257 bytes | 31 | 2538 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 | | in the file | made at the start |
 |---|---:|---:|
@@ -33,15 +36,11 @@ Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 togeth
 | sine, logarithm or a power without any table | the routines in BASIC ROM, about one frame for each value: [float.md](float.md) |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/math/make-tables.asm](../examples/math/make-tables.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
-.const v = $fb                  // 16 bits
-
-* = $0810
+```kickass excerpt
 // The four tables of ../math/multiply.md, 2048 bytes: n * n / 4, and the same for n - 255
 make_squares: {
     ldx #0
@@ -90,81 +89,18 @@ no2:
     rts
 }
 make_squares_end:
-
-// A whole sine of 256 steps, -127 to 127, from the first quarter. Byte 257 is 0 again.
-make_sine: {
-    ldx #128
-    ldy #0
-!:  lda quarter,y
-    sta sine,y                  // up
-    sta sine,x                  // and down again
-    eor #$ff
-    clc
-    adc #1
-    sta sine + 128,y            // the same below zero
-    sta sine + 128,x
-    dex
-    iny
-    cpy #65
-    bne !-
-    rts
-}
-make_sine_end:
-quarter: .fill 65, round(127*sin(toRadians(i*360/256)))
-
-// ---- test: compare with tables that the assembler made ----
-.errorif make_squares_end - make_squares != 84, "size"
-.errorif make_sine_end - make_sine != 31, "size"
-start:
-    TestInit()
-    Timed(make_squares)
-    Cycles(30467, 30467)
-    Timed(make_sine)
-    Cycles(2538, 2538)
-    ldx #0
-all:
-    .for (var p = 0; p < 8; p++) {
-        lda squares_low + p*$100,x
-        cmp want + p*$100,x
-        Equal()
-    }
-    lda sine,x
-    cmp want_sine,x
-    Equal()
-    inx
-    beq !+
-    jmp all
-!:  lda sine + 256
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-#import "measure.asm"
-.align $100
-want:
-    .fill 512, <floor(i*i/4)
-    .fill 512, >floor(i*i/4)
-    .fill 512, <floor((i-255)*(i-255)/4)
-    .fill 512, >floor((i-255)*(i-255)/4)
-want_sine: .fill 256, round(127*sin(toRadians(i*360/256)))
-.align $100
-.label squares_low = *          // not in the file
-.label squares_high = * + $200
-.label squares2_low = * + $400
-.label squares2_high = * + $600
-.label sine = * + $800
 ```
 
 ## constraints
-- The tables MUST NOT lie where the program or its file is.
-- `sine` takes one byte more than 256: the last one is the 0 of the next round.
+- The tables MUST NOT overlap the place where the program or its file is.
+- `sine` takes one byte more than 256. The last byte is the 0 that starts the next round.
 - Each table MUST start on a page, or the cycles are different.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
 - All 2048 + 257 bytes are compared with tables that the assembler made from the formula.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that adds too little in the upper half.
+- A copy that adds too little in the upper half fails the test, as it should.
 
 ## links
 - what the squares are for: [multiply.md](multiply.md)
@@ -172,5 +108,5 @@ want_sine: .fill 256, round(127*sin(toRadians(i*360/256)))
 - code that is made at the start: [../optimization/speedcode.md](../optimization/speedcode.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

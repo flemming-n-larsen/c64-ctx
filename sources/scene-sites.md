@@ -7,9 +7,12 @@ summary: "C64 demoscene and game-making sites: databases, forums, archives, vide
 keywords: [demoscene, game development, forum, CSDb, Demozoo, Pouet, YouTube, streaming radio]
 ---
 
+# C64 scene and game-making sites
+Where people who make things for the C64 meet, show their work and explain it: databases, forums, archives, magazines, video and radio.
+
 ## facts
 - Use these sites to find releases, names, dates, credits, and the word the scene uses for an effect.
-- A technical claim from a comment, forum post or video is only a lead. Test it in VICE or compare it with a primary source first; see [INDEX.md](INDEX.md) `## source-trust`.
+- A technical claim from a comment, forum post or video is only a lead. Test it in VICE or compare it with a primary source first; see [README.md](README.md) `## source-trust`.
 - A video shows what an effect looks like, not how it works. Video compression and frame rate can hide or change flicker and color mixing, so run the program itself.
 - The list is not complete.
 
@@ -85,9 +88,9 @@ Lemon64, above, also covers game programming.
 - Checked: every site was opened on 2027-01-01, and its own description compared with the table. Demozoo, Lemon64 and Forum64 refuse programs, so only their descriptions in search results were read, on 2026-12-30.
 
 ## links
-- source levels and list: [INDEX.md](INDEX.md)
-- game techniques in this repository: [../game/INDEX.md](../game/INDEX.md)
-- programs and their project pages: [../tools/INDEX.md](../tools/INDEX.md)
+- source levels and list: [README.md](README.md)
+- game techniques in this repository: [../game/README.md](../game/README.md)
+- programs and their project pages: [../tools/README.md](../tools/README.md)
 
 ## sources
 - The sites linked in the tables above, opened on 2027-01-01.

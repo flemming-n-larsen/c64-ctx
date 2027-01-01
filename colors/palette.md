@@ -7,6 +7,9 @@ summary: "The 16 C64 colors with names, luma level, and RGB values: Colodore and
 keywords: [color numbers, palette, RGB values, Colodore, pepto, color RAM nibble]
 ---
 
+# The 16 colors
+The number, name, brightness and RGB values of every C64 color. Use the number in your program, and the Colodore RGB values in pictures.
+
 ## lookup
 | index | symbol | luma | RGB, Colodore (2016) | RGB, pepto (2001) |
 |---:|---|:---:|---:|---:|
@@ -29,12 +32,12 @@ keywords: [color numbers, palette, RGB values, Colodore, pepto, color RAM nibble
 
 ## facts
 - Use the Colodore column. All pictures here use it.
-- The pepto column is the same author's older palette. It is here to read older pictures.
-- [palettes.md](palettes.md) compares them with the Commodore 64 Ultimate and VICE, and has the options for exact colors in VICE.
+- The pepto column is an older palette by the same author. You need it to read older pictures.
+- [palettes.md](palettes.md) compares both with the Commodore 64 Ultimate and VICE, and has the options for exact colors in VICE.
 
 ## constraints
 - Color RAM values MUST be treated as 4-bit color indices `$0-$F`.
-- Luma is on a scale from 0 to 32, for the most common VIC-II revision. The first revision, 6569R1, has only 5 levels — see [luma-clusters.md](luma-clusters.md).
+- Luma is brightness, on a scale from 0 to 32, for the most common VIC-II revision. The first revision, 6569R1, has only 5 levels; see [luma-clusters.md](luma-clusters.md).
 - Color control-code examples SHOULD cite [../charset/control-codes.md](../charset/control-codes.md).
 
 ## examples
@@ -42,18 +45,11 @@ The 16 colors in the Colodore palette:
 
 ![Sixteen vertical bars in color order, black at the left](../images/palette.png)
 
-```kickass
-// Sixteen bars, colors 0-15.
-BasicUpstart2(start)
-//! run: cycles=6000000
+The whole program: [../examples/colors/palette.asm](../examples/colors/palette.asm)
 
-* = $0810
-start:
-    sei
-    lda #$0b
-    sta $d020
-    sta $d021
-    ldx #39
+The most important lines:
+
+```kickass excerpt
 row:
     txa                         // two columns per color
     lsr
@@ -66,35 +62,6 @@ row:
     .for (var r = 0; r < 25; r++) sta $0400 + r*40,x
     dex
     bmi frame
-    jmp row
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=467d7c379e37beb5
-                                //! picture: images/palette.png
-                                //! zoom: images/color-0.png from=images/palette.png area=32,40,16,16 scale=1
-                                //! zoom: images/color-1.png from=images/palette.png area=48,40,16,16 scale=1
-                                //! zoom: images/color-2.png from=images/palette.png area=64,40,16,16 scale=1
-                                //! zoom: images/color-3.png from=images/palette.png area=80,40,16,16 scale=1
-                                //! zoom: images/color-4.png from=images/palette.png area=96,40,16,16 scale=1
-                                //! zoom: images/color-5.png from=images/palette.png area=112,40,16,16 scale=1
-                                //! zoom: images/color-6.png from=images/palette.png area=128,40,16,16 scale=1
-                                //! zoom: images/color-7.png from=images/palette.png area=144,40,16,16 scale=1
-                                //! zoom: images/color-8.png from=images/palette.png area=160,40,16,16 scale=1
-                                //! zoom: images/color-9.png from=images/palette.png area=176,40,16,16 scale=1
-                                //! zoom: images/color-a.png from=images/palette.png area=192,40,16,16 scale=1
-                                //! zoom: images/color-b.png from=images/palette.png area=208,40,16,16 scale=1
-                                //! zoom: images/color-c.png from=images/palette.png area=224,40,16,16 scale=1
-                                //! zoom: images/color-d.png from=images/palette.png area=240,40,16,16 scale=1
-                                //! zoom: images/color-e.png from=images/palette.png area=256,40,16,16 scale=1
-                                //! zoom: images/color-f.png from=images/palette.png area=272,40,16,16 scale=1
-    nop
-!:  lda $d012
-    cmp #252
-    beq !-
-    jmp frame
 ```
 
 ## verification
@@ -105,13 +72,13 @@ finished:                       //! pal: line=252 hits>=100
 
 ## links
 
-- luma clusters: [luma-clusters.md](luma-clusters.md)
+- colors in order of brightness: [luma-clusters.md](luma-clusters.md)
 - color RAM: [../io/color-ram.md](../io/color-ram.md)
 - VIC-II: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
 
-- colors index: [INDEX.md](INDEX.md)
+- colors index: [README.md](README.md)
 - charset controls: [../charset/control-codes.md](../charset/control-codes.md)
 - c64ref: [charset/palette_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/palette_c64.txt)
 - The same script compares `luma` with the table for the most common VIC-II in `colors/script.js`.

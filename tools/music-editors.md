@@ -7,9 +7,12 @@ summary: "SID trackers and music tools, on PC and on the C64 itself."
 keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defMON, JCH, DMC]
 ---
 
+# Music editors
+Programs for writing SID music, on a PC and on the C64 itself. There are also tools that show what a tune does, move it to another address or play it.
+
 ## facts
-- Choose by the player as much as by the editor: its size, raster time and zero-page use end up in your demo. Measure them; this page does not state them.
-- CheeseCutter is based on the JCH editor; SID Factory II was made with JCH and uses his way of stacking sequences.
+- Choose by the player, the code that plays the tune, as much as by the editor. The player's size, raster time and zero-page use end up in your demo. Measure them; this page does not state them.
+- CheeseCutter is based on the JCH editor. SID Factory II was made with JCH and uses JCH's way of stacking sequences.
 
 ## lookup — PC
 | tool | runs on | newest seen | notes |
@@ -48,17 +51,17 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 | [HVSC](https://www.hvsc.c64.org/) | The High Voltage SID Collection itself. |
 
 ## constraints
-- The player MUST be called at the rate the tune was written for; PAL and NTSC differ.
-- A tune's load address and zero-page use MUST be checked against your memory map.
+- You MUST call the player at the rate the tune was written for. PAL and NTSC differ.
+- You MUST check a tune's load address and zero-page use against your memory map.
 
 ## verification
 - Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
 
 ## links
 
-- music integration: [../music/INDEX.md](../music/INDEX.md)
-- SID registers and waveforms: [../sid/INDEX.md](../sid/INDEX.md)
-- IRQ players: [../irq/INDEX.md](../irq/INDEX.md)
+- music integration: [../music/README.md](../music/README.md)
+- SID registers and waveforms: [../sid/README.md](../sid/README.md)
+- IRQ players: [../irq/README.md](../irq/README.md)
 
 ## sources
 
