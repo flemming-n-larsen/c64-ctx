@@ -23,7 +23,7 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | The subjects in [TOPICS.md](TOPICS.md) | next |
 | Disk drive: own code in the drive, fast transfer, own loader, fast `LOAD` | done |
 | Packers compared on the same files | done |
-| Parallax | next |
+| Parallax: in bands, inside characters, and with sprites | done |
 
 ## 2. Make it easy to find
 Do this when every page is verified.

@@ -107,6 +107,7 @@ msb:    .byte 0
 - A copy with `LAST` = 252 fails the test, as it should.
 
 ## links
+- a landscape with several speeds: [../effects/parallax.md](../effects/parallax.md)
 - the rules: [priority.md](priority.md)
 - hide a part of a sprite: [masking.md](masking.md)
 - sprites as an extra layer of color: [../display-modes/ufli.md](../display-modes/ufli.md), [../display-modes/sh.md](../display-modes/sh.md)
