@@ -7,10 +7,13 @@ summary: "Let code write into its own instructions: number, address, opcode, jum
 keywords: [self-modifying code, SMC, patch operand, patch opcode, modify address, unrolled code, RTS trick]
 ---
 
+# Code that changes itself
+A program in RAM can write into its own instructions. The page shows what you can change, how many cycles it saves, and how to write it in Kick Assembler.
+
 ## facts
-- An instruction in RAM is bytes like all others. The byte after the opcode is the number or the low byte of the address.
-- The 6510 has no cache. The new byte counts the next time the instruction is run.
-- It pays when a value is written once and read many times. Writing it takes 4 cycles; from zero page it takes 3.
+- An instruction in RAM is made of ordinary bytes that you can write to. The byte after the opcode is the number, or the low byte of the address.
+- The 6510 has no cache, so the new byte counts the next time the instruction runs.
+- This saves time when you write a value once and read it many times. Writing it takes 4 cycles, or 3 when the changed code is in zero page.
 
 ## lookup
 | change | instead of | cycles | with it |
@@ -18,7 +21,7 @@ keywords: [self-modifying code, SMC, patch operand, patch opcode, modify address
 | the number: `ADC #n` | `ADC` zp | 3 | 2 |
 | the address: `LDA $xxxx,Y` | `LDA ($FB),Y` | 5 | 4 |
 | the address: `STA $xxxx,X` | `STA ($FB),Y` | 6 | 5 |
-| the instruction: `INX` or `DEX` | ask a flag, then branch | 8 | 2 |
+| the instruction: `INX` or `DEX` | test a flag, then branch | 8 | 2 |
 | the jump: `JSR $xxxx` + `RTS` | `JSR` to `JMP ($FB)` + `RTS` | 17 | 12 |
 | save a register: `STX` into `LDX #n` | `STX` zp, `LDX` zp | 6 | 6, but no zero page |
 
@@ -42,7 +45,7 @@ keywords: [self-modifying code, SMC, patch operand, patch opcode, modify address
 | fill and copy large areas | [speed.md](speed.md) |
 
 ## examples
-All six uses are run and their results checked, four of them with their cycles. The program reaches `passed` only when all are right.
+The program runs all six uses and checks their results. For four of them it also counts the cycles. It reaches `passed` only when all are right.
 
 The whole program: [../examples/optimization/self-modifying-code.asm](../examples/optimization/self-modifying-code.asm)
 
@@ -82,15 +85,15 @@ sum2:
 
 ## constraints
 - The code MUST be in RAM. A write to ROM changes the RAM below it, not the instruction.
-- The routine MUST set all changed bytes when it starts. Otherwise the second run begins with what the first one left.
-- An address is two bytes. An interrupt between the two writes MUST NOT run that instruction.
-- Use a number of the right size in the source: `$ffff` for an address, so the assembler does not choose the zero-page form.
+- The routine MUST set all changed bytes when it starts. Otherwise the second run begins with whatever the first one left.
+- An address is two bytes, so for a moment only one of them is new. An interrupt between the two writes MUST NOT run that instruction.
+- Write a number of the right size in the source, such as `$ffff` for an address. The assembler then does not choose the zero-page form.
 
 ## verification
 - Covers: PAL in VICE. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without the `RTS` in the unrolled code.
+- A copy without the `RTS` in the unrolled code fails the test, as it should.
 
 ## links
 - other small tricks: [advanced.md](advanced.md)

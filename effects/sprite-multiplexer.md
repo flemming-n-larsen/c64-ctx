@@ -7,11 +7,14 @@ summary: "More than eight sprites: use each hardware sprite again further down, 
 keywords: [sprite multiplexer, more than 8 sprites, sprite reuse, y sort, 24 sprites]
 ---
 
+# Show more than eight sprites
+The C64 has eight hardware sprites, but you can use each one again further down the screen. The example shows 24 objects this way. The page also tells how far apart the objects must be.
+
 ## facts
-- The VIC-II can show only eight sprites on one raster line, but a hardware sprite can be used again when its 21 lines are finished.
+- The VIC-II can show only eight sprites on one raster line. When the 21 lines of a hardware sprite are finished, you can use that sprite again.
 - The program sorts all objects by Y. The first eight get hardware sprites 0–7. Object 8 then uses the hardware sprite of object 0, object 9 that of object 1, and so on.
 - A raster interrupt after each finished sprite writes the new Y, X, color and image pointer.
-- Objects move little from frame to frame, so the list is almost sorted already. Insertion sort is fast on such a list.
+- Objects move little from frame to frame, so the list is almost sorted already. Insertion sort, which puts each object in its place one by one, is fast on such a list.
 
 ## sequence
 1. Below the picture: move the objects, sort them by Y, and set up the first eight.
@@ -84,17 +87,17 @@ place:                          // object order[next] goes to hardware sprite ne
 ```
 
 ## constraints
-- No raster line can have more than eight objects.
-- The Y distance between an object and the one eight places later in the list must be large enough. In the example 29 lines worked, and 26 did not: the program then had no time to change all sprites that ended at about the same line.
-- After writing a new `$D012` value, clear `$D019`. Without it, an interrupt from the old line stayed waiting, came at once, and moved a sprite that was still being shown.
-- The example keeps X below 256. For the full width, also update `$D010`.
+- You cannot have more than eight objects on any raster line.
+- The Y distance between an object and the one eight places later in the list must be large enough. In the example 29 lines worked, and 26 did not. With 26, the program had no time to change all the sprites that ended at about the same line.
+- After you write a new `$D012` value, clear `$D019`. Without that, an interrupt from the old line was still waiting. It came at once and moved a sprite that was still being shown.
+- The example keeps X below 256. To use the full width, also update `$D010`.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks that the picture ends on the same line each frame. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that draws all 24 objects at the positions in memory: 0 wrong pixels in 6 frames. The test does not repeat this, because the picture changes every frame.
 - The smallest distance was found by running copies with other values of `STEP`.
-- The test was seen to fail on a copy with `LAST` = 252.
+- A copy with `LAST` = 252 fails the test, as it should.
 
 ## links
 - a scroller of 15 sprite letters: [sprite-wave.md](sprite-wave.md)

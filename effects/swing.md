@@ -7,22 +7,26 @@ summary: "Tech-tech: each raster line of a picture has its own x position, 0-63 
 keywords: [tech-tech, techtech, swing, horizontal sine, wide wave, character set switch]
 ---
 
+# Tech-tech: a picture that swings sideways
+Bend a picture or a text into a wide horizontal wave, with a different position on every raster line. The page shows how to move each line by 0 to 63 pixels, although the scroll register alone can only do 7.
+
 ## facts
 - A tech-tech picture moves sideways like a wave, with a different x position on every raster line.
-- `$D016` can move a line only 0–7 pixels. For the rest, the picture is stored several times, each copy 8 pixels further to the right, and each line shows the copy it needs.
-- Each copy is a character set. The VIC-II reads character shapes directly on every line, so `$D018` can change the set on every line. No extra bad lines are needed.
-- The picture must use its character codes in order (0, 1, 2 …), so that moving the shapes one character moves the picture 8 pixels.
+- `$D016` can move a line only 0–7 pixels. To move further, store the picture several times, each copy 8 pixels further to the right. Each line then shows the copy it needs.
+- Each copy is a character set. The VIC-II reads character shapes directly on every line, so you can choose another set with `$D018` on every line. This needs no extra bad lines.
+- The picture must use its character codes in order (0, 1, 2 …). Moving the shapes by one character then moves the picture 8 pixels.
 - Eight sets fill a 16 KB VIC bank and give 0–63 pixels. The example uses only characters 0–127, and keeps the screen in the free half of the first set.
 
 ## facts — the other method
-- Screen RAM addresses are read only on bad lines. If the copies are screens instead of character sets, every line must be made a bad line, as in [../display-modes/fli.md](../display-modes/fli.md). The leftmost 3 columns then show the FLI bug, and most of the CPU time is gone.
+- You can also store the copies as screens instead of character sets. Screen RAM addresses are read only on bad lines, so every line must then be made a bad line, as in [../display-modes/fli.md](../display-modes/fli.md).
+- With this method the leftmost 3 columns show the FLI bug, and most of the CPU time is gone.
 
 ## pictures
 | one moment | later |
 |---|---|
 | ![Three rows of text bent sideways like a wave](../images/swing-1.png) | ![The same text with the wave moved](../images/swing-2.png) |
 
-Four times larger. Every line is a normal line of the text, only moved:
+Here the picture is four times larger. Every line is a normal line of the text that has only been moved:
 
 ![Enlarged text where each pixel line has its own offset](../images/swing-zoom.png)
 
@@ -91,22 +95,22 @@ waves:                          // tables for the next frame
 ```
 
 ## constraints
-- The code writes both registers before the visible part of each line. On a bad line it has 20 cycles for this.
-- The start must be right within a few cycles. `DELAY` = 10 works with `PAD` 0, 1 and 2. `DELAY` = 11 with `PAD` = 1 starts 5 cycles later and gives wrong pixels on the bad lines.
-- The picture must be 8 columns narrower than the screen when all 64 positions are used.
+- The code writes both registers before the visible part of each line starts. On a bad line it has 20 cycles for this.
+- The code must start at the right time, within a few cycles. `DELAY` = 10 works with `PAD` 0, 1 and 2. `DELAY` = 11 with `PAD` = 1 starts 5 cycles later and gives wrong pixels on the bad lines.
+- If you use all 64 positions, the picture must be 8 columns narrower than the screen.
 - For a larger movement, use a smaller picture or a second VIC bank.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the raster position. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that places each line of the text at its position in the table: 0 wrong pixels in the 24 lines in 6 frames, with positions from 0 to 63. The test does not repeat this, because the picture changes every frame.
-- The test was seen to fail on a copy that starts one line later.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
-- up and down at the same time: [bent-picture.md](bent-picture.md)
-- the same up and down: [fpp.md](fpp.md)
+- a picture that also bends up and down: [bent-picture.md](bent-picture.md)
+- the same kind of effect, but up and down: [fpp.md](fpp.md)
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
-- wave text: [dycp.md](dycp.md)
+- text on a wave: [dycp.md](dycp.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 
 ## sources

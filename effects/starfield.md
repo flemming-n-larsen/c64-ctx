@@ -7,11 +7,14 @@ summary: "Starfield with ROL: stars at four speeds move inside a few characters,
 keywords: [starfield, stars, ROL starfield, parallax, character animation]
 ---
 
+# A starfield in characters
+Stars move across the whole screen at four speeds, which gives a feeling of depth. The page shows how to do this by moving the pixels inside 16 characters, without changing the screen.
+
 ## facts
-- The stars move inside 16 characters. The screen does not change, so the cost is the same however many stars are seen.
-- Each of the 8 pixel lines in the characters is a lane, 128 pixels long. `ROL` over the 16 bytes moves the whole lane one pixel to the left, and the pixel that leaves comes in again at the right.
+- The stars move inside 16 characters. The screen does not change, so the cost is the same however many stars you see.
+- Each of the 8 pixel lines in the characters is a lane for stars, 128 pixels long. `ROL` over the 16 bytes moves the whole lane one pixel to the left. The pixel that leaves comes in again at the right.
 - Lanes with different speeds (1–4 pixels per frame) give the feeling of depth.
-- Every screen row starts at another place in the 16 characters, so the repeats are hard to see.
+- Every screen row starts at a different place in the 16 characters, so it is hard to see that the stars repeat.
 
 ## lookup — cost
 | event in the example | raster line (PAL) |
@@ -19,7 +22,7 @@ keywords: [starfield, stars, ROL starfield, parallax, character animation]
 | movement starts | 251 |
 | movement is finished | 280 |
 
-The eight lanes move 17 pixels together per frame. All of it happens in the bottom border.
+Together the eight lanes move 17 pixels per frame. All of this happens in the bottom border.
 
 ## pictures
 | one moment | later |
@@ -59,15 +62,15 @@ codes:
 ```
 
 ## constraints
-- The characters must change while they are not shown. The bottom border is a good place.
-- Put more than one star in a lane by setting more bits in the 16 bytes.
+- Change the characters only while they are not shown. The bottom border is a good place.
+- To put more than one star in a lane, set more bits in the 16 bytes.
 - For stars at any place and speed, use sprites or draw pixels in a bitmap.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the lines where the movement starts and ends. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model of the eight lanes: 0 wrong pixels of 64,000 after 75, 105 and 137 frames. The test does not repeat this, because the picture changes every frame.
-- The test was seen to fail on a copy that starts one line later.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
 - dots that fly towards you: [3d-dots.md](3d-dots.md)

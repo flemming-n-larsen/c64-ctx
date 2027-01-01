@@ -7,12 +7,15 @@ summary: "FPP: show any line of a picture on any raster line, to stretch and ben
 keywords: [FPP, flexible pixel position, stretcher, line doubling, rubber picture, D018, D011]
 ---
 
+# FPP: stretch and bend a picture up and down
+Show any line of a picture on any raster line. You can then stretch the picture, squeeze it or make it wave up and down without moving it in memory.
+
 ## facts
-- On every raster line the program chooses which line of the picture is shown. So the picture can be stretched, squeezed, turned upside down or waved up and down, without moving one byte of it.
-- `$D018` chooses the line: one of 6 screens with other characters, and one of 8 character sets. That makes 48 lines in one VIC bank.
-- `$D011` makes every line a bad line, early. The VIC-II then starts the same row of characters once more, and shows its top line again. Only the top line of each character is ever used.
-- The loop puts itself right. The VIC-II stops the CPU at the same cycle on every line, so an interrupt that comes up to 6 cycles late does no harm.
-- 6 of the 20 cycles are free: enough for one `LDA #` and one `STA`.
+- FPP means Flexible Pixel Position. On every raster line, the program chooses which line of the picture is shown. It can stretch the picture, squeeze it, turn it upside down or wave it up and down, without moving one byte of it.
+- `$D018` chooses the line. It selects one of 6 screens, each with other characters, and one of 8 character sets. That makes 48 lines in one VIC bank.
+- `$D011` makes every line a bad line, and does it early in the line. The VIC-II then starts the same row of characters again and shows its top line once more. Only the top line of each character is ever used.
+- The loop corrects its own timing. The VIC-II stops the CPU at the same cycle on every line, so an interrupt that comes up to 6 cycles late does no harm.
+- Of the 20 cycles per line, 6 are free. That is enough for one `LDA #` and one `STA`.
 
 ## lookup
 | | FLI | FPP |
@@ -20,7 +23,7 @@ keywords: [FPP, flexible pixel position, stretcher, line doubling, rubber pictur
 | bad line starts | after cycle 14 | before cycle 12 |
 | CPU cycles left per line | 23 | 20 |
 | row counter | goes on, so the 8 lines of a character are shown | starts again, so only line 0 is shown |
-| left edge | 3 columns with the FLI bug | all 40 columns are right |
+| left edge | 3 columns with the FLI bug | all 40 columns are correct |
 | start | 3 cycles are possible | 7 cycles are possible, so no stable raster is needed |
 
 | memory in the VIC bank | use |
@@ -86,20 +89,20 @@ loop:
 ```
 
 ## constraints
-- The first store to `$D018` MUST end in the right border of line 50, and the interrupt MUST come straight from `$FFFE`. With the KERNAL vector, wait 29 cycles less.
-- Every line MUST be a bad line before cycle 12. If `$D011` is written later, the VIC-II does not start the row again, and the line shows another part of the characters.
+- The first store to `$D018` MUST end in the right border of line 50. The interrupt MUST come straight from `$FFFE`. With the KERNAL vector, wait 29 cycles less.
+- Every line MUST become a bad line before cycle 12. If you write `$D011` later, the VIC-II does not start the row again, and the line shows another part of the characters.
 - The picture ends at line 242. Line 247 is the last possible bad line.
-- Only the first 40 places of the screen and of the color memory are used. So each column has one color of its own (bit pair `11`), and it is the same on all lines.
-- No sprites on these lines: they take cycles the loop does not have.
-- The CPU does nothing else from line 50 to 243.
-- The example needs 97 lines after the picture to calculate the next 192 lines. Little time is left: lines 42 to 50.
+- Only the first 40 places of the screen and of the color memory are used. Each column therefore has one color of its own (bit pair `11`), and that color is the same on all lines.
+- Do not show sprites on these lines. They take cycles that the loop does not have.
+- The CPU can do nothing else from line 50 to 243.
+- After the picture, the example calculates the next 192 lines. It is ready on line 38 to 42 of the next frame, and the picture starts again on line 50. Little time is left.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
-- The picture was compared with a separate model: it reads the table and the character shapes from memory and places the pixels of 192 lines. 0 wrong pixels in all 40 columns, in 3 moments. The test does not repeat this, because the picture changes every frame.
-- With a stable raster, 7 start cycles after one another were tried the same way, and all were right. One cycle later the picture was wrong. The interrupt in the example comes at all 7, as the test shows.
+- The picture was compared with a separate model. The model reads the table and the character shapes from memory and places the pixels of 192 lines. There were 0 wrong pixels in all 40 columns, in 3 moments. The test does not repeat this, because the picture changes every frame.
+- With a stable raster, 7 start cycles in a row were tried the same way, and all gave a correct picture. One cycle later the picture was wrong. The interrupt in the example comes at all 7, as the test shows.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that waits 8 cycles more.
+- A copy that waits 8 cycles more fails the test, as it should.
 
 ## links
 - a plasma with the same loop: [line-plasma.md](line-plasma.md)

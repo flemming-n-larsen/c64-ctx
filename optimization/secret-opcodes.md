@@ -7,8 +7,11 @@ summary: "Creative uses of undocumented opcodes, flags and the stack pointer, ag
 keywords: [undocumented opcodes, illegal opcodes, SBX, SAX, DCP, stack pointer, decimal mode, V flag]
 ---
 
+# Undocumented opcodes and other unusual tricks
+Some undocumented opcodes do the work of two ordinary instructions. The tables compare them with the plain way in bytes and cycles. They also show unusual uses of ordinary instructions, flags and the stack pointer.
+
 ## lookup — one instruction for two
-The bytes and cycles are for the whole row. Every pair gives the same result for all 256 values.
+The bytes and cycles are for the whole row. In every row, both ways give the same result for all 256 values.
 
 | goal | plain | bytes | cycles | short | bytes | cycles |
 |---|---|---:|---:|---|---:|---:|
@@ -45,12 +48,12 @@ The bytes and cycles are for the whole row. Every pair gives the same result for
 ## lookup — flags as memory
 | flag | use |
 |---|---|
-| V | A yes or no that stays: `BIT` sets it from bit 6, `CLV` clears it. `LDA`, `CMP`, `INX`, `ASL` and `EOR` do not touch it, but `ADC`, `SBC` and `ARR` do. |
-| carry | Survives `LDA`, `STA`, `INX`, `DEX`, `AND`, `ORA`, `EOR`. Decide early, branch late. |
+| V | Holds a yes or no that stays: `BIT` sets it from bit 6, `CLV` clears it. `LDA`, `CMP`, `INX`, `ASL` and `EOR` do not touch it, but `ADC`, `SBC` and `ARR` do. |
+| carry | Keeps its value through `LDA`, `STA`, `INX`, `DEX`, `AND`, `ORA`, `EOR`. You can decide early and branch late. |
 | D | Turns `ADC` into a converter from 0–15 to characters. |
 
 ## examples
-Each pair is run with all 256 values, A, X, Y, the carry and two bytes are compared, and the cycles are counted. The assembler checks the bytes. The program reaches `passed` only when all are right.
+The program runs each pair with all 256 values. It compares A, X, Y, the carry and two bytes, and counts the cycles. The assembler checks the number of bytes. The program reaches `passed` only when all are right.
 
 The whole program: [../examples/optimization/secret-opcodes.asm](../examples/optimization/secret-opcodes.asm)
 
@@ -107,18 +110,18 @@ half2:
 
 ## constraints
 - These opcodes work on every NMOS 6510 and 8500, but not on a 65C02 or 65816: [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md).
-- `LAX #` MUST only be used with 0. With other numbers the result is not the same on every machine.
+- `LAX #` MUST only be used with 0. With other numbers, different machines can give different results.
 - While the stack pointer holds something else, `JSR`, `RTS` and interrupts MUST NOT happen.
-- **Decimal mode goes into interrupts.** With `SED` active, 9 + 1 in the interrupt routine gave `$10`. Use `SEI` around it, or `CLD` first in the interrupt.
-- The pairs that name only A or X MAY leave another carry or register than the plain way. The names after each `Pair` in the program say which.
-- `$0C` reads the address made of the two skipped bytes.
+- **Decimal mode stays on in interrupts.** With `SED` active, 9 + 1 in the interrupt routine gave `$10`. Use `SEI` around that code, or put `CLD` first in the interrupt.
+- Some pairs name only A or X as the result. They MAY leave another carry or register than the plain way. The names after each `Pair` in the program say which.
+- `$0C` reads from the address made of the two skipped bytes.
 
 ## verification
 - Covers: PAL in VICE. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy where `SBX` adds 7 instead of 8.
-- The interrupt in decimal mode was run on its own.
+- A copy where `SBX` adds 7 instead of 8 fails the test, as it should.
+- The interrupt in decimal mode was tested separately.
 
 ## links
 - what each opcode does, and which are stable: [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md)

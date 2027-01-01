@@ -7,11 +7,14 @@ summary: "Color bars: a new border and background color on every raster line, wi
 keywords: [rasterbars, color bars, copper bars, raster splits, border color]
 ---
 
+# Raster bars
+Bars of color across the screen and the border, made by changing two color registers on every raster line. You can move the bars by changing one table of colors.
+
 ## facts
-- Raster bars change `$D020` (border) and `$D021` (background) once per raster line, from a table of colors.
-- The borders do not have to be open. `$D020` colors the closed border.
-- To keep the edges clean, both colors must be written while the beam is outside the visible picture.
-- A normal PAL line has 63 cycles for the CPU. On a bad line the code below has only 20, so the two kinds of line need different loops. The example unrolls all lines.
+- To make raster bars, write a new color to `$D020` (border) and `$D021` (background) once per raster line. The colors come from a table.
+- You do not have to open the borders, because `$D020` colors the closed border.
+- To keep the edges clean, write both colors while the beam is outside the visible picture.
+- A normal PAL line has 63 cycles for the CPU. On a bad line, where the VIC-II takes cycles for itself, the code below has only 20. The two kinds of line therefore need different code. The example has no loop: it writes out the code for every line.
 
 ## pictures
 ![Gray bars across screen and border](../images/rasterbars.png)
@@ -65,16 +68,16 @@ stable:
 ```
 
 ## constraints
-- Change the color table once per frame to move the bars.
-- The bars start at `FIRST`. The check for bad lines in the `.if` follows YSCROLL 3 and the first bad line 51; change it if `$D011` is changed.
-- With 22 cycles of code on the bad lines instead of 20, the lines after them slide, and colors change in the middle of the picture.
-- Sprites on these lines take cycles too, and need another count.
+- To move the bars, change the color table once per frame.
+- The bars start at `FIRST`. The check for bad lines in the `.if` is made for YSCROLL 3, where the first bad line is 51. Change the check if you change `$D011`.
+- The code on a bad line must take 20 cycles. With 22 cycles the lines after it slide, and colors change in the middle of the picture.
+- Sprites on these lines take cycles too, so you then need to count the cycles again.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the picture was locked, all 64 lines were checked: each line has one color over the full width of 384 pixels, border included, and the colors follow the table.
-- The test was seen to fail on a copy with `DELAY` = 12.
+- A copy with `DELAY` = 12 fails the test, as it should.
 
 ## links
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)

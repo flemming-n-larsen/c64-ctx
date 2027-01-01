@@ -7,13 +7,16 @@ summary: "A logo that bends in two directions: each column has its own height, e
 keywords: [bending logo, bent picture, two waves, rubber, tech-tech, D016, distort]
 ---
 
+# A logo that bends in two directions
+The logo waves up and down and from side to side at the same time. The page shows how to combine the two movements and what it costs to make the picture or the movement larger.
+
 ## facts
-- Two effects are used together, and they do not disturb each other.
-- **Up and down:** the program draws the picture again in each frame, in characters. Every column of 8 pixels starts at its own line. This is the idea of [dycp.md](dycp.md).
-- **To the sides:** the VIC-II moves every line, 0 to 15 pixels. `$D016` gives 0–7, and a second character set with the picture one column further to the right gives 8 more. This is the idea of [swing.md](swing.md).
-- Each byte is stored twice, once for each character set. That costs 5 cycles more per byte, and doubles the movement.
-- The wave to the sides needs no work between frames. It lies in a table of 256 steps that ends where it starts, and the program only begins at another place in it.
-- Two empty lines above and below each column remove the old picture. Nothing is cleared.
+- The program uses two effects at the same time. They do not disturb each other.
+- **Up and down:** in every frame the program draws the picture again, in characters. Each column of 8 pixels starts at its own line. [dycp.md](dycp.md) uses the same idea.
+- **To the sides:** the VIC-II moves each line by 0 to 15 pixels. `$D016` gives 0–7. A second character set, with the picture one column further to the right, gives 8 more. [swing.md](swing.md) uses the same idea.
+- Each byte is stored twice, once in each character set. That costs 5 more cycles per byte and doubles the movement.
+- The sideways wave needs no work between frames. It is a table of 256 steps that ends where it starts, and the program only starts reading at another place in it.
+- Each column has two empty lines above it and two below it. They overwrite the old picture, so nothing has to be cleared.
 
 ## lookup
 | event | raster line (PAL) |
@@ -26,7 +29,7 @@ keywords: [bending logo, bent picture, two waves, rubber, tech-tech, D016, disto
 |---|---:|
 | one byte of the picture, two character sets | 14 cycles |
 | 8 pixels wider, 53 lines | 742 cycles, 12 raster lines |
-| 8 pixels more to the sides: a third character set | 5 cycles for each byte |
+| 8 more pixels to the sides: a third character set | 5 cycles for each byte |
 
 ## pictures
 | one moment | 36 frames later |
@@ -78,18 +81,18 @@ draw:
 ```
 
 ## constraints
-- From one frame to the next, a column MUST NOT move more than the empty lines: 2 here. Make `MARGIN` larger for a faster wave.
-- The drawing MUST end before line 80, where the next picture starts. 32 raster lines are free here.
-- During the window the CPU only writes `$D018` and `$D016`. Use the spare `NOP`s for colors on lines without a bad line.
-- Columns are 8 pixels wide, so a steep wave up and down has steps. Draw every 4 pixels with their own height for a smoother one: that costs `AND` and `ORA` for each byte.
-- The colors belong to the screen and not to the picture, because color memory does not move.
-- **In a bitmap** the next 8 lines of a column lie 320 bytes further on, so one index register cannot move a whole column. Characters that stand in columns, as here, are the simple way: 128 lines follow each other in memory.
+- From one frame to the next, a column MUST NOT move further than the number of empty lines, which is 2 here. For a faster wave, make `MARGIN` larger.
+- The drawing MUST end before line 80, where the next picture starts. In the example 32 raster lines are free there.
+- While the window is shown, the CPU only writes `$D018` and `$D016`. On lines without a bad line you can replace the spare `NOP`s with color changes.
+- Columns are 8 pixels wide, so you see steps when the wave up and down is steep. For a smoother wave, give every 4 pixels their own height. That costs an `AND` and an `ORA` for each byte.
+- Color memory does not move, so the colors stay in place on the screen while the picture moves.
+- **In a bitmap** this is harder. The next 8 lines of a column are 320 bytes further on, so one index register cannot move a whole column. It is simpler to use characters arranged in columns, as here, because 128 lines then follow each other in memory.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - The picture was compared with a separate model that bends the letters of the character ROM: 0 wrong pixels of 15,360 in 12 moments. The test does not repeat this, because the picture changes every frame.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that starts 20 cycles later.
+- A copy that starts 20 cycles later fails the test, as it should.
 
 ## links
 - only to the sides: [swing.md](swing.md)

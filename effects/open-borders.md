@@ -7,14 +7,17 @@ summary: "Open the top, bottom and side borders and show sprites there, with tes
 keywords: [open borders, border removal, side border, sprites in border, 24 rows, 38 columns]
 ---
 
+# Open the borders
+Remove the top, bottom and side borders and show sprites there. The page lists the raster lines that work and explains the timing that the side borders need.
+
 ## facts
 - The VIC-II closes the bottom border on raster line 251 with 25 rows (`$D011` bit 3 = 1) and on line 247 with 24 rows (bit 3 = 0).
-- Switch from 25 to 24 rows after line 247 and before line 251, and neither comparison closes the border. The bottom border stays open, and so does the top border of the next frame.
-- The side borders work the same way with 40 and 38 columns (`$D016` bit 3), but the switch must be made on every line, at an exact cycle.
-- An open border shows sprites. Text and bitmaps do not continue there: the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0) in black. Set it to 0 for an empty border.
+- Switch from 25 to 24 rows after line 247 and before line 251. Then neither of the two comparisons closes the border. The bottom border stays open, and so does the top border of the next frame.
+- The side borders work the same way with 40 and 38 columns (`$D016` bit 3). Here you must make the switch on every line, at an exact cycle.
+- You can show sprites in an open border, but text and bitmaps do not continue there. Instead the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0) in black. Set that byte to 0 for an empty border.
 
 ## lookup — which lines work for the top and bottom borders
-Raster interrupt line where `$D011` is changed, measured with the first example:
+The tables show on which raster interrupt line `$D011` is changed. They were measured with the first example:
 
 | change to 24 rows on line | result |
 |---|---|
@@ -29,17 +32,17 @@ Raster interrupt line where `$D011` is changed, measured with the first example:
 
 ## facts — sprites
 - A sprite with Y = `n` is shown on raster lines `n+1` to `n+21`: Y = 20 gives lines 21–41, and Y = 253 gives lines 254–274.
-- Sprite Y has 8 bits, and a PAL frame has 312 lines. A sprite with a low Y in the top border therefore comes again at the bottom: Y = 20 also starts on line 277. Switch it off or move it before line 256.
+- Sprite Y has 8 bits, but a PAL frame has 312 lines. A sprite with a low Y in the top border therefore appears again at the bottom: Y = 20 also starts on line 277. Switch that sprite off or move it before line 256.
 
 ## pictures
 | top and bottom open | side borders open too, on the sprite lines |
 |---|---|
 | ![A white sprite in the top border and a yellow one in the bottom border](../images/open-borders-top-bottom.png) | ![Eight colored sprites form a band across the full width, below the screen](../images/open-borders-sides.png) |
 
-In the left picture the white sprite can be seen again at the bottom edge. That is the second match of its Y value.
+In the left picture you can see the white sprite again at the bottom edge. That is the second match of its Y value.
 
 ## examples
-Top and bottom border.
+The first program opens the top and bottom border.
 
 The whole program: [../examples/effects/open-borders.asm](../examples/effects/open-borders.asm)
 
@@ -61,7 +64,7 @@ irq:
 finished:
     jmp $ea81
 ```
-Side borders, inside the open bottom border. Eight sprites cover the full width.
+The second program opens the side borders, inside the open bottom border. Eight sprites cover the full width.
 
 The whole program: [../examples/effects/open-borders-sides.asm](../examples/effects/open-borders-sides.asm)
 
@@ -98,10 +101,10 @@ open:
 ```
 
 ## constraints
-- The side border loop must take exactly one raster line. Eight sprites use 17 of the 63 cycles, so the loop above has 46. Another number of sprites needs another loop.
+- One pass of the side border loop must take exactly one raster line. Eight sprites use 17 of the 63 cycles, so the loop above has 46. With another number of sprites you need another loop.
 - The first `DEC $D016` must also start at the right cycle. With `DELAY` 57 or 59 the side borders are not open on all lines.
-- Beside text, at most four sprites can be used: [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md).
-- There are no bad lines below line 247, so the bottom border is the easiest place. In the text area, bad lines must be moved away first; see [fld.md](fld.md).
+- Next to text, you can use at most four sprites: [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md).
+- There are no bad lines below line 247, so the bottom border is the easiest place. In the text area you must move the bad lines away first. See [fld.md](fld.md).
 - The timing is for PAL.
 
 ## verification
@@ -109,14 +112,14 @@ open:
 - `scripts/test-vice.ps1` assembles and runs the examples. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The pictures were checked pixel by pixel before they were locked: background and sprites in the open areas, and sprites in both side borders on lines 254–274.
 - The tables come from runs of changed copies. The test does not repeat them.
-- The tests were seen to fail on copies with `OPEN` = 251 and `DELAY` = 59.
+- Copies with `OPEN` = 251 and `DELAY` = 59 fail the tests, as they should.
 
 ## links
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - sprites at different heights in the side border: [dysp.md](dysp.md)
-- a large object from many sprites: [../sprites/big-objects.md](../sprites/big-objects.md)
+- a large object made of many sprites: [../sprites/big-objects.md](../sprites/big-objects.md)
 - sprite setup: [../sprites/display.md](../sprites/display.md)
-- screen geometry: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
+- where the screen and borders are: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples of this page. The code is this repository's own.

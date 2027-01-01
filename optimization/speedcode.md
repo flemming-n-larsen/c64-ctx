@@ -7,11 +7,14 @@ summary: "A 91-byte generator writes 6,001 bytes of fast code that moves 1000 co
 keywords: [speedcode, code generator, runtime code generation, unrolled code, color plasma, page crossing]
 ---
 
+# Let a program write fast code
+Speedcode is a loop written out in full, so it runs fast but takes a lot of memory. The page shows a 91-byte program that writes 6,001 bytes of such code, and uses it to give 1000 cells a new color in every frame.
+
 ## facts
-- Speedcode is a loop written out: only the useful instructions are left.
-- It is large and regular, so a small program can write it when the part starts. It then takes no room in the file.
-- The code can have a different address or number in every place. That replaces calculations in the frame.
-- One register can still move everything. Here Y is added to all 1000 table addresses.
+- Speedcode is a loop written out, with only the useful instructions left.
+- It is large and regular, so a small program can write it when the part of the demo starts. It then takes no room in the file.
+- The code can have a different address or number in every place. This replaces calculations that the frame would otherwise need.
+- One register can still move everything. Here the instructions add Y to all 1000 table addresses.
 
 ## lookup — this example
 | | value |
@@ -92,7 +95,7 @@ generatorEnd:
 - Covers: PAL in VICE. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with another wave: the picture is different, and with a copy that writes `RTS` too early.
+- The test fails, as it should, on a copy with another wave, because the picture is different. It also fails on a copy that writes `RTS` too early.
 - Time and size were measured with a CIA timer and the display off. The 6,001 bytes were read back: 1000 pairs, last target `$DBE7`, then `RTS`.
 
 ## links

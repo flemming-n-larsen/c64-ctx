@@ -7,12 +7,15 @@ summary: "Different Y Sprite Position: eight sprites at different heights in ope
 keywords: [DYSP, sprite stretching, D017, side border sprites, different y sprite position]
 ---
 
+# DYSP: eight sprites, each at its own height
+Eight sprites move on a wave while the side borders are open. The page explains how `$D017` lets every line take the same number of cycles, even though the sprites have different heights.
+
 ## facts
-- DYSP means Different Y Sprite Position: a row of sprites with their own heights, normally while the side borders are open.
-- The problem is timing. A line with fewer sprites takes fewer cycles from the CPU, and the code that opens the side borders must run at the same cycle on every line.
-- The trick is to place all eight sprites at the same Y, so every line has eight sprites. `$D017` then holds each sprite on its empty first row until the line where its picture must start.
-- Clearing a sprite's `$D017` bit and setting it again on the same line makes the VIC-II show the same sprite row once more. If the bit stays clear, the sprite goes to its next row.
-- The first and last sprite rows must be empty, because they are repeated. 19 rows are left for the picture.
+- DYSP means Different Y Sprite Position: a row of sprites where each has its own height, normally while the side borders are open.
+- The difficulty is the timing. The code that opens the side borders must run at the same cycle on every line, but a line with fewer sprites takes fewer cycles from the CPU.
+- The solution is to place all eight sprites at the same Y, so every line has eight sprites. `$D017` then holds each sprite on its empty first row until the line where its picture must start.
+- When you clear a sprite's `$D017` bit and set it again on the same line, the VIC-II shows the same sprite row once more. If the bit stays clear, the sprite goes to its next row.
+- The first and last sprite rows must be empty, because they are repeated. That leaves 19 rows for the picture.
 
 ## lookup — one table byte per raster line
 Bit `n` belongs to sprite `n`. Example with sprite 0 starting 2 lines before sprite 1:
@@ -88,17 +91,18 @@ sprite:
 
 ## constraints
 - The loop must take exactly one raster line: 46 cycles, and eight sprites take the other 17.
-- The loop must start at the right cycle. `DELAY` 53 with `PAD` 0 or 1 gives the same timing in every frame. With `PAD` 2 the first frame was wrong, and 2 cycles later (`DELAY` 54, `PAD` 1) all frames were destroyed.
-- `$D011` is changed on every line, so that no bad line comes. The text screen below moves down by the height of the area; see [fld.md](fld.md).
-- The left border opens one line later than the first loop pass. Keep the smallest height at 2 when a sprite reaches into the border.
+- The loop must start at the right cycle. `DELAY` 53 with `PAD` 0 or 1 gives the same timing in every frame. With `PAD` 2 the first frame was wrong. Starting 2 cycles later (`DELAY` 54, `PAD` 1) destroyed all frames.
+- The loop changes `$D011` on every line, so that no bad line comes. As a result, the text screen below moves down by the height of the area. See [fld.md](fld.md).
+- The left border opens one line later than the first pass of the loop. If a sprite reaches into the border, keep the smallest height at 2.
 - The table for the next frame must be ready before the raster reaches the area.
-- A version without `$D017` can use all 21 rows, but its loop must wait a different time on each line, depending on how many sprites are there.
+- A version without `$D017` can use all 21 rows. Its loop must then wait a different time on each line, depending on how many sprites are there.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the raster position. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model that places the eight shapes at the heights in the table: 0 wrong pixels in the sprite columns in 12 frames. The start of each loop pass was also traced for 305 frames: the same in all of them. Sprite 0 was seen in the open left border. The test does not repeat this, because the picture changes every frame.
-- The test was seen to fail on a copy that starts one line later.
+- The picture was compared with a separate model that places the eight shapes at the heights in the table: 0 wrong pixels in the sprite columns in 12 frames. The test does not repeat this, because the picture changes every frame.
+- The start of each loop pass was also traced for 305 frames. It was the same in all of them. Sprite 0 was seen in the open left border. The test does not repeat this either.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
 - open borders: [open-borders.md](open-borders.md)

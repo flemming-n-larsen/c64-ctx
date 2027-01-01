@@ -7,13 +7,16 @@ summary: "A demo from start to end: two parts with fades, and music and scroller
 keywords: [demo, demo structure, parts, script, fade, transition, intro, sequencer]
 ---
 
+# A small demo from start to end
+Two parts with fades between them, while the music and a scroller run all the time. Use it as a starting point to see how the pieces of a demo fit together and where to add your own.
+
 ## facts
-- **The script** is the main program, and reads like one: start part 1, fade in, wait 256 frames, fade out, start part 2. It has nothing else to do, so it can wait.
-- **The interrupts** are the same in all parts: one below the picture for everything that moves, and one for the scroller. They never stop, so the music does not either.
-- **A part** is three routines: a start, one for every frame, and an end. The interrupt calls the middle one through an address that the script changes.
-- **The fade** is one table of 16 colors, calculated for each frame. Parts read all colors from it and need no code for the fade.
-- **Between parts** everything is black and no part is called. Here the next one is loaded or unpacked, while music and scroller go on.
-- Order inside a frame: music first, so that it always comes at the same time. Then the part, from the top of the picture and down. Last, what has no hurry.
+- **The script** is the main program, and you can read it from top to bottom: start part 1, fade in, wait 256 frames, fade out, start part 2. The main program has nothing else to do, so it can simply wait.
+- **The interrupts** are the same in all parts. One comes below the picture and handles everything that moves. The other is for the scroller. They never stop, so the music does not stop either.
+- **A part** is three routines: one to start it, one to run in every frame, and one to end it. The interrupt calls the middle one through an address that the script changes.
+- **The fade** is one table of 16 colors, calculated again in each frame. Parts read all their colors from this table, so they need no code of their own for the fade.
+- **Between parts** everything is black and no part is called. This is the time to load or unpack the next part, while music and scroller go on.
+- Inside a frame, the music comes first, so that it always plays at the same time. Then comes the part, working from the top of the picture downwards. Anything that is not urgent comes last.
 
 ## lookup
 | raster line (PAL) | what |
@@ -91,23 +94,23 @@ fade_in: {
 ```
 
 ## constraints
-- All work in the interrupt MUST end before line 242. Otherwise the scroller comes a frame late and the music loses a beat.
+- All work in the interrupt MUST end before line 242. Otherwise the scroller is a frame late and the music misses a beat.
 - A new part MUST NOT be seen before it is ready. Start it while `level` is at its darkest.
-- Each part MUST clean up: sprites, modes, and the screen. The next one begins with what the last one left.
-- Memory: two parts are in memory at the same time during a change, unless the first one ends before the next is loaded.
-- The KERNAL is off, and RESTORE only runs an `RTI`. So the `LOAD` of the KERNAL cannot be used here without switching it on.
+- Each part MUST clean up after itself: sprites, modes, and the screen. The next part starts with whatever the last one left behind.
+- During a change, two parts are in memory at the same time, unless the first one ends before the next is loaded.
+- The KERNAL is switched off, and RESTORE only runs an `RTI`. To use the KERNAL's `LOAD` here, you must switch the KERNAL on first.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
-- At the end, the number of calls to the music is compared with the number of frames that a CIA timer has counted: no frame was lost, also not during the change.
+- At the end, the program compares the number of calls to the music with the number of frames that a CIA timer has counted. No frame was lost, not even during the change of part.
 - The pictures are not compared, because they change all the time.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when no frame was lost. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that waits in the interrupt until line 249.
+- A copy that waits in the interrupt until line 249 fails the test, as it should.
 
 ## links
 - interrupts in a chain: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - fade table: [../colors/luma-clusters.md](../colors/luma-clusters.md)
-- text at the bottom: [scrolltext.md](scrolltext.md), and the end: [credits.md](credits.md)
+- the scroller at the bottom: [scrolltext.md](scrolltext.md), and text for the end: [credits.md](credits.md)
 - plasma with more colors: [plasma.md](plasma.md), [line-plasma.md](line-plasma.md)
 
 ## sources

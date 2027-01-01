@@ -7,13 +7,16 @@ summary: "A turning cube with filled sides, 16 pictures per second: draw the edg
 keywords: [filled 3D, filled vectors, EOR fill, EOR filler, solid cube, polygon, multicolor]
 ---
 
+# A turning cube with filled sides
+A solid cube turns on the screen at 16 pictures per second. The page explains how to draw only the edges and let one pass over the picture fill the sides with color.
+
 ## facts
-- The sides are never drawn one by one. Only the edges are drawn, and then one pass from top to bottom fills everything.
-- **The fill:** each byte is EORed with the byte above it. A dot of color at the top of a side is then copied down, until the next dot changes it.
-- **The dot at an edge** is the color on one side EOR the color on the other side. Going down over the edge changes the first color to the second. Outside the cube, and for hidden sides, the color is 0.
-- An edge needs exactly one dot in each column of dots, also when it is steep. An edge that is straight up needs none.
-- Edges run from the left end up to, but not including, the right end. Then every column has an even number of dots at each side, and the color always ends again.
-- Two sides share each edge, and each edge is drawn once. Edges between two hidden sides are skipped.
+- The program never draws the sides one by one. It draws only the edges, and then one pass from top to bottom fills everything.
+- **The fill:** each byte is combined with the byte above it by EOR. This copies a colored dot at the top of a side downwards, until the next dot changes it.
+- **The dot at an edge** is the color on one side of the edge EOR the color on the other side. When the fill goes down over the edge, the first color changes to the second. Outside the cube, and for hidden sides, the color is 0.
+- An edge needs exactly one dot in each column of dots, even when it is steep. An edge that goes straight up needs none.
+- An edge runs from its left end up to, but not including, its right end. Each side then has an even number of dots in every column, so its color always ends again.
+- Two sides share each edge, but each edge is drawn only once. Edges between two hidden sides are skipped.
 
 ## lookup
 | part, for 128 × 128 pixels | cycles |
@@ -93,23 +96,24 @@ entry: .fill 4, <(dots + i*DOT)
 ```
 
 ## constraints
-- The fill works for one object without holes that is seen from outside, such as a cube. Two objects over each other mix their colors, because both are EORed. Draw them in two buffers, or with sprites for one of them.
-- Three colors are enough for a cube, because opposite sides are never visible together. Other objects need a color plan where neighbours are different. Two neighbours with the same color have no edge between them.
-- A missing or double dot gives a stripe down to the bottom of the picture. The test looks for that.
-- The time for clear and fill does not depend on the object. A smaller window is the best way to more pictures per second.
-- The picture MUST be built in a hidden buffer. Before the fill it is only dots.
+- The fill works for one object without holes that is seen from outside, such as a cube.
+- Two objects that overlap mix their colors, because both are combined by EOR. Draw them in two buffers, or use sprites for one of them.
+- Three colors are enough for a cube, because you never see opposite sides together. Other objects need colors chosen so that neighbours are different. Two neighbours with the same color have no edge between them.
+- If a dot is missing or drawn twice, you get a stripe down to the bottom of the picture. The test looks for that.
+- Clearing and filling take the same time whatever the object is. To get more pictures per second, the best way is a smaller window.
+- The picture MUST be built in a hidden buffer, because before the fill it is only dots.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - In 256 pictures, the first and the last line are empty in all 16 columns. The time was measured for each picture.
-- Six pictures were compared with exact sides: 0 wrong dots, when dots nearer than 1.5 dots to an edge are left out. The test does not repeat this.
+- Six pictures were compared with exact sides, leaving out dots nearer than 1.5 dots to an edge: 0 wrong dots. The test does not repeat this.
 - `scripts/test-vice.ps1` runs the program. It compares the hash of one picture, and the lowest and highest number of cycles. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that also draws edges with no width.
+- A copy that also draws edges with no width fails the test, as it should.
 
 ## links
-- how the corners turn, and the same cube in lines: [../algorithms/3d-math.md](../algorithms/3d-math.md)
+- how the corners turn, and the same cube drawn as lines: [../algorithms/3d-math.md](../algorithms/3d-math.md)
 - dots in depth: [3d-dots.md](3d-dots.md)
-- lines: [../algorithms/line.md](../algorithms/line.md)
+- how to draw a line: [../algorithms/line.md](../algorithms/line.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

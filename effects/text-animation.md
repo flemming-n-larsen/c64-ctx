@@ -7,11 +7,14 @@ summary: "Water, fire and a pulsing menu line with two writes per frame: $D018 a
 keywords: [character animation, charset animation, pulsing text, D018, ECM, water, menu]
 ---
 
+# Water, fire and a pulsing menu line
+Bring a text screen to life without writing to the screen: moving water, burning torches and a menu line that pulses. It takes only two register writes per frame.
+
 ## facts
-- All characters with the same code change together when their shape changes. So a whole lake moves without one write to the screen.
-- With several character sets in memory, one write to `$D018` changes all shapes at once. Characters that should stand still are the same in all sets.
-- In extended color mode, one write to `$D022` changes the background of every character with a code from 64 to 127. That makes a chosen line in a menu pulse. To choose another line, change its codes with `ORA #$40`.
-- The interrupt is finished one line later. Writing the same 200 characters of water again would take at least 800 cycles.
+- All characters with the same code change together when you change their shape. A whole lake can therefore move without one write to the screen.
+- With several character sets in memory, one write to `$D018` changes all shapes at once. Characters that should stand still look the same in all sets.
+- In extended color mode, one write to `$D022` changes the background of every character with a code from 64 to 127. This makes a chosen line in a menu pulse. To choose another line, change its codes with `ORA #$40`.
+- The interrupt is finished one line later. Writing 200 characters of water to the screen again would take at least 800 cycles.
 
 ## lookup
 | what | how | in the example |
@@ -67,20 +70,20 @@ sets:  .fill 4, $10 | (SETS / $400 + i * 2)
 ```
 
 ## constraints
-- A whole set is 2048 bytes, and four of them are half a VIC bank. In extended color mode only the first 512 bytes are used, and the 1536 bytes after them are free for other things.
-- Extended color mode has only 64 characters, and here 3 of them are water, flame and stick.
-- The writes MUST come while no text is drawn. Line 251 is the first one below it.
-- To change only a few characters, rewriting their bytes saves memory: 8 bytes for each.
+- A whole set is 2048 bytes, and four of them fill half a VIC bank. Extended color mode uses only the first 512 bytes of each set. The 1536 bytes after them are free for other things.
+- Extended color mode has only 64 characters. Here 3 of them are used for water, flame and stick.
+- The writes MUST come while no text is drawn. Line 251 is the first line below the text.
+- If only a few characters change, you save memory by rewriting their bytes instead: 8 bytes for each.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - The lines where the interrupt starts and ends are checked. The two pictures were looked at.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that starts one line later.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
 - the mode with four backgrounds: [../display-modes/ecm.md](../display-modes/ecm.md)
-- own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
+- make your own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 - stars that move inside characters: [starfield.md](starfield.md)
 
 ## sources

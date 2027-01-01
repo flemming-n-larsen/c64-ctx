@@ -7,6 +7,9 @@ summary: "ROM routines that clear, add, copy and set pointers in 3 bytes, with t
 keywords: [sizecoding, small code, byte saving, KERNAL routines, BASIC ROM routines, BIT trick, $2C]
 ---
 
+# Make a program small
+The C64's ROM has routines that clear registers, add numbers and set pointers, and calling one takes only 3 bytes. Look up which routine does what, which memory it changes, and how many cycles it takes.
+
 ## lookup — clear
 | call | sets to 0 | cycles |
 |---|---|---:|
@@ -47,25 +50,25 @@ The carry before the call does not matter.
 | `.byte $2C` before a 2-byte instruction hides it | 1 byte against `BNE`, 2 against `JMP` |
 
 ## examples
-Every call in the first three tables except the three slow ones is run, and its effect checked. The program reaches `passed` only when all are right.
+The program runs every call in the first three tables, except the three slow ones, and checks its effect. It reaches `passed` only when all are right.
 
 The whole program: [../examples/optimization/sizecoding.asm](../examples/optimization/sizecoding.asm)
 
 ## constraints
 - BASIC and KERNAL ROM MUST be switched in. `$01` is `$37` after start.
-- The calls use zero page that BASIC and KERNAL also use. Do not return to BASIC in the middle of its work afterwards.
-- `$2C` reads the address made of the two hidden bytes. It MUST NOT be a register that changes when it is read.
+- The calls use zero page addresses that BASIC and KERNAL also use. Afterwards, do not return to BASIC in the middle of its work.
+- `$2C` reads from the address made of the two hidden bytes. That address MUST NOT be a register that changes when it is read.
 
 ## verification
 - Covers: PAL in VICE. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects X and Y the other way round after `$B6CB`.
-- Cycles are with the display off, `JSR` included. `$E8EA`, `$E544` and `$EEB3` were run and measured on their own.
+- A copy that expects X and Y the other way round after `$B6CB` fails the test, as it should.
+- Cycles were measured with the display off and include the `JSR`. `$E8EA`, `$E544` and `$EEB3` were run and measured separately.
 
 ## links
-- fast instead of small: [speed.md](speed.md)
-- switching the ROM: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
+- make a program fast instead of small: [speed.md](speed.md)
+- switch the ROM on and off: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
 - KERNAL routines: [../kernal/README.md](../kernal/README.md)
 
 ## sources

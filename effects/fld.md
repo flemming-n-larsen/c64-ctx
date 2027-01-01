@@ -7,12 +7,15 @@ summary: "Flexible Line Distance: push the screen down by delaying the next bad 
 keywords: [FLD, flexible line distance, vertical movement, bad line delay, bounce]
 ---
 
+# FLD: move the whole screen down
+Push the text screen down by any number of lines without copying any memory. You can use this to make the screen bounce.
+
 ## facts
-- A text row starts on a bad line: a raster line whose lowest three bits equal YSCROLL (`$D011` bits 0–2).
-- FLD changes YSCROLL on every line, so that no line matches. The next text row waits, and everything below moves down.
-- No memory is moved, so the screen can move any distance, also more than 8 lines.
-- In the gap the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0) in black on the background color. Set it to 0 for an empty gap.
-- The gap has no bad lines, so the CPU has all 63 cycles on each of its lines when no sprites are shown.
+- The VIC-II starts a text row on a bad line: a raster line whose lowest three bits are the same as YSCROLL (`$D011` bits 0–2).
+- FLD means Flexible Line Distance. It changes YSCROLL on every line, so that no line matches. The next text row has to wait, and everything below it moves down.
+- No memory is moved, so the screen can move any distance, including more than 8 lines.
+- In the gap, the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0), in black on the background color. Set that byte to 0 for an empty gap.
+- The gap has no bad lines. When no sprites are shown, the CPU has all 63 cycles on each line of the gap.
 
 ## pictures
 ![Black stripes in a gap of 20 lines, with the normal text screen below it](../images/fld.png)
@@ -48,16 +51,16 @@ finished:
 ```
 
 ## constraints
-- `$D011` must be back at its start value before line 48. In a copy that did it on line 48, a gap of 5 lines did not work: YSCROLL was still 0 from the frame before, which made line 48 a bad line.
-- Bad lines exist only on lines 48–247. A row that would start on line 248, 249 or 250 is not shown; the byte from `$3FFF` is shown there instead. Gaps of 5, 6 and 7 lines (and 13, 14, 15) show this at the bottom.
-- To move from the middle of the screen, start after the bad line of the last row that must stand still.
-- Change `gap` once per frame, for example from a sine table, to make the screen bounce.
+- `$D011` must be back at its start value before line 48. One copy set it back on line 48, and a gap of 5 lines then did not work. YSCROLL was still 0 from the frame before, which made line 48 a bad line.
+- Bad lines exist only on lines 48–247. A row that would start on line 248, 249 or 250 is not shown, and you see the byte from `$3FFF` there instead. Gaps of 5, 6 and 7 lines (and 13, 14, 15) show this at the bottom.
+- To move only the lower part of the screen, start after the bad line of the last row that must stand still.
+- To make the screen bounce, change `gap` once per frame, for example from a sine table.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Gaps of 0–16, 40, 83 and 150 lines were run. Each picture was compared with the picture without a gap, moved down by the same number of lines: 0 wrong pixels, except the cut row on lines 248–250 described above.
-- The test was seen to fail on a copy with a gap of 21.
+- A copy with a gap of 21 fails the test, as it should.
 
 ## links
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)

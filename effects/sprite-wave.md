@@ -7,15 +7,18 @@ summary: "A scroller of 15 large sprite letters on a wave, with 8 hardware sprit
 keywords: [sprite scroller, sprite letters, wave scroller, sine scroller, multiplexer, big letters]
 ---
 
+# A scroller with large letters on a wave
+Large sprite letters move across the screen on a wave. The page shows how 8 hardware sprites can show 15 letters, and which waves make this possible.
+
 ## facts
-- Sprite letters move to any pixel, in front of or behind other graphics, and without drawing anything. Only positions and pointers change.
-- Eight sprites side by side cover 192 pixels. A line of 320 pixels needs 14 letters, and one more that comes in on the right.
-- **The wave makes it possible.** With one whole wave over 16 letters, no raster line meets more than 8 letters. A hardware sprite is used again further down. This is the multiplexer of [sprite-multiplexer.md](sprite-multiplexer.md).
-- Every letter has 24 pixels, so the text needs a new letter on the left only every 24 pixels. Then the wave steps one letter too, so each letter keeps its height.
-- The letters come from the character ROM, 3 times larger. 7 lines of a character become the 21 lines of a sprite.
+- Letters made of sprites can move to any pixel, in front of or behind other graphics. Nothing has to be drawn: only positions and pointers change.
+- Eight sprites side by side cover 192 pixels. A line of 320 pixels needs 14 letters, plus one more that comes in on the right.
+- **The wave makes it possible.** With one whole wave over 16 letters, there are never more than 8 letters on the same raster line. Each hardware sprite can then be used again further down. [sprite-multiplexer.md](sprite-multiplexer.md) explains this technique, the multiplexer.
+- Every letter is 24 pixels wide, so the program only has to go to the next letter of the text every 24 pixels. The wave then moves on by one letter too, so each letter keeps its height.
+- The letters come from the character ROM, made 3 times larger. 7 lines of a character become the 21 lines of a sprite.
 
 ## lookup
-The distance in lines between letters that use the same hardware sprite, the worst of all 256 positions of the wave. At least 29 lines are needed.
+The table shows the distance in lines between letters that use the same hardware sprite. Each number is the worst of all 256 positions of the wave. At least 29 lines are needed.
 
 | lines up and down from the middle | `STEP` 12 | 14 | 16 | 20 | 24 | 32 |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -91,18 +94,18 @@ place:                          // letter order[next] goes to hardware sprite ne
 ```
 
 ## constraints
-- A flat wave does not work: with 8 letters or more on one line, letters disappear. Check a new wave with the table first.
-- X needs 9 bits. `$D010` is shared by all sprites, so each change MUST keep the other 7 bits.
-- The message is 256 characters long here, so its index starts again by itself.
-- All 8 hardware sprites are in use on the height of the wave.
-- Each letter has one color, or three in multicolor with 12 dots across.
+- A flat wave does not work. Letters that share a hardware sprite then come too close to each other, and some disappear. Check a new wave with the table first.
+- X needs 9 bits. All sprites share `$D010` for the highest bit, so each change MUST keep the other 7 bits.
+- The message is 256 characters long here, so its index starts again at the beginning by itself.
+- All 8 hardware sprites are in use over the whole height of the wave.
+- Each letter has one color. In multicolor it can have three, but then it is only 12 dots wide.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - The picture was compared with a separate model that places the letters of the character ROM: 0 wrong pixels of 64,000 in 8 moments. The test does not repeat this, because the picture changes every frame.
 - The table of distances was calculated for all 256 positions of the wave, with the same sine and 15 letters.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that starts two lines earlier.
+- A copy that starts two lines earlier fails the test, as it should.
 
 ## links
 - how the sprites are shared: [sprite-multiplexer.md](sprite-multiplexer.md)

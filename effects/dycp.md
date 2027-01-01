@@ -7,25 +7,28 @@ summary: "DYCP scroller: every character of the text has its own height, drawn i
 keywords: [DYCP, different Y character position, sine scroller, wobble scroller, character graphics]
 ---
 
+# DYCP: a scroller where each letter has its own height
+The letters of a scrolling text ride up and down on a wave. The page explains how the program draws them into a character set in every frame, and how long that takes.
+
 ## facts
 - DYCP means Different Y Character Position. Each character of a scrolling text has its own vertical position, usually from a sine table, so the text moves like a wave.
-- It is not a color effect. The VIC-II cannot move single characters up or down, so the program draws the text again at new heights every frame.
-- The screen area is used as a small bitmap: each column has its own character codes, and the glyphs are drawn into those characters.
-- A glyph at a height that is not a multiple of 8 covers two characters, so two characters per column are enough: 80 for 40 columns.
+- DYCP is not a color effect. The VIC-II cannot move single characters up or down, so the program draws the text again at new heights in every frame.
+- The program uses the screen area as a small bitmap. Each column has its own character codes, and the program draws the glyphs (the shapes of the letters) into those characters.
+- A glyph covers two characters when its height is not a multiple of 8. Two characters per column are therefore enough: 80 for 40 columns.
 
 ## sequence
-1. Wait for a raster line below the scroll area, so the drawing is not seen.
-2. Step the fine scroll in `$D016`. After 8 pixels, move to the next character of the text and step the sine phase by one column, so each letter keeps its height.
+1. Wait for a raster line below the scroll area, so that nobody sees the drawing.
+2. Move the fine scroll in `$D016` one step. After 8 pixels, go to the next character of the text and move the sine phase by one column, so each letter keeps its height.
 3. Clear the 80 characters.
 4. For each column, get the height from the sine table. `height / 8` picks the screen row, and `height and 7` is the offset inside the character.
-5. Write the column's two character codes to the screen, with an empty character above and below to erase the old position.
-6. Copy the 8 glyph bytes to the character pair, starting at the offset.
+5. Write the column's two character codes to the screen. Put an empty character above and below them to erase the old position.
+6. Copy the 8 bytes of the glyph into the two characters, starting at the offset.
 
 ## constraints
 - The wave may move at most one character row per frame. Otherwise the empty character above and below does not erase the old position.
-- The area needs one row more than the glyphs can reach, because the row below is cleared too. The example uses 6 rows for heights 0–31.
+- The area needs one more row than the glyphs can reach, because the row below is cleared too. The example uses 6 rows for heights 0–31.
 - All drawing MUST finish before the raster reaches the scroll area again.
-- The message in the example is 256 characters long, so its index wraps by itself.
+- The message in the example is 256 characters long, so its index starts again at the beginning by itself.
 
 ## facts — timing
 | event in the example | raster line (PAL) |
@@ -102,12 +105,12 @@ column:
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the raster lines where drawing starts and ends. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that places the ROM font at the expected heights: 0 wrong pixels in the scroll area in 6 frames with different fine scroll and text position. The test does not repeat this, because the picture changes every frame.
-- Both checks were seen to fail: the raster test on a copy that starts one line earlier, and the picture check on a copy that uses a wrong offset inside the character.
+- Both checks fail when they should: the raster test on a copy that starts one line earlier, and the picture check on a copy that uses a wrong offset inside the character.
 
 ## links
 - a logo that bends in both directions: [bent-picture.md](bent-picture.md)
 - large letters as sprites: [sprite-wave.md](sprite-wave.md)
-- vertical positions for sprites: [dysp.md](dysp.md)
+- the same idea for sprites: [dysp.md](dysp.md)
 - plain text scroller: [scrolltext.md](scrolltext.md)
 - interrupt setup: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - custom characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)

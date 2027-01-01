@@ -7,11 +7,14 @@ summary: "Fire in multicolor text mode: each cell is the mean of four cells belo
 keywords: [fire, flames, heat, neighbour mean, multicolor characters, dithering]
 ---
 
+# Fire
+Yellow, orange and red flames rise from a row of fuel at the bottom of the screen. The page shows how to calculate them in multicolor text mode, with the screen itself as the table of heat.
+
 ## facts
-- Each character cell holds a heat value, 0–63. The value is also the character code, so screen RAM is the heat table.
-- For every new picture, a cell becomes the mean of the three cells below it and the one two rows below, minus 1. The heat rises and cools.
-- The two bottom rows are fuel: each cell is set to 63 or 0 at random.
-- The cells are changed in place, one column at a time from the left, and from the top down in each column. No second table is needed. The left neighbor already has its new value when it is read.
+- Each character cell holds a heat value, 0–63. That value is also the character code, so screen RAM is the heat table.
+- For every new picture, each cell becomes the mean of four cells, minus 1: the three cells below it and the one two rows below. This makes the heat rise and cool.
+- The two bottom rows are the fuel. Each cell there is set to 63 or 0 at random.
+- The program changes the cells in place, so it needs no second table. It takes one column at a time from the left, and goes from the top down in each column. The left neighbor therefore already has its new value when it is read.
 - The 64 characters show heat as four colors with dithering between them.
 
 ## pictures
@@ -59,16 +62,16 @@ cell:
 ```
 
 ## constraints
-- 18 rows of 40 cells take more than one frame. The example makes a new picture every second frame.
+- Calculating 18 rows of 40 cells takes more than one frame. The example makes a new picture every second frame.
 - The neighbors wrap at the sides: column 0 reads column 39 of its own row, and column 39 reads column 0 two rows below.
-- Subtract more than 1 for lower flames.
-- The random numbers decide the look. See [rng.md](rng.md).
+- For lower flames, subtract more than 1.
+- The random numbers decide how the fire looks. See [rng.md](rng.md).
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The screen memory was compared with a separate model after 36 and 66 steps, random fuel included: 0 wrong cells of 1000. The test does not repeat this.
-- The test was seen to fail on a copy that starts one line later.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
 - full-screen waves: [plasma.md](plasma.md)

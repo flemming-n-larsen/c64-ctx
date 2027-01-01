@@ -7,26 +7,29 @@ summary: "25 different rows of text with one bad line, so every line has the sam
 keywords: [no bad lines with text, doubled text lines, repeat text row, YSCROLL trick, line 48, text and 8 sprites]
 ---
 
+# Text on 25 rows with one bad line
+Show a full screen of text where every line after the first row leaves the CPU the same number of cycles, even with eight sprites over it. The page explains how one row of text is shown again and again with different character sets, and what you give up for it.
+
 ## facts
-- Normally each text row needs a bad line, because the VIC-II reads the 40 character codes there.
-- The trick: read one row, and let the VIC-II show it again and again. Each time another character set is on, so the rows look different.
-- The example has 25 rows of text, **one** bad line, and 80 balloons from eight sprites over it.
-- After the first row all lines have the same number of cycles: 44 with eight sprites. On a normal bad line with eight sprites there is 1.
+- Normally each text row needs a bad line, because that is where the VIC-II reads the 40 character codes.
+- The solution is to read one row and let the VIC-II show it again and again. Each time another character set is on, so the rows look different.
+- The example has 25 rows of text but only **one** bad line. Eight sprites show 80 balloons over the text.
+- After the first row, every line leaves the CPU the same number of cycles: 44 with eight sprites. A normal bad line with eight sprites leaves 1.
 
 ## pictures
 | one moment | later |
 |---|---|
 | ![Eight columns of ten colored balloons over 25 rows of text](../images/text-no-bad-lines-1.png) | ![The columns have moved sideways](../images/text-no-bad-lines-2.png) |
 
-The balloons are on every line. The text has ![light gray](../images/color-f.png) light gray light gray letters.
+The balloons are on every line. The text has ![light gray](../images/color-f.png) light gray letters.
 
 ## sequence
 1. Fill the first screen row with the codes 0, 1, 2 … 39.
 2. Copy the letters of text row 1 into the first 40 characters of set 0, those of row 2 into set 1, and so on.
 3. Let line 51 be a normal bad line.
-4. On the last line of each text row, set YSCROLL to that line modulo 8 **in cycle 55**. It becomes a bad line, but too late to read characters. The display goes on, and the row counter starts at 0 again.
+4. On the last line of each text row, set YSCROLL to that line modulo 8 **in cycle 55**. The line becomes a bad line, but too late to read characters. The display goes on, and the row counter starts at 0 again.
 5. On the next line, write `$D018` for the next character set before cycle 16.
-6. Then set YSCROLL to another value, so the next last line is not a bad line too early.
+6. Then set YSCROLL to another value. Otherwise the last line of the next row would become a bad line too early.
 
 | line modulo 8 | YSCROLL written in cycle 55 | why |
 |---:|---:|---|
@@ -41,12 +44,13 @@ The balloons are on every line. The text has ![light gray](../images/color-f.png
 | this page | yes | each row costs a character set |
 
 ## constraints
-- **One character set for each row**, of which 40 characters are used: 320 bytes of 2 KB. A VIC bank has eight sets, so the example repeats after eight rows. For more rows, change the bank too. The gaps can hold sprites, the screen, or code.
-- **The same colors in every row:** color RAM is read together with the character codes, so only on the one bad line.
-- **The text cannot be written as usual.** To change a letter, copy its 8 bytes.
-- **Not together with open side borders.** Step 4 needs a write in cycles 54–57 and the side border one in cycle 56. Two writes are at least four cycles apart. For text and open sides see [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md).
-- **The CPU follows the beam** from line 34 to 256. In the example there are 38 cycles per line to use, in fixed portions.
-- If a line gets one cycle too few or too many, real bad lines come back and the picture falls apart. Of the delays 880–885 only 883 and 884 gave a right picture.
+- **Each row needs its own character set.** Only 40 of its characters are used: 320 bytes of 2 KB. The gaps can hold sprites, the screen, or code.
+- A VIC bank has eight sets, so the example repeats after eight rows. For more rows, change the bank too.
+- **Every row has the same colors.** Color RAM is read together with the character codes, so it is read only on the one bad line.
+- **You cannot write text in the usual way.** To change a letter, copy its 8 bytes.
+- **You cannot combine this with open side borders.** Step 4 needs a write in cycles 54–57, and the side border needs one in cycle 56. Two writes are at least four cycles apart. For text with open sides, see [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md).
+- **The CPU has to follow the beam** from line 34 to 256. The example has 38 cycles per line left to use, in fixed portions.
+- If a line gets one cycle too few or too many, real bad lines come back and the picture falls apart. Of the delays 880–885, only 883 and 884 gave a correct picture.
 - The timing is for PAL and eight sprites.
 
 ## examples
@@ -98,12 +102,12 @@ lines:
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that uses the character ROM: 0 wrong pixels at 6 moments. The test does not repeat this, because the picture moves.
-- The test was seen to fail on a copy with `DELAY` = 885.
+- A copy with `DELAY` = 885 fails the test, as it should.
 
 ## links
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - a giant object over normal text: [../sprites/giant-object.md](../sprites/giant-object.md)
-- own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
+- make your own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.

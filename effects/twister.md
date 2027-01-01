@@ -7,15 +7,18 @@ summary: "Twister: a striped bar that turns and bends, one angle per raster line
 keywords: [twister, turning bar, FPP, D018, rotation, column]
 ---
 
+# Twister
+A striped bar that seems to turn, twist and bend. The page shows how to get this by choosing one of 48 ready-made lines on each raster line, without drawing anything while the bar turns.
+
 ## facts
-- The bar is never drawn while it turns. Memory holds 48 lines, and each of them is the bar seen at another angle.
-- On every raster line, `$D018` chooses the angle. All lines at the same angle make a straight bar, angles that grow downwards make it twist, and a sine makes it bend to and fro.
-- 48 lines cover a quarter of a turn. After that the bar looks the same again, so the angle can go on for ever.
-- The light comes from the left: the left side is light and the right side dark. The side in front goes from one to the other through a pattern of both.
-- `$D011` makes every line a bad line before cycle 12, so the VIC-II starts the same row again. How that works: [fpp.md](fpp.md).
+- The program never draws the bar while it turns. Memory holds 48 lines, and each of them shows the bar at a different angle.
+- On every raster line, `$D018` chooses the angle. If all lines have the same angle, the bar is straight. If the angle grows from line to line, the bar twists. A sine makes it bend to and fro.
+- The 48 lines cover a quarter of a turn. After that the bar looks the same again, so the angle can go on forever.
+- The light comes from the left, so the left side is light and the right side is dark. The side in front changes from one to the other through a pattern that mixes both.
+- `$D011` makes every line a bad line before cycle 12, so the VIC-II starts the same row again. [fpp.md](fpp.md) explains how that works.
 
 ## lookup
-One angle is calculated in 26 or 27 cycles for each line: `sine + turn`, and a table gives the value for `$D018`.
+Calculating the angle takes 26 or 27 cycles for each line. The program adds `sine + turn`, and a table turns the result into the value for `$D018`.
 
 | memory in the VIC bank | use |
 |---|---|
@@ -86,24 +89,24 @@ show:   .fill 256, d018(floor(i * LINES / 256))         // 256 angles in a quart
 ```
 
 ## constraints
-- The first store to `$D018` MUST end in the right border of line 50, and the interrupt MUST come straight from `$FFFE`. With the KERNAL vector, wait 29 cycles less.
-- Every line MUST be a bad line before cycle 12. If `$D011` is written later, the VIC-II does not start the row again, and the line shows another part of the characters.
+- The first store to `$D018` MUST end in the right border of line 50. The interrupt MUST come straight from `$FFFE`. With the KERNAL vector, wait 29 cycles less.
+- Every line MUST become a bad line before cycle 12. If you write `$D011` later, the VIC-II does not start the row again, and the line shows another part of the characters.
 - The picture ends at line 242. Line 247 is the last possible bad line.
-- Only the first 40 places of the screen and of the color memory are used. So each column has one color of its own (bit pair `11`), and it is the same on all lines.
-- No sprites on these lines: they take cycles the loop does not have.
-- The CPU does nothing else from line 50 to 243.
+- Only the first 40 places of the screen and of the color memory are used. Each column therefore has one color of its own (bit pair `11`), and that color is the same on all lines.
+- Do not show sprites on these lines. They take cycles that the loop does not have.
+- The CPU can do nothing else from line 50 to 243.
 - The calculation is finished in line 11 to 14 of the next frame. Lines 14 to 50 are free for other work.
-- The example draws the 48 lines when it is assembled. On the C64 it is a loop over 48 angles with a sine table.
+- The assembler draws the 48 lines of the example. To draw them on the C64, use a loop over 48 angles with a sine table.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
-- The picture was compared with a separate model: it reads the table and the character shapes from memory and places the pixels of 192 lines. 0 wrong pixels in all 40 columns, in 3 moments. The test does not repeat this, because the picture changes every frame.
-- With a stable raster, 7 start cycles after one another were tried the same way, and all were right. One cycle later the picture was wrong. The interrupt in the example comes at all 7, as the test shows.
+- The picture was compared with a separate model. The model reads the table and the character shapes from memory and places the pixels of 192 lines. There were 0 wrong pixels in all 40 columns, in 3 moments. The test does not repeat this, because the picture changes every frame.
+- With a stable raster, 7 start cycles in a row were tried the same way, and all gave a correct picture. One cycle later the picture was wrong. The interrupt in the example comes at all 7, as the test shows.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that waits 8 cycles more.
+- A copy that waits 8 cycles more fails the test, as it should.
 
 ## links
-- the same loop with a picture: [fpp.md](fpp.md)
+- the same loop used to stretch a picture: [fpp.md](fpp.md)
 - sine tables: [../math/trig.md](../math/trig.md)
 
 ## sources

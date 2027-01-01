@@ -7,11 +7,14 @@ summary: "One-line text scroller: smooth x-scroll in $D016 plus moving the text,
 keywords: [scroller, scrolltext, fine scroll, smooth scroll, 38 columns, greetings]
 ---
 
+# A text scroller
+One row of text moves smoothly across the screen from right to left. The page shows how to combine a register that moves the picture by pixels with moving the text in memory.
+
 ## facts
-- `$D016` bits 0–2 (XSCROLL) move the picture 0–7 pixels to the **right**. Counting down from 7 to 0 moves the text to the left.
+- `$D016` bits 0–2 (XSCROLL) move the picture 0–7 pixels to the **right**. When you count down from 7 to 0, the text moves to the left.
 - After 8 pixels the program moves the text one column in screen RAM, puts a new character at the right edge, and starts again at 7.
-- With 38 columns (`$D016` bit 3 = 0) the border hides the edge columns, so new characters are not seen appearing.
-- `$D016` works on the whole picture. To scroll only one row, set it above the row and set it back below.
+- With 38 columns (`$D016` bit 3 = 0), the border covers the columns at the edges. You then do not see new characters appear.
+- `$D016` works on the whole picture. To scroll only one row, set it above the row and change it back below.
 
 ## lookup — `$D016`
 | bits | meaning |
@@ -77,18 +80,18 @@ done:
 
 ## constraints
 - Move the text while the beam is not drawing the row. The example does it just below the row.
-- Keep the lines next to the scroller empty. The switch to 38 columns and back can be seen in the border on the line above and the line below.
-- For more than one pixel per frame, count down by 2 or 4 and move the text at the wrap.
+- Keep the lines next to the scroller empty. In the border, you can see the switch to 38 columns and back on the line above and the line below.
+- To move more than one pixel per frame, count down by 2 or 4, and move the text when the count starts again.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the raster lines. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that places the ROM font at the expected pixel: 0 wrong pixels in the row in 6 frames with fine scroll 1, 2, 4, 6 and 7. The test does not repeat this, because the picture changes every frame.
-- The test was seen to fail on a copy that starts one line later.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
 - large letters as sprites on a wave: [sprite-wave.md](sprite-wave.md)
-- text that moves up: [credits.md](credits.md)
+- text that moves up the screen: [credits.md](credits.md)
 - text as a wave: [dycp.md](dycp.md)
 - wide sideways movement: [swing.md](swing.md)
 - interrupt setup: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)

@@ -7,13 +7,17 @@ summary: "144 dots that fly towards you, 50 pictures per second: one piece of co
 keywords: [3D dots, 3D starfield, dot field, perspective, generated code, plot]
 ---
 
+# Dots that fly towards you
+144 dots come out of the middle of the screen and spread towards the edges, as if they fly towards you. The page shows how to get 50 pictures per second by giving each dot its own piece of code.
+
 ## facts
-- Each dot has a fixed place to the side and up or down. Only its distance changes, and that is the same counter for all dots, with another start for each.
-- Near things are larger: place on the screen = place in the room × size. A table gives the size for each of 256 distances, so nothing is divided.
-- The multiplication is two table reads: a × s / 64 = `quarter[s+a] - quarter[s-a]`, with `quarter[n]` = n² / 256. The place a is known when the program is made, so it stands in the address, and Y holds s. That takes 10 cycles.
-- There is a piece of code for each dot, so there is no loop and no table of dots. One dot takes about 70 cycles.
-- Each dot remembers where it was drawn: the address stands in the `STA` that removes it in the next frame.
-- The dots are drawn while the beam is outside the window, so one window is enough.
+- Each dot has a fixed place to the side and up or down. Only its distance changes. All dots share one counter for the distance, but each starts at a different value.
+- Near things look larger, so the place on the screen is the place in the room × size. A table gives the size for each of 256 distances, so the program never has to divide.
+- The multiplication takes two table reads: a × s / 64 = `quarter[s+a] - quarter[s-a]`, with `quarter[n]` = n² / 256. Here a is the place of the dot and s is the size.
+- The place a is known when the program is assembled, so it is part of the address in the instruction. Y holds s. The multiplication then takes 10 cycles.
+- Every dot has its own piece of code, so there is no loop and no table of dots. One dot takes about 70 cycles.
+- Each dot remembers where it was drawn. Its address is written into the `STA` that removes the dot in the next frame.
+- The program draws while the beam is outside the window with the dots, so one window is enough.
 
 ## lookup
 | event | raster line (PAL) |
@@ -86,21 +90,21 @@ skip:
 ```
 
 ## constraints
-- Place × size / 64 MUST stay between −192 and 191. Then one byte tells if a dot is inside: 0 to 127. Here the places go to ±127 and the size to 96.
-- A dot that is outside is only skipped. It comes back when its distance starts again at 255.
+- Place × size / 64 MUST stay between −192 and 191. Then one byte is enough to tell whether a dot is inside the window: 0 to 127 is inside. In this example the places go to ±127 and the size to 96.
+- The program skips a dot that is outside. The dot comes back when its distance starts again at 255.
 - The program is large because the assembler writes the code for every dot. To load faster, let a small loop write it when the program starts.
-- Dots near the middle hardly move. The example leaves them out.
+- Dots near the middle hardly move, so the example leaves them out.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - The picture was compared with a separate model of the 144 dots: 0 wrong pixels in 3 moments. The test does not repeat this, because the picture changes every frame.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that starts two lines later.
+- A copy that starts two lines later fails the test, as it should.
 
 ## links
-- turning, and lines between the dots: [../algorithms/3d-math.md](../algorithms/3d-math.md)
+- turn the dots and draw lines between them: [../algorithms/3d-math.md](../algorithms/3d-math.md)
 - stars without depth: [starfield.md](starfield.md), [sprite-stars.md](sprite-stars.md)
-- the multiplication: [../math/multiply.md](../math/multiply.md)
+- how the multiplication works: [../math/multiply.md](../math/multiply.md)
 - code written for each object: [../optimization/speedcode.md](../optimization/speedcode.md)
 
 ## sources
