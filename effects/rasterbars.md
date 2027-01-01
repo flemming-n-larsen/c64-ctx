@@ -79,7 +79,7 @@ stable:
 ## links
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
-- colors: [../colors/INDEX.md](../colors/INDEX.md)
+- colors: [../colors/README.md](../colors/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.

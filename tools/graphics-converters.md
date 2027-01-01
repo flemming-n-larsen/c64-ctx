@@ -36,7 +36,7 @@ keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 ## links
 
 - editors: [graphics-editors.md](graphics-editors.md)
-- display modes: [../display-modes/INDEX.md](../display-modes/INDEX.md)
+- display modes: [../display-modes/README.md](../display-modes/README.md)
 - crunchers: [crunchers.md](crunchers.md)
 
 ## sources

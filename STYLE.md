@@ -5,13 +5,23 @@ source: c64ref
 ---
 
 ## writing-rules
-- Files MUST start with useful routing data, facts, or lookup tables, not narrative introductions.
-- Files MUST NOT include generic `Introduction`, `Conclusion`, or `Summary` sections.
-- Files SHOULD use tables for lookup facts and bullets for constraints or caveats.
+- Every page MUST start with a `# Title` in plain words and one to three lines that say what the page is about and what you can do with it. Agents use the front matter; people read this.
+- Pages MUST NOT have `Introduction`, `Conclusion`, or `Summary` sections. The lines under the title are enough.
+- Pages SHOULD use tables for values people look up, and bullets for facts and limits. Use a short paragraph where one thing leads to the next.
 - Files MUST use inline code for addresses, symbols, registers, filenames, routine names, opcodes, and bit names.
-- Files SHOULD keep paragraphs rare and short; dense reference data is preferred.
 - Files MUST preserve source uncertainty rather than flatten conflicting references.
 - Files MUST use RFC-style terms only when they express a real constraint or recommendation.
+
+## plain-text
+All text MUST go through the `humanizer` skill ([blader/humanizer](https://github.com/blader/humanizer)) before it is committed. It changes the wording only. Code, inline code, numbers, tables of values, link targets and front matter stay as they are.
+
+- Write for someone who knows some assembly but not this subject. Explain a word the first time, or link to the page that does.
+- Use short sentences and common words. Say "the CPU stops for 40 cycles", not "CPU stalling is incurred".
+- State the fact directly. Do not build up to it, do not repeat it at the end, and do not say that it is important.
+- Use a comma, colon or full stop where you would put a dash. Use bold only for a warning that people miss.
+- Keep the tone of a reference: no sales talk, jokes or opinions.
+- Leave lookup tables as tables. A page that is only a table needs a title and an introduction, no more.
+- After a rewrite, compare with the old text. No address, number, limit, condition, link or credit may be lost, and nothing may be added that was not tested or sourced.
 
 ## naming
 | item | rule | examples |
@@ -27,7 +37,7 @@ source: c64ref
 | page type | required fields | notes |
 |---|---|---|
 | Root contract/style | `type`, `domain`, `source` | `domain` is `root`. |
-| Directory index | `type: index`, `domain`, `source` | `domain` MUST match its directory (`cpu/6502` for that nested domain). Indexes MUST NOT declare `summary` or `keywords`. |
+| Folder `README.md` | `type: index`, `domain`, `source` | `domain` MUST match its directory (`cpu/6502` for that nested domain). Indexes MUST NOT declare `summary` or `keywords`. |
 | Factual reference | `type: reference`, `domain`, `granularity`, `summary`, `keywords` | `granularity` SHOULD be `atomic`, `chip`, `device`, or `recipe`. |
 
 - `verified: vice`, `verified: source`, `verified: pages` or `verified: links` MAY be added to a factual reference, and only under the rules in `## verification`. A page without it is unverified.
@@ -39,28 +49,34 @@ source: c64ref
 - `keywords` MUST hold 2-8 entries of at most 30 characters, and SHOULD declare only terms a regex cannot recover from the page: jargon, synonyms, and alternative names (`tech-tech`, `twister`, `screen split`, `hard restart`). Addresses and `## lookup` symbols are extracted automatically and MUST NOT be repeated here.
 
 ## index-template
-```md
+A folder's `README.md` is what people see when they open the folder on GitHub, and what agents read to find a page. It MUST have both parts: an introduction and the index.
+
+````md
 ---
 type: index
 domain: memory
 source: c64ref
 ---
 
-## routes
-| need | read | notes |
-|---|---|---|
-| Zero page symbols | ./zero-page.md | Fast variable/register lookup |
+# Memory
+One to three short paragraphs: what this folder and the folders below it are about, what you can do
+with it, and which page to read first. No facts that are not on a page.
+
+![What the picture shows](../images/example-1.png)
 
 ## pages
-<!-- GENERATED:routes -->
-Regenerate with scripts/generate-routes.ps1; edits here are overwritten.
-<!-- /GENERATED:routes -->
+### A group, when there are more than about eight pages
+| topic | page | what you get |
+|---|---|---|
+| Zero page | [zero-page.md](zero-page.md) | What each byte is used for, and which are free |
 
 ## related
-| domain | read | why |
-|---|---|---|
-| I/O | ../io/INDEX.md | `$D000-$DFFF` hardware registers |
-```
+- [I/O](../io/README.md): the hardware registers at `$D000-$DFFF`.
+````
+
+- The introduction MUST cover the folders below it too, and link to their `README.md`.
+- Every page in the folder MUST have a row. `scripts/generate-routes.ps1` adds `## more pages` with the ones that are missing; move them into a table.
+- Folders about something visible SHOULD have one picture, taken from one of their pages.
 
 ## reference-template
 ```md
@@ -71,6 +87,9 @@ granularity: atomic
 summary: "Call ACPTR to read one byte from a device already set to talk."
 keywords: [serial input, byte read, IEC receive]
 ---
+
+# Read a byte from a serial device
+`ACPTR` reads one byte from a disk drive or another device on the serial bus. The device must be told to talk first.
 
 ## facts
 - `ACPTR` MUST be called at `$FFA5`.
@@ -94,8 +113,9 @@ keywords: [serial input, byte read, IEC receive]
 ## allowed-sections
 | section | use |
 |---|---|
-| `routes` | Curated directory `INDEX.md` navigation, including cross-domain routes. |
-| `pages` | Generated complement in a directory `INDEX.md`: the domain's pages that `## routes` does not already reach. Never hand-edited. |
+| `pages` | The index in a folder's `README.md`, written by hand, in groups. |
+| `more pages` | Generated in a folder's `README.md`: pages that the tables above do not reach. Never hand-edited. |
+| `related` | Folders and pages elsewhere that belong to the subject, in a folder's `README.md`. |
 | `facts` | Short cited truths. |
 | `lookup` | Compact tables for addresses, symbols, calls, opcodes, codes, or bits. |
 | `constraints` | `MUST`, `SHOULD`, `MUST NOT`, `MAY` rules. |
@@ -106,8 +126,8 @@ keywords: [serial input, byte read, IEC receive]
 
 - `links` and `sources` answer different questions and MUST stay separate. A target cited in `sources` MUST NOT be repeated in `links`; `scripts/audit.ps1` rejects the overlap.
 - A page declaring a `source` identifier other than `cross-domain` or `mixed` MUST cite at least one upstream URL in `sources`. Attribution has to be checkable, not merely present.
-- `sources` MUST NOT carry a bare pointer to [sources/INDEX.md](sources/INDEX.md). When to consult it is a consumption rule in [AGENTS.md](AGENTS.md), not per-page boilerplate.
-- `source-coverage` is retired; it restated the sibling `routes` and `related` rows, and is rejected by the audit.
+- `sources` MUST NOT carry a bare pointer to [sources/README.md](sources/README.md). When to consult it is a consumption rule in [AGENTS.md](AGENTS.md), not per-page boilerplate.
+- `source-coverage` is retired; it repeated the `pages` and `related` rows, and is rejected by the audit.
 
 ## verification
 A page is verified when a test reproduces its claims, not when someone has read it. `scripts/test-code.ps1`, `scripts/test-vice.ps1`, `scripts/test-basic.ps1` and `scripts/test-sources.ps1` are run locally; they are not part of CI.
@@ -120,7 +140,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 | `//!` directive | A measured claim inside a `kickass` block or an example file. `scripts/test-vice.ps1` runs the program in x64sc and fails unless the measurement equals the claim. |
 | Code fence tags `basic` and `screen` | A BASIC example and the text that stands on the screen after it. `scripts/test-basic.ps1` types it into x64sc and compares. A table with the columns `typed` and `shown` is tested row by row. How to write them stands at the top of the script. |
 | `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, link to an example file that has them, or hold a tested BASIC example, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
-| `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have a `## verification` section. The source MUST be rated `primary` in [sources/INDEX.md](sources/INDEX.md) `## source-trust`. |
+| `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have a `## verification` section. The source MUST be rated `primary` in [sources/README.md](sources/README.md) `## source-trust`. |
 | `verified: pages` | Front matter of a page that only collects facts from other pages. Every table row MUST link to a page with `verified: vice` or `verified: source`; the audit checks it. |
 | `verified: links` | Front matter of a list of programs or sites. Everything said about each one MUST be read on its own page, and `## verification` MUST start with `- Checked:`, what, and the date. It says nothing about how good a program is. |
 | `## verification` | What was measured or compared, how to read the directives, tool versions, and any result the test does not repeat. |
@@ -133,7 +153,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.
 - Pages with routines that calculate something SHOULD test all inputs, or many random ones, and MUST measure cycles with [scripts/lib/measure.asm](scripts/lib/measure.asm). The block imports it with `#import "measure.asm"`; the scripts know where it is. The program reaches the label `passed:` only when every result and every cycle number is right.
 - Test programs for interrupt timing MUST use irregular main-program load. A main loop of fixed length can lock to the frame and hide jitter; see [irq/stable-timing.md](irq/stable-timing.md).
-- When a source itself is shown to be wrong, add the claim and the evidence to `## known-source-errors` in [sources/INDEX.md](sources/INDEX.md) and rate the site `unreliable`.
+- When a source itself is shown to be wrong, add the claim and the evidence to `## known-source-errors` in [sources/README.md](sources/README.md) and rate the site `unreliable`.
 - A verified page MUST NOT have a `## unverified` section. Every part is confirmed, corrected or deleted before the marker is set.
 - A page MUST NOT be deleted before its subject has a new home: a tested page that covers it, or a row in [TOPICS.md](TOPICS.md). Links to it MUST then point to the page that covers it.
 - The corpus MUST be self-contained: everything important stands here, in our own words and with our own tested code. An outside link is a source or further reading, never the answer, because outside pages disappear. Pages in `tools/` link to the programs, but MUST say themselves what each one does and how to use its result.
@@ -167,11 +187,11 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 |---|---|
 | [ROUTE.md](ROUTE.md) | One row per reference page: path, `summary`, and terms. Grep target. |
 | [SYMBOLS.md](SYMBOLS.md) | `$`-address and KERNAL/register symbol to its authoritative page. Grep target. |
-| `*/INDEX.md` `## pages` | The domain's pages not already reached from its curated `## routes`, between `<!-- GENERATED:routes -->` markers. Guarantees every page is reachable without restating rows that already exist. |
+| `*/README.md` `## more pages` | The pages of a folder that its hand-written tables do not reach, between `<!-- GENERATED:routes -->` markers. Left out when every page is reached. |
 
 - These are derived from leaf front matter by `scripts/generate-routes.ps1`. Editing them by hand MUST NOT happen; the change is overwritten on the next run and fails the audit's drift check in the meantime.
 - Regenerate after adding, removing, or re-describing any page: `./scripts/generate-routes.ps1`.
-- Neither grep target is meant to be read whole. `ROUTE.md` is larger than [INDEX.md](INDEX.md); the curated `## quick-route` table remains the whole-file entry point.
+- Neither grep target is meant to be read whole. `ROUTE.md` is larger than [QUICK-ROUTE.md](QUICK-ROUTE.md); the curated `## quick-route` table remains the whole-file entry point.
 
 ## section-naming
 - The table above defines common base sections, not an exclusive vocabulary.
@@ -191,4 +211,4 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 - A fact derived from multiple local pages SHOULD list all local pages that support or constrain it.
 - When two source files disagree, the local page MUST include a compact conflict note and SHOULD not silently choose one source.
 - Source sections MUST cite supporting local Markdown pages when the facts are already represented locally.
-- Pages derived directly from an upstream article MAY also cite that specific upstream URL and MUST include [sources/INDEX.md](sources/INDEX.md) as the local provenance route.
+- Pages derived directly from an upstream article MAY also cite that specific upstream URL and MUST include [sources/README.md](sources/README.md) as the local provenance route.

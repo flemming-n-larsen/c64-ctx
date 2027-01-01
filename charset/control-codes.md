@@ -76,6 +76,6 @@ keywords: [control codes, cursor control, color codes, reverse mode, editor stat
 
 ## sources
 
-- charset index: [INDEX.md](INDEX.md)
+- charset index: [README.md](README.md)
 - palette: [../colors/palette.md](../colors/palette.md)
 - c64ref: [charset/control_codes_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/control_codes_c64.txt)

@@ -102,7 +102,7 @@ keywords: [symbols, aliases, labels, workspace, vector table]
 
 ## sources
 
-- memory index: [INDEX.md](INDEX.md)
+- memory index: [README.md](README.md)
 - zero page: [zero-page.md](zero-page.md)
 - c64ref: [c64mem/symbols.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/symbols.txt)
 - c64ref: [c64mem/c64mem_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_prg.txt)

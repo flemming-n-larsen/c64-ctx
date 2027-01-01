@@ -94,7 +94,7 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 
 ## sources
 
-- charset index: [INDEX.md](INDEX.md)
+- charset index: [README.md](README.md)
 - CIA1: [../io/cia1.md](../io/cia1.md)
 - c64ref: [charset/keyboard_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/keyboard_c64.txt)
 - c64ref: [c64io/c64io_mapc64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64io/c64io_mapc64.txt)

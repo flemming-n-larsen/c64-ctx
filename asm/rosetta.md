@@ -162,7 +162,7 @@ label: .byte 1, 2, 3
 
 ## links
 - what each line of Kick Assembler makes: [kickassembler.md](kickassembler.md)
-- PETSCII and screen codes: [../charset/INDEX.md](../charset/INDEX.md)
+- PETSCII and screen codes: [../charset/README.md](../charset/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

@@ -67,6 +67,6 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 
 ## sources
 
-- KERNAL index: [INDEX.md](INDEX.md)
+- KERNAL index: [README.md](README.md)
 - c64ref: [kernal/kernal_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/kernal/kernal_prg.txt)
 - The same script compares `category` with `kernal/generate.py`. The purpose column was read against the headings in `kernal_prg.txt` (Programmer's Reference Guide).

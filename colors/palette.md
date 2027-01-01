@@ -75,7 +75,7 @@ row:
 
 ## sources
 
-- colors index: [INDEX.md](INDEX.md)
+- colors index: [README.md](README.md)
 - charset controls: [../charset/control-codes.md](../charset/control-codes.md)
 - c64ref: [charset/palette_c64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/charset/palette_c64.txt)
 - The same script compares `luma` with the table for the most common VIC-II in `colors/script.js`.

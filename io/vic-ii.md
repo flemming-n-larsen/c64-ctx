@@ -212,10 +212,10 @@ ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
 
 ## links
 
-- VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
+- VIC hub: [../vic/README.md](../vic/README.md)
 - VIC memory and banking: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - VIC timing: [../vic/timing.md](../vic/timing.md)
-- sprite hub: [../sprites/INDEX.md](../sprites/INDEX.md)
+- sprite hub: [../sprites/README.md](../sprites/README.md)
 - sprite registers: [vic-ii.md](vic-ii.md)
 - sprite display: [../sprites/display.md](../sprites/display.md)
 - screen modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
@@ -229,5 +229,5 @@ ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
 
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
 - upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
-- I/O index: [INDEX.md](INDEX.md)
+- I/O index: [README.md](README.md)
 - memory I/O area: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)

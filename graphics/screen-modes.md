@@ -95,7 +95,7 @@ colors:   .fill 40, mod(floor(i / 5), 2) == 0 ? 1 : 10
 ## links
 - set a pixel, and where its byte is: [plot.md](plot.md)
 - two modes on one screen: [../irq/screen-split.md](../irq/screen-split.md)
-- VIC-II hub: [../vic/INDEX.md](../vic/INDEX.md)
+- VIC-II hub: [../vic/README.md](../vic/README.md)
 - modes made with timing: [unofficial-modes.md](unofficial-modes.md)
 - ECM: [../display-modes/ecm.md](../display-modes/ecm.md)
 - registers: [../io/vic-ii.md](../io/vic-ii.md)

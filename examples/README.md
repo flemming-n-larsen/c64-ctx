@@ -4,8 +4,13 @@ domain: examples
 source: cross-domain
 ---
 
+# Example programs
+Complete programs you can build and run, sorted in folders by subject: effects, sprites, games, math and more. Every program has been run in VICE, and the page that belongs to it explains how it works.
+
+Pick a subject, read its page first, and then open the program.
+
 ## files
-The long programs of this repository are `.asm` files here. Each has the same path as the page that explains it:
+A program has the same path as the page that explains it:
 
 | page | program |
 |---|---|
@@ -34,17 +39,12 @@ Files that start with `//! cartridge:` are cartridges, not programs; see [../con
 | BASIC programs: keys, menu, machine code loader, game | [../basic/examples.md](../basic/examples.md) | Tested. |
 | A small demo with two parts, music and scroller | [../effects/demo.md](../effects/demo.md) | How parts are put together. |
 
-## pages
-<!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
-<!-- /GENERATED:routes -->
-
 ## related
 | domain | read | why |
 |---|---|---|
-| Assemblers | [../asm/INDEX.md](../asm/INDEX.md) | Syntax of the programs. |
-| Toolchains | [../toolchains/INDEX.md](../toolchains/INDEX.md) | Build, run and debug. |
-| Tasks | [../tasks/INDEX.md](../tasks/INDEX.md) | Short recipes. |
+| Assemblers | [../asm/README.md](../asm/README.md) | Syntax of the programs. |
+| Toolchains | [../toolchains/README.md](../toolchains/README.md) | Build, run and debug. |
+| Tasks | [../tasks/README.md](../tasks/README.md) | Short recipes. |
 
 ## rules
 - How to write and test an example file: [../STYLE.md](../STYLE.md) `## example-files`.

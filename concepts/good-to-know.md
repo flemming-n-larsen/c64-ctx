@@ -117,8 +117,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 - Covers: nothing is measured here. Every row links to a tested page, and `scripts/audit.ps1` checks that it does.
 
 ## links
-- all effects: [../effects/INDEX.md](../effects/INDEX.md)
-- all sprite pages: [../sprites/INDEX.md](../sprites/INDEX.md)
+- all effects: [../effects/README.md](../effects/README.md)
+- all sprite pages: [../sprites/README.md](../sprites/README.md)
 
 ## sources
 - the tested pages in the tables above, for example [vic-bad-lines.md](vic-bad-lines.md)

@@ -43,7 +43,7 @@ keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, 
 ## links
 
 - loaders: [irq-loaders.md](irq-loaders.md)
-- memory map: [../memory/INDEX.md](../memory/INDEX.md)
+- memory map: [../memory/README.md](../memory/README.md)
 - transfer to hardware: [transfer.md](transfer.md)
 
 ## sources

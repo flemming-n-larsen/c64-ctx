@@ -78,9 +78,9 @@ Extension and size are those listed by RECOIL, a picture viewer that reads these
 ## links
 
 - converters: [graphics-converters.md](graphics-converters.md)
-- display modes: [../display-modes/INDEX.md](../display-modes/INDEX.md)
-- sprites: [../sprites/INDEX.md](../sprites/INDEX.md)
-- graphics modes reference: [../graphics/INDEX.md](../graphics/INDEX.md)
+- display modes: [../display-modes/README.md](../display-modes/README.md)
+- sprites: [../sprites/README.md](../sprites/README.md)
+- graphics modes reference: [../graphics/README.md](../graphics/README.md)
 
 ## sources
 

@@ -131,5 +131,5 @@ time: .dword 0
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- c64ref: [c64io/c64io_mapc64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64io/c64io_mapc64.txt): names of the registers. Its text has two bits turned around, see [../sources/INDEX.md](../sources/INDEX.md).
+- c64ref: [c64io/c64io_mapc64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64io/c64io_mapc64.txt): names of the registers. Its text has two bits turned around, see [../sources/README.md](../sources/README.md).
 - The code is this repository's own.

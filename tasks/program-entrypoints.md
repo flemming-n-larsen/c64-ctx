@@ -93,7 +93,7 @@ passed:                         //! pal: line=100 hits>=100
 ## links
 - `$01`: [bank-switch-rom-ram.md](bank-switch-rom-ram.md)
 - interrupts: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- hello world: [../examples/INDEX.md](../examples/INDEX.md)
+- hello world: [../examples/README.md](../examples/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.

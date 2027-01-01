@@ -35,7 +35,7 @@ More packers, also newer ones, are in [crunchers.md](crunchers.md).
 - Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
 
 ## links
-- assembler syntax on PC: [../asm/INDEX.md](../asm/INDEX.md)
+- assembler syntax on PC: [../asm/README.md](../asm/README.md)
 
 ## sources
 - project page: https://turbo.style64.org/

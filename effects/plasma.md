@@ -74,7 +74,7 @@ ready:
 - smaller blocks, 4 × 1 pixels, in 16 colors: [line-plasma.md](line-plasma.md)
 - fire in the same style: [fire.md](fire.md)
 - custom characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
-- faster loops: [../optimization/INDEX.md](../optimization/INDEX.md)
+- faster loops: [../optimization/README.md](../optimization/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.

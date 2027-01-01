@@ -126,7 +126,7 @@ sprx:   .fill 7, [<(24 + i * 48), 0]
 - sprites under a bitmap: [ufli.md](ufli.md), [nufli.md](nufli.md)
 - mixing in a hires bitmap: [hires-color-mixing.md](hires-color-mixing.md)
 - color mixing: [../concepts/color-mixing.md](../concepts/color-mixing.md)
-- sprite multiplexing: [../sprites/INDEX.md](../sprites/INDEX.md)
+- sprite multiplexing: [../sprites/README.md](../sprites/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.

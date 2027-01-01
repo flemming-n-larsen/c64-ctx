@@ -56,9 +56,9 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 
 ## links
 
-- music integration: [../music/INDEX.md](../music/INDEX.md)
-- SID registers and waveforms: [../sid/INDEX.md](../sid/INDEX.md)
-- IRQ players: [../irq/INDEX.md](../irq/INDEX.md)
+- music integration: [../music/README.md](../music/README.md)
+- SID registers and waveforms: [../sid/README.md](../sid/README.md)
+- IRQ players: [../irq/README.md](../irq/README.md)
 
 ## sources
 

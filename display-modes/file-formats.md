@@ -56,7 +56,7 @@ Packed Koala: `$FE`, value, count stands for a repeated byte. All other bytes st
 | Multicolor interlace | `.mci` | 19,434 | screens `$0002` and `$4402`, bitmaps `$0402` and `$2402`, color RAM `$4802`, background `$03EA`; see [interlace.md](interlace.md) |
 | Hires interlace | `.hle` | 32,770 | bitmaps `$0002` and `$6002`, screens `$2002` and `$4002` |
 
-Files for UFLI, NUFLI, MUFLI and other sprite modes: see their pages in [INDEX.md](INDEX.md).
+Files for UFLI, NUFLI, MUFLI and other sprite modes: see their pages in [README.md](README.md).
 
 ## constraints
 - The offsets come from the RECOIL decoder. Of these formats, only Koala has been shown on the C64 for this page.

@@ -57,7 +57,7 @@ keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 
 ## links
 - the modes built into the chip: [screen-modes.md](screen-modes.md)
-- modes without a name of their own: [../display-modes/INDEX.md](../display-modes/INDEX.md)
+- modes without a name of their own: [../display-modes/README.md](../display-modes/README.md)
 
 ## sources
 - c64-wiki.com: [Graphics Modes](https://www.c64-wiki.com/wiki/Graphics_Modes) — GFDL

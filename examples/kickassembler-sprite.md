@@ -70,7 +70,7 @@ A key ends the program and returns to BASIC.
 ## links
 - all sprite modes: [../sprites/display.md](../sprites/display.md)
 - registers: [../io/vic-ii.md](../io/vic-ii.md)
-- example index: [INDEX.md](INDEX.md)
+- example index: [README.md](README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

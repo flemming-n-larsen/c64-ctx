@@ -29,10 +29,10 @@ keywords: [memory map, address ranges, mirrors, free memory, unknown address, st
 | `$07E8`–`$07F7` | 16 | **free** | |
 | `$07F8`–`$07FF` | 8 | sprite pointers | [../sprites/display.md](../sprites/display.md) |
 | `$0800`–`$9FFF` | 38 912 | BASIC program and its variables. `$0800` MUST be 0 for `RUN`. | [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md) |
-| `$A000`–`$BFFF` | 8192 | BASIC ROM, RAM below | [../basic/INDEX.md](../basic/INDEX.md) |
+| `$A000`–`$BFFF` | 8192 | BASIC ROM, RAM below | [../basic/README.md](../basic/README.md) |
 | `$C000`–`$CFFF` | 4096 | **free** RAM | |
 | `$D000`–`$DFFF` | 4096 | chips, with character ROM and RAM below | the next table |
-| `$E000`–`$FFFF` | 8192 | KERNAL ROM, RAM below | [../kernal/INDEX.md](../kernal/INDEX.md) |
+| `$E000`–`$FFFF` | 8192 | KERNAL ROM, RAM below | [../kernal/README.md](../kernal/README.md) |
 
 ### Chips
 | address | chip | copies |

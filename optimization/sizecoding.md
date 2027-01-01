@@ -66,7 +66,7 @@ The whole program: [../examples/optimization/sizecoding.asm](../examples/optimiz
 ## links
 - fast instead of small: [speed.md](speed.md)
 - switching the ROM: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
-- KERNAL routines: [../kernal/INDEX.md](../kernal/INDEX.md)
+- KERNAL routines: [../kernal/README.md](../kernal/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

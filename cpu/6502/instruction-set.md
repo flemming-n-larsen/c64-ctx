@@ -202,7 +202,7 @@ Flags notation: `—` = none affected; `all` = all flags restored from stack (RT
 
 ## sources
 
-- CPU index: [INDEX.md](INDEX.md)
+- CPU index: [README.md](README.md)
 - c64ref: [6502/cpu_6502.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/6502/cpu_6502.txt)
 - All 151 opcodes were executed in VICE 3.11 x64sc with the screen off. 129 of them ran with six sets of input each: registers, flags, memory and cycles equalled a separate model, with and without a crossed page. The other 22 (jumps, branches, stack, `SEI`, `CLI`) were run for their cycles, except `CLI`.
 - `BRK` was seen to push the address after the byte that follows it, to push `P` with `B` set, and to set `I`.

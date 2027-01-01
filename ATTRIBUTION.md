@@ -124,7 +124,7 @@ reproduced:
   `music/sid-file-format.md`.
 
 Exact archive locations and local consumers are listed in
-`sources/INDEX.md` under `primary-manuals`.
+`sources/README.md` under `primary-manuals`.
 
 ## Assembler documentation
 

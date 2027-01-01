@@ -22,9 +22,9 @@ $orphanAllowList = @('tasks/raster-interrupt.md')
 # has to keep measuring hand-authored and domain-index reachability.
 $generatedRoutingFiles = @('ROUTE.md', 'SYMBOLS.md')
 $errors = [System.Collections.Generic.List[string]]::new()
-# Site -> trust level, from the table in sources/INDEX.md.
+# Site -> trust level, from the table in sources/README.md.
 $sourceTrust = @{}
-$sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/INDEX.md') -Raw
+$sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/README.md') -Raw
 foreach ($m in [regex]::Matches($sourceIndex, '(?m)^\| `([^`]+\.[^`]+)` \| `(primary|check|unreliable)` \|')) {
     $sourceTrust[$m.Groups[1].Value] = $m.Groups[2].Value
 }
@@ -95,7 +95,7 @@ foreach ($file in $markdownFiles) {
                     $site = $m.Groups[1].Value
                     if ($site -eq 'github.com') { $site += $m.Groups[2].Value }
                     if ($sourceTrust.ContainsKey($site)) { $sourceTrust[$site] }
-                    else { Add-AuditError "${relative}: source '$site' has no trust level in sources/INDEX.md" }
+                    else { Add-AuditError "${relative}: source '$site' has no trust level in sources/README.md" }
                 }
                 if ($metadata['verified'] -eq 'source' -and $levels -notcontains 'primary') {
                     Add-AuditError "${relative}: verified: source needs a source rated primary"
@@ -119,8 +119,8 @@ foreach ($file in $markdownFiles) {
 
             # The generic pointer to this repo's own source index is routing
             # boilerplate, not attribution; AGENTS.md says when to consult it.
-            if ($content -match '(?m)^-\s*(local route|provenance|Provenance|source route|attribution)?\s*:?\s*\[[^\]]*\]\(\.\./sources/INDEX\.md\)\s*$') {
-                Add-AuditError "${relative}: bare sources/INDEX.md pointer is boilerplate; cite the actual upstream instead"
+            if ($content -match '(?m)^-\s*(local route|provenance|Provenance|source route|attribution)?\s*:?\s*\[[^\]]*\]\(\.\./sources/README\.md\)\s*$') {
+                Add-AuditError "${relative}: bare sources/README.md pointer is boilerplate; cite the actual upstream instead"
             }
 
             # A reader sees a color, not a number: every color code has its color field.
@@ -199,7 +199,7 @@ foreach ($file in $markdownFiles) {
             }
         }
 
-        if ($file.Name -eq 'INDEX.md' -and ($metadata.ContainsKey('summary') -or $metadata.ContainsKey('keywords'))) {
+        if ($file.Name -eq 'README.md' -and ($metadata.ContainsKey('summary') -or $metadata.ContainsKey('keywords'))) {
             Add-AuditError "${relative}: index MUST NOT declare summary or keywords; they belong on leaf pages"
         }
 
@@ -274,7 +274,7 @@ foreach ($file in $markdownFiles) {
 
 foreach ($file in $markdownFiles) {
     $relative = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-    if ($file.Name -in @('INDEX.md', 'README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md')) { continue }
+    if ($file.Name -in @('README.md', 'QUICK-ROUTE.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md')) { continue }
     if ($relative -in $orphanAllowList) { continue }
     if (-not $linkedFiles.Contains($file.FullName)) {
         Add-AuditError "${relative}: factual page has no inbound local link"
@@ -298,7 +298,7 @@ if (Test-Path -LiteralPath $routePath) {
     $routeContent = Get-Content -LiteralPath $routePath -Raw
     foreach ($file in $markdownFiles) {
         $relative = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-        if ($file.Name -eq 'INDEX.md' -or $relative -in @('README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'ROUTE.md', 'SYMBOLS.md')) { continue }
+        if ($file.Name -eq 'README.md' -or $relative -in @('QUICK-ROUTE.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'ROUTE.md', 'SYMBOLS.md')) { continue }
         $occurrences = ([regex]::Matches($routeContent, '\(' + [regex]::Escape($relative) + '\)')).Count
         if ($occurrences -ne 1) {
             Add-AuditError "${relative}: appears $occurrences times in ROUTE.md, expected exactly 1"

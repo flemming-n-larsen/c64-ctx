@@ -102,4 +102,4 @@ system: {
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- idea: codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) — CC BY-NC-SA 4.0. Its value for an NTSC tune on PAL is wrong, see [../sources/INDEX.md](../sources/INDEX.md).
+- idea: codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) — CC BY-NC-SA 4.0. Its value for an NTSC tune on PAL is wrong, see [../sources/README.md](../sources/README.md).

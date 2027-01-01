@@ -102,7 +102,7 @@ savey:
 - The test was seen to fail on the `LDX #$07` copy, so it can detect a broken routine.
 
 ## links
-- interrupt hub: [INDEX.md](INDEX.md)
+- interrupt hub: [README.md](README.md)
 - raster IRQ setup: [raster-interrupt.md](raster-interrupt.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - VIC timing: [../vic/timing.md](../vic/timing.md)

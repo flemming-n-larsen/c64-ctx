@@ -24,9 +24,9 @@ keywords: [C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork]
 
 ## links
 
-- assemblers: [../asm/INDEX.md](../asm/INDEX.md)
+- assemblers: [../asm/README.md](../asm/README.md)
 - ca65: [../asm/rosetta.md](../asm/rosetta.md)
-- BASIC: [../basic/INDEX.md](../basic/INDEX.md)
+- BASIC: [../basic/README.md](../basic/README.md)
 
 ## sources
 

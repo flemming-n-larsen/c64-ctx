@@ -80,7 +80,7 @@ readchar: {
 ## links
 - own characters: [custom-charset.md](custom-charset.md)
 - interrupts: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- the VIC's view: [../vic/INDEX.md](../vic/INDEX.md)
+- the VIC's view: [../vic/README.md](../vic/README.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.

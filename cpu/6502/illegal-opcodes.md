@@ -134,7 +134,7 @@ counter: .byte 0
 
 - instruction set: [instruction-set.md](instruction-set.md)
 - addressing modes: [addressing-modes.md](addressing-modes.md)
-- CPU index: [INDEX.md](INDEX.md)
+- CPU index: [README.md](README.md)
 
 ## sources
 
