@@ -19,6 +19,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Screen tricks
 | topic | what a tested page would show | where to start |
 |---|---|---|
+| A demo that starts from the BASIC screen | an effect that begins with the blue screen and its text just as they are, and takes them away | [tasks/print-to-screen.md](tasks/print-to-screen.md) |
 | AGSP with sprites | the sprite pointers lie in cells of the picture: how to keep both right; a panel in the black area | [effects/agsp.md](effects/agsp.md) |
 | A whole program that survives the VSP crash | code, music and graphics arranged so that the bytes at `7` and `F` are safe, run with VICE's model of the crash and on real machines | [effects/dma-delay.md](effects/dma-delay.md) |
 | VSP, line crunch and AGSP on NTSC | 65 cycles per line | [effects/agsp.md](effects/agsp.md) |

@@ -143,6 +143,9 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `hammarberg.github.io` | `check` | Tool page. |
 | `www.sidmusic.org` | `check` | Tool page. |
 | `style64.org` | `check` | Tool page. |
+| `nurpax.github.io` | `check` | Tool page. |
+| `manpages.debian.org` | `check` | Manuals of the tools in Debian. |
+| `commodore-news.com` | `check` | News: good for which tools exist, not for technical facts. |
 | `turbo.style64.org` | `check` | Tool page. |
 | `www.oxyron.de` | `check` | Tool page. |
 | `www.ffd2.com` | `check` | Copies of the magazine C= Hacking: technique articles with source code. |

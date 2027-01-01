@@ -16,6 +16,7 @@ These pages go from a first program in the drive to a loader that fetches files 
 | Send data fast | [fast-transfer.md](fast-transfer.md) | Two bits at a time, 15 times as fast as the KERNAL |
 | Load while the demo runs | [irq-loader.md](irq-loader.md) | A complete loader: 247 bytes in the C64, 417 in the drive |
 | Load without the directory | [direct-load.md](direct-load.md) | Track and sector in place of a name; up to 72 frames less for each file |
+| PETSCII art in the directory | [directory-art.md](directory-art.md) | A drawing on every disk, with a mark like `[2/3]`; from Petmate to Kick Assembler |
 | Load a picture behind a running effect | [load-picture.md](load-picture.md) | Packed Koala picture, shown on one frame; how to lay the file on the disk |
 | Make the normal `LOAD` fast | [fast-load.md](fast-load.md) | `LOAD"GAME",8,1` in less than half the time, through `$0330` |
 

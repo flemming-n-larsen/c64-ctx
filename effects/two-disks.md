@@ -14,6 +14,7 @@ When a demo does not fit on one disk, somebody has to change it. This one shows 
 - The demo knows which disk is in the drive by the names of the files. It tries to load a part that is only on the other disk. If the file is not found or the disk cannot be read, it waits half a second and tries again.
 - Loading runs in the main program and everything on the screen in the interrupt, so the failed tries cannot be seen or heard.
 - No disk, the old disk and a wrong disk all give the same answer: not yet. The demo needs no list of errors.
+- Files that are loaded by track and sector have no name to look for. Then the title of the disk tells which one it is: [../drive/direct-load.md](../drive/direct-load.md).
 - Every disk has an ID of two characters, and the drive remembers the one it saw last. On a disk with another ID, each read ends with error 11. A search, job `$B0`, makes the drive take over the new ID. [Our loader](../drive/irq-loader.md) does this by itself.
 - The page that asks is loaded before it is needed, and stays in memory for the way back to disk 1.
 
@@ -114,6 +115,7 @@ How the loader takes over the ID in the drive stands in [../drive/irq-loader.md]
 ## links
 - the same demo from one disk: [multi-part.md](multi-part.md)
 - the loader: [../drive/irq-loader.md](../drive/irq-loader.md)
+- a drawing and the number of the disk in the directory: [../drive/directory-art.md](../drive/directory-art.md)
 - programs in the drive: [../drive/own-code.md](../drive/own-code.md)
 
 ## sources

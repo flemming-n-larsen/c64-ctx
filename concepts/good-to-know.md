@@ -54,6 +54,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | A new picture can take over color RAM between two frames: copy the upper half below the picture, and the lower half before the beam gets there. | [../drive/load-picture.md](../drive/load-picture.md) |
 | Put the files of a demo close to track 18. The loader reads the directory there for each file, and a small part was in memory 50 frames sooner from track 17 than from track 1. Kick Assembler fills a disk from track 1. | [../effects/multi-part.md](../effects/multi-part.md) |
 | Looking up the name can take longer than loading the file. A file of one block on track 2 took 84 frames by name and 12 by track and sector. | [../drive/direct-load.md](../drive/direct-load.md) |
+| `LOAD"*",8,1` goes past `DEL` lines to the first program. So PETSCII art can stand above the program in the directory. | [../drive/directory-art.md](../drive/directory-art.md) |
 | `LOAD` of the KERNAL never comes back when eight sprites are on the screen. Turn them off first, or use a loader that does not count cycles. | [../drive/load-picture.md](../drive/load-picture.md) |
 | Let the C64 change ATN for each pair of bits. Then bad lines, sprites and interrupts do no harm while loading. | [../drive/fast-transfer.md](../drive/fast-transfer.md) |
 | A fast loader that works on PAL can fail on NTSC: the C64 is 4 % faster there, the drive is not. | [../drive/fast-transfer.md](../drive/fast-transfer.md) |

@@ -1,131 +1,84 @@
-// Explained in drive/direct-load.md: Load files by track and sector, without reading the directory for each of them.
-// This source makes the disk direct-load.d64
+// Explained in drive/direct-load.md: Files from track 1 on, loaded by track and sector from a table made with the disk.
+// This source makes direct-load-1.d64 and direct-load-2.d64. The directory has one file and a line for the eye
 //! run: cycles=60000000
-//! disk: direct-load.d64
+//! disk: direct-load-1.d64
 
-.const FILES  = 4
-.const BLOCKS = List().add(2, 9, 1, 5)  // blocks of 254 bytes, with the two bytes of the address
-.const AREA   = $4000           // here the files go
-.const DIRECTORY = $6000        // and here the directory
-.const ROUNDS = 4
+#import "disk-places.asm"
+
+.const AREA       = $4000       // here the files go
+.const TITLE      = $7000       // and here the sector with the title of the disk
+.const INTERLEAVE = 12
+.const FILES      = 5           // four on disk 1, one on disk 2
 .const p = $f7                  // page zero, 2 bytes
 
-.segmentdef Main [start=$0801]
-.segmentdef File0 [start=AREA]
+.encoding "petscii_upper"
+.segmentdef Main  [start=$0801]
 .segmentdef File1 [start=AREA]
 .segmentdef File2 [start=AREA]
 .segmentdef File3 [start=AREA]
-.segmentdef More  [start=AREA]
-.disk [filename="direct-load.d64", name="DIRECT", id="DL", interleave=12] {
+.segmentdef File4 [start=AREA]
+.segmentdef File5 [start=AREA]
+.disk [filename="direct-load-1.d64", name="ATLAS [1/2]", id="D1", interleave=INTERLEAVE] {
     [name="DEMO", type="prg", segments="Main"],
-    [name="FILE A", type="prg", segments="File0"],
-    [name="FILE B", type="prg", segments="File1"],
-    [name="MORE 1", type="prg", segments="More"],     // so that the next two stand in the
-    [name="MORE 2", type="prg", segments="More"],     // second sector of the directory
-    [name="MORE 3", type="prg", segments="More"],
-    [name="MORE 4", type="prg", segments="More"],
-    [name="MORE 5", type="prg", segments="More"],
-    [name="FILE C", type="prg", segments="File2"],
-    [name="FILE D", type="prg", segments="File3"]
+    [name=@"\$c0\$c0 C64 ATLAS \$c0\$c0", type="del"],
+    [name="1", type="prg", hide, segments="File1"],
+    [name="2", type="prg", hide, segments="File2"],
+    [name="3", type="prg", hide, segments="File3"],
+    [name="4", type="prg", hide, segments="File4"]
 }
-.macro Data(number) { .fill BLOCKS.get(number)*254 - 2, (i & 255) ^ (number*37 + 90) }
-.segment File0
-    Data(0)
+.disk [filename="direct-load-2.d64", name="ATLAS [2/2]", id="D2", interleave=INTERLEAVE] {
+    [name=@"\$c0\$c0 C64 ATLAS \$c0\$c0", type="del"],
+    [name="5", type="prg", hide, segments="File5"]
+}
+
+// ---- the files. In a demo these are parts, pictures and music; they stand before the main program ----
 .segment File1
-    Data(1)
+file1:  .fill 500, i ^ 90
+file1_end:
 .segment File2
-    Data(2)
+file2:  .fill 11000, i ^ 127
+file2_end:
 .segment File3
-    Data(3)
-.segment More
-    .byte 0
+file3:  .fill 200, i ^ 164
+file3_end:
+.segment File4
+file4:  .fill 1200, i ^ 201
+file4_end:
+.segment File5
+file5:  .fill 3000, i ^ 238
+file5_end:
 
 .segment Main
 BasicUpstart2(start)
 * = $0810
 #import "loader.asm"
 
-// ---- find out where the files are: once for each disk ----
-read_directory: {               // the directory itself is loaded as a file that begins on track 18, sector 1
-    lda #<DIRECTORY
+// ---- which disk is in the drive? ----
+// Out: A = the number behind the [ in the title of the disk. Carry set: no title like that, or not readable
+which_disk: {
+    lda #<TITLE
     sta loader.to
-    lda #>DIRECTORY
+    lda #>TITLE
     sta loader.to+1
-    ldx #<directory
-    ldy #>directory
-    jmp loader.load_to
-directory: .byte 1, 18, 1
-           .fill 13, 0
-}
-// The place of the file with the name at X/Y: track in A, sector in X. Carry set: not there
-find: {
-    stx name
-    sty name+1
-    lda #<DIRECTORY
-    sta p
-    lda #>DIRECTORY
-    sta p+1
-sector:
-    lda #8                      // 8 files in each sector
-    sta left
-file:
-    ldy #0
-    lda (p),y
-    bpl next                    // not a closed file
+    ldx #<title
+    ldy #>title
+    jsr loader.load_to          // from sector 0 of track 18, and the directory comes after it
+    bcs end
     ldx #0
-    ldy #3
-!:  lda name: $ffff,x
-    cmp (p),y
-    bne next
-    iny
+!:  lda TITLE + $90 - 2,x       // the title begins at byte $90, and the first two bytes are not sent
     inx
     cpx #16
+    beq end                     // the carry is set here
+    cmp #'['
     bne !-
-    ldy #2
-    lda (p),y
-    tax
-    dey
-    lda (p),y
+    lda TITLE + $90 - 2,x
     clc
+end:
     rts
-next:
-    lda p
-    clc
-    adc #32
-    sta p
-    bcc !+
-    inc p+1
-!:  dec left
-    bne file
-    lda p                       // 254 bytes came from each sector
-    sec
-    sbc #2
-    sta p
-    bcs !+
-    dec p+1
-!:  lda p
-    cmp loader.to               // the end of what was loaded
-    lda p+1
-    sbc loader.to+1
-    bcc sector
-    rts
-left: .byte 0
+title: .byte 1, 18, 0
+       .fill 13, 0
 }
 
-// ---- test: load all files by name and by place, and count the frames ----
-.encoding "petscii_upper"
-.macro Name(text) {
-    .text text
-    .fill 16 - text.size(), $a0
-}
-.align $100
-names:  Name("FILE A")
-        Name("FILE B")
-        Name("FILE C")
-        Name("FILE D")
-missing: Name("FILE E")
-places: .fill 16*FILES, 0       // 1, track, sector
-.encoding "screencode_upper"
 start:
     jsr loader.install
     sei
@@ -152,83 +105,30 @@ start:
     inx
     cpx #250
     bne !-
-    ldx #159
-!:  lda title,x
+    ldx #39
+!:  lda head,x
     sta $0400 + 6*40,x
-    lda title + 160,x
-    sta $0400 + 10*40,x
-    dex
-    cpx #255
-    bne !-
-
-    Time()
-    jsr read_directory
-    bcc !+
-    jmp wrong
-!:  lda since
-    sta directory_time
-    ldx #0
-look:
-    stx file
-    txa
-    asl
-    asl
-    asl
-    asl
-    sta at
-    adc #<names
-    tax
-    ldy #>names
-    jsr find
-    bcc !+
-    jmp wrong
-!:  ldy at
-    sta places + 1,y
-    txa
-    sta places + 2,y
-    lda #1
-    sta places,y
-    ldx file
-    inx
-    cpx #FILES
-    bne look
-    ldx #<missing
-    ldy #>missing
-    jsr find
-    bcs !+
-    jmp wrong
-!:
-round:
-    ldx #0
-by_name:
-    stx file
-    lda #0
-    jsr measure
-    ldx file
-    inx
-    cpx #FILES
-    bne by_name
-    ldx #0
-by_place:
-    stx file
-    lda #16*(FILES + 1)
-    jsr measure
-    ldx file
-    inx
-    cpx #FILES
-    bne by_place
-    dec rounds
-    bne round
-
-    jsr print
-    ldx #FILES - 1              // by place MUST be faster for every file
-!:  lda place_low,x
-    cmp name_low,x
-    lda place_high,x
-    sbc name_high,x
-    bcs wrong
     dex
     bpl !-
+    jsr which_disk
+    bcs wrong
+    cmp #'1'
+    bne wrong
+next:
+    jsr load_file
+    bcs wrong
+    inc file
+    lda file
+    cmp #FILES - 1
+    bne next
+change:                         //! insert: direct-load-2.d64
+    nop
+!:  jsr which_disk              // until the other disk is there
+    bcs !-
+    cmp #'2'
+    bne !-
+    jsr load_file
+    bcs wrong
     lda #5
     sta $d020
 !:  lda $d012
@@ -246,49 +146,55 @@ wrong:
     sta $d020
     jmp wrong
 
-.macro Time() {
-    lda frame
-!:  cmp frame                   // begin with a new frame
-    beq !-
+// ---- load the file with the number in "file", show the numbers, and check every byte. Carry set: wrong ----
+load_file: {
     lda #0
     sta since
     sta since+1
-}
-measure: {                      // A = 0: by name, 80: by place. File number in "file"
-    sta how
-    jsr clear
-    Time()
     lda file
     asl
     asl
     asl
     asl
-    adc how: #0
-    adc #<names
+    adc #<places
     tax
-    lda #>names
+    lda #>places
     adc #0
     tay
     jsr loader.load
     bcc !+
-    jmp wrong
-!:  ldx file
-    lda how
-    beq !+
-    inx
-    inx
-    inx
-    inx
+    rts
 !:  lda since
-    clc
-    adc name_low,x
-    sta name_low,x
+    sta frames
     lda since+1
-    adc name_high,x
-    sta name_high,x
-    ldx file                    // is every byte right?
-    lda key,x
-    sta xor
+    sta frames+1
+    ldx file                    // the line of the screen
+    lda line_low,x
+    sta print.to
+    lda line_high,x
+    sta print.to+1
+    txa
+    clc
+    adc #1
+    Print(6)
+    lda blocks,x
+    Print(13)
+    txa
+    asl
+    asl
+    asl
+    asl
+    tay
+    lda places + 2,y
+    pha
+    lda places + 1,y
+    Print(21)
+    pla
+    Print(29)
+    lda frames+1
+    sta print.number+1
+    lda frames
+    Print(37)
     lda #<AREA
     sta p
     lda #>AREA
@@ -296,11 +202,10 @@ measure: {                      // A = 0: by name, 80: by place. File number in 
     ldy #0
 compare:
     tya
-    eor xor: #0
+    eor key,x
     cmp (p),y
-    beq !+
-    jmp wrong
-!:  iny
+    bne bad
+    iny
     bne !+
     inc p+1
 !:  tya
@@ -309,92 +214,75 @@ compare:
     lda p+1
     cmp end_high,x
     bne compare
+    clc
     rts
-}
-clear: {
-    ldx #0
-    lda #$ee
-!:  .for (var i = 0; i < 9; i++) sta AREA + i*256,x
-    inx
-    bne !-
+bad:
+    sec
     rts
+frames: .word 0
 }
-.function Place(i) .return i == 2*FILES ? $0400 + 13*40 + 20 : $0400 + (8 + mod(i, FILES))*40 + (i < FILES ? 20 : 30)
-print: {                        // the average of all rounds, and the time for the directory
-    ldx #2*FILES
-next:
-    lda directory_time
-    cpx #2*FILES
-    beq one
-    lda name_low,x
-    sta low
-    lda name_high,x
-    .for (var i = 1; i < ROUNDS; i = i*2) {
-        lsr
-        ror low
-    }
-    lda low
-one:
-    ldy to_low,x
-    sty to
-    ldy to_high,x
-    sty to+1
-    ldy #'0' - 1                // hundreds, tens and ones
-    sec
-!:  iny
-    sbc #100
-    bcs !-
-    adc #100
-    sty digits
-    ldy #'0' - 1
-    sec
-!:  iny
+.macro Print(column) {          // the number in A (and in print.number+1), the last digit in this column. X stays
+    ldy #column
+    jsr print
+}
+print: {
+    sta number
+nextdigit:
+    lda #0                      // number / 10, the rest is the digit
+    stx old_x
+    ldx #16
+!:  asl number
+    rol number+1
+    rol
+    cmp #10
+    bcc !+
     sbc #10
-    bcs !-
-    adc #10 + '0'
-    sty digits + 1
-    sta digits + 2
-    ldy #2
-!:  lda digits,y
+    inc number
+!:  dex
+    bne !--
+    ldx old_x
+    ora #'0'
     sta to: $ffff,y
     dey
-    bpl !-
-    dex
-    bpl next
+    lda number
+    ora number+1
+    bne nextdigit
     rts
-low:    .byte 0
-digits: .fill 3, 0
-to_low:  .fill 2*FILES + 1, <Place(i)
-to_high: .fill 2*FILES + 1, >Place(i)
+number: .word 0
+old_x:  .byte 0
 }
 irq:
     pha
     lda #1
     sta $d019
-    inc frame
     inc since
     bne !+
     inc since+1
 !:  pla
     rti
-frame:  .byte 0
-since:  .word 0
-file:   .byte 0
-at:     .byte 0
-rounds: .byte ROUNDS
-directory_time: .byte 0
-name_low:   .fill FILES, 0
-place_low:  .fill FILES, 0
-name_high:  .fill FILES, 0
-place_high: .fill FILES, 0
-key:      .fill FILES, i*37 + 90
-end_low:  .fill FILES, <(AREA + BLOCKS.get(i)*254 - 2)
-end_high: .fill FILES, >(AREA + BLOCKS.get(i)*254 - 2)
-title:  .text "   FILE  BLOCKS  BY NAME  BY PLACE      "
-        .text "                                        "
-        .text "   A        2                           "
-        .text "   B        9                           "
-        .text "   C        1                           "
-        .text "   D        5                           "
-        .text "                                        "
-        .text "   DIRECTORY                            "
+since: .word 0
+file:  .byte 0
+key:      .byte 90, 127, 164, 201, 238
+end_low:  .byte <file1_end, <file2_end, <file3_end, <file4_end, <file5_end
+end_high: .byte >file1_end, >file2_end, >file3_end, >file4_end, >file5_end
+line_low:  .fill FILES, <($0400 + (8 + i)*40)
+line_high: .fill FILES, >($0400 + (8 + i)*40)
+.encoding "screencode_upper"
+head:  .text "   FILE  BLOCKS  TRACK  SECTOR  FRAMES  "
+
+// ---- where the files are: the last thing in the program, so that its own size is known ----
+.const SIZES1 = List().add(Blocks(file1, file1_end), Blocks(file2, file2_end), Blocks(file3, file3_end), Blocks(file4, file4_end))
+.const SIZES2 = List().add(Blocks(file5, file5_end))
+blocks:
+    .fill SIZES1.size(), SIZES1.get(i)
+    .fill SIZES2.size(), SIZES2.get(i)
+places:
+    .const MAIN = Blocks($0801, places + 16*FILES)      // the program comes first on disk 1
+    .const DISK1 = Places(List().add(MAIN).addAll(SIZES1), INTERLEAVE)
+    .const DISK2 = Places(SIZES2, INTERLEAVE)
+    .for (var i = 1; i < DISK1.size(); i++) Place(DISK1.get(i))
+    .for (var i = 0; i < DISK2.size(); i++) Place(DISK2.get(i))
+.macro Place(place) {           // in place of a name
+    .byte 1, >place, <place
+    .fill 13, 0
+}

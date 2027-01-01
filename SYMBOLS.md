@@ -320,12 +320,14 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `CPX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `CPY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `CTRL` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
+| `DART` | [drive/directory-art.md](drive/directory-art.md) |  |
 | `DATA` | [basic/routines.md](basic/routines.md) | basic/keywords.md |
 | `DCM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
 | `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `DEBUG` | [asm/kickassembler.md](asm/kickassembler.md) |  |
 | `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md, concepts/good-to-know.md |
 | `DEF` | [basic/keywords.md](basic/keywords.md) |  |
+| `DEL` | [concepts/good-to-know.md](concepts/good-to-know.md) |  |
 | `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/self-modifying-code.md |
 | `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `DIM` | [basic/routines.md](basic/routines.md) | basic/variables.md, basic/keywords.md |
