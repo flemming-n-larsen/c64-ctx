@@ -38,8 +38,8 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `math` | [math/INDEX.md](math/INDEX.md) | 6502 arithmetic: multiply, divide, trig, fixed-point, float, log, exp |
 | `algorithms` | [algorithms/INDEX.md](algorithms/INDEX.md) | Sort, PRNG, number conversion, compression, lines, 3D |
 | `optimization` | [optimization/INDEX.md](optimization/INDEX.md) | Cycle reduction, loop unrolling, speedcode, sizecoding, KERNAL avoidance |
-| `asm` | [asm/INDEX.md](asm/INDEX.md) | ACME, KickAssembler, CA65, 64tass, Buddy, MADS syntax and directives |
-| `toolchains` | [toolchains/INDEX.md](toolchains/INDEX.md) | VICE and per-assembler source-to-`.prg` build workflows |
+| `asm` | [asm/INDEX.md](asm/INDEX.md) | Kick Assembler, and reading source for ACME, 64tass and ca65 |
+| `toolchains` | [toolchains/INDEX.md](toolchains/INDEX.md) | Build with Kick Assembler, run and debug in VICE |
 | `tasks` | [tasks/INDEX.md](tasks/INDEX.md) | Practical recipes: print, keyboard, load/save, sprites, custom charset |
 | `examples` | [examples/INDEX.md](examples/INDEX.md) | Runnable BASIC listings and per-assembler `.prg` programs |
 | `tools` | [tools/INDEX.md](tools/INDEX.md) | Crunchers, graphics editors, music editors, emulators, transfer tools |
@@ -55,7 +55,7 @@ Content is derived from:
 - **C64 Programmer's Reference Guide** (Commodore, 1982) — BASIC V2 language semantics
 - **Original Commodore/peripheral manuals** — VIC-II geometry, 1351 mouse, Passport MIDI, and 1541 architecture
 - **HVSC SID File Format Description** — PSID/RSID container structure and constraints
-- Assembler manuals (ACME, KickAssembler, CA65/cc65, 64tass) — `asm/` and `toolchains/` pages
+- Assembler manuals (Kick Assembler, ACME, 64tass, ca65) — `asm/` pages
 
 See [ATTRIBUTION.md](ATTRIBUTION.md) for full attribution details.
 

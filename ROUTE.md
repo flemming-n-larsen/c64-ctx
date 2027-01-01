@@ -19,14 +19,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [algorithms/number-conversion.md](algorithms/number-conversion.md) | Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed. | decimal, hexadecimal, BCD, number to text, text to number, bit reversal, number conversion |
 | [algorithms/rng.md](algorithms/rng.md) | Random numbers from shift registers: 5 to 30 cycles, their periods, and a fair range. | random number, LFSR, xorshift, random seed, random range, rng |
 | [algorithms/sort.md](algorithms/sort.md) | Sort bytes: insertion, Shell and counting sort compared, 298 to 816750 cycles. | sort, insertion sort, shell sort, counting sort, sorted list |
-| [asm/64tass.md](asm/64tass.md) | 64tass directives, output options and label scoping. | 64tass, directives, output options, label scoping |
-| [asm/acme.md](asm/acme.md) | ACME directives, expressions and output formats. | ACME, directives, pseudo opcodes, output formats |
-| [asm/buddy.md](asm/buddy.md) | Buddy, a resident C64 assembler: directives and its label and macro limits. | Buddy assembler, resident assembler, native assembler, label limit, buddy |
-| [asm/ca65.md](asm/ca65.md) | CA65 directives, segments and the ld65 linker configuration. | ca65, cc65, ld65, segments, linker config |
-| [asm/common-patterns.md](asm/common-patterns.md) | Assembler-agnostic patterns: prg load address, BASIC SYS stub, KERNAL calls. | common patterns, SYS stub, prg header, boilerplate |
-| [asm/kickassembler.md](asm/kickassembler.md) | KickAssembler directives, macros and its scripting language. | KickAssembler, KickAss, scripting, macros, pseudo commands |
-| [asm/mads.md](asm/mads.md) | MADS cross-assembler directives, macros and invocation. | MADS, cross-assembler, directives, invocation |
-| [asm/rosetta.md](asm/rosetta.md) | Side-by-side equivalence of the same construct across four assemblers. | rosetta, syntax translation, assembler comparison, porting source |
+| [asm/kickassembler.md](asm/kickassembler.md) | What each Kick Assembler directive makes, byte by byte, and its pitfalls. | Kick Assembler, KickAss, directives, macros, pseudo commands, segments, encoding, labels, kickassembler |
+| [asm/rosetta.md](asm/rosetta.md) | Read source written for ACME, 64tass or ca65, and turn it into Kick Assembler. | ACME, 64tass, ca65, convert source, translate assembler, port source, syntax, rosetta |
 | [basic/errors.md](basic/errors.md) | All 29 numbered BASIC V2 errors and the conditions that raise each. | BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY, errors |
 | [basic/examples.md](basic/examples.md) | Complete short runnable BASIC V2 listings, as typed. | BASIC examples, runnable listings, sample programs, examples |
 | [basic/functions.md](basic/functions.md) | BASIC V2 built-in functions with return types and argument constraints. | BASIC functions, string functions, numeric functions, return types, functions |
@@ -91,12 +85,9 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [effects/starfield.md](effects/starfield.md) | Starfield with ROL: stars at four speeds move inside a few characters, with tested code. | starfield, stars, ROL starfield, parallax, character animation |
 | [effects/swing.md](effects/swing.md) | Tech-tech: each raster line of a picture has its own x position, 0-63 pixels, tested code. | tech-tech, techtech, swing, horizontal sine, wide wave, character set switch |
 | [effects/text-without-bad-lines.md](effects/text-without-bad-lines.md) | 25 different rows of text with one bad line, so every line has the same cycles; tested. | no bad lines with text, doubled text lines, repeat text row, YSCROLL trick, line 48, text and 8 sprites, text without bad lines |
-| [examples/64tass-hello.md](examples/64tass-hello.md) | Minimal buildable 64tass program that prints HELLO and returns to BASIC. | 64tass example, hello world, minimal prg, buildable, 64tass hello |
-| [examples/acme-hello.md](examples/acme-hello.md) | Minimal buildable ACME program that prints HELLO and returns to BASIC. | ACME example, hello world, minimal prg, buildable, acme hello |
 | [examples/basic-border-background.md](examples/basic-border-background.md) | Complete BASIC program that changes the border and background colors. | BASIC example, border color, background color, POKE colors, basic border background |
 | [examples/basic-read-key.md](examples/basic-read-key.md) | Complete BASIC program that polls the keyboard and acts on the keypress. | BASIC example, GET keypress, keyboard polling, basic read key |
 | [examples/basic-sys-loader.md](examples/basic-sys-loader.md) | Complete BASIC loader that POKEs machine code from DATA and SYSes it. | BASIC example, DATA loader, SYS loader, machine code from BASIC, basic sys loader |
-| [examples/ca65-minimal-prg.md](examples/ca65-minimal-prg.md) | Minimal buildable cc65 program assembled with ca65 and linked with ld65. | ca65 example, cc65 example, minimal prg, buildable, ca65 minimal prg |
 | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | The smallest Kick Assembler program that shows a sprite; tested. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
 | [game/hiscore.md](game/hiscore.md) | Put a score in the right place in a high score table and move the rest down. | high score, score table, insert, ranking, hiscore |
 | [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
@@ -182,12 +173,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [tasks/print-to-screen.md](tasks/print-to-screen.md) | Write text with `CHROUT`, set the cursor with `PLOT`, or write to the screen directly. | print text, CHROUT, PLOT, cursor position, screen codes, print to screen |
 | [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Start machine code with RUN: the BASIC line, and what the machine is like at the start. | entry point, SYS line, BasicUpstart2, load address, autostart, program entrypoints |
 | [tasks/read-keyboard.md](tasks/read-keyboard.md) | Get a key with `GETIN`, wait for one, and see which key is down now. | read keyboard, GETIN, wait for key, keyboard buffer |
-| [toolchains/64tass-workflow.md](toolchains/64tass-workflow.md) | Build a prg with 64tass and run it in VICE. | 64tass workflow, build and run, command line, prg header |
-| [toolchains/acme-workflow.md](toolchains/acme-workflow.md) | Build a prg with ACME and run it in VICE. | ACME workflow, build and run, command line, cbm output |
-| [toolchains/ca65-workflow.md](toolchains/ca65-workflow.md) | Build a prg with the two-stage ca65 and ld65 flow, then run it in VICE. | ca65 workflow, ld65, two-stage build, build and run |
-| [toolchains/cbm-studio.md](toolchains/cbm-studio.md) | CBM prg Studio project shape and workflow assumptions. | CBM prg Studio, Windows IDE, project setup, cbm studio |
-| [toolchains/kickassembler-workflow.md](toolchains/kickassembler-workflow.md) | Build a prg with KickAssembler on the JVM and run it in VICE. | KickAssembler workflow, java jar, build and run |
-| [toolchains/vice.md](toolchains/vice.md) | Run and debug a prg in VICE: autostart, monitor, command-line flags. | VICE, emulator workflow, autostart, monitor, debugging |
+| [toolchains/vice.md](toolchains/vice.md) | Build with Kick Assembler, run in VICE, and find errors with the monitor; tested commands. | VICE, x64sc, build and run, monitor, breakpoint, trace, stopwatch, screenshot |
 | [tools/compilers.md](tools/compilers.md) | C and other high-level compilers that produce C64 programs. | C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork, compilers |
 | [tools/crunchers.md](tools/crunchers.md) | Compressors for C64 programs and demo data, on PC and on the C64 itself. | crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch |
 | [tools/debuggers.md](tools/debuggers.md) | Debuggers for C64 code: VICE monitor, Retro Debugger, IceBro Lite, C64 Studio. | debugger, breakpoint, memory view, VICE monitor, Retro Debugger, debuggers |

@@ -35,6 +35,11 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| Kick Assembler cuts a number that is too big without a word: `lda #256` becomes `lda #0`. Check with `.errorif`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
+| `.text` in Kick Assembler makes screen codes. For `CHROUT` and file names, use `.encoding "petscii_upper"`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
+| Zero page that is defined below the code costs one byte and one cycle per use. Define it first. | [../asm/kickassembler.md](../asm/kickassembler.md) |
+| `<address + 1` means something else in ca65 than in Kick Assembler and ACME. | [../asm/rosetta.md](../asm/rosetta.md) |
+| Two commands of the VICE monitor time a piece of code without changing it: `sw reset` and `sw`. | [../toolchains/vice.md](../toolchains/vice.md) |
 | The VIC bank can be changed with `$DD02` alone. Then a loader can write whole bytes to `$DD00`, and the picture stays. | [../io/cia2.md](../io/cia2.md) |
 | A read of color RAM has rubbish in the upper half: the byte the VIC-II has just read. Use `AND #$0F`. | [../io/color-ram.md](../io/color-ram.md) |
 | A timer set to n ends every n + 1 cycles. | [../io/cia1.md](../io/cia1.md) |

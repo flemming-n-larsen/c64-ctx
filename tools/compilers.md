@@ -22,7 +22,7 @@ keywords: [C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork]
 ## links
 
 - assemblers: [../asm/INDEX.md](../asm/INDEX.md)
-- ca65 workflow: [../toolchains/ca65-workflow.md](../toolchains/ca65-workflow.md)
+- ca65: [../asm/rosetta.md](../asm/rosetta.md)
 - BASIC: [../basic/INDEX.md](../basic/INDEX.md)
 
 ## sources

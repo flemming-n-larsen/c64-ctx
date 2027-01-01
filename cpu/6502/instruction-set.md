@@ -183,17 +183,6 @@ Flags notation: `—` = none affected; `all` = all flags restored from stack (RT
 | `TXS` | `imp` | `$9A` | 1 | 2 | | — |
 | `TYA` | `imp` | `$98` | 1 | 2 | | N,Z |
 
-## examples
-```asm
-; branch on zero result from prior operation
-BEQ target
-
-; install-sensitive code usually masks IRQ first
-SEI
-; update vectors/registers
-CLI
-```
-
 ## constraints
 - Agents MUST cite exact mnemonic behavior from the local 6502 CPU pages when explaining flag updates.
 - Agents MUST NOT use 65C02-only opcodes as baseline C64 6502-family instructions.

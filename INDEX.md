@@ -56,8 +56,8 @@ source: c64ref
 | Speed optimization, cycle counting, unrolling | [optimization/speed.md](optimization/speed.md) | [optimization/advanced.md](optimization/advanced.md) | KERNAL avoidance, cycle table, speedcode. |
 | Self-modifying code | [optimization/self-modifying-code.md](optimization/self-modifying-code.md) | [optimization/speedcode.md](optimization/speedcode.md) | Change number, address, opcode or jump. |
 | Size optimization / sizecoding | [optimization/sizecoding.md](optimization/sizecoding.md) | [optimization/speedcode.md](optimization/speedcode.md) | ROM routine reuse and byte-saving tricks. |
-| Assembler syntax and directives | [asm/rosetta.md](asm/rosetta.md) | [asm/common-patterns.md](asm/common-patterns.md) | ACME, KickAssembler, CA65, 64tass, Buddy, MADS. |
-| Build/run a `.prg` on PC | [toolchains/vice.md](toolchains/vice.md) | [toolchains/INDEX.md](toolchains/INDEX.md) | Editor-neutral per-assembler build workflows. |
+| Kick Assembler: every directive | [asm/kickassembler.md](asm/kickassembler.md) | [asm/rosetta.md](asm/rosetta.md) | The second page is for source written for ACME, 64tass or ca65. |
+| Build, run, find errors, time code | [toolchains/vice.md](toolchains/vice.md) | [asm/kickassembler.md](asm/kickassembler.md) | Options of VICE and commands of its monitor. |
 | Tools: editors, converters, debuggers, compilers, emulators, transfer | [tools/INDEX.md](tools/INDEX.md) | Matching tool page | PC and native C64 development tools. |
 | Draw graphics or make music | [tools/graphics-editors.md](tools/graphics-editors.md) | [tools/music-editors.md](tools/music-editors.md) | Editors on PC and on the C64, with file formats. |
 | Load from disk during a demo; pack data | [tools/irq-loaders.md](tools/irq-loaders.md) | [tools/crunchers.md](tools/crunchers.md) | Sparkle, Spindle, Bitfire, Krill; Exomizer, TSCrunch, Dali. |

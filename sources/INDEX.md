@@ -60,6 +60,9 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `www.hvsc.c64.org` | `primary` | Owner of the PSID/RSID format specification. |
 | `vice-emu.sourceforge.io` | `primary` | VICE manual: authority on VICE, not on C64 hardware. |
 | `cc65.github.io` | `primary` | ca65/ld65 manual: authority on those tools only. |
+| `theweb.dk` | `primary` | Kick Assembler manual: authority on that tool only. |
+| `github.com/meonwax/acme` | `primary` | Copy of the ACME source with its manual: authority on that tool only. |
+| `github.com/andrzejsliwa/64tass` | `primary` | Copy of the 64tass source with its manual: authority on that tool only. |
 | `github.com/theyamo/CheeseCutter` | `primary` | The tool's own project: authority on that tool only. |
 | `bitbucket.org` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/cobbpg/nuflix-studio` | `primary` | The tool's own project: authority on that tool only. |

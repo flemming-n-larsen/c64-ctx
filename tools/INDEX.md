@@ -18,8 +18,8 @@ source: codebase64.net
 | Transfer files to/from real C64 hardware | [transfer.md](transfer.md) | Final Replay, Codenet, TMPView. |
 | Emulate a C64 on PC | [emulators.md](emulators.md) | VICE, HOXS64, CCS64; VICE workflow in toolchains. |
 | Native assemblers (run on the C64 itself) | [native-tools.md](native-tools.md) | Turbo Assembler, Ass Blaster, TMPx; native packers/linkers. |
-| Cross-assembler syntax and features | [../asm/INDEX.md](../asm/INDEX.md) | ACME, KickAssembler, CA65, 64tass. |
-| Cross-assembler build workflows | [../toolchains/INDEX.md](../toolchains/INDEX.md) | Source → `.prg` → VICE per assembler. |
+| Cross-assembler syntax and features | [../asm/INDEX.md](../asm/INDEX.md) | Kick Assembler, ACME, 64tass, ca65. |
+| Build and run | [../toolchains/INDEX.md](../toolchains/INDEX.md) | Kick Assembler and VICE. |
 | Run/debug on VICE emulator | [../toolchains/vice.md](../toolchains/vice.md) | Autostart, monitor, command-line flags. |
 
 ## pages

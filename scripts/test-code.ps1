@@ -44,7 +44,7 @@ if ([version]$version -lt [version]$MinimumVersion) {
 }
 
 # Pages and headings whose subject is a different assembler.
-$otherDialectPaths = '^(asm/(acme|ca65|64tass|buddy|mads)|toolchains/(acme|ca65|64tass)-workflow|examples/(acme|ca65|64tass)-)'
+$otherDialectPaths = '^$'
 $otherDialectHeading = '\b(ACME|CA65|cc65|64tass|Buddy|MADS)\b'
 $mnemonics = 'adc|and|asl|bcc|bcs|beq|bit|bmi|bne|bpl|brk|bvc|bvs|clc|cld|cli|clv|cmp|cpx|cpy|dec|dex|dey|eor|inc|inx|iny|jmp|jsr|lda|ldx|ldy|lsr|nop|ora|pha|php|pla|plp|rol|ror|rti|rts|sbc|sec|sed|sei|sta|stx|sty|tax|tay|tsx|txa|txs|tya|lax|sax|dcp|isc|slo|rla|sre|rra|anc|alr|arr|sbx'
 # Matches an instruction at line start, or after a label / macro-style prefix.
@@ -68,7 +68,8 @@ function Get-SkipReason($Block) {
 # Coarse, static reasons a block cannot be Kick Assembler source. One block can have several.
 function Get-Symptoms($Block) {
     $code = @($Block.Body | ForEach-Object { ($_ -replace '//.*$', '') -replace '"[^"]*"', '""' })
-    if ($code -match ';') { 'semicolon-comment' }
+    # A `;` in a comment, in text or inside .for ( ; ; ) is fine.
+    if (($code -replace '//.*', '' -replace '"[^"\n]*"', '' -replace '(?m)\.for\s*\([^\n]*?;[^\n]*?;[^\n]*', '') -match ';') { 'semicolon-comment' }
     if ($code -match "(?i)^(?!\s*($mnemonics)\b)[A-Za-z_]\w*(\s+($mnemonics)\b.*|\s*)$") { 'label-without-colon' }
     if ($code -match '^\s*(!(to|cpu|macro|align|byte|word|source|zone)\b|\.(segment|setcpu|export|proc|endproc)\b)') { 'other-dialect-directive' }
 }
