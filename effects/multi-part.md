@@ -24,12 +24,12 @@ Frames after the start of a part, in eight runs that began with the disk in diff
 
 | while this part runs | its cycles per frame | this is loaded | disk blocks | files on tracks 1 and 2 | on tracks 17 and 16 |
 |---|---:|---|---:|---:|---:|
-| 1, letters | 7,900 | part 2 | 7 | 141 | 89 |
-| 2, plasma | 10,500 | part 3 and the packed picture | 4 + 9 | 329–378 | 277 |
-| 3, picture | 2,700 | part 4 | 2 | 97–145 | 103–104 |
-| 4, text | 7,100 | part 1 | 2 | 98–146 | 102 |
+| 1, letters | 7,900 | part 2 | 7 | 151 | 99 |
+| 2, plasma | 10,500 | part 3 and the packed picture | 4 + 9 | 335–339 | 237–287 |
+| 3, picture | 2,700 | part 4 | 2 | 145–146 | 60–103 |
+| 4, text | 7,100 | part 1 | 2 | 98–146 | 101 |
 
-- The directory is on track 18, and the loader reads it for each file. Files close to it are found sooner. Kick Assembler fills the disk from track 1.
+- The directory is on track 18, and the loader reads it for each file. Files close to it are found sooner. Kick Assembler fills the disk from track 1. With track and sector in place of the names, this way is saved: [../drive/direct-load.md](../drive/direct-load.md) has the numbers for this demo.
 - A small file is not much faster than a large one when the drive has had a pause: the two blocks of part 4 need about as long as the nine blocks of the picture that follow directly after part 3.
 
 ### The same demo, loaded in a black pause

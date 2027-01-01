@@ -43,6 +43,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Ask for another disk | [effects/two-disks.md](effects/two-disks.md) | [drive/irq-loader.md](drive/irq-loader.md) | The demo notices the new disk by itself. |
 | A demo in several parts from disk | [effects/multi-part.md](effects/multi-part.md) | [drive/load-picture.md](drive/load-picture.md) | Parts loaded while the one before runs; makes the disk. |
 | Load a picture while another part runs | [drive/load-picture.md](drive/load-picture.md) | [algorithms/packers.md](algorithms/packers.md) | Packed Koala picture, shown on one frame. |
+| Load by track and sector | [drive/direct-load.md](drive/direct-load.md) | [drive/irq-loader.md](drive/irq-loader.md) | The directory is read once; frames saved for each file. |
 | Load while music and an effect run | [drive/irq-loader.md](drive/irq-loader.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | A small loader with source, and the finished ones. |
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |

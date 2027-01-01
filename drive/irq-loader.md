@@ -44,8 +44,8 @@ With less than 10, the next sector has already passed the head when the drive is
 ### Memory
 | what | bytes |
 |---|---:|
-| loader in the C64, must stay | 240 |
-| program in the drive, from `$0500` | 404 |
+| loader in the C64, must stay | 247 |
+| program in the drive, from `$0500` | 417 |
 | zero page in the C64, `$FB`–`$FE` | 4 |
 
 ## examples
@@ -109,7 +109,7 @@ wait:
 ## constraints
 - Only one drive may be on the bus, and it MUST be a 1541 or work exactly like one.
 - While `load` runs, no interrupt may write to `$DD00`. Change the VIC bank with `$DD02`: `$3C` is bank 0, `$3D` bank 1, `$3E` bank 2 and `$3F` bank 3. This works at any time, because the loader keeps bits 0 and 1 of `$DD00` at 0 and takes them out of what it reads.
-- A name MUST have 16 characters. Fill it up with `$A0`.
+- A name MUST have 16 characters. Fill it up with `$A0`. It MUST NOT begin with byte 0 or 1: these are commands, 0 for the way back to the DOS and 1 for [a file by track and sector](direct-load.md).
 - The file goes to the address in its first two bytes. The loader does not check whether something else is there.
 - The KERNAL cannot use the drive while the program is in it. Send 16 zero bytes with `send`, and the drive goes back to the DOS. Before the next `load`, call `install` again.
 - The disk may be changed between two calls of `load`. The program in the drive takes over the ID of the new disk: see [../effects/two-disks.md](../effects/two-disks.md).
@@ -130,6 +130,7 @@ wait:
 - directory and sectors: [../io/disk-formats.md](../io/disk-formats.md)
 - finished loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 - a picture behind a running effect: [load-picture.md](load-picture.md)
+- save the time for the directory: [direct-load.md](direct-load.md)
 - load less: [../algorithms/packers.md](../algorithms/packers.md)
 
 ## sources

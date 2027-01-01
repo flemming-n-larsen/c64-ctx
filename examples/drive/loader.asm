@@ -7,7 +7,7 @@
 .const DRIVE = $0500            // where the program goes in the drive
 .const ON    = %1000            // $DD00: ATN pulled down. Bits 0 and 1 stay 0: $DD02 chooses the VIC bank
 .const OFF   = 0
-.const to    = $fb              // zero page of the loader: two bytes
+.label to    = $fb              // zero page of the loader: two bytes, loader.to for load_to
 .const from  = $fd              // and two more, free again after the name is sent
 .const SECOND = $ff93
 .const CIOUT  = $ffa8
@@ -17,9 +17,15 @@
 // ---- the loader: this stays in memory ----
 // Load the file with the name at X/Y, 16 characters, filled up with $A0. The file goes to the
 // address in its first two bytes. Out: carry set = not found or not readable
+// Or, in place of a name: 1, track, sector and 13 bytes more. Then the directory is not read
 load:
     jsr send
     jmp receive
+// The same, but all bytes of the file go to the address in "to", also the first two
+load_to:
+    jsr send
+    lda #1
+    bne receive.all_bytes
 
 // Send 16 bytes from X/Y, each bit when the drive is ready for it
 send: {
@@ -53,6 +59,7 @@ bits: .byte 0
 
 receive: {
     lda #0
+all_bytes:
     sta first
 nextblock:
     bit $dd00                   // bit 6 = CLOCK: low while the drive reads from the disk
@@ -195,6 +202,12 @@ nextchar:
     rts
 
 search:
+    cmp #1                      // no name: we get track and sector
+    bne by_name
+    lda name + 1
+    ldx name + 2
+    jmp block
+by_name:
     lda #18                     // the directory begins on track 18, sector 1
     ldx #1
 nextsector:
