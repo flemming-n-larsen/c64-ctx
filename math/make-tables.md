@@ -33,15 +33,13 @@ Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 togeth
 | sine, logarithm or a power without any table | the routines in BASIC ROM, about one frame for each value: [float.md](float.md) |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/math/make-tables.asm](../examples/math/make-tables.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
+```kickass excerpt
 .const v = $fb                  // 16 bits
-
-* = $0810
+// ...
 // The four tables of ../math/multiply.md, 2048 bytes: n * n / 4, and the same for n - 255
 make_squares: {
     ldx #0
@@ -110,49 +108,6 @@ make_sine: {
     rts
 }
 make_sine_end:
-quarter: .fill 65, round(127*sin(toRadians(i*360/256)))
-
-// ---- test: compare with tables that the assembler made ----
-.errorif make_squares_end - make_squares != 84, "size"
-.errorif make_sine_end - make_sine != 31, "size"
-start:
-    TestInit()
-    Timed(make_squares)
-    Cycles(30467, 30467)
-    Timed(make_sine)
-    Cycles(2538, 2538)
-    ldx #0
-all:
-    .for (var p = 0; p < 8; p++) {
-        lda squares_low + p*$100,x
-        cmp want + p*$100,x
-        Equal()
-    }
-    lda sine,x
-    cmp want_sine,x
-    Equal()
-    inx
-    beq !+
-    jmp all
-!:  lda sine + 256
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-#import "measure.asm"
-.align $100
-want:
-    .fill 512, <floor(i*i/4)
-    .fill 512, >floor(i*i/4)
-    .fill 512, <floor((i-255)*(i-255)/4)
-    .fill 512, >floor((i-255)*(i-255)/4)
-want_sine: .fill 256, round(127*sin(toRadians(i*360/256)))
-.align $100
-.label squares_low = *          // not in the file
-.label squares_high = * + $200
-.label squares2_low = * + $400
-.label squares2_high = * + $600
-.label sine = * + $800
 ```
 
 ## constraints
@@ -172,5 +127,5 @@ want_sine: .fill 256, round(127*sin(toRadians(i*360/256)))
 - code that is made at the start: [../optimization/speedcode.md](../optimization/speedcode.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

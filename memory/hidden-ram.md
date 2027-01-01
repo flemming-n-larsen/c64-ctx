@@ -19,13 +19,11 @@ keywords: [hidden RAM, processor port, RAM under port, sprite collision, copy pr
 | `$0001` | value of the port | RAM |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/memory/hidden-ram.asm](../examples/memory/hidden-ram.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Write A into the RAM at $0000 (X = 0) or $0001 (X = 1). The port keeps its value.
 writehidden: {
     sta $3fff                   // the VIC reads this byte all the time below the picture
@@ -83,51 +81,6 @@ bits: .byte 0
 * = $0a00
 dot: .byte $80
      .fill 62, 0
-
-// ---- test ----
-start:
-    sei
-    lda #0                      // no double size, standard colors
-    sta $d01d
-    sta $d017
-    sta $d01c
-    sta $d010
-    ldy #5
-!:  sty count
-    lda first,y
-    ldx #0
-    jsr writehidden
-    ldy count
-    lda second,y
-    ldx #1
-    jsr writehidden
-    ldx #0
-    jsr readhidden
-    ldy count
-    cmp first,y
-    Equal()
-    ldx #1
-    jsr readhidden
-    ldy count
-    cmp second,y
-    Equal()
-    lda $00                     // the port is as before
-    cmp #$2f
-    Equal()
-    lda $01
-    cmp #$37
-    Equal()
-    ldy count
-    dey
-    bpl !-
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-count:  .byte 0
-first:  .byte $00, $ff, $a5, $12, $81, $7e
-second: .byte $ff, $00, $3c, $34, $01, $80
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -149,5 +102,5 @@ second: .byte $ff, $00, $3c, $34, $01, $80
 - collisions: [../sprites/collisions.md](../sprites/collisions.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - idea: codebase64.net, [RAM beneath $00 and $01](https://codebase64.net/doku.php?id=base:ram_beneath_00_and_01) — CC BY-NC-SA 4.0. The code is this repository's own.

@@ -77,65 +77,13 @@ The CPU stops in cycle 12 of a bad line and gets the bus back in cycle 55, unles
 | no line with 1 cycle left | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 
 ## examples — the picture
-```kickass
-// The same work three times. A light bar shows how long it takes.
-BasicUpstart2(start)
+The whole program: [../examples/sprites/cost.asm](../examples/sprites/cost.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const LINES = 24               // work: this many PAL lines
-
-* = $0810
-start:
-    sei
-    lda #0
-    sta $3fff                   // plain background
-    sta $d020
-    sta $d010
-    sta $d021
-    lda #$ff
-    sta $d017                   // double height: 42 lines
-    ldx #7
-!:  lda #BALLOON/64
-    sta $07f8,x
-    lda #1
-    sta $d027,x
-    txa
-    asl
-    tay
-    lda xs,x
-    sta $d000,y
-    dex
-    bpl !-
-
-frame:
-!:  bit $d011
-    bmi !-
-    lda #46
-    jsr line
-    lda #$0b                    // no bad lines in this frame
-    sta $d011
-    lda #49
-    jsr line
-    lda #$1b
-    sta $d011
-
-    ldx #0                      // no sprites
-    lda #70
-    jsr bar
-    ldx #%00001111              // sprites 0-3
-    lda #120
-    jsr bar
-    ldx #%01010101              // sprites 0, 2, 4, 6
-    lda #180
-    jsr bar
-    lda #252
-    jsr line
-finished:                       //! pal: line=252 hits>=20
-                                //! picture: images/sprite-cost.png
-    nop
-!:  bit $d011
-    bpl !-
-    jmp frame
-
+// ...
 bar:                            // X = sprites, A = first line
     stx $d015
     sec
@@ -168,28 +116,6 @@ line:
 xs: .byte 50, 80, 110, 140, 170, 200, 230, 255
 
 * = $3000
-BALLOON:
-    .byte %00000000, %01111111, %00000000
-    .byte %00000001, %11111111, %11000000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000111, %11011111, %11110000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000010, %11111111, %10100000
-    .byte %00000001, %01111111, %01000000
-    .byte %00000001, %00111110, %01000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00011100, %00000000
 ```
 
 ## examples — the numbers
@@ -290,119 +216,42 @@ expect: .byte 5*LINE,5*LINE,5*LINE,5*LINE,5*LINE,10*LINE,5*LINE,10*LINE,7*LINE,9
 ```
 
 ## examples — cycles after a bad line
-Six sprites twice, with a `NOP` that starts in cycle 11 of a bad line. The next `NOP` starts in cycle 8 of the next line with sprites 0–5, but already in cycle 56 of the same line with sprites 1–6. Both programs are at the same place in cycle 10:
+Six sprites twice, with a `NOP` that starts in cycle 11 of a bad line. The next `NOP` starts in cycle 8 of the next line with sprites 0–5, but already in cycle 56 of the same line with sprites 1–6. Both programs are at the same place in cycle 10.
 
-```kickass
-// The first cycles after a bad line, with six sprites: numbers 0-5, then 1-6.
-BasicUpstart2(start)
-//! run: cycles=6000000
+The whole program: [../examples/sprites/cost-bad-line.asm](../examples/sprites/cost-bad-line.asm)
+
+The most important lines:
+
+```kickass excerpt
 .const LINE  = 88              // irq1; stable point two lines later
 .const WAIT1 = 432             // to line 99, cycle 11
 .const WAIT2 = 1100             // to a line below the first six sprites
 .const WAIT3 = 2229             // to line 163, cycle 11
-.macro wait(n) {
-    .if (mod(n, 2) == 1) { bit $00 }
-    .fill floor((n - mod(n, 2) * 3) / 2), $ea
-}
-* = $0810
-start:
-    sei
-    lda #$35
-    sta $01
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    ldx #7
-!:  txa
-    asl
-    tay
-    lda xs,x
-    sta $d000,y
-    dex
-    bpl !-
-    lda #0
-    sta $d010
-    sta $d015
-    sta $d017
-    lda #$1b
-    sta $d011
-    lda #LINE
-    sta $d012
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:
-    inc count
-    bne main
-    jmp main
-count: .byte 0
-xs: .byte 40,70,100,130,160,190,220,250
-    .align $100
-irq1:
-    pha
-    txa
-    pha
-    lda #<irq2
-    sta $fffe
-    lda #>irq2
-    sta $ffff
-    inc $d012
-    asl $d019
-    tsx
-    cli
-    .fill 14, $ea
-irq2:
-    txs
-    ldx #$08
-!:  dex
-    bne !-
-    bit $00
-    lda $d012
-    cmp $d012
-    beq stable
+// ...
 stable:
     lda #95                     // line 99 is a bad line inside the sprites
     .for (var i = 0; i < 8; i++) sta $d001 + i*2
     lda #%00111111              // sprites 0-5
     sta $d015
     wait(WAIT1)
-low:                            //! pal: line=99 cycle=11 hits>=100
+low:
     nop                         // the bad line stops this one half way
-low2:                           //! pal: line=100 cycle=8 hits>=100
+low2:
     nop
-low3:                           //! pal: line=100 cycle=10 hits>=100
+low3:
     wait(WAIT2)
     lda #%01111110              // sprites 1-6, on lower lines
     sta $d015
     lda #159
     .for (var i = 0; i < 8; i++) sta $d001 + i*2
     wait(WAIT3)
-high:                           //! pal: line=163 cycle=11 hits>=100
+high:
     nop                         // the bad line stops this one half way
-high2:                          //! pal: line=163 cycle=56 hits>=100
+high2:
     nop
-high3:                          //! pal: line=164 cycle=10 hits>=100
+high3:
     wait(20)
     lda #0
-    sta $d015
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    asl $d019
-    pla
-    tax
-    pla
-    rti
 ```
 
 ## constraints
@@ -423,7 +272,7 @@ high3:                          //! pal: line=164 cycle=10 hits>=100
 - setup: [display.md](display.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)
 - the balloon: [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!", lines 200–240
 - the same numbers: [Programmer's Reference Guide, chapter 3](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf), lines 610–640

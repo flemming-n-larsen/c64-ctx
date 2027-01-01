@@ -73,86 +73,16 @@ Column 8 in the first character row shows how it works. All eight lines have the
 ## examples
 The test picture gives every cell and line its own expected color: `(column + row + line in row) and 15`.
 
-```kickass
-// FLI, multicolor bitmap: a new screen matrix on every raster line (PAL).
-//! run: cycles=9000000
-BasicUpstart2(start)
+The whole program: [../examples/display-modes/fli.asm](../examples/display-modes/fli.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const DELAY = 43                   // measured: 42, 43 and 44 give a correct picture
 .const LINE  = $2d                  // irq1; stable point two lines later
 .const FIRST = 51                   // first FLI line
-
-.macro wait(n) {                    // n cycles, n = 0 or n >= 2
-    .if (mod(n, 2) == 1) { bit $00 }
-    .fill floor((n - mod(n, 2) * 3) / 2), $ea
-}
-
-* = $0810
-start:
-    sei
-    lda #$35
-    sta $01
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #<nmi
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    lda #$02                        // VIC bank $4000-$7FFF
-    sta $dd00
-    lda #0
-    sta $d020
-    sta $d021
-    lda #$18                        // multicolor
-    sta $d016
-    lda #$3c                        // bitmap on; YSCROLL 4 keeps line 51 free
-    sta $d011
-    lda #LINE
-    sta $d012
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                               // irregular load, so jitter is not hidden
-    inc count
-    bne main
-    inc $3000,x
-    jmp main
-count:  .byte 0
-nmi:
-    rti
-
-    .align $100
-irq1:
-    pha
-    txa
-    pha
-    lda #<irq2
-    sta $fffe
-    lda #>irq2
-    sta $ffff
-    inc $d012
-    asl $d019
-    tsx
-    cli
-    .fill 14, $ea
-irq2:
-    txs
-    ldx #$08
-!:  dex
-    bne !-
-    bit $00
-    lda $d012
-    cmp $d012
-    beq stable
-stable:                             //! pal: line=47 cycle=3 hits>=200
+// ...
+stable:
     wait(200 + DELAY)
     ldx #0
 line:                               // 23 cycles: all a bad line leaves over
@@ -165,27 +95,7 @@ line:                               // 23 cycles: all a bad line leaves over
     bne line
     lda #$3c
     sta $d011
-frameend:                           //! pal: line=249 hits>=200
-                                    //! image: pal=113c14b1086237f4
-                                    //! picture: images/fli.png
-                                    //! zoom: images/fli-zoom.png from=images/fli.png area=32,35,48,16 scale=10 grid=8x8
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    asl $d019
-    pla
-    tax
-    pla
-    rti
-
-    .align $100
-d018:   .fill 200, (mod(i, 8) << 4) | $08
-    .align $100
-d011:   .fill 200, $38 | mod(FIRST + i, 8)
-
+// ...
 // Test picture: line k of every cell takes its color from screen matrix k.
 // Expected color at (column, line) = (column + row + k) & 15.
 .for (var k = 0; k < 8; k++) {
@@ -212,6 +122,6 @@ d011:   .fill 200, $38 | mod(FIRST + i, 8)
 - editors that save FLI pictures: [../tools/graphics-editors.md](../tools/graphics-editors.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - technique: Pasi Ojala, [C= Hacking 4](http://www.ffd2.com/fridge/chacking/c=hacking4.txt), "FLI - more color to the screen"
 - codebase64.net: [FLI](https://codebase64.net/doku.php?id=base:fli) — CC BY-NC-SA 4.0

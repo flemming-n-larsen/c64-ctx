@@ -27,56 +27,17 @@ keywords: [game loop, frame sync, frameskip, main loop, joystick]
 | NTSC | 60 | 17095 |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/tasks/game-loop.asm](../examples/tasks/game-loop.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=20000000
+The most important lines:
 
-.const LINE = 251               // first line below the screen
-
-* = $0810
-start:
-    sei
-    lda #$7f                    // only the raster interrupt
-    sta $dc0d
-    lda $dc0d
-    lda #<irq
-    sta $0314
-    lda #>irq
-    sta $0315
-    lda #LINE
-    sta $d012
-    lda $d011
-    and #$7f
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    ldx #62                     // a square sprite, in the middle
-    lda #$ff
-!:  sta $0340,x
-    dex
-    bpl !-
-    lda #$0340 / 64
-    sta $07f8
-    lda #1
-    sta $d015
-    sta $d027
-    lda #172
-    sta x
-    lda #140
-    sta y
-    lda frames
-    sta done
-    cli
-
+```kickass excerpt
 // The game loop
 loop:
     lda frames                  // wait for the next frame
 !:  cmp frames
     beq !-
-draw:                           //! pal: line=252 hits>=100
+draw:
     lda x                       // first the picture, while the beam is below the screen
     sta $d000
     lda y
@@ -120,51 +81,6 @@ y: .byte 0
 frames: .byte 0                 // counted by the interrupt
 done:   .byte 0                 // frames the game has calculated
 steps:  .byte 0
-draws:  .byte 0
-
-// ---- test: 100 frames with time enough, then 100 where every fourth picture takes two frames ----
-test: {
-    lda heavy
-    bne late
-    lda steps                   // time enough: one step for each picture
-    cmp draws
-    bne bad
-    cmp #100
-    bcc ok
-    inc heavy
-    lda #0
-    sta steps
-    sta draws
-    rts
-late:
-    lda draws
-    and #3
-    bne !+
-    lda #2                      // lose one frame
-    clc
-    adc done
-wait:
-    cmp frames
-    bne wait
-!:  lda steps
-    cmp #100
-    bcc ok
-    lda draws                   // fewer pictures, but still a step for each frame
-    cmp #90
-    bcs bad
-    lda #0
-    sta steps
-    sta draws
-passed:                         //! pal: line=252-254 hits>=3
-    lda #5                      // green border
-    sta $d020
-ok: rts
-bad:
-    lda #2
-    sta $d020
-    jmp bad
-heavy: .byte 0
-}
 ```
 
 ## constraints
@@ -187,5 +103,5 @@ heavy: .byte 0
 - score: [../game/scoring.md](../game/scoring.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - The code is this repository's own.

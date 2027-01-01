@@ -108,17 +108,18 @@ copy:
 frame:
     ldx #3
 next:
-    lda lines,x
-!:  cmp $d012
-    bne !-
-    ldy #9                      // to the border at the right
-!:  dey
-    bne !-
+    lda colors,x
+    sta color
     lda $dd00                   // bits 2-7 belong to the serial bus
     and #$fc
     ora banks,x
-    sta $dd00
-    lda colors,x
+    tay
+    lda lines,x
+!:  cmp $d012
+    bne !-
+    .fill 25, NOP               // to the border at the right
+    sty $dd00
+    lda color: #0
     sta $d021
     dex
     bpl next

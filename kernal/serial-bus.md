@@ -34,13 +34,11 @@ Registers: [registers.md](registers.md).
 | `M-R` | address low, high, number | reads from it; the answer comes on channel 15 |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/kernal/serial-bus.asm](../examples/kernal/serial-bus.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=8000000
-//! disk: empty
+The most important lines:
 
+```kickass excerpt
 .const SECOND = $ff93
 .const TKSA   = $ff96
 .const ACPTR  = $ffa5
@@ -50,8 +48,7 @@ BasicUpstart2(start)
 .const LISTEN = $ffb1
 .const TALK   = $ffb4
 .const STATUS = $90
-
-* = $0810
+// ...
 // Is there a drive with number A? Carry clear = yes.
 finddevice: {
     ldx #0
@@ -106,65 +103,6 @@ answer: .fill 40, 0
 .encoding "petscii_upper"
 mwrite: .text "M-W"             // write to the memory of the drive: address, number, bytes
         .byte $00, $05, 4, $11, $22, $33, $44
-mwrite_end:
-mread:  .text "M-R"             // read from the memory of the drive: address, number
-        .byte $00, $05, 4
-mread_end:
-init:   .text "I"
-init_end:
-
-// ---- test ----
-start:
-    lda #8
-    jsr finddevice
-    Less()
-    lda #9                      // there is no drive 9
-    jsr finddevice
-    bcs !+
-    Fail()
-!:
-    jsr getanswer               // after power on the drive tells its name: 73
-    lda answer
-    cmp #'7'
-    Equal()
-    lda answer+1
-    cmp #'3'
-    Equal()
-
-    lda #init_end - init
-    ldx #<init
-    ldy #>init
-    jsr command
-    jsr getanswer
-    ldx #ok_end - ok - 1
-!:  lda answer,x
-    cmp ok,x
-    Equal()
-    dex
-    bpl !-
-
-    lda #mwrite_end - mwrite
-    ldx #<mwrite
-    ldy #>mwrite
-    jsr command
-    lda #mread_end - mread
-    ldx #<mread
-    ldy #>mread
-    jsr command
-    jsr getanswer
-    ldx #3
-!:  lda answer,x
-    cmp mwrite+6,x
-    Equal()
-    dex
-    bpl !-
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-ok:     .text "00, OK,00,00"
-ok_end:
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -188,6 +126,6 @@ ok_end:
 - fast loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - c64ref: [kernal/kernal_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/kernal/kernal_prg.txt): the calls
 - The code is this repository's own.

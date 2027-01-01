@@ -24,15 +24,15 @@ keywords: [music under ROM, music under I/O, ghost registers, memory map, bank s
 ## examples
 The two small tunes at the end stand in the place of real ones.
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000 sid=6581,8580
+The whole program: [../examples/music/tune-integration.asm](../examples/music/tune-integration.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const ROM_TUNE = $e000         // behind the KERNAL
 .const IO_TUNE = $d000          // behind the I/O chips
 .const regs = $0340             // 25 bytes for a tune that cannot reach the SID
-
-* = $0810
+// ...
 // Jump to X/Y with another memory map. A goes in unchanged: the number of the song.
 .macro Call(map) {
     stx address
@@ -87,109 +87,6 @@ io_irq:
     ldy #>IO_TUNE+3
     jsr io_call
     jmp $ea31
-
-start:
-    ldy #>rom_data
-    ldx #>ROM_TUNE
-    jsr copy
-    ldy #>io_data
-    ldx #>IO_TUNE
-    jsr copy
-
-    sei
-    lda #0
-    ldx #<ROM_TUNE
-    ldy #>ROM_TUNE
-    jsr rom_call
-    lda #<rom_irq
-    sta $0314
-    lda #>rom_irq
-    sta $0315
-    cli
-    jsr listen
-
-    sei
-    lda #0
-    ldx #<IO_TUNE
-    ldy #>IO_TUNE
-    jsr io_call
-    lda #<io_irq
-    sta $0314
-    lda #>io_irq
-    sta $0315
-    cli
-    jsr listen
-    lda #GREEN
-    sta $d020
-    sei
-!:  lda #100
-!:  cmp $d012
-    beq !-
-!:  cmp $d012
-    bne !-
-passed:                         //! pal: line=100 hits>=100
-    jmp !---
-
-// ---- test: voice 3 must be silent first, and come up to full level when the tune plays ----
-listen: {
-    lda #0
-    sta $d412
-    sta $d413
-    sta $d414
-    ldx #0
-    ldy #0
-!:  lda $d41c
-    beq silent
-    inx
-    bne !-
-    iny
-    bne !-
-wrong:
-    lda #RED
-    sta $d020
-    jmp *-3
-silent:
-    lda $a2
-    clc
-    adc #20                     // after 20 interrupts
-!:  cmp $a2
-    bne !-
-    lda $d41c
-    cmp #255
-    bne wrong
-    lda #'.'                    // the KERNAL works as before
-    jmp $ffd2
-}
-
-// ---- two small tunes: play counts to 5 and then starts a note on voice 3 ----
-.macro Tune(sid) {
-    jmp init
-    dec wait                    // play
-    bne !+
-    lda #$f0
-    sta sid+20
-    lda #34
-    sta sid+15
-    lda #%00100001
-    sta sid+18
-!:  rts
-init:
-    ldx #24
-    lda #0
-!:  sta sid,x
-    dex
-    bpl !-
-    lda #15
-    sta sid+24
-    lda #5
-    sta wait
-    rts
-wait: .byte 0
-}
-.align $100
-rom_data: .pseudopc ROM_TUNE { Tune($d400) }
-.align $100
-io_data:  .pseudopc IO_TUNE { Tune(regs) }
 ```
 
 ## constraints
@@ -210,5 +107,5 @@ io_data:  .pseudopc IO_TUNE { Tune(regs) }
 - processor port: [../io/processor-port.md](../io/processor-port.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - idea: codebase64.net, [Avoiding the $D000-$DFFF issue for playing music](https://codebase64.net/doku.php?id=base:avoiding_the_d000-_dfff_issue_for_playing_music) — CC BY-NC-SA 4.0. The code is this repository's own.

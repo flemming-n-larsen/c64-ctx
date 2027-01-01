@@ -51,15 +51,13 @@ Octave 4 has the A of 440 Hz. The number of a note is 12 × octave + place in th
 | B | `$01FA` | `$03F5` | `$07E9` | `$0FD3` | `$1FA6` | `$3F4C` | `$7E97` | `$FD2F` |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/sid/frequency-table.asm](../examples/sid/frequency-table.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=30000000
+The most important lines:
 
+```kickass excerpt
 .const note = $02
-
-* = $0810
+// ...
 // ---- the table: A of octave 4 is 440 Hz, and note 57 of 96 ----
 .const PAL = 985248             // cycles per second
 .const NTSC = 1022727
@@ -104,98 +102,6 @@ system: {                       // changes A and X
     lsr
     rts
 }
-
-// ---- test: the time of 1, 2, 4 ... 128 waves of each note, in all 8 octaves ----
-.const waves = $03
-.const octave = $04
-.const tone = $05
-start:
-    TestInit()
-    jsr system
-    lda #0
-    rol
-    sta is_ntsc
-    lda #1
-    sta waves
-    lda #0
-    sta note
-    sta tone
-all:
-    ldx note
-    jsr play
-    lda #%00001000              // from 0
-    sta $d412
-    lda #%00100000              // sawtooth
-    ldy #%00010001
-    ldx waves
-    sta $d412
-    lda #$ff
-    sta $dd04
-    sta $dd05
-    sty $dd0e                   // count cycles
-high:
-!:  lda $d41b
-    bpl !-
-!:  lda $d41b
-    bmi !-
-    dex
-    bne high
-    lda #0
-    sta $dd0e
-    lda #$ff                    // cycles, minus the right number, plus 128
-    sec
-    sbc $dd04
-    sta time
-    lda #$ff
-    sbc $dd05
-    sta time+1
-    ldx tone
-    lda is_ntsc
-    beq !+
-    txa
-    clc
-    adc #12
-    tax
-!:  sec
-    lda time
-    sbc right_low,x
-    sta time
-    lda time+1
-    sbc right_high,x
-    sta time+1
-    lda time
-    clc
-    adc #128
-    sta time
-    lda time+1
-    adc #0
-    Equal()
-    lda time
-    cmp #255
-    Less()
-    inc note
-    inc tone
-    lda tone
-    cmp #12
-    bne !+
-    lda #0
-    sta tone
-    asl waves
-!:  lda note
-    cmp #95
-    beq !+
-    jmp all
-!:  jsr test_frame
-passed:                         //! pal: line=100 hits>=1
-                                //! ntsc: line=100 hits>=1
-    jmp *-3
-time: .word 0
-// cycles of one wave in octave 0: clock / frequency
-.function Wave(n) .return round((n < 12 ? PAL : NTSC) / (440 * pow(2, (mod(n, 12) - 57) / 12)))
-right_low:  .fill 24, <Wave(i)
-right_high: .fill 24, >Wave(i)
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -217,5 +123,5 @@ right_high: .fill 24, >Wave(i)
 - PAL and NTSC: [../vic/variants.md](../vic/variants.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - idea: codebase64.net, [How to calculate your own SID frequency table](https://codebase64.net/doku.php?id=base:how_to_calculate_your_own_sid_frequency_table) — CC BY-NC-SA 4.0

@@ -22,64 +22,14 @@ Every number below is a VICE monitor measurement of the program in `## examples`
 - A main loop of fixed length can hide jitter: with a regular 35-cycle loop, `irq1` entered at the same cycle on every frame after the first. A test needs irregular load, which is what `main` in the example is for.
 
 ## examples
-```kickass
-BasicUpstart2(start)
+The whole program: [../examples/irq/stable-timing.asm](../examples/irq/stable-timing.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const LINE = $64               // irq1 line; LINE and LINE+1 MUST NOT be bad lines
-
-start:
-    sei
-    lda #$35                    // IRQ and NMI vectors are read from RAM at $FFFA-$FFFF
-    sta $01
-    lda #$7f                    // CIA interrupt sources off
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<nmi
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    lda $d011                   // raster compare bit 8 = 0
-    and #$7f
-    sta $d011
-    lda #$01                    // raster IRQ on
-    sta $d01a
-    asl $d019                   // acknowledge anything pending
-    lda #$01
-    sta $fb
-    cli
-
-// Test load only: instructions of 2-7 cycles in an irregular order,
-// so the IRQ arrives at every possible point. Replace with the real main program.
-main:
-    lda $fb
-    asl
-    bcc !+
-    eor #$1d
-!:  sta $fb
-    and #$03
-    tax
-!:  dex
-    bpl !-
-    inc $0400,x
-    lda ($fc),y
-    pha
-    pla
-    lsr $fd
-    jmp main
-
-nmi:
-    rti
-
-    .align $100                 // keeps the branches below inside one page
-irq1:                           //! pal: line=100 cycle=9-15 hits>=1000
+// ...
+irq1:
     sta savea+1
     stx savex+1
     sty savey+1
@@ -103,7 +53,7 @@ irq1:                           //! pal: line=100 cycle=9-15 hits>=1000
     nop
     nop
     nop
-irq2:                           //! pal: line=101 cycle=9-10 hits>=1000
+irq2:
     txs
     ldx #$08
 !:  dex
@@ -112,8 +62,8 @@ irq2:                           //! pal: line=101 cycle=9-10 hits>=1000
     lda $d012
     cmp $d012
     beq stable
-stable:                         //! pal: line=102 cycle=3 hits>=1000
-                                //! ntsc: line=102 cycle=1-2
+stable:
+
     inc $d020                   // cycle-exact effect code goes here
     dec $d020
     lda #<irq1
@@ -162,5 +112,5 @@ savey:
 - VIC timing: [../vic/timing.md](../vic/timing.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - codebase64.net: [Interrupts](https://codebase64.net/doku.php?id=base%3Ainterrupts) — CC BY-NC-SA 4.0; background on the double-IRQ technique. The routine and all numbers on this page are this repository's own.

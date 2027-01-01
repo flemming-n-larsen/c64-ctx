@@ -30,55 +30,16 @@ keywords: [credits, vertical scroll, scroll up, D011, YSCROLL, 24 rows, end text
 ![White lines of text in the middle of the screen, cut off at the top](../images/credits.png)
 
 ## examples
-The program is complete.
+The whole program: [../examples/effects/credits.asm](../examples/effects/credits.asm)
 
-```kickass
-// Text that scrolls up over the whole screen, one pixel per frame.
-BasicUpstart2(start)
-//! run: cycles=12000000
+The most important lines:
 
+```kickass excerpt
 .const SCREEN = $0400
 .const fine = $fb
 .const from = $fc                       // the next line of the text
-
-* = $0810
-start:
-    sei
-    ldx #0
-!:  lda #' '
-    .for (var p = 0; p < 4; p++) sta SCREEN + p*250,x
-    lda #1
-    .for (var p = 0; p < 4; p++) sta $d800 + p*250,x
-    inx
-    cpx #250
-    bne !-
-    lda #0
-    sta $d020
-    sta $d021
-    lda #7
-    sta fine
-    lda #<text
-    sta from
-    lda #>text
-    sta from+1
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    lda #<irq
-    sta $0314
-    lda #>irq
-    sta $0315
-    lda #250
-    sta $d012
-    lda #$17                            // 24 rows, YSCROLL 7
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-    jmp *
-
-irq:                                    //! pal: line=250 hits>=100
+// ...
+irq:
     asl $d019
     dec fine
     bmi row
@@ -102,8 +63,8 @@ row:
     sta SCREEN + 24*40,y
     dey
     bpl !-
-moved:                                  //! picture: images/credits.png cycles=8000000
-                                        //! pal: line=104-105 hits>=20
+moved:
+
     lda from
     clc
     adc #40
@@ -120,47 +81,6 @@ moved:                                  //! picture: images/credits.png cycles=8
     lda #>text
     sta from+1
 !:  jmp $ea81
-write:                                  // after line 247, so no bad line is made or lost
-    lda fine
-    ora #$10
-    sta $d011
-    rts
-
-.encoding "screencode_upper"
-.macro Line(s) {
-    .fill floor((40 - s.size()) / 2), ' '
-    .text s
-    .fill 40 - s.size() - floor((40 - s.size()) / 2), ' '
-}
-text:
-    Line("A GAME BY")
-    Line("")
-    Line("NOBODY IN PARTICULAR")
-    Line("")
-    Line("")
-    Line("GRAPHICS")
-    Line("")
-    Line("SOMEBODY WITH A JOYSTICK")
-    Line("")
-    Line("")
-    Line("MUSIC")
-    Line("")
-    Line("THREE VOICES AND A FILTER")
-    Line("")
-    Line("")
-    Line("TESTING")
-    Line("")
-    Line("A CAT ON THE KEYBOARD")
-    Line("")
-    Line("")
-    Line("THANK YOU FOR PLAYING")
-    Line("")
-    Line("* * *")
-    Line("")
-    Line("")
-    Line("")
-    Line("")
-text_end:
 ```
 
 ## constraints
@@ -183,5 +103,5 @@ text_end:
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - The code is this repository's own.

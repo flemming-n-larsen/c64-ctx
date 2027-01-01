@@ -23,13 +23,11 @@ keywords: [pitfalls, common mistakes, missing #, 16-bit increment, signed compar
 | `JMP ($12FF)` | wrong high byte | see [6502/addressing-modes.md](6502/addressing-modes.md) |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/cpu/pitfalls.asm](../examples/cpu/pitfalls.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Each pair: the way that looks right, and the way that is right.
 
 // 16 bit: INC does not change the carry, so the high byte is asked with BNE
@@ -117,94 +115,6 @@ signed_right: {
 }
 
 number: .word 0
-
-// ---- test ----
-.macro Number(value) {
-    lda #<value
-    sta number
-    lda #>value
-    sta number+1
-}
-.macro Is(value) {
-    lda number
-    cmp #<value
-    Equal()
-    lda number+1
-    cmp #>value
-    Equal()
-}
-start:
-    sei
-    Number($12ff)
-    clc
-    jsr step_wrong
-    Is($1200)                   // wrong: the high byte stands still
-    Number($12ff)
-    jsr step_right
-    Is($1300)
-
-    sec
-    lda #5
-    jsr add_wrong
-    cmp #16                     // one too much
-    Equal()
-    sec
-    lda #5
-    jsr add_right
-    cmp #15
-    Equal()
-
-    jsr loop_wrong
-    cpy #20
-    Equal()
-    jsr loop_right
-    cpy #5
-    Equal()
-
-    jsr clear_wrong
-    cpy #1                      // one round instead of 200
-    Equal()
-    jsr clear_right
-    cpy #200
-    Equal()
-
-    lda #$80                    // -128 is smaller than 127
-    jsr signed_wrong
-    and #$80
-    Equal()                     // N clear: "not smaller"
-    lda #$80
-    jsr signed_right
-    and #$80
-    cmp #$80
-    Equal()
-
-    lda #$a9                    // LDA 5 reads from address 5, LDA #5 is the number
-    sta $05
-    lda 5
-    cmp #$a9
-    Equal()
-    lda #5
-    cmp $05
-    beq bad
-
-    lda #$42                    // STA changes no flag, LDA and PLA do
-    sta number
-    ldx #0
-    sta number
-    Equal()
-    lda #1
-    pha
-    lda #0
-    pla
-    beq bad
-
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-bad:
-    Fail()
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -224,5 +134,5 @@ bad:
 - code that changes itself: [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - idea: codebase64.net, [Common pitfalls](https://codebase64.net/doku.php?id=base:common_pitfalls) — CC BY-NC-SA 4.0. The code is this repository's own.

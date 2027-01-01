@@ -1,10 +1,10 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-Run every measured Kick Assembler block in VICE and compare the measurement with what the page claims.
+Run every measured Kick Assembler program in VICE and compare the measurement with what the page claims.
 
 .DESCRIPTION
-A code block takes part when it contains `//!` directives. A directive belongs to the
+A code block or a file in examples/ takes part when it contains `//!` directives. A directive belongs to the
 nearest label at or above it and states where VICE must find that label:
 
     stable:                 //! pal: line=102 cycle=3
@@ -43,7 +43,7 @@ param(
     [string]$X64sc = $(if ($env:VICE_X64SC) { $env:VICE_X64SC } else { 'C:\Tools\GTK3VICE-3.11-win64\bin\x64sc.exe' }),
     [string]$KickAss = $(if ($env:KICKASS_JAR) { $env:KICKASS_JAR } else { 'C:\Tools\KickAssembler\KickAss.jar' }),
     [string]$MinimumVice = '3.11',
-    # Test only these Markdown files instead of the whole corpus.
+    # Test only these Markdown files, with the example files they link to, or these .asm files.
     [string[]]$Path
 )
 
@@ -138,8 +138,7 @@ function Format-Range($range) {
     return "$($range.Min)-$($range.Max)"
 }
 
-$files = if ($Path) { $Path | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
-$blocks = @(foreach ($file in $files) { Get-CodeBlocks $file $repoRoot } ) | Where-Object { ($_.Body -join "`n") -match '//!' }
+$blocks = @(Get-Programs $Path $repoRoot) | Where-Object { ($_.Body -join "`n") -match '//!' }
 
 $failures = 0
 $claimCount = 0
@@ -153,7 +152,7 @@ try {
         $source = Join-Path $dir 'block.asm'
         $program = Join-Path $dir 'block.prg'
         Set-Content -LiteralPath $source -Value $block.Body
-        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') 2>&1) -join "`n"
+        $assembly = (& java -jar $KickAss $source -o $program -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') -libdir ($block.Folder ?? $dir) 2>&1) -join "`n"
         if ($LASTEXITCODE -ne 0) {
             Write-Host "FAIL $($block.File):$($block.Line)  does not assemble" -ForegroundColor Red
             $failures++

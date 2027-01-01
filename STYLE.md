@@ -100,7 +100,7 @@ keywords: [serial input, byte read, IEC receive]
 | `lookup` | Compact tables for addresses, symbols, calls, opcodes, codes, or bits. |
 | `constraints` | `MUST`, `SHOULD`, `MUST NOT`, `MAY` rules. |
 | `sequence` | Ordered operational steps for calls or tasks. |
-| `examples` | Minimal code or data examples only. |
+| `examples` | Short tested programs, or the most important lines of an example file and a link to it. |
 | `links` | Where to read next. Related pages that do **not** support any fact on this page. |
 | `sources` | Where the facts came from: the upstream citation, plus the local pages this page's facts rest on. |
 
@@ -114,10 +114,12 @@ A page is verified when a test reproduces its claims, not when someone has read 
 
 | item | rule |
 |---|---|
+| Example file `examples/**/*.asm` | A complete program of 100 lines or more, tested like a block on a page. See `## example-files`. |
+| Code fence `kickass excerpt` | Lines copied from the example file that the page links to. `// ...` stands for lines left out. `scripts/audit.ps1` rejects an excerpt that differs from the file. |
 | Code fence tag `kickass` | A complete Kick Assembler source. It MAY import `measure.asm`, and nothing else. `scripts/test-code.ps1` assembles it exactly as written. |
-| `//!` directive | A measured claim inside a `kickass` block. `scripts/test-vice.ps1` runs the block in x64sc and fails unless the measurement equals the claim. |
+| `//!` directive | A measured claim inside a `kickass` block or an example file. `scripts/test-vice.ps1` runs the program in x64sc and fails unless the measurement equals the claim. |
 | Code fence tags `basic` and `screen` | A BASIC example and the text that stands on the screen after it. `scripts/test-basic.ps1` types it into x64sc and compares. A table with the columns `typed` and `shown` is tested row by row. How to write them stands at the top of the script. |
-| `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives or a tested BASIC example, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
+| `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, link to an example file that has them, or hold a tested BASIC example, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
 | `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have a `## verification` section. The source MUST be rated `primary` in [sources/INDEX.md](sources/INDEX.md) `## source-trust`. |
 | `verified: pages` | Front matter of a page that only collects facts from other pages. Every table row MUST link to a page with `verified: vice` or `verified: source`; the audit checks it. |
 | `verified: links` | Front matter of a list of programs or sites. Everything said about each one MUST be read on its own page, and `## verification` MUST start with `- Checked:`, what, and the date. It says nothing about how good a program is. |
@@ -127,6 +129,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - What is connected: `//! cartridge: 8`, `16` or `ultimax` starts the block as a cartridge. `//! port1: mouse` and `//! port2: paddles` put a device in a port. `//! midi: passport` adds a MIDI cartridge. `//! disk: empty` gives a new disk.
 - `//! image: pal=<hash>[,<hash>...]` locks the picture. It stands under a label that runs once per frame, after the picture is drawn, and lists one hash per frame the picture alternates between. The picture MUST first be compared with an independent model, and `## verification` MUST say so; a hash alone only proves that nothing changed.
 - Timing and cycle numbers on a verified page MUST be measured. A number that was calculated MUST NOT be stated.
+- Two runs of a program do not start at the same cycle. When a test passes once and fails the next time, the program depends on its start: fix the program, for example where it waits for a line in `$D012`.
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.
 - Pages with routines that calculate something SHOULD test all inputs, or many random ones, and MUST measure cycles with [scripts/lib/measure.asm](scripts/lib/measure.asm). The block imports it with `#import "measure.asm"`; the scripts know where it is. The program reaches the label `passed:` only when every result and every cycle number is right.
 - Test programs for interrupt timing MUST use irregular main-program load. A main loop of fixed length can lock to the frame and hide jitter; see [irq/stable-timing.md](irq/stable-timing.md).
@@ -137,11 +140,20 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - Public pages that a page builds on MUST be credited in `## sources` with name, author when known, link and license. Text and code MUST NOT be copied unless the license allows it.
 - A fact MUST NOT be corrected from memory. A correction needs a test or a primary source; otherwise the statement is deleted once the check is done. Questions, guesses and notes about earlier errors MUST NOT be kept.
 
+## example-files
+Long programs are files, so a page stays short and the program can be built as it is.
+
+- A program of 100 lines or more MUST be a file in `examples/`. A shorter one SHOULD stay on its page.
+- The path follows the page: the program of `math/trig.md` is `examples/math/trig.asm`. A second program of the same page gets an ending, such as `cost-bad-line.asm`.
+- The first line names the page. The routines stand first; everything after `// ---- test ----` is only the test.
+- The page MUST link to the file, and SHOULD show the lines that a reader needs to understand it, as a `kickass excerpt`. Excerpts SHOULD be 60 lines or less. Facts, tables and limits stand on the page, not only in the file.
+- Data such as pictures, character sets, sprites, tunes and levels are files beside the program, read with `.import binary`, `LoadPicture` or `LoadSid`. Tables that a formula makes stay in the code. Data MUST be our own work, or have a license that allows it, with credit in `## sources`.
+
 ## pictures
 A picture shows what a mode or effect looks like; tables beside it show why.
 
 - A tested page about something visible MUST have pictures. When a page without them is worked on, they SHOULD be added. `scripts/audit.ps1` rejects tested pages without a picture in `effects`, `display-modes`, `graphics` and `sprites`.
-- Pictures MUST come from the tested example on the page, never from other people's work. `//! picture:`, `//! zoom:` and `//! blend:` name them, and `scripts/pictures.ps1 -Update -Path <page>` makes them. Without `-Update` the script checks them.
+- Pictures MUST come from the page's tested example, never from other people's work. `//! picture:`, `//! zoom:` and `//! blend:` name them, and `scripts/pictures.ps1 -Update -Path <page>` makes them. Without `-Update` the script checks them.
 - A page about a display mode SHOULD show how the mode works: an enlarged part, and a table of the colors, registers or memory behind it. The color fields `images/color-0.png` to `images/color-f.png` can be used in tables.
 - When the picture alternates between frames, show every frame side by side, and the mean of them.
 - Pictures and RGB values MUST use the Colodore palette in [colors/palette.md](colors/palette.md). `scripts/pictures.ps1` and `scripts/test-vice.ps1` set VICE to it; VICE's own default colors are different.

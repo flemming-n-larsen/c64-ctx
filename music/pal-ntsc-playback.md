@@ -26,16 +26,16 @@ In 512 frames of the computer there were 428 or 429 calls for a PAL tune on NTSC
 ## examples
 The test uses a play routine that only counts.
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=25000000
+The whole program: [../examples/music/pal-ntsc-playback.asm](../examples/music/pal-ntsc-playback.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const PAL = 985248             // cycles per second
 .const NTSC = 1022727
 .const PAL_FRAME = 312 * 63
 .const NTSC_FRAME = 263 * 65
-
-* = $0810
+// ...
 // Cycles between two calls, minus 1: how long a frame of the tune's own system is, on this one
 .function Timer(frame, clock, here) .return round(frame * here / clock) - 1
 timer_low:  .byte <Timer(PAL_FRAME, PAL, PAL), <Timer(PAL_FRAME, PAL, NTSC)
@@ -85,72 +85,6 @@ system: {
     lsr
     rts
 }
-
-// ---- test: count the calls in 512 frames ----
-.const mode = $02
-play:
-    inc calls
-    bne !+
-    inc calls+1
-!:  rts
-calls: .word 0
-
-start:
-    lda #0
-    sta mode
-both:
-    ldx mode
-    jsr start_music
-    jsr line
-    sei
-    lda #0
-    sta calls
-    sta calls+1
-    cli
-    ldx #0
-!:  jsr line
-    jsr line
-    dex
-    bne !-
-    sei
-    jsr system
-    lda mode
-    adc #0
-    tax
-    lda calls
-    sec
-    sbc right_low,x
-    tay
-    lda calls+1
-    sbc right_high,x
-    bne wrong
-    cpy #2                      // the right number, or one more
-    bcs wrong
-    lda mode
-    eor #2
-    sta mode
-    bne both
-    lda #GREEN
-    sta $d020
-!:  jsr line
-passed:                         //! pal: line=101 hits>=1
-                                //! ntsc: line=101 hits>=1
-    jmp !-
-wrong:
-    lda #RED
-    sta $d020
-    jmp *-3
-line: {
-    lda #100
-!:  cmp $d012
-    bne !-
-!:  cmp $d012
-    beq !-
-    rts
-}
-// 512 frames of this system, in frames of the tune's system
-right_low:  .byte <512, <428, <611, <512
-right_high: .byte >512, >428, >611, >512
 ```
 
 ## constraints
@@ -172,5 +106,5 @@ right_high: .byte >512, >428, >611, >512
 - CIA timers: [../io/cia1.md](../io/cia1.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - idea: codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) — CC BY-NC-SA 4.0. Its value for an NTSC tune on PAL is wrong, see [../sources/INDEX.md](../sources/INDEX.md).

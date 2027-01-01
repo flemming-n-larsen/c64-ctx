@@ -1,7 +1,7 @@
 #requires -Version 7
 <#
 .SYNOPSIS
-Extract every fenced code block in the corpus and assemble the 6502 ones with Kick Assembler.
+Assemble every 6502 code block in the corpus and every file in examples/ with Kick Assembler.
 
 .DESCRIPTION
 Each block is assembled alone and exactly as written: no added origin, symbols or
@@ -68,8 +68,8 @@ function Get-SkipReason($Block) {
 # Coarse, static reasons a block cannot be Kick Assembler source. One block can have several.
 function Get-Symptoms($Block) {
     $code = @($Block.Body | ForEach-Object { ($_ -replace '//.*$', '') -replace '"[^"]*"', '""' })
-    # A `;` in a comment, in text or inside .for ( ; ; ) is fine.
-    if (($code -replace '//.*', '' -replace '"[^"\n]*"', '' -replace '(?m)\.for\s*\([^\n]*?;[^\n]*?;[^\n]*', '') -match ';') { 'semicolon-comment' }
+    # A `;` in a comment, in text, inside .for ( ; ; ) or before a directive is fine.
+    if (($code -replace '//.*', '' -replace '"[^"\n]*"', '' -replace '(?m)\.for\s*\([^\n]*?;[^\n]*?;[^\n]*', '' -replace ';\s*\.[a-z]', '') -match ';') { 'semicolon-comment' }
     if ($code -match "(?i)^(?!\s*($mnemonics)\b)[A-Za-z_]\w*(\s+($mnemonics)\b.*|\s*)$") { 'label-without-colon' }
     if ($code -match '^\s*(!(to|cpu|macro|align|byte|word|source|zone)\b|\.(segment|setcpu|export|proc|endproc)\b)') { 'other-dialect-directive' }
 }
@@ -78,7 +78,10 @@ function Get-Symptoms($Block) {
 $corpus = Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName | Where-Object {
     [IO.Path]::GetRelativePath($repoRoot, $_.FullName) -notin @('README.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'STYLE.md')
 }
-$blocks = foreach ($file in $corpus) { Get-CodeBlocks $file $repoRoot }
+$blocks = @(
+    foreach ($file in $corpus) { Get-CodeBlocks $file $repoRoot | Where-Object Info -ne 'excerpt' }   # parts of example files
+    foreach ($file in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'examples') -Recurse -Filter '*.asm' -File) { Get-ExampleBlock $file $repoRoot }
+)
 $toAssemble = [System.Collections.Generic.List[object]]::new()
 $skipped = [System.Collections.Generic.List[object]]::new()
 foreach ($block in $blocks) {
@@ -99,7 +102,7 @@ try {
         [void](New-Item -ItemType Directory -Path $dir)
         $source = Join-Path $dir 'block.asm'
         Set-Content -LiteralPath $source -Value $block.Body
-        $output = (& java -jar $using:KickAss $source -o (Join-Path $dir 'block.prg') -libdir (Join-Path $using:PSScriptRoot 'lib') 2>&1) -join "`n"
+        $output = (& java -jar $using:KickAss $source -o (Join-Path $dir 'block.prg') -libdir (Join-Path $using:PSScriptRoot 'lib') -libdir ($block.Folder ?? $dir) 2>&1) -join "`n"
         $ok = $LASTEXITCODE -eq 0
         $message = ''
         $errorLine = 0

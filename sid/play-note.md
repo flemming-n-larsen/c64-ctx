@@ -33,13 +33,13 @@ keywords: [play note, GATE, chord, sound table, instrument]
 | 2, bass | sawtooth | no attack, level 10 |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/sid/play-note.asm](../examples/sid/play-note.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000 sid=6581,8580
+The most important lines:
 
+```kickass excerpt
 .const PAL = 985248
+// ...
 .function Note(n) .return round(440 * pow(2, (n - 57) / 12) * 16777216 / PAL)
 
 * = $0810
@@ -79,63 +79,6 @@ silence: {                      // all registers to 0
     bpl !-
     rts
 }
-//                       organ bell  bass
-wave:            .byte    $40,  $10,  $20
-width_low:       .byte    $00,  $00,  $00
-width_high:      .byte    $08,  $00,  $00
-attack_decay:    .byte    $20,  $0a,  $09
-sustain_release: .byte    $f4,  $0a,  $a8
-freq_low:  .fill 95, <Note(i)
-freq_high: .fill 95, >Note(i)
-
-// ---- a chord: C, E and G, one after another, held, and ended ----
-start:
-    TestInit()
-    jsr silence
-    lda #15                     // volume
-    sta $d418
-    ldx #0
-    ldy #0
-    lda #4 * 12 + 0
-    jsr note_on
-    jsr wait
-    ldx #7
-    ldy #0
-    lda #4 * 12 + 4
-    jsr note_on
-    jsr wait
-    ldx #14
-    ldy #0
-    lda #4 * 12 + 7
-    jsr note_on
-    jsr wait
-
-// ---- test: the envelope of voice 3 ----
-    lda $d41c
-    cmp #255                    // sustain 15
-    Equal()
-    ldx #14
-!:  ldy #0
-    jsr note_off
-    txa
-    sec
-    sbc #7
-    tax
-    bcs !-
-    jsr wait
-    lda $d41c                   // release 4: silent after 114 ms, 6 frames
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=1
-    jmp *-3
-wait:
-    ldy #25
-!:  jsr test_line
-    dey
-    bne !-
-    rts
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -157,5 +100,5 @@ wait:
 - in BASIC: [../basic/graphics-sound.md](../basic/graphics-sound.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

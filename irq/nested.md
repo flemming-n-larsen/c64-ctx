@@ -32,45 +32,15 @@ keywords: [nested interrupts, re-entrant, CLI in interrupt, guard, long work, pr
 | splits in these 250 frames | 250, all on line 100 |
 
 ## examples
-The program is complete.
+The whole program: [../examples/irq/nested.asm](../examples/irq/nested.asm)
 
-```kickass
-// Long work in an interrupt that other interrupts can break into. A color split stays in its place.
-BasicUpstart2(start)
-//! run: cycles=14000000
+The most important lines:
 
+```kickass excerpt
 .const SPLIT = 100
 .const BELOW = 251
-
-* = $0810
-start:
-    sei
-    lda #$35                    // no KERNAL
-    sta $01
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<split
-    sta $fffe
-    lda #>split
-    sta $ffff
-    lda #SPLIT
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                           // the lowest level: whatever has time
-    inc idle
-    bne main
-    inc idle+1
-    jmp main
-
-split:                          //! pal: line=100 hits>=500
+// ...
+split:
     pha                         // on the stack, never in fixed places
     lda #BLUE
     sta $d021
@@ -85,7 +55,7 @@ split:                          //! pal: line=100 hits>=500
     pla
     rti
 
-below:                          //! pal: line=251 hits>=500
+below:
     pha
     txa
     pha
@@ -115,60 +85,6 @@ leave:
     tax
     pla
     rti
-
-work:                           // about 15000 cycles, and each fourth time about 30000
-    inc works
-    ldy #12
-    lda works
-    and #3
-    bne !+
-    ldy #24
-!:  ldx #0
-wait:
-    dex
-    bne wait
-    dey
-    bne wait
-    jsr test
-    rts
-
-busy:   .byte 0
-frames: .byte 0
-splits: .byte 0
-works:  .byte 0
-idle:   .word 0
-
-// ---- test: after 200 times of work, 250 frames have gone, and each had its split ----
-test: {
-    lda works
-    cmp #200
-    bne ok
-    lda frames
-    cmp #250
-    bne bad
-    lda splits                  // equal, or one more: the next split has come too
-    sec
-    sbc frames
-    cmp #2
-    bcs bad
-    tsx                         // and the stack is as it was
-    cpx stack
-    bne bad
-    lda #0
-    sta works
-    sta frames
-    sta splits
-passed:                         //! pal: line=147 hits>=2
-    rts
-ok: tsx
-    stx stack
-    rts
-bad:
-    lda #RED
-    sta $d020
-    jmp bad
-stack: .byte 0
-}
 ```
 
 ## constraints
@@ -192,6 +108,6 @@ stack: .byte 0
 - several programs in turn: [cooperative-threads.md](cooperative-threads.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - The code is this repository's own.
 - idea: codebase64.net, [Rant 9](https://codebase64.net/doku.php?id=base:rant9) — CC BY-NC-SA 4.0

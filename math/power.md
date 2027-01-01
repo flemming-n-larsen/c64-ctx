@@ -35,51 +35,16 @@ Both use `mul8table` and `mul8same` from [multiply.md](multiply.md), and its 204
 | 41–255 | 2 |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/math/power.asm](../examples/math/power.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=15000000
+The most important lines:
 
+```kickass excerpt
 .const res = $f7                // 16 bits, low byte first
 .const sq = $f9                 // 16 bits
 .const count = $fb
 .const temp = $fc
-
-* = $0810
-// A to the power of X: 16 bits in res. Carry set = the result is larger than 65535.
-power: {
-    stx count
-    ldx #1
-    stx res
-    dex
-    stx res+1
-    jsr mul8table               // from now on mul8same multiplies by the base
-next:
-    dec count
-    lda count
-    cmp #$ff
-    beq fits
-    ldx res+1
-    jsr mul8same
-    cmp #1                      // carry set = more than 16 bits
-    bcs large
-    sty temp
-    ldx res
-    jsr mul8same
-    sty res
-    clc
-    adc temp
-    bcs large
-    sta res+1
-    jmp next
-fits:
-    clc
-large:
-    rts
-}
-power_end:
-
+// ...
 // A to the power of X, by squaring: only the low 16 bits, in res. Any X from 0 to 255.
 power_low: {
     sta sq
@@ -131,134 +96,6 @@ times: {
     rts
 }
 power_low_end:
-
-// ---- multiplication with tables, from multiply.md ----
-// A * X: high byte in A, low byte in Y. X is kept.
-mul8table: {
-    sta mul8same.f1+1           // x*y = f(x+y) - g(x-y), both n*n/4
-    sta mul8same.f2+1
-    eor #$ff
-    sta mul8same.g1+1
-    sta mul8same.g2+1
-}
-// The same with a new X, and A as in the call of mul8table before.
-mul8same: {
-    sec
-f1: lda squares_low,x
-g1: sbc squares2_low,x
-    tay
-f2: lda squares_high,x
-g2: sbc squares2_high,x
-    rts
-}
-mul8table_end:
-
-// 2048 bytes of tables. Each table must start at the beginning of a page.
-.align $100
-squares_low:   .fill 512, <floor(i*i/4)
-squares_high:  .fill 512, >floor(i*i/4)
-squares2_low:  .fill 512, <floor((i-255)*(i-255)/4)
-squares2_high: .fill 512, >floor((i-255)*(i-255)/4)
-
-// ---- test: every base 0 to 255 with exponent 0 to 16, and base 3, 10 and 251 with 0 to 255 ----
-.errorif power_end - power != 50, "size"
-.errorif power_low_end - power_low != 86, "size"
-.const base = $02
-.const want = $04
-start:
-    TestInit()
-    lda #0
-    sta base
-.for (var n = 0; n <= 16; n++) {
-loop:
-    lda base
-    ldx #n
-    Timed(power)
-    ldx base
-    lda over + n*256,x
-    bcs !+
-    bne bad                     // should have been too large
-    lda res
-    cmp low + n*256,x
-    bne bad
-    lda res+1
-    cmp high + n*256,x
-    bne bad
-    beq good
-!:  bne good
-bad:
-    Fail()
-good:
-    inc base
-    bne loop
-}
-    Cycles(78, 1760)
-.for (var n = 0; n <= 16; n++) {
-loop:
-    lda base
-    ldx #n
-    jsr power_low
-    ldx base
-    lda res
-    cmp low + n*256,x
-    bne bad
-    lda res+1
-    cmp high + n*256,x
-    beq good
-bad:
-    Fail()
-good:
-    inc base
-    bne loop
-}
-.for (var b = 0; b < 3; b++) {
-loop:
-    lda #List().add(3, 10, 251).get(b)
-    ldx base
-    Timed(power_low)
-    ldx base
-    lda res
-    cmp long_low + b*256,x
-    bne bad
-    lda res+1
-    cmp long_high + b*256,x
-    beq good
-bad:
-    Fail()
-good:
-    inc base
-    bne loop
-}
-    Cycles(33, 3350)
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-#import "measure.asm"
-
-.function Low(b, n) {           // b to the power of n, modulo 65536
-    .var r = 1
-    .for (var i = 0; i < n; i++) .eval r = mod(r*b, 65536)
-    .return r
-}
-.function Large(b, n) {
-    .var r = 1
-    .for (var i = 0; i < n; i++) .if (r < 65536) .eval r = r*b
-    .return r > 65535 ? 1 : 0
-}
-.align $100
-low:  .for (var n = 0; n <= 16; n++) .fill 256, <Low(i, n)
-high: .for (var n = 0; n <= 16; n++) .fill 256, >Low(i, n)
-over: .for (var n = 0; n <= 16; n++) .fill 256, Large(i, n)
-.var longs = List()
-.for (var b = 0; b < 3; b++) {
-    .var r = 1
-    .for (var i = 0; i < 256; i++) {
-        .eval longs.add(r)
-        .eval r = mod(r*List().add(3, 10, 251).get(b), 65536)
-    }
-}
-long_low:  .fill 768, <longs.get(i)
-long_high: .fill 768, >longs.get(i)
 ```
 
 ## constraints
@@ -278,6 +115,6 @@ long_high: .fill 768, >longs.get(i)
 - powers with a fraction, and roots: [float.md](float.md), [sqrt.md](sqrt.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.
 - idea: codebase64.net, [Exponentiation](https://codebase64.net/doku.php?id=base:exponentiation) — CC BY-NC-SA 4.0

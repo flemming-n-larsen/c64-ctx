@@ -41,7 +41,7 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `asm` | [asm/INDEX.md](asm/INDEX.md) | Kick Assembler, and reading source for ACME, 64tass and ca65 |
 | `toolchains` | [toolchains/INDEX.md](toolchains/INDEX.md) | Build with Kick Assembler, run and debug in VICE |
 | `tasks` | [tasks/INDEX.md](tasks/INDEX.md) | Practical recipes: print, keyboard, load/save, sprites, custom charset |
-| `examples` | [examples/INDEX.md](examples/INDEX.md) | Runnable BASIC listings and per-assembler `.prg` programs |
+| `examples` | [examples/INDEX.md](examples/INDEX.md) | The long programs as `.asm` files, one folder per domain |
 | `tools` | [tools/INDEX.md](tools/INDEX.md) | Crunchers, graphics editors, music editors, emulators, transfer tools |
 | `sources` | [sources/INDEX.md](sources/INDEX.md) | Corpus map and upstream fallback provenance policy |
 

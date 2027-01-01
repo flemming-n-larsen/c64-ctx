@@ -154,11 +154,11 @@ foreach ($file in $markdownFiles) {
                         }
                     }
                 }
-                $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
+                $measured = @(@(Get-CodeBlocks $file $repoRoot) + @(Get-LinkedExamples $file | ForEach-Object { Get-ExampleBlock $_ $repoRoot }) | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
                 # BASIC examples are typed by scripts/test-basic.ps1: a listing with its screen, or a table of them.
                 $typed = $content -match '(?ms)^```basic[^\n]*$.*?^```\s*^```screen\s*$' -or $content -match '(?m)^\|.*\| typed \| shown \|\s*$'
                 if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0 -and -not $typed) {
-                    Add-AuditError "${relative}: verified page has no kickass block with //! claims and no BASIC example with its screen"
+                    Add-AuditError "${relative}: verified page has no kickass block and no example file with //! claims, and no BASIC example with its screen"
                 }
                 # These domains are about what is seen on the screen, so a tested page shows it.
                 if ($metadata['verified'] -eq 'vice' -and $metadata['domain'] -in @('effects', 'display-modes', 'sprites', 'graphics') -and $content -notmatch '!\[[^\]]+\]\(\.\./images/') {
@@ -205,6 +205,22 @@ foreach ($file in $markdownFiles) {
 
         if ($metadata.ContainsKey('source') -and $metadata['source'] -notin $allowedSources) {
             Add-AuditError "${relative}: unknown source identifier '$($metadata['source'])'"
+        }
+    }
+
+    # An excerpt is a copy of lines in an example file, so it must be the same. `// ...` stands for
+    # lines left out, and the `//!` directives are only in the file.
+    $excerpts = @(Get-CodeBlocks $file $repoRoot | Where-Object Info -eq 'excerpt')
+    if ($excerpts) {
+        $plain = { param($lines) "`n" + ((@($lines) | ForEach-Object { ($_ -replace '\s*//!.*$').TrimEnd() } | Where-Object { $_ }) -join "`n") + "`n" }
+        $programs = @(Get-LinkedExamples $file | ForEach-Object { & $plain (Get-Content -LiteralPath $_.FullName) })
+        foreach ($excerpt in $excerpts) {
+            foreach ($part in (($excerpt.Body -join "`n") -split '(?m)^// \.\.\.$')) {
+                $wanted = & $plain ($part -split "`n")
+                if (-not @($programs | Where-Object { $_.Contains($wanted) })) {
+                    Add-AuditError "${relative}:$($excerpt.Line): excerpt is not in the example file that the page links to"
+                }
+            }
         }
     }
 
@@ -256,6 +272,16 @@ foreach ($file in $markdownFiles) {
     if ($relative -in $orphanAllowList) { continue }
     if (-not $linkedFiles.Contains($file.FullName)) {
         Add-AuditError "${relative}: factual page has no inbound local link"
+    }
+}
+
+foreach ($example in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'examples') -Recurse -File | Where-Object Extension -ne '.md') {
+    $name = [IO.Path]::GetRelativePath($repoRoot, $example.FullName).Replace('\', '/')
+    if ($example.Extension -eq '.asm') {
+        if (-not $linkedFiles.Contains($example.FullName)) { Add-AuditError "${name}: no page links to this example" }
+    }
+    elseif (-not (Get-ChildItem -LiteralPath $example.DirectoryName -Filter '*.asm' | Select-String -SimpleMatch $example.Name -List)) {
+        Add-AuditError "${name}: no example in its folder reads this data file"
     }
 }
 

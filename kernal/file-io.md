@@ -62,13 +62,11 @@ Registers: [registers.md](registers.md).
 | `NAME,P,W`, `NAME,P,R` | the same for a program file |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/kernal/file-io.asm](../examples/kernal/file-io.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=13000000
-//! disk: empty
+The most important lines:
 
+```kickass excerpt
 .const READST = $ffb7
 .const SETLFS = $ffba
 .const SETNAM = $ffbd
@@ -79,42 +77,7 @@ BasicUpstart2(start)
 .const CLRCHN = $ffcc
 .const CHRIN  = $ffcf
 .const CHROUT = $ffd2
-
-* = $0810
-// Write 250 bytes from data to a new sequential file. Carry set = error, number in A.
-writefile: {
-    lda #writename_end - writename
-    ldx #<writename
-    ldy #>writename
-    jsr SETNAM
-    lda #2                      // file number, drive, channel 2 to 14
-    ldx #8
-    ldy #2
-    jsr SETLFS
-    jsr OPEN
-    bcs error
-    ldx #2                      // from now on CHROUT goes to the file
-    jsr CHKOUT
-    bcs error
-    ldx #0
-!:  lda data,x
-    jsr CHROUT                  // X is kept
-    inx
-    cpx #250
-    bne !-
-    jsr READST                  // not 0: something went wrong
-    cmp #1                      // carry set when it is not 0
-error:
-    php
-    pha
-    jsr CLRCHN                  // CHROUT goes to the screen again
-    lda #2
-    jsr CLOSE                   // without this the file is not finished
-    pla
-    plp
-    rts
-}
-
+// ...
 // Read the file into copy until it ends. Out: Y = number of bytes. Carry set = error.
 readfile: {
     lda #readname_end - readname
@@ -176,73 +139,6 @@ drivestatus: {
 }
 
 .encoding "petscii_upper"
-writename: .text "SCORES,S,W"   // S = sequential file, W = write
-writename_end:
-readname:  .text "SCORES,S,R"   // R = read
-readname_end:
-answer: .fill 40, 0
-data:   .fill 250, (i * 7 + 3) & 255
-copy:   .fill 256, 0
-
-// ---- test ----
-start:
-    jsr drivestatus             // "73,CBM DOS V2.6 1541,00,00"
-    cmp #'7'
-    Equal()
-
-    jsr readfile                // the file is not there. OPEN does not tell!
-    jsr drivestatus
-    cmp #'6'                    // "62,FILE NOT FOUND,00,00"
-    Equal()
-    lda answer+1
-    cmp #'2'
-    Equal()
-
-    jsr writefile
-    Less()
-    jsr drivestatus
-    cmp #'0'
-    Equal()
-    jsr readfile
-    Less()
-    cpy #250
-    Equal()
-    ldx #249
-!:  lda data,x
-    cmp copy,x
-    Equal()
-    dex
-    cpx #$ff
-    bne !-
-
-    jsr writefile               // it is there now: no new file
-    jsr drivestatus
-    cmp #'6'                    // "63,FILE EXISTS,00,00"
-    Equal()
-    lda answer+1
-    cmp #'3'
-    Equal()
-
-    lda #3                      // drive 9 is not there: error 5 from OPEN
-    ldx #9
-    ldy #2
-    jsr SETLFS
-    lda #1
-    ldx #<readname
-    ldy #>readname
-    jsr SETNAM
-    jsr OPEN
-    bcs !+
-    Fail()
-!:  cmp #5
-    Equal()
-    lda #3
-    jsr CLOSE
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -267,7 +163,7 @@ passed:                         //! pal: line=100 hits>=100
 - disk images: [../io/disk-formats.md](../io/disk-formats.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - c64ref: [c64disasm/c64disasm_cbm.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm/c64disasm_cbm.txt): error numbers
 - c64ref: [kernal/kernal_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/kernal/kernal_prg.txt): status bits
 - The code is this repository's own.

@@ -110,101 +110,18 @@ finished:                       //! pal: line=252 hits>=100
                                 //! picture: images/open-borders-top-bottom.png
     jmp $ea81
 ```
+Side borders, inside the open bottom border. Eight sprites cover the full width.
 
-Side borders, inside the open bottom border. Eight sprites cover the full width:
+The whole program: [../examples/effects/open-borders-sides.asm](../examples/effects/open-borders-sides.asm)
 
-```kickass
-// Eight sprites across all of the opened bottom and side borders.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The most important lines:
 
+```kickass excerpt
 .const LINE  = 247              // stable raster: irq1 here, irq2 on the next line
 .const SPRY  = 253              // sprite rows are shown on lines SPRY+1 to SPRY+21
 .const DELAY = 58
-
-* = $0810
-start:
-    sei
-    lda #$35
-    sta $01
-    lda #0
-    sta $3fff
-    sta $d017
-    sta $d020
-    ldx #62
-    lda #$ff
-!:  sta $3000,x
-    dex
-    bpl !-
-    ldx #7
-!:  lda #$c0
-    sta $07f8,x
-    txa
-    clc
-    adc #1
-    sta $d027,x
-    dex
-    bpl !-
-    ldx #15
-!:  lda positions,x
-    sta $d000,x
-    dex
-    bpl !-
-    lda #%11000001              // sprites 0, 6 and 7 have x above 255
-    sta $d010
-    lda #$ff
-    sta $d01d
-    sta $d015
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                           // instructions of different length, so jitter shows
-    inc $fb
-    bne main
-    inc $4000,x
-    jmp main
-
-positions:
-    .for (var i = 0; i < 8; i++) .byte <(i == 0 ? 480 : i*48-24), SPRY
-
-    .align $100
-irq1:
-    pha
-    txa
-    pha
-    lda #<irq2
-    sta $fffe
-    lda #>irq2
-    sta $ffff
-    inc $d012
-    asl $d019
-    tsx
-    cli
-    .fill 14, NOP
-irq2:
-    txs
-    ldx #8
-!:  dex
-    bne !-
-    bit $00
-    lda $d012
-    cmp $d012
-    beq stable
-stable:                         //! pal: line=249 cycle=3 hits>=100
+// ...
+stable:
     lda #$13                    // line 249: 24 rows, opens the bottom border
     sta $d011
     ldx #DELAY
@@ -227,13 +144,6 @@ open:
     lda #LINE
     sta $d012
     asl $d019
-finished:                       //! pal: line=275 hits>=100
-                                //! image: pal=5c32873d13957157
-                                //! picture: images/open-borders-sides.png
-    pla
-    tax
-    pla
-    rti
 ```
 
 ## constraints
@@ -258,6 +168,6 @@ finished:                       //! pal: line=275 hits>=100
 - screen geometry: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples of this page. The code is this repository's own.
 - technique: Pasi Ojala, [C= Hacking 6](http://www.ffd2.com/fridge/chacking/c=hacking6.txt), "Opening the borders"
 - Christian Bauer: [The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

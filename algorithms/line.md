@@ -32,12 +32,11 @@ The same, larger. Lines near 45 degrees are thinner, because their dots are fart
 Emptying the 2048 bytes takes 10883 cycles.
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/algorithms/line.asm](../examples/algorithms/line.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
+```kickass excerpt
 .const ptr = $fb
 .const mask = $fd
 .const error = $fe
@@ -48,8 +47,7 @@ BasicUpstart2(start)
 .const x2 = $f5
 .const y2 = $f6
 .const buffer = $3000           // 2048 bytes: 16 columns of 128 lines
-
-* = $0810
+// ...
 // A line from x1,y1 to x2,y2, both ends drawn. Changes x1, y1, x2, y2.
 line: {
     lda x2
@@ -128,155 +126,6 @@ step:
 done:
     rts
 }
-steep: {                        // one step up or down for each dot
-    tax
-    inx
-    lsr
-    sta error
-dot:
-    lda (ptr),y
-    ora mask
-    sta (ptr),y
-    dex
-    beq done
-step:
-    iny                         // or DEY
-    lda error
-    sec
-    sbc dx
-    sta error
-    bcs dot
-    adc dy
-    sta error
-    lsr mask
-    bcc dot
-    ror mask
-    lda ptr
-    eor #$80
-    sta ptr
-    bmi dot
-    inc ptr+1
-    bne dot
-done:
-    rts
-}
-line_end:
-bits: .byte 128, 64, 32, 16, 8, 4, 2, 1
-
-clear: {
-    lda #0
-    ldx #127
-!:  .for (var i = 0; i < 16; i++) sta buffer+i*128,x
-    dex
-    bpl !-
-    rts
-}
-clear_end:
-
-// 16 x 16 characters in the middle: character 0 to 15 is the first column
-window: {
-    ldx #0
-!:  lda #BLACK                  // around the window: characters in the background color
-    sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $db00,x
-    inx
-    bne !-
-    ldx #15
-!:  .for (var y = 0; y < 16; y++) {
-        lda columns,x
-        ora #y
-        sta $0400+(y+4)*40+12,x
-        lda #LIGHT_GREEN
-        sta $d800+(y+4)*40+12,x
-    }
-    dex
-    bmi !+
-    jmp !-
-!:  lda #$1c                    // screen $0400, characters $3000
-    sta $d018
-    rts
-columns: .fill 16, i * 16
-}
-
-// ---- test ----
-.const n = $02
-.errorif line_end - line != 175, "size"
-.errorif clear_end - clear != 56, "size"
-
-.macro Line(ax, ay, bx, by) {
-    lda #ax
-    sta x1
-    lda #ay
-    sta y1
-    lda #bx
-    sta x2
-    lda #by
-    sta y2
-}
-.macro Try(ax, ay, bx, by, cycles) {
-    Line(ax, ay, bx, by)
-    Timed(line)
-    Cycles(cycles, cycles)
-}
-start:
-    TestInit()
-    lda #BLACK
-    sta $d020
-    sta $d021
-    jsr window
-    Timed(clear)
-    Cycles(10883, 10883)
-    Try(0, 0, 127, 0, 5471)
-    Try(0, 0, 127, 64, 5727)
-    Try(0, 0, 127, 127, 6358)
-    Try(0, 0, 64, 127, 5413)
-    Try(0, 0, 0, 127, 4433)
-    Try(60, 60, 64, 62, 307)
-    jsr clear
-    lda #0                      // 32 lines from the middle to all sides
-    sta n
-fan:
-    ldy n
-    lda #64
-    sta x1
-    sta y1
-    lda end_x,y
-    sta x2
-    lda end_y,y
-    sta y2
-    tya
-    and #1                      // every second line in the other direction
-    beq !+
-    lda x2
-    ldx x1
-    stx x2
-    sta x1
-    lda y2
-    ldx y1
-    stx y2
-    sta y1
-!:  jsr line
-    inc n
-    lda n
-    cmp #32
-    bne fan
-    lda #$1b
-    sta $d011
-    jsr test_line
-    jsr test_line
-shot:                           //! image: pal=3fc39aa139a870d1
-                                //! picture: images/lines.png
-                                //! zoom: images/lines-zoom.png from=images/lines.png area=128,65,130,132 scale=3
-    jsr test_line
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-end_x: .fill 32, round(64 + 62 * cos(i * PI / 16))
-end_y: .fill 32, round(64 + 62 * sin(i * PI / 16))
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -300,5 +149,5 @@ end_y: .fill 32, round(64 + 62 * sin(i * PI / 16))
 - bitmap: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

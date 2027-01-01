@@ -15,18 +15,16 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | Tested pages for those lost subjects: screen tricks, games and programs | done |
 | BASIC | done |
 | Tools, unofficial modes, scene sites | done: every content page is verified |
-| Merge to `main`, see below | next |
-| Large examples as files: move long programs from the pages to `.asm` files in `examples/`, with a link and the few important lines left on the page. Small routines stay. The test scripts must read the files too | right after the merge, before the subjects in [TOPICS.md](TOPICS.md) |
-| Data files: pictures, character sets, sprites, tunes and levels as files beside the example, read with `.import binary`, `LoadPicture` or `LoadSid`. Only our own work, or work with a license that allows it. Tables that a formula makes stay in the code | together with the examples |
-| Disk drive: own code in the drive, loaders; packers compared; parallax | after the merge |
+| Merge to `main`, tag `v2.0`, workflow `Documentation audit` on again | done |
+| Large examples as files: 122 programs of 100 lines or more, see [STYLE.md](STYLE.md) `## example-files` | done |
+| The subjects in [TOPICS.md](TOPICS.md) | next |
+| Disk drive: own code in the drive, loaders; packers compared; parallax | after them |
 
 ## 2. Make it easy to find
 Do this when every page is verified.
 
 | step | why |
 |---|---|
-| Merge `verified-code` into `main` | Visitors see `main`, which lacks all the tested work. |
-| Enable the workflow `Documentation audit` again, and run the link check once | GitHub disabled it because the repository was inactive. It is off for pushes too, and does not start again by itself. |
 | New README: one picture, what is special here, three example pages | It is the first thing people read. |
 | GitHub topics: `c64`, `commodore-64`, `demoscene`, `6502`, `vic-ii`, `kick-assembler` | The repository has none, so it does not show up in topic lists. |
 | Web site with GitHub Pages, built from the same Markdown files | People can browse and search engines can find it. No second copy of the text. |

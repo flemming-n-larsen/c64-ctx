@@ -22,6 +22,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - Agents MUST NOT read [sources/INDEX.md](sources/INDEX.md) to answer a question. It is a provenance and maintenance artifact; consult it only when a user asks where a fact came from, when two local pages conflict, or when exact upstream wording is required.
 - Agents MUST look up how a graphics mode or picture file is built in the RECOIL source before describing it, and MUST NOT guess it from its name; see [tools/graphics-converters.md](tools/graphics-converters.md).
 - Agents MUST NOT invent C64 addresses, symbols, register bits, KERNAL entry points, or opcode behavior without a citation.
+- A page with a long program shows its most important lines and links to the whole program in `examples/`. Agents MUST read that file before they copy or change the program; the lines on the page do not run alone.
 - Agents MAY combine task recipes with domain pages when a user asks for code sequences or practical workflows.
 
 ## normative-language

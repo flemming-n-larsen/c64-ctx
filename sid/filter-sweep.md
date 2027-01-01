@@ -41,18 +41,16 @@ keywords: [filter, cutoff, resonance, low-pass, band-pass, high-pass, sweep]
 | `sweep`: one step, turns at both ends | 52 | 37–56 |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/sid/filter-sweep.asm](../examples/sid/filter-sweep.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=10000000 sid=6581,8580
+The most important lines:
 
+```kickass excerpt
 .const cutoff = $fb             // 0 to 2047, 16 bits
 .const speed = $fd              // added in every frame, 16 bits, with sign
 .const LOWEST = 200
 .const HIGHEST = 1400
-
-* = $0810
+// ...
 filter_on: {                    // voice 1 through the low-pass filter, some resonance
     lda #%10000001
     sta $d417
@@ -113,103 +111,6 @@ done:
     rts
 }
 sweep_end:
-
-// ---- test ----
-.const n = $02
-.const before = $04
-.errorif set_cutoff_end - set_cutoff != 29, "size"
-.errorif sweep_end - sweep != 52, "size"
-start:
-    TestInit()
-    lda #<$c000                 // into memory instead of the SID
-    sta set_cutoff.low
-    lda #>$c000
-    sta set_cutoff.low+1
-    lda #<$c001
-    sta set_cutoff.high
-    lda #>$c001
-    sta set_cutoff.high+1
-    lda #0
-    sta cutoff
-    sta cutoff+1
-all:                            // 8 * high + low must be the cutoff, for all 2048
-    Timed(set_cutoff)
-    lda #0
-    sta n+1
-    lda $c001
-    asl
-    rol n+1
-    asl
-    rol n+1
-    asl
-    rol n+1
-    sta n
-    lda $c000
-    and #7
-    ora n
-    cmp cutoff
-    Equal()
-    lda n+1
-    cmp cutoff+1
-    Equal()
-    inc cutoff
-    bne all
-    inc cutoff+1
-    lda cutoff+1
-    cmp #8
-    bne all
-    Cycles(45, 45)
-
-    lda #<$d415
-    sta set_cutoff.low
-    lda #>$d415
-    sta set_cutoff.low+1
-    lda #<$d416
-    sta set_cutoff.high
-    lda #>$d416
-    sta set_cutoff.high+1
-    jsr filter_on
-    lda #<LOWEST
-    sta cutoff
-    lda #>LOWEST
-    sta cutoff+1
-    lda #24
-    sta speed
-    lda #0
-    sta speed+1
-    lda #$20                    // a deep sawtooth
-    sta $d404
-    lda #5
-    sta $d401
-    lda #$f0
-    sta $d406
-    lda #$21
-    sta $d404
-    lda #150
-    sta n
-frames:
-    jsr test_line
-    Timed(sweep)
-    jsr set_cutoff
-    lda cutoff                  // 176 to 1424 at most
-    sec
-    sbc #<LOWEST-24
-    tax
-    lda cutoff+1
-    sbc #>LOWEST-24
-    tay
-    cpx #<HIGHEST-LOWEST+49
-    tya
-    sbc #>HIGHEST-LOWEST+49
-    Less()
-    dec n
-    bne frames
-    Cycles(37, 56)
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=1
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -231,5 +132,5 @@ passed:                         //! pal: line=100 hits>=1
 - a tune: [../music/player.md](../music/player.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - registers: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io), Mapping the Commodore 64 and Programmer's Reference Guide.

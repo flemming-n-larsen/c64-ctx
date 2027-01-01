@@ -4,7 +4,7 @@
 Check the pictures that the pages show, or take them again from the tested examples.
 
 .DESCRIPTION
-Pictures belong to a Kick Assembler block that scripts/test-vice.ps1 also runs. These
+Pictures belong to a Kick Assembler program, on a page or in examples/, that scripts/test-vice.ps1 also runs. These
 directives stand under the label that carries `image:`, or under a label that runs once
 per frame, after the picture is drawn:
 
@@ -28,7 +28,7 @@ with the colors of colors/palette.md.
 #>
 param(
     [switch]$Update,
-    # Only these Markdown files instead of the whole corpus.
+    # Only these Markdown files, with the example files they link to, instead of the whole corpus.
     [string[]]$Path,
     [string]$X64sc = $(if ($env:VICE_X64SC) { $env:VICE_X64SC } else { 'C:\Tools\GTK3VICE-3.11-win64\bin\x64sc.exe' }),
     [string]$KickAss = $(if ($env:KICKASS_JAR) { $env:KICKASS_JAR } else { 'C:\Tools\KickAssembler\KickAss.jar' })
@@ -39,8 +39,8 @@ $repoRoot = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'lib/markdown.ps1')
 . (Join-Path $PSScriptRoot 'lib/pictures.ps1')
 
-$files = if ($Path) { $Path | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
-$blocks = @(foreach ($file in $files) { Get-CodeBlocks $file $repoRoot }) | Where-Object { ($_.Body -join "`n") -match '//!\s*(picture|zoom|blend):' }
+$files = if ($Path) { $Path | Where-Object { $_ -like '*.md' } | ForEach-Object { Get-Item -LiteralPath $_ } } else { Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName }
+$blocks = @(Get-Programs $Path $repoRoot) | Where-Object { ($_.Body -join "`n") -match '//!\s*(picture|zoom|blend):' }
 $failures = [System.Collections.Generic.List[string]]::new()
 $count = 0
 
@@ -88,7 +88,7 @@ try {
             $dir = Join-Path $work ([guid]::NewGuid().ToString('n'))
             [void](New-Item -ItemType Directory -Path $dir)
             Set-Content -LiteralPath (Join-Path $dir 'block.asm') -Value $block.Body
-            $log = (& java -jar $KickAss (Join-Path $dir 'block.asm') -o (Join-Path $dir 'block.prg') -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') 2>&1) -join "`n"
+            $log = (& java -jar $KickAss (Join-Path $dir 'block.asm') -o (Join-Path $dir 'block.prg') -vicesymbols -libdir (Join-Path $PSScriptRoot 'lib') -libdir ($block.Folder ?? $dir) 2>&1) -join "`n"
             if ($LASTEXITCODE -ne 0) { throw "$($block.File):$($block.Line) does not assemble`n$log" }
             $symbols = @{}
             foreach ($line in Get-Content -LiteralPath (Join-Path $dir 'block.vs')) {

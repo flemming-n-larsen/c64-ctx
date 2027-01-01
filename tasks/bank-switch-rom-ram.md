@@ -25,13 +25,11 @@ keywords: [bank switching, processor port, RAM under ROM, KERNAL off]
 | `$30` | RAM | RAM | RAM | the same as `$34` |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/tasks/bank-switch-rom-ram.asm](../examples/tasks/bank-switch-rom-ram.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Read the RAM under the BASIC ROM. Interrupts may go on: the KERNAL stays.
 readbasicram: {
     lda #$36
@@ -96,7 +94,7 @@ nokernal: {
     cli
     rts
 }
-irq:                            //! pal: line=100 hits>=100
+irq:
     pha                         // the KERNAL does not save A, X and Y here
     txa
     pha
@@ -112,93 +110,6 @@ irq:                            //! pal: line=100 hits>=100
 nmi:
     rti
 frames: .byte 0
-
-// ---- test ----
-start:
-    sei
-    ldx #0                      // writing always reaches the RAM, except under I/O
-!:  lda #$5a
-    sta $a000,x
-    lda #$a5
-    sta $e000,x
-    inx
-    bne !-
-    lda #$34
-    sta $01
-    lda #$33
-!:  sta $d000,x
-    inx
-    bne !-
-
-    ldy #7                      // all eight values: what is seen at $a000, $d000 and $e000?
-values:
-    ldx #$37
-    stx $01
-    ldx #$77                    // sprite 0 X position: shows that I/O is there
-    stx $d000
-    tya
-    ora #$30
-    sta $01
-    lda $a000
-    ldx $d000
-    stx seen
-    ldx $e000
-    stx seen+1
-    ldx #$37
-    stx $01
-    cmp a000,y
-    Equal()
-    lda seen
-    cmp d000,y
-    Equal()
-    lda seen+1
-    cmp e000,y
-    Equal()
-    dey
-    bpl values
-    cli
-
-    ldx #0
-    jsr readbasicram
-    cmp #$5a
-    Equal()
-    ldx #5
-    jsr readallram
-    cmp #$33
-    Equal()
-    cpy #$a5
-    Equal()
-    ldx #0
-    jsr readchar
-    cmp #$3c
-    Equal()
-    jsr nokernal
-!:  lda frames                  // two interrupts have come
-    cmp #2
-    bne !-
-    lda $e001
-    cmp #$a5
-    Equal()
-passed:                         //! pal: line=0-311 hits>=1000
-    jsr load                    // work of uneven length
-    jmp passed
-load:
-    inc $02
-    lda $02
-    lsr
-    bcc !+
-    nop
-    lsr
-    bcc !+
-    inc $03,x
-!:  rts
-seen: .byte 0, 0
-//          0    1    2    3    4    5    6    7
-a000: .byte $5a, $5a, $5a, $94, $5a, $5a, $5a, $94      // $5a RAM, $94 BASIC
-d000: .byte $33, $3c, $3c, $3c, $33, $77, $77, $77      // $33 RAM, $3c character ROM, $77 I/O
-e000: .byte $a5, $a5, $85, $85, $a5, $a5, $85, $85      // $a5 RAM, $85 KERNAL
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -218,5 +129,5 @@ e000: .byte $a5, $a5, $85, $85, $a5, $a5, $85, $85      // $a5 RAM, $85 KERNAL
 - the VIC's view: [../vic/INDEX.md](../vic/INDEX.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.
