@@ -306,5 +306,5 @@ levels2: .fill 256, floor(((i - 2) & 255)*111/128)
 
 .align $100
 drums:  .import binary "drums.bin"                  // 19,968 samples: 128 frames
+        .fill mod(256 - mod(*, 256), 256), 128      // silence until the page is full
 drums_end:
-.errorif mod(drums_end, 256) != 0, "the sample must fill whole pages"

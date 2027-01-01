@@ -107,6 +107,14 @@ The first line makes 8 bits at 126 cycles for this page. The second makes 4 bits
 3. Run the script. It mixes stereo to mono, removes the tones that are too high for the new rate, makes the sound as loud as possible and fills the last page with silence.
 4. Put the new file in the `.import binary` line in place of `drums.bin`.
 
+Without Python, ffmpeg can make the file alone:
+
+```
+ffmpeg -i in.mp3 -ac 1 -af volume=6dB -ar 7819 -f u8 out.bin
+```
+
+It does not find the right loudness. `volume=6dB` makes the sound twice as loud, and what gets too loud is cut off. The last page does not have to be full: the program fills it with the middle level, 128.
+
 The drums are not a recording. [../examples/sid/make-drums.py](../examples/sid/make-drums.py) calculates them from sine tones and noise, and needs Python 3 with numpy.
 
 ## constraints
@@ -118,7 +126,7 @@ The drums are not a recording. [../examples/sid/make-drums.py](../examples/sid/m
 - The RAM vector `$FFFA` is used, so the KERNAL ROM must be off and the I/O chips on: `$01` = `$35`.
 - `wav-to-sample.py` reads WAV files with whole numbers of 8, 16, 24 or 32 bits. Files with floating point numbers must be converted first, for example with the ffmpeg line above.
 - Tones above 3.9 kHz cannot be played at this rate, so cymbals and the letter S get dull.
-- The sample MUST fill whole pages, and the NMI MUST lie in one page.
+- The sample MUST start at a page, and the NMI MUST lie in one page.
 - `play` waits for line 268 in the lower border, so it can take a whole frame.
 - Voice 3 cannot play notes meanwhile, and `$D41B` is no longer a source of random numbers.
 
@@ -131,6 +139,7 @@ The drums are not a recording. [../examples/sid/make-drums.py](../examples/sid/m
 - `scripts/test-vice.ps1` runs the program. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - `make-drums.py` was run again and made the same `drums.bin`, byte for byte, with numpy 2.4.2.
 - `wav-to-sample.py` was tried with a tone of 1000 Hz and one of 6000 Hz in five WAV files: 8 to 32 bits, 8000 to 48,000 samples per second, mono and stereo. The 1000 Hz came out right, and what was left of the 6000 Hz was more than 75 dB weaker. One file was also played by the SID in VICE, with 8 and with 4 bits.
+- The ffmpeg line was tried with two of the same files: the 1000 Hz came out right, and the 6000 Hz was more than 75 dB weaker.
 - A copy that does not take the jitter away fails the test, as it should.
 
 ## links

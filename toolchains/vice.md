@@ -30,6 +30,7 @@ How to build with Kick Assembler, run the program in the emulator VICE, and find
 | `-autostartprgmode 1` | puts the program straight into memory: quick, and no disk is changed |
 | `-warp` | as fast as the PC can |
 | `-limitcycles 5000000` | ends after so many cycles, with exit code 1 |
+| `-debugcart` | a write to `$D7FF` ends VICE with that exit code: see [self-testing.md](self-testing.md) |
 | `-exitscreenshot s.png` | the last picture, when it ends |
 | `-keybuf x`, `-keybuf-after-load` | types after the program has loaded |
 | `-moncommands f.txt` | runs commands of the monitor at the start |
@@ -113,6 +114,7 @@ routine: {
 ## constraints
 - When the monitor stops, it waits for you. In a script, use `trace` and not `bk`, or VICE never ends.
 - A test in a script needs about 3,000,000 cycles before the program starts.
+- `-monlogname` adds to a log that is already there. Use a new name for each run, or you read old lines.
 - On Windows, `x64sc` shows messages only when its output goes to a file.
 - `-autostartprgmode 1` starts with no disk. A program that loads more files needs them on a disk: see `.disk` in [../asm/kickassembler.md](../asm/kickassembler.md).
 - Also try a program that works in VICE on a real C64, or on one with the original chips rebuilt.

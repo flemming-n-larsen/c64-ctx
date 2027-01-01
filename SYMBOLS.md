@@ -130,7 +130,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | sprites/big-objects.md, sprites/layers.md, display-modes/rgbx.md, sprites/display.md |
 | `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
-| `$D020` | [io/vic-ii.md](io/vic-ii.md) | basic/graphics-sound.md, asm/kickassembler.md, basic/machine-code-bridge.md, effects/rasterbars.md |
+| `$D020` | [io/vic-ii.md](io/vic-ii.md) | basic/graphics-sound.md, asm/kickassembler.md, toolchains/self-testing.md, basic/machine-code-bridge.md |
 | `$D021` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, display-modes/rgbx.md, concepts/color-mixing.md, effects/parallax.md |
 | `$D022` | [io/vic-ii.md](io/vic-ii.md) | effects/parallax-chars.md, effects/text-animation.md, effects/fire.md, display-modes/ecm.md |
 | `$D023` | [io/vic-ii.md](io/vic-ii.md) | effects/parallax-chars.md, effects/fire.md, display-modes/ecm.md, display-modes/text-interlace.md |
@@ -149,7 +149,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D03F` | [memory/map.md](memory/map.md) | io/vic-ii.md |
 | `$D099` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$D3FF` | [memory/map.md](memory/map.md) | io/vic-ii.md |
-| `$D400` | [sid/registers.md](sid/registers.md) | sid/play-note.md, memory/map.md, toolchains/vice.md, music/tune-integration.md |
+| `$D400` | [sid/registers.md](sid/registers.md) | sid/play-note.md, memory/map.md, music/tune-integration.md, toolchains/vice.md |
 | `$D401` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
 | `$D402` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
 | `$D403` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
@@ -180,7 +180,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D41C` | [sid/registers.md](sid/registers.md) | memory/map.md |
 | `$D420` | [sid/registers.md](sid/registers.md) | memory/map.md, music/sid-file-format.md |
 | `$D4E7` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$D7FF` | [sid/registers.md](sid/registers.md) | memory/map.md |
+| `$D7FF` | [sid/registers.md](sid/registers.md) | memory/map.md, toolchains/self-testing.md, toolchains/vice.md, concepts/good-to-know.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/map.md, drive/load-picture.md, display-modes/fli.md |
 | `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md |
 | `$DBE8` | [io/color-ram.md](io/color-ram.md) | memory/map.md |
