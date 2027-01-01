@@ -70,7 +70,8 @@ One table that leads from a question to the page that answers it. It is made for
 | Size optimization / sizecoding | [optimization/sizecoding.md](optimization/sizecoding.md) | [optimization/speedcode.md](optimization/speedcode.md) | ROM routine reuse and byte-saving tricks. |
 | Kick Assembler: every directive | [asm/kickassembler.md](asm/kickassembler.md) | [asm/rosetta.md](asm/rosetta.md) | The second page is for source written for ACME, 64tass or ca65. |
 | Build, run, find errors, time code | [toolchains/vice.md](toolchains/vice.md) | [asm/kickassembler.md](asm/kickassembler.md) | Options of VICE and commands of its monitor. |
-| Test a routine, green or red border | [toolchains/self-testing.md](toolchains/self-testing.md) | [toolchains/vice.md](toolchains/vice.md) | Also exit codes for scripts, and raster time. |
+| Test a routine, green or red border | [toolchains/self-testing.md](toolchains/self-testing.md) | [toolchains/vice.md](toolchains/vice.md) | Also exit codes for scripts. |
+| How much time is left in a frame | [toolchains/raster-time.md](toolchains/raster-time.md) | [vic/timing.md](vic/timing.md) | Colors in the border, or numbers when an effect needs the border. |
 | Tools: editors, converters, debuggers, compilers, emulators, transfer | [tools/README.md](tools/README.md) | Matching tool page | PC and native C64 development tools. |
 | Draw graphics or make music | [tools/graphics-editors.md](tools/graphics-editors.md) | [tools/music-editors.md](tools/music-editors.md) | Editors on PC and on the C64, with file formats. |
 | Load from disk during a demo; pack data | [tools/irq-loaders.md](tools/irq-loaders.md) | [tools/crunchers.md](tools/crunchers.md) | Sparkle, Spindle, Bitfire, Krill; Exomizer, TSCrunch, Dali. |

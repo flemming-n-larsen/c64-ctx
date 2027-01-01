@@ -130,7 +130,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D01D` | [io/vic-ii.md](io/vic-ii.md) | sprites/big-objects.md, sprites/layers.md, display-modes/rgbx.md, sprites/display.md |
 | `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
-| `$D020` | [io/vic-ii.md](io/vic-ii.md) | basic/graphics-sound.md, asm/kickassembler.md, toolchains/self-testing.md, basic/machine-code-bridge.md |
+| `$D020` | [io/vic-ii.md](io/vic-ii.md) | basic/graphics-sound.md, toolchains/raster-time.md, asm/kickassembler.md, toolchains/self-testing.md |
 | `$D021` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, display-modes/rgbx.md, concepts/color-mixing.md, effects/parallax.md |
 | `$D022` | [io/vic-ii.md](io/vic-ii.md) | effects/parallax-chars.md, effects/text-animation.md, effects/fire.md, display-modes/ecm.md |
 | `$D023` | [io/vic-ii.md](io/vic-ii.md) | effects/parallax-chars.md, effects/fire.md, display-modes/ecm.md, display-modes/text-interlace.md |

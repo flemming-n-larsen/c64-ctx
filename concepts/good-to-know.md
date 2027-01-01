@@ -82,6 +82,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Hard restart needs two frames, and you must write GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
 | Filter cutoff 0 is nearly silent on an 8580, but lets 360 Hz through on a 6581. The same value is another frequency on each. | [../sid/filter-sweep.md](../sid/filter-sweep.md) |
 | Samples on an 8580 are 5 times louder when the three voices stand still with control `$49` and sustain 15. | [../sid/digi-samples.md](../sid/digi-samples.md) |
+| When an effect uses the border, let the main program count while it waits. The lowest count of all frames, times 8 cycles, is the time you have left. | [../toolchains/raster-time.md](../toolchains/raster-time.md) |
 | With `-debugcart`, a write to `$D7FF` ends VICE with that value as exit code. So a script can read the result of a test. | [../toolchains/self-testing.md](../toolchains/self-testing.md) |
 | One SID voice can play samples with 8 bits: the sample sets how fast the oscillator climbs in 112 cycles. | [../sid/samples-8bit.md](../sid/samples-8bit.md) |
 | An NMI that runs so long that it reads `$DD0D` after the next timer underflow loses that next NMI. A bad line alone can add 43 cycles. | [../sid/samples-8bit.md](../sid/samples-8bit.md) |
