@@ -30,6 +30,13 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | FPP, also called stretcher | any line of a picture shown on any raster line: stretch, swing, rotate; cycles left per line | [codebase64.net](https://codebase64.net/) |
 | 3D dots | a field of dots that flies towards you, plotted with generated code; dots per frame | [algorithms/3d-math.md](algorithms/3d-math.md) |
 | Fractals | Mandelbrot and Julia sets with table multiplication; time per picture | [math/multiply.md](math/multiply.md) |
+| Twister, and FLI on every second line | a column that turns, built from line pieces; cycles left on the lines between | [display-modes/fli.md](display-modes/fli.md) |
+| Picture that bends up, down and sideways | a logo moved by two waves at once, in characters and in a bitmap | [effects/swing.md](effects/swing.md), [effects/dycp.md](effects/dycp.md) |
+| Filled 3D objects | sides filled line by line, sorted from back to front; also objects made of sprites; pictures per second | [algorithms/3d-math.md](algorithms/3d-math.md) |
+| Flashing text and animation without redrawing | the colors of ECM changed per frame, and character sets changed with `$D018` | [display-modes/ecm.md](display-modes/ecm.md) |
+| Picture above, text below | bitmap and text on one screen, with the exact cycle to change `$D011`, `$D016` and `$D018` | [irq/raster-interrupt.md](irq/raster-interrupt.md) |
+| Multicolor sprites behind ordinary text or a bitmap | more colors without FLI, and the cycles it costs | [display-modes/rgbx.md](display-modes/rgbx.md) |
+| Two multicolor text screens in turn | mixed colors with little memory | [display-modes/interlace.md](display-modes/interlace.md) |
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
 | Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |
@@ -61,3 +68,12 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 |---|---|---|
 | Image converters | the same picture through png2prg, Mufflon and others, checked with RECOIL | [tools/graphics-converters.md](tools/graphics-converters.md) |
 | Comparing two routines | same result for all inputs, with cycles and bytes | — |
+
+## Games and programs
+| topic | what a tested page would show | where to start |
+|---|---|---|
+| Game logic in every second frame | objects moved halfway in the frames between, so the picture still runs at 50 per second; cycles saved | [tasks/game-loop.md](tasks/game-loop.md), Cadaver rant 9 |
+| An interrupt inside an interrupt | long work that a raster interrupt can break into, with a guard against running twice | [irq/overview.md](irq/overview.md) |
+| A demo from start to end | the parts of one screen: start, interrupts, music, effect, the change to the next part | [irq/raster-interrupt.md](irq/raster-interrupt.md) |
+| Whole powers, x^n | by squaring, with cycles | [math/multiply.md](math/multiply.md) |
+| Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |
