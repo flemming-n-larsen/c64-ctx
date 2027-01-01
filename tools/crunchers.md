@@ -2,24 +2,25 @@
 type: reference
 domain: tools
 granularity: crunchers
+verified: links
 summary: "Compressors for C64 programs and demo data, on PC and on the C64 itself."
 keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch]
 ---
 
 ## facts
-- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
 - Two uses: packing a whole program so it unpacks itself, and packing data that your code or loader unpacks while the demo runs.
 - Loader systems often come with their own cruncher. Choose the loader first; see [irq-loaders.md](irq-loaders.md).
-- codebase64.net describes ByteBoozer as faster with fair results, Pucrunch as faster with good results, and Exomizer as slower with better results. We have not measured this.
+- Packed size and unpacking time pull against each other: a packer that codes whole bytes unpacks fast, one that codes single bits packs smaller. Measure with your own data.
+- How the methods work, with tested unpackers, is in [../algorithms/compression.md](../algorithms/compression.md).
 
 ## lookup — PC
 | tool | by | newest seen | notes |
 |---|---|---|---|
 | [Exomizer](https://bitbucket.org/magli143/exomizer) V3.1.2 | Zagon | 2023-11-25 | CSDb [238365](https://csdb.dk/release/?id=238365). |
-| [TSCrunch 1.4](https://github.com/tonysavon/TSCrunch) | Antonio Savona | 2026-12-26 | Made for fast unpacking; also makes self-extracting programs. Apache-2.0. A Kick Assembler plugin exists: CSDb [266999](https://csdb.dk/release/?id=266999). |
+| [TSCrunch 1.4](https://github.com/tonysavon/TSCrunch) | Antonio Savona | 2026-12-28 | Codes whole bytes, LZ and RLE, made for fast unpacking; also makes self-extracting programs. Apache-2.0. A Kick Assembler plugin exists: CSDb [266999](https://csdb.dk/release/?id=266999). |
 | [Dali](https://github.com/bboxy/bitfire/tree/master/packer/dali) V0.3.5 | Bitbreaker | 2024-11-05 | Source is part of Bitfire. CSDb [247483](https://csdb.dk/release/?id=247483). |
 | ByteBoozer 2.0 | HCL | 2016 | CSDb [145031](https://csdb.dk/release/?id=145031). [Extended version](https://github.com/luigidifraia/ByteBoozer2) by another author. |
-| [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/) | Pasi Ojala | — | codebase64.net warns of errors on very small programs. |
+| [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/) | Pasi Ojala | — | LZ77 and RLE with Elias gamma codes; needs no extra memory to unpack. Last updated 2008. |
 | Subsizer 0.6 | tlr | 2017-04-21 | CSDb [155657](https://csdb.dk/release/?id=155657). |
 | Doynamite 1.1 | Bitbreaker | 2014-03-10 | CSDb [129574](https://csdb.dk/release/?id=129574); version 1.0 by Doynax. |
 
@@ -36,11 +37,13 @@ keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, 
 - The decruncher needs memory too: plan its address, its zero-page use and any buffer.
 - Packed data often has to overlap the unpacked data in a certain way; read the tool's manual before you unpack in place.
 
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
+
 ## links
 
 - loaders: [irq-loaders.md](irq-loaders.md)
 - memory map: [../memory/INDEX.md](../memory/INDEX.md)
-- compression algorithms: [../algorithms/INDEX.md](../algorithms/INDEX.md)
 - transfer to hardware: [transfer.md](transfer.md)
 
 ## sources
@@ -51,4 +54,3 @@ keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, 
 - project page: https://github.com/luigidifraia/ByteBoozer2
 - project page: [Pucrunch](https://a1bert.kapsi.fi/Dev/pucrunch/)
 - release data: https://csdb.dk/
-- codebase64.net tools page: https://codebase64.net/doku.php?id=tools:start (CC BY-NC-SA 4.0)

@@ -91,6 +91,8 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `github.com/llvm-mos/llvm-mos-sdk` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/irmen/prog8` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/KarolS/millfork` | `primary` | The tool's own project: authority on that tool only. |
+| `docs.hex-rays.com` | `primary` | IDA's own manual: authority on that tool only. |
+| `github.com/rkrajnc/sd2iec` | `primary` | The firmware's own project: authority on that device only. |
 | `github.com/ice00/jc64` | `primary` | The tool's own project: authority on that tool only. |
 | `multipaint.kameli.net` | `primary` | The tool's own page: authority on that tool only. |
 | `blog.chordian.net` | `primary` | SID Factory II's own page: authority on that tool only. |

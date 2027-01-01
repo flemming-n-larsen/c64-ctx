@@ -279,4 +279,5 @@ long_high: .fill 768, >longs.get(i)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
-- The code is this repository's own.- idea: codebase64.net, [Exponentiation](https://codebase64.net/doku.php?id=base:base:exponentiation) — CC BY-NC-SA 4.0
+- The code is this repository's own.
+- idea: codebase64.net, [Exponentiation](https://codebase64.net/doku.php?id=base:exponentiation) — CC BY-NC-SA 4.0

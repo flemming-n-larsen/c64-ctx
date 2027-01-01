@@ -2,12 +2,12 @@
 type: reference
 domain: tools
 granularity: graphics-editors
+verified: links
 summary: "Editors for bitmaps, sprites, charsets and PETSCII, on PC and on the C64 itself."
 keywords: [pixel editor, CharPad, SpritePad, Pixcen, Multipaint, Petmate, Koala Painter, FLI editor]
 ---
 
 ## facts
-- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
 - Pick the display mode first, then an editor that saves that mode. The format decides the memory layout your displayer must use.
 - To turn a finished image into C64 data, see [graphics-converters.md](graphics-converters.md).
 
@@ -71,6 +71,9 @@ Extension and size are those listed by RECOIL, a picture viewer that reads these
 - Several C64 programs exist in many patched versions (mouse, REU, NTSC). The CSDb number is one of them, not necessarily the original.
 - CharPad stores attributes apart from character data; check the load order in your displayer.
 - Sprite data MUST be placed at a multiple of 64 bytes in the VIC-II bank.
+
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run. File extensions and sizes are those in the RECOIL list.
 
 ## links
 

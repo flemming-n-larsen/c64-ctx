@@ -135,8 +135,11 @@ foreach ($file in $markdownFiles) {
             # evidence it promises is at least present. Whether the evidence
             # holds is decided by scripts/test-vice.ps1 and scripts/test-sources.ps1.
             if ($metadata.ContainsKey('verified')) {
-                if ($metadata['verified'] -notin @('vice', 'source', 'pages')) {
-                    Add-AuditError "${relative}: verified MUST be 'vice', 'source', 'pages' or absent"
+                if ($metadata['verified'] -notin @('vice', 'source', 'pages', 'links')) {
+                    Add-AuditError "${relative}: verified MUST be 'vice', 'source', 'pages', 'links' or absent"
+                }
+                if ($metadata['verified'] -eq 'links' -and $content -notmatch '(?m)^## verification\s*^- Checked: .*\b20\d\d-\d\d-\d\d') {
+                    Add-AuditError "${relative}: verified: links needs '- Checked:' with a date in ## verification"
                 }
                 # A page that only collects facts from other pages is as good as those pages.
                 if ($metadata['verified'] -eq 'pages') {
@@ -283,8 +286,10 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($CheckExternal) {
-    Write-Host "Checking $($externalUrls.Count) external URLs..."
-    $urlResults = $externalUrls | ForEach-Object -Parallel {
+    # The owner wants no automated requests to CSDb: its links are counted, never requested.
+    $checkedUrls = @($externalUrls | Where-Object { $_ -notmatch '^https?://([\w-]+\.)*csdb\.dk(/|$)' })
+    Write-Host "Checking $($checkedUrls.Count) external URLs; $($externalUrls.Count - $checkedUrls.Count) CSDb links are not requested..."
+    $urlResults = $checkedUrls | ForEach-Object -Parallel {
         $url = $_
 
         # Hosts that answer slowly or not at all to HEAD from hosted runners.
@@ -347,6 +352,10 @@ if ($CheckExternal) {
             # A server-side failure is likewise an availability issue.  Keep it
             # visible without treating a temporary upstream outage as a bad link.
             $warnings.Add("external URL returned transient HTTP $($result.Status): $($result.Url)")
+        }
+        elseif ($result.Status -in 401, 403, 429) {
+            # The site is there, but refuses scripts.
+            $warnings.Add("external URL refuses scripts, HTTP $($result.Status): $($result.Url)")
         }
         elseif ($result.Status -ge 400) {
             Add-AuditError "external URL returned HTTP $($result.Status): $($result.Url)"

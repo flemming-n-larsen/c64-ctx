@@ -15,6 +15,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Own IRQ loader | loading while music and an effect run | Cadaver, above |
 | Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
 | Loading a picture while another part runs | a packed Koala or FLI picture loaded behind the effect, unpacked, and shown on one frame; seconds from start to picture, with the KERNAL and with a fast loader | Cadaver, above |
+| How loaders send a byte | one bit or two at a time, with or without the ATN line, at a fixed speed or step by step: speed, and what each one needs, such as one drive on the bus or no sprites | [C64-Wiki: Comparison of IRQ loaders](https://www.c64-wiki.com/wiki/Comparison_of_IRQ_loaders) |
 | Packers compared | the same picture, code and tune through ZX0, Exomizer, ByteBoozer, TSCrunch, LZSA and RLE: size, cycles to unpack, bytes of unpacker | [tools/crunchers.md](tools/crunchers.md) |
 | Unpacking while loading | time from start to picture when the data is unpacked as it arrives | — |
 | Multi-part demos | hiding the load between parts, memory plan, disk change | — |

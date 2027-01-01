@@ -114,7 +114,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) |  |
-| `$D010` | [io/vic-ii.md](io/vic-ii.md) | effects/sprite-wave.md, graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md |
+| `$D010` | [io/vic-ii.md](io/vic-ii.md) | effects/sprite-wave.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
 | `$D011` | [io/vic-ii.md](io/vic-ii.md) | effects/credits.md, effects/line-plasma.md, irq/screen-split.md, memory/hidden-ram.md |
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, irq/stable-timing.md, music/irq-music-player.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -275,9 +275,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ASC` | [basic/functions.md](basic/functions.md) |  |
 | `ASL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
 | `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `ASSLACE` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `ATN` | [math/float.md](math/float.md) | basic/functions.md, tools/irq-loaders.md |
+| `ATN` | [math/float.md](math/float.md) | basic/functions.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
 | `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
 | `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
@@ -345,7 +344,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `FDIV` | [math/float.md](math/float.md) |  |
 | `FILE` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `FIRE` | [asm/kickassembler.md](asm/kickassembler.md) |  |
-| `FLI` | [concepts/color-mixing.md](concepts/color-mixing.md) | display-modes/file-formats.md, graphics/unofficial-modes.md, display-modes/afli.md, display-modes/hcb.md |
+| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, display-modes/file-formats.md, display-modes/afli.md, display-modes/hcb.md |
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FNDLIN` | [basic/routines.md](basic/routines.md) |  |
 | `FOUND` | [kernal/file-io.md](kernal/file-io.md) |  |
@@ -358,7 +357,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `FSUB` | [math/float.md](math/float.md) |  |
 | `GATE` | [music/hard-restart.md](music/hard-restart.md) | concepts/good-to-know.md |
 | `GB64` | [sources/scene-sites.md](sources/scene-sites.md) |  |
-| `GET` | [basic/io.md](basic/io.md) |  |
+| `GET` | [basic/io.md](basic/io.md) | tools/transfer.md |
 | `GETADR` | [basic/routines.md](basic/routines.md) | math/float.md |
 | `GETBYT` | [basic/routines.md](basic/routines.md) |  |
 | `GETIN` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | kernal/registers.md |
@@ -409,10 +408,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `MOVAF` | [math/float.md](math/float.md) |  |
 | `MOVFM` | [math/float.md](math/float.md) |  |
 | `MOVMF` | [math/float.md](math/float.md) |  |
-| `MRFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `MUCSU` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `MUCSUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `MUCSUH` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | tools/graphics-editors.md |
 | `MUIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `NAME` | [kernal/file-io.md](kernal/file-io.md) |  |
@@ -435,6 +430,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `PLP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `POKE` | [basic/keywords.md](basic/keywords.md) | basic/program-structure.md, concepts/good-to-know.md |
 | `POS` | [basic/routines.md](basic/routines.md) | basic/functions.md |
+| `POST` | [tools/transfer.md](tools/transfer.md) |  |
 | `PRINT` | [basic/io.md](basic/io.md) | basic/functions.md, basic/graphics-sound.md |
 | `PTRGET` | [basic/routines.md](basic/routines.md) |  |
 | `RAMTAS` | [kernal/registers.md](kernal/registers.md) |  |
@@ -508,12 +504,10 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `TAB` | [basic/functions.md](basic/functions.md) |  |
 | `TALK` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `TAN` | [math/float.md](math/float.md) | basic/functions.md |
-| `TASM` | [tools/native-tools.md](tools/native-tools.md) |  |
 | `TAX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `TAY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `THEN` | [basic/keywords.md](basic/keywords.md) |  |
 | `TKSA` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
-| `TRIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `TSX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `TXA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `TXS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |

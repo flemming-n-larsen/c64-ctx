@@ -2,85 +2,62 @@
 type: reference
 domain: graphics
 granularity: atomic
-summary: "Names and abbreviations for 30 software display techniques that exploit VIC-II timing."
+verified: pages
+summary: "What FLI, IFLI, AFLI, NUFLI, SHFLI and 17 other mode names mean, and where each is explained."
 keywords: [unofficial modes, FLI family, technique names, mode abbreviations]
 ---
 
 ## facts
-- Unofficial modes are software techniques that exploit VIC-II timing behavior, not hardware register states.
-- Timing-sensitive techniques require raster IRQ precision; most of those require cycle-exact timing.
+- These modes are not in the VIC-II. A program makes them by changing registers while the picture is drawn, most of them at an exact cycle.
 - "FLI" in a name means that the program makes extra bad lines, so colors are read more often than once per character row.
 - "I" / "Interlaced" in a name means two pictures in turn, one per frame, 25 times a second each on PAL.
 - "U" / "Underlay" in a name means that sprites lie under the bitmap and add colors.
 
 ## lookup
 
-### High-resolution techniques
+### Hires pixels
 
-| abbreviation | full name | first seen | core techniques | spec | notes |
-|---|---|---|---|---|---|
-| `AFLI` | Advanced Flexible Line Interpretation | Apr 1990 | hires FLI | [afli.md](../display-modes/afli.md) | two new colors in every 8 × 1 pixels |
-| `AH` | Advanced HiRes | Dec 1996 | — | — | name only: no description found |
-| `AIFLI` | Advanced Interlaced Flexible Line Interpretation | — | hires FLI + two frames | [eci.md](../display-modes/eci.md) | AFLI with frame alternation |
-| `ASSLACE` | Alternating Sprite Sieve (Inter)lace | Apr 2004 | — | — | name only: no description found |
-| `ECI` | Extended Colors with Interlace | Jun 1988 | hires FLI + two frames | [eci.md](../display-modes/eci.md) | two AFLI pictures in turn; four mixes in 8 × 1 pixels |
-| `IAFLI` | Interlaced Advanced Flexible Line Interpretation | Apr 1990 | hires FLI + two frames | [eci.md](../display-modes/eci.md) | AFLI with frame alternation |
-| `IH` | Interlaced HiRes | — | hires + two frames | [interlace.md](../display-modes/interlace.md) | two hires pictures in turn |
-| `MRFLI` | Multi Resolution Flexible Line Interpretation | Feb 2010 | — | — | name only: no description found |
-| `MUCSUFLI` | Multicolor Sprite Underlay Flexible Line Interpretation | May 2011 | — | — | name only: no description found |
-| `MUCSUH` | Multicolor Sprite Underlay HiRes | Feb 2009 | — | — | name only: no description found |
-| `MUFLI` | Multicolor Underlayed Flexible Line Interpretation | Jul 2006 | bad line every two lines + sprites under it | [mufli.md](../display-modes/mufli.md) | each sprite gets a new color and mode every two lines |
-| `MUIFLI` | Multicolor Underlayed Interlaced Flexible Line Interpretation | Jul 2009 | MUFLI + two frames | [mufli.md](../display-modes/mufli.md) | two MUFLI pictures in turn |
-| `NUFLI` | New Underlayed Flexible Line Interpretation | Jul 2009 | bad line every two lines + sprites under it | [nufli.md](../display-modes/nufli.md) | 320 × 200, three free colors in 8 × 2 pixels, no flicker |
-| `NUIFLI` | New Underlayed Interlaced Flexible Line Interpretation | Jul 2009 | NUFLI + two frames | [nufli.md](../display-modes/nufli.md) | two NUFLI pictures in turn |
-| `SH` | Super HiRes | Jan 1991 | hires + two layers of sprites | [sh.md](../display-modes/sh.md) | four colors at full resolution, 96 pixels wide |
-| `SHFLI` | Super HiRes Flexible Line Interpretation | Apr 1996 | hires FLI + two layers of sprites | [shfli.md](../display-modes/shfli.md) | 96 pixels wide |
-| `SHI` | Super HiRes Interlace | — | SH + two frames | [sh.md](../display-modes/sh.md) | two SH pictures in turn |
-| `SHIFLI` | Super HiRes Interlaced Flexible Line Interpretation | Apr 1996 | SHFLI + two frames | [shfli.md](../display-modes/shfli.md) | two SHFLI pictures in turn |
-| `SHIFXL` | Super HiRes Interlaced Flexible Line Interpretation eXtra Large | Apr 1997 | wider SHFLI | [shfli.md](../display-modes/shfli.md) | SHF-XL files are 144 pixels wide |
-| `TRIFLI` | Tri Interlaced Flexible Line Interpretation | Jan 2010 | — | — | described in 1996 as an idea; no finished picture format found |
-| `UFLI` | Underlayed Flexible Line Interpretation | Apr 1996 | bad line every two lines + sprites under it | [ufli.md](../display-modes/ufli.md) | 288 pixels wide; one color per sprite |
-| `UIFLI` | Underlayed Interlaced Flexible Line Interpretation | Dec 1997 | UFLI + two frames | [ufli.md](../display-modes/ufli.md) | two UFLI pictures in turn |
-| `XFLI` | eXtended Flexible Line Interpretation | Aug 2002 | hires FLI + multicolor sprites under it | [xfli.md](../display-modes/xfli.md) | 192 pixels wide; new sprite color every second line |
-| `XIFLI` | eXtended Interlaced Flexible Line Interpretation | Aug 2002 | XFLI + two frames | [xfli.md](../display-modes/xfli.md) | two XFLI pictures in turn |
+| name | stands for | how | page | notes |
+|---|---|---|---|---|
+| `AFLI` | Advanced Flexible Line Interpretation | hires FLI | [afli.md](../display-modes/afli.md) | two new colors in every 8 × 1 pixels |
+| `AIFLI` | Advanced Interlaced Flexible Line Interpretation | hires FLI + two frames | [eci.md](../display-modes/eci.md) | AFLI with frame alternation |
+| `ECI` | Extended Colors with Interlace | hires FLI + two frames | [eci.md](../display-modes/eci.md) | two AFLI pictures in turn; four mixes in 8 × 1 pixels |
+| `IAFLI` | Interlaced Advanced Flexible Line Interpretation | hires FLI + two frames | [eci.md](../display-modes/eci.md) | AFLI with frame alternation |
+| `IH` | Interlaced HiRes | hires + two frames | [interlace.md](../display-modes/interlace.md) | two hires pictures in turn |
+| `MUFLI` | Multicolor Underlayed Flexible Line Interpretation | bad line every two lines + sprites under it | [mufli.md](../display-modes/mufli.md) | each sprite gets a new color and mode every two lines |
+| `MUIFLI` | Multicolor Underlayed Interlaced Flexible Line Interpretation | MUFLI + two frames | [mufli.md](../display-modes/mufli.md) | two MUFLI pictures in turn |
+| `NUFLI` | New Underlayed Flexible Line Interpretation | bad line every two lines + sprites under it | [nufli.md](../display-modes/nufli.md) | 320 × 200, three free colors in 8 × 2 pixels, no flicker |
+| `NUIFLI` | New Underlayed Interlaced Flexible Line Interpretation | NUFLI + two frames | [nufli.md](../display-modes/nufli.md) | two NUFLI pictures in turn |
+| `SH` | Super HiRes | hires + two layers of sprites | [sh.md](../display-modes/sh.md) | four colors at full resolution, 96 pixels wide |
+| `SHFLI` | Super HiRes Flexible Line Interpretation | hires FLI + two layers of sprites | [shfli.md](../display-modes/shfli.md) | 96 pixels wide |
+| `SHI` | Super HiRes Interlace | SH + two frames | [sh.md](../display-modes/sh.md) | two SH pictures in turn |
+| `SHIFLI` | Super HiRes Interlaced Flexible Line Interpretation | SHFLI + two frames | [shfli.md](../display-modes/shfli.md) | two SHFLI pictures in turn |
+| `SHIFXL` | Super HiRes Interlaced Flexible Line Interpretation eXtra Large | wider SHFLI | [shfli.md](../display-modes/shfli.md) | SHF-XL files are 144 pixels wide |
+| `UFLI` | Underlayed Flexible Line Interpretation | bad line every two lines + sprites under it | [ufli.md](../display-modes/ufli.md) | 288 pixels wide; one color per sprite |
+| `UIFLI` | Underlayed Interlaced Flexible Line Interpretation | UFLI + two frames | [ufli.md](../display-modes/ufli.md) | two UFLI pictures in turn |
+| `XFLI` | eXtended Flexible Line Interpretation | hires FLI + multicolor sprites under it | [xfli.md](../display-modes/xfli.md) | 192 pixels wide; new sprite color every second line |
+| `XIFLI` | eXtended Interlaced Flexible Line Interpretation | XFLI + two frames | [xfli.md](../display-modes/xfli.md) | two XFLI pictures in turn |
 
-### Medium-resolution techniques
+### Multicolor pixels
 
-| abbreviation | full name | first seen | core techniques | spec | notes |
-|---|---|---|---|---|---|
-| `FLI` | Flexible Line Interpretation | Jul 1989 | bad line on every line | [fli.md](../display-modes/fli.md) | multicolor; new colors for `01` and `10` on every line |
-| `HCB` | Half Char Bitmap | Oct 2008 | one extra bad line per character row | [hcb.md](../display-modes/hcb.md) | new colors every four lines |
-| `IFLI` | Interlaced Flexible Line Interpretation | 1991 | FLI + two frames | [ifli.md](../display-modes/ifli.md) | second picture one hires pixel to the right; 136 mixes |
-| `MCI` | Multicolor Interlace | — | multicolor + two frames | [interlace.md](../display-modes/interlace.md) | second picture one hires pixel to the right |
-| `MUCSU` | Multicolor Sprite Underlay | — | — | — | name only: no description found |
-
-### Low-resolution techniques
-
-| abbreviation | full name | first seen | core techniques | spec | notes |
-|---|---|---|---|---|---|
-| (none) | Megatext | Jul 2004 | — | — | name only: no description found |
+| name | stands for | how | page | notes |
+|---|---|---|---|---|
+| `FLI` | Flexible Line Interpretation | bad line on every line | [fli.md](../display-modes/fli.md) | multicolor; new colors for `01` and `10` on every line |
+| `HCB` | Half Char Bitmap | one extra bad line per character row | [hcb.md](../display-modes/hcb.md) | new colors every four lines |
+| `IFLI` | Interlaced Flexible Line Interpretation | FLI + two frames | [ifli.md](../display-modes/ifli.md) | second picture one hires pixel to the right; 136 mixes |
+| `MCI` | Multicolor Interlace | multicolor + two frames | [interlace.md](../display-modes/interlace.md) | second picture one hires pixel to the right |
 
 ## constraints
-- Modes with two frames MUST change picture once per frame, outside the visible picture; see [../display-modes/interlace.md](../display-modes/interlace.md).
-- Sprite underlay modes MUST set `$D01B` priority bits for underlay sprites so they render behind the bitmap plane.
-- Sprite X positions beyond 255 MUST set the corresponding bit in `$D010`; see [../sprites/display.md](../sprites/display.md).
-- With FLI, the three leftmost columns cannot get free colors from the screen; see [../display-modes/fli.md](../display-modes/fli.md).
+- Files of the same mode differ from editor to editor. Sizes and programs are in [../tools/graphics-editors.md](../tools/graphics-editors.md).
+- Modes with two frames flicker, and the mixed colors look different on every screen; see [../concepts/color-mixing.md](../concepts/color-mixing.md).
+
+## verification
+- Every mode in the tables has its own page with a program that runs in VICE. This page only collects the names.
+- Names and what they stand for come from C64-Wiki.
 
 ## links
-
-- VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
-- display-modes index: [../display-modes/INDEX.md](../display-modes/INDEX.md)
-- color-mixing concept: [../concepts/color-mixing.md](../concepts/color-mixing.md)
-- official screen modes: [screen-modes.md](screen-modes.md)
-- open borders: [../effects/open-borders.md](../effects/open-borders.md)
-- sprite display: [../sprites/display.md](../sprites/display.md)
-- raster IRQ: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
-- VIC bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
+- the modes built into the chip: [screen-modes.md](screen-modes.md)
+- modes without a name of their own: [../display-modes/INDEX.md](../display-modes/INDEX.md)
 
 ## sources
-
 - c64-wiki.com: [Graphics Modes](https://www.c64-wiki.com/wiki/Graphics_Modes) — GFDL
-- c64-wiki.com: [NUFLI](https://www.c64-wiki.com/wiki/NUFLI) — GFDL
-- codebase64.net: [FLI](https://codebase64.net/doku.php?id=base:fli) — CC BY-NC-SA 4.0

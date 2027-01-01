@@ -210,4 +210,5 @@ high_wall: .fill COUNT*2, (i & 1) == 0 ? X_MAX : Y_MAX
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
-- The code is this repository's own.- idea: codebase64.net, [Rant 9](https://codebase64.net/doku.php?id=base:base:rant9) — CC BY-NC-SA 4.0
+- The code is this repository's own.
+- idea: codebase64.net, [Rant 9](https://codebase64.net/doku.php?id=base:rant9) — CC BY-NC-SA 4.0

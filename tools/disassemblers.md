@@ -2,31 +2,36 @@
 type: reference
 domain: tools
 granularity: disassemblers
-summary: "Tools for disassembling and analysing a C64 binary."
-keywords: [disassemblers, IDA Pro, Regenerator, binary analysis]
+verified: links
+summary: "Tools that turn a C64 program back into source you can read and assemble."
+keywords: [disassembler, reverse engineering, IDA Pro, Regenerator, binary analysis]
 ---
 
 ## facts
-- IDA Pro is the industry-standard commercial disassembler; supports 6502 via processor modules.
-- Regenerator is a free C64-specific disassembler that produces re-assemblable 6502 source.
+- A disassembler cannot know what is code and what is data. You mark it, and the program follows the jumps.
+- Packed programs must be unpacked first: run them in VICE, stop after unpacking, and save the memory with the monitor, see [../toolchains/vice.md](../toolchains/vice.md).
 
 ## lookup
-| tool | type | notes |
+| tool | license | use |
 |---|---|---|
-| [IDA Pro](https://hex-rays.com/ida-pro/) | Commercial | Industry standard; 6502 module available; powerful cross-reference and analysis. |
-| [Regenerator 2000](https://github.com/ricardoquesada/regenerator2000) | Free, Apache-2.0 | Interactive 6502 disassembler in a terminal; follows the design of Regenerator; active in December 2026. [Website](https://retro.moe/regenerator2000/) |
-| [JC64dis](https://github.com/ice00/jc64) | Free, GPL-2.0 | Java disassembler from the JC64 project. |
-| [Regenerator](https://csdb.dk/release/?id=247992) | Free | C64-specific; outputs labeled, re-assemblable source; CSDB release 247992. |
+| [Regenerator 2000](https://github.com/ricardoquesada/regenerator2000) | Apache-2.0 | Interactive, in a terminal. Made for Commodore 8-bit machines: cross-references, labels, undo, VICE debugger, and a server for AI agents (MCP). Under development. [Website](https://retro.moe/regenerator2000/) |
+| [JC64dis](https://github.com/ice00/jc64) | GPL-2.0 | Java. Part of the JC64 project. Under development. |
+| [Regenerator](https://csdb.dk/release/?id=247992) | free | The older program that Regenerator 2000 follows. Windows. |
+| [IDA Pro](https://hex-rays.com/ida-pro) | commercial | General disassembler with modules for many processors, 6502 and 65C02 included. Knows nothing about the C64. |
+| VICE monitor | GPL | `d` disassembles memory while the program runs. |
+
+## constraints
+- Programs with undocumented opcodes need a disassembler that knows them; see [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md).
+
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
 
 ## links
-
-- illegal opcodes: [../cpu/6502/illegal-opcodes.md](../cpu/6502/illegal-opcodes.md)
-- CPU instruction set: [../cpu/6502/instruction-set.md](../cpu/6502/instruction-set.md)
+- the instruction set: [../cpu/6502/instruction-set.md](../cpu/6502/instruction-set.md)
+- finding errors in running code: [debuggers.md](debuggers.md)
 
 ## sources
-
-- IDA Pro: https://hex-rays.com/ida-pro/
-- Regenerator: https://csdb.dk/release/?id=247992
-- Regenerator 2000: https://github.com/ricardoquesada/regenerator2000
-- JC64dis: https://github.com/ice00/jc64
-- codebase64.net tools page: https://codebase64.net/doku.php?id=tools:start (CC BY-NC-SA 4.0)
+- project page: https://github.com/ricardoquesada/regenerator2000
+- project page: https://github.com/ice00/jc64
+- IDA: [supported processors](https://docs.hex-rays.com/core/disassembler/specification/supported-processors)
+- release data: https://csdb.dk/

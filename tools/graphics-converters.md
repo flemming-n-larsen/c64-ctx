@@ -2,12 +2,12 @@
 type: reference
 domain: tools
 granularity: graphics-converters
+verified: links
 summary: "Tools that turn images into C64 bitmaps, charsets, sprites or runnable pictures."
 keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 ---
 
 ## facts
-- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
 - Two different jobs: **converting** a photo or full-color image (colors are reduced for you) and **wiring** a picture that already follows the C64's color rules.
 
 ## lookup
@@ -29,6 +29,9 @@ keywords: [image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT]
 ## constraints
 - The RECOIL source shows how a **file** is built. It does not show the C64 code or the timing that puts the picture on the screen: write that and test it in VICE.
 - png2prg reads VICE screenshots of 384 × 272 and expects the picture at x=32, y=35. This matches our own PAL measurements with VICE 3.11.
+
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
 
 ## links
 

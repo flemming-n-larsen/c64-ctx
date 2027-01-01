@@ -2,12 +2,12 @@
 type: reference
 domain: tools
 granularity: music-editors
+verified: links
 summary: "SID trackers and music tools, on PC and on the C64 itself."
 keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defMON, JCH, DMC]
 ---
 
 ## facts
-- Names, versions, dates and links were checked on 2026-12-30. The tools themselves have not been run for this page.
 - Choose by the player as much as by the editor: its size, raster time and zero-page use end up in your demo. Measure them; this page does not state them.
 - CheeseCutter is based on the JCH editor; SID Factory II was made with JCH and uses his way of stacking sequences.
 
@@ -16,7 +16,7 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 |---|---|---|---|
 | [SID Factory II](https://blog.chordian.net/sf2/) | Windows, macOS, Linux | build 20260314 | JCH, Laxity and others; open beta. Choice of players, and you can set the player's zero-page addresses. Converts NP20 and GoatTracker tunes. The page has downloads, [manual](https://chordian.net/files/sf2/SIDFactoryII_20260314_User_Manual.pdf) and a tutorial series; [source](https://github.com/Chordian/sidfactory2). CSDb [260181](https://csdb.dk/release/?id=260181). |
 | [GoatTracker 2](https://sourceforge.net/projects/goattracker2/) | Windows, macOS, Linux | — | Cadaver. Also on the [author's tools page](https://cadaver.github.io/tools.html). |
-| [CheeseCutter](https://github.com/theyamo/CheeseCutter) | Cross-platform | SDL2 port, March 2026 | Abaddon. Includes the ACME assembler. [Website](http://theyamo.kapsi.fi/ccutter) |
+| [CheeseCutter](https://github.com/theyamo/CheeseCutter) | Cross-platform | SDL2 port, March 2026 | Abaddon. Includes the ACME assembler. |
 | [Furnace](https://tildearrow.org/furnace/) | Windows, macOS, Linux | active | Tracker for many sound chips; [source](https://github.com/tildearrow/furnace). Check its SID export before use. |
 | [Music Studio](https://martin-piper.itch.io/musicstudio) 2.2.0.9 | Windows | March 2024 | Martin Piper. Music and sound effects. The older 2.1.0.7 is CSDb [93693](https://csdb.dk/release/?id=93693). |
 
@@ -50,6 +50,9 @@ keywords: [trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defM
 ## constraints
 - The player MUST be called at the rate the tune was written for; PAL and NTSC differ.
 - A tune's load address and zero-page use MUST be checked against your memory map.
+
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.
 
 ## links
 

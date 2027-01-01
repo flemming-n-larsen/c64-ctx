@@ -112,7 +112,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [game/tilemaps.md](game/tilemaps.md) | Build a level from tiles, and ask what is at a place, for collisions. | tile map, tiles, level data, background collision, map, tilemaps |
 | [graphics/plot.md](graphics/plot.md) | Set one pixel anywhere in a bitmap: 40 cycles in hires, 74 in multicolor. And where its byte is. | plot, pixel, bitmap address, set pixel, hires, multicolor, 320x200 |
 | [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources. | screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM |
-| [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Names and abbreviations for 30 software display techniques that exploit VIC-II timing. | unofficial modes, FLI family, technique names, mode abbreviations |
+| [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | What FLI, IFLI, AFLI, NUFLI, SHFLI and 17 other mode names mean, and where each is explained. | unofficial modes, FLI family, technique names, mode abbreviations |
 | [io/cia1.md](io/cia1.md) | CIA 1: timers, real-time clock, interrupts, keyboard and sticks; stopwatch and clock code. | CIA1, 6526, timer, stopwatch, time of day clock, alarm, interrupt, ICR |
 | [io/cia2.md](io/cia2.md) | CIA 2: VIC bank, serial bus lines, user port and NMI, with two ways to change the bank. | CIA2, 6526, VIC bank, serial bus, user port, NMI, DD00, DD02 |
 | [io/color-ram.md](io/color-ram.md) | Color RAM at $D800: four bits per character, what a read gives, and a fast fill. | color RAM, text color, D800, fill color, upper nibble, four bits |
@@ -200,14 +200,14 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [tools/compilers.md](tools/compilers.md) | C and other high-level compilers that produce C64 programs. | C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork, compilers |
 | [tools/crunchers.md](tools/crunchers.md) | Compressors for C64 programs and demo data, on PC and on the C64 itself. | crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch |
 | [tools/debuggers.md](tools/debuggers.md) | Debuggers for C64 code: VICE monitor, Retro Debugger, IceBro Lite, C64 Studio. | debugger, breakpoint, memory view, VICE monitor, Retro Debugger, debuggers |
-| [tools/disassemblers.md](tools/disassemblers.md) | Tools for disassembling and analysing a C64 binary. | disassemblers, IDA Pro, Regenerator, binary analysis |
-| [tools/emulators.md](tools/emulators.md) | C64 emulators for PC and which build is cycle-exact. | emulators, VICE, x64sc, HOXS64, CCS64 |
+| [tools/disassemblers.md](tools/disassemblers.md) | Tools that turn a C64 program back into source you can read and assemble. | disassembler, reverse engineering, IDA Pro, Regenerator, binary analysis, disassemblers |
+| [tools/emulators.md](tools/emulators.md) | C64 emulators for PC, and which one to test raster code with. | emulators, VICE, x64sc, HOXS64, CCS64 |
 | [tools/graphics-converters.md](tools/graphics-converters.md) | Tools that turn images into C64 bitmaps, charsets, sprites or runnable pictures. | image converter, png2prg, koala converter, NUFLIX, RECOIL, SPOT, graphics converters |
 | [tools/graphics-editors.md](tools/graphics-editors.md) | Editors for bitmaps, sprites, charsets and PETSCII, on PC and on the C64 itself. | pixel editor, CharPad, SpritePad, Pixcen, Multipaint, Petmate, Koala Painter, FLI editor, graphics editors |
 | [tools/irq-loaders.md](tools/irq-loaders.md) | IRQ loaders and demo linkers that load from disk while effects and music run. | trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d64, irq loaders |
 | [tools/music-editors.md](tools/music-editors.md) | SID trackers and music tools, on PC and on the C64 itself. | trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defMON, JCH, DMC, music editors |
-| [tools/native-tools.md](tools/native-tools.md) | Assemblers, packers and linkers that run on the C64 itself. | native tools, Turbo Assembler, TMPx, on-machine development |
-| [tools/transfer.md](tools/transfer.md) | Moving files between a PC and real C64 hardware. | file transfer, Final Replay, Codenet, RR-net, real hardware, transfer |
+| [tools/native-tools.md](tools/native-tools.md) | Assemblers, packers and linkers that run on the C64 itself, and how to move their source to a PC. | native tools, Turbo Assembler, Turbo Macro Pro, TMPx, on-machine development |
+| [tools/transfer.md](tools/transfer.md) | Get a program from the PC onto a real C64: network cartridges, Ultimate, SD card, disk. | file transfer, real hardware, Ultimate, REST API, RR-Net, Codenet, SD2IEC, transfer |
 | [vic/memory-and-banking.md](vic/memory-and-banking.md) | VIC-II banks, $DD00 and $D018 values with a tested formula, and where character ROM is seen. | VIC bank, bank select, screen base, charset base, screen setup, bank calculation, character ROM, memory and banking |
 | [vic/timing.md](vic/timing.md) | Cycles the CPU gets per line: normal, bad line, and with every combination of sprites; tested. | raster timing, cycles per line, sprite DMA, cycle stealing, CPU budget, raster time, timing |
 | [vic/variants.md](vic/variants.md) | PAL, NTSC, old NTSC and PAL-N: lines, cycles and frame rate, with a tested detection routine. | PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection, variants |
