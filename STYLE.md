@@ -157,7 +157,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - A new test MUST be shown to fail: run it once against a deliberately broken copy (`scripts/test-vice.ps1 -Path <copy>`) and say so in `## verification`.
 - Pages with routines that calculate something SHOULD test all inputs, or many random ones, and MUST measure cycles with [scripts/lib/measure.asm](scripts/lib/measure.asm). The block imports it with `#import "measure.asm"`; the scripts know where it is. The program reaches the label `passed:` only when every result and every cycle number is right.
 - Test programs for interrupt timing MUST use irregular main-program load. A main loop of fixed length can lock to the frame and hide jitter; see [irq/stable-timing.md](irq/stable-timing.md).
-- When a source itself is shown to be wrong, add the claim and the evidence to `## known-source-errors` in [sources/README.md](sources/README.md) and rate the site `unreliable`.
+- When a source itself is shown to be wrong, add the claim and the evidence to `## known-source-errors` in [sources/README.md](sources/README.md) and rate the site `unreliable`. A site rated `primary` keeps its level; the error is only listed.
 - A verified page MUST NOT have a `## unverified` section. Every part is confirmed, corrected or deleted before the marker is set.
 - A page MUST NOT be deleted before its subject has a new home: a tested page that covers it, or a row in [TOPICS.md](TOPICS.md). Links to it MUST then point to the page that covers it.
 - The corpus MUST be self-contained: everything important stands here, in our own words and with our own tested code. An outside link is a source or further reading, never the answer, because outside pages disappear. Pages in `tools/` link to the programs, but MUST say themselves what each one does and how to use its result.
@@ -172,7 +172,7 @@ Long programs are files, so a page stays short and the program can be built as i
 - The path follows the page: the program of `math/trig.md` is `examples/math/trig.asm`. A second program of the same page gets an ending, such as `cost-bad-line.asm`.
 - The first line names the page. The routines stand first; everything after `// ---- test ----` is only the test.
 - The page MUST link to the file, and SHOULD show the lines that a reader needs to understand it, as a `kickass excerpt`. There is no separate folder for excerpts: the lines stand on the page, and the whole program stands once, in `examples/`. Facts, tables and limits stand on the page, not only in the file.
-- Data such as pictures, character sets, sprites, tunes and levels are files beside the program, read with `.import binary`, `LoadPicture` or `LoadSid`. Tables that a formula makes stay in the code. Data MUST be our own work, or have a license that allows it, with credit in `## sources`.
+- Data such as pictures, character sets, sprites, tunes and levels are files beside the program, read with `.import binary`, `LoadPicture` or `LoadSid`. Tables that a formula makes stay in the code. Data MUST be our own work, or have a license that allows it, with credit in `## sources`. The one exception is the small balloon sprite from Commodore's manual, see [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## pictures
 A picture shows what a mode or effect looks like; tables beside it show why.
@@ -207,7 +207,7 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 ## compactness
 - Atomic files SHOULD fit one concept, address range, chip, API family, or table.
 - Atomic files MUST omit empty sections.
-- Atomic files SHOULD prefer source pointers over copied prose.
+- Atomic files SHOULD NOT copy prose from a source: say it in our own words.
 - A fact MUST stand in one place: on the page whose main subject it is. Other pages link to it. A page MAY repeat a number that its own example needs. Before a copy is removed, the main page MUST have the fact.
 - Large source categories SHOULD be split by task, chip, address range, or API family.
 
@@ -216,4 +216,4 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 - A fact derived from multiple local pages SHOULD list all local pages that support or constrain it.
 - When two source files disagree, the local page MUST include a compact conflict note and SHOULD not silently choose one source.
 - Source sections MUST cite supporting local Markdown pages when the facts are already represented locally.
-- Pages derived directly from an upstream article MAY also cite that specific upstream URL and MUST include [sources/README.md](sources/README.md) as the local provenance route.
+- Pages derived directly from an upstream article MUST cite that specific upstream URL.

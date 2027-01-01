@@ -51,7 +51,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Custom character set | [tasks/custom-charset.md](tasks/custom-charset.md) | [charset/README.md](charset/README.md) | Charset base via `$D018`; avoid the ROM holes. |
 | C64 color numbers and palette | [colors/palette.md](colors/palette.md) | [colors/luma-clusters.md](colors/luma-clusters.md) | The 9 brightness levels decide gradients, contrast and mixing. Palettes: [colors/palettes.md](colors/palettes.md). |
 | VIC-II screen modes, enable bits, color sources | [graphics/screen-modes.md](graphics/screen-modes.md) | [io/vic-ii.md](io/vic-ii.md) | All 8 ECM/BMM/MCM combinations. |
-| Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI, PRS…) | [display-modes/README.md](display-modes/README.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |
+| Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI…) | [display-modes/README.md](display-modes/README.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |
 | Demo/game effect technique | [effects/README.md](effects/README.md) | [tasks/README.md](tasks/README.md) | Named effect patterns built on task and I/O facts. |
 | Open the borders | [effects/open-borders.md](effects/open-borders.md) | [irq/stable-timing.md](irq/stable-timing.md) | Top/bottom and side border removal. |
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |

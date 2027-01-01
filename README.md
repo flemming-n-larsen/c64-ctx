@@ -49,7 +49,7 @@ Each folder has its own introduction and a list of its pages.
 | [io](io/README.md) | VIC-II, SID, CIA1, CIA2, color RAM, processor port, disk formats |
 | [vic](vic/README.md) | VIC-II hardware, timing, banking, screen modes, chip variants |
 | [kernal](kernal/README.md) | Jump table, groups of calls, how to call them, error returns |
-| [drive](drive/README.md) | Your own programs in the 1541: fast transfer, and a loader that runs beside the demo |
+| [drive](drive/README.md) | Your own programs in the 1541: fast transfer, a loader that runs beside the demo, and a fast `LOAD` |
 | [basic](basic/README.md) | Tokens, keywords, functions, errors, variables, input and output, and how to call machine code |
 | [charset](charset/README.md) | PETSCII, screen codes, control codes, keyboard matrix, the characters in ROM |
 | [colors](colors/README.md) | Color numbers, palette, groups of equal brightness |
@@ -58,7 +58,7 @@ Each folder has its own introduction and a list of its pages.
 | [graphics](graphics/README.md) | All 8 combinations of ECM, BMM and MCM: memory layout and where the colors come from |
 | [display-modes](display-modes/README.md) | FLI, IFLI, NUFLI, UFLI, ECI, HCB, and other unofficial picture formats |
 | [sprites](sprites/README.md) | Registers, display, collisions, more than 8 sprites, sprites in the border |
-| [effects](effects/README.md) | Raster bars, scrollers, FLD, DYCP, fire, plasma, starfield, 3D |
+| [effects](effects/README.md) | Raster bars, scrollers, parallax, FLD, DYCP, fire, plasma, starfield, 3D |
 | [irq](irq/README.md) | IRQ and NMI setup, raster timing, stable raster, several tasks at once |
 | [sid](sid/README.md) | Registers, waveforms, envelope, note tables, filter, samples, which SID chip is in the machine |
 | [music](music/README.md) | Play tunes, write a player, hard restart, PAL and NTSC speed, `.sid` files |
@@ -66,7 +66,7 @@ Each folder has its own introduction and a list of its pages.
 | **Writing the code** | |
 | [tasks](tasks/README.md) | Short recipes: print, keyboard, load and save, sprites, own character set |
 | [math](math/README.md) | Multiply, divide, trigonometry, fixed point, floating point, log, exp |
-| [algorithms](algorithms/README.md) | Sorting, random numbers, number conversion, compression, lines, 3D |
+| [algorithms](algorithms/README.md) | Sorting, random numbers, number conversion, compression, packers compared, lines, 3D |
 | [optimization](optimization/README.md) | Fewer cycles, unrolled loops, speedcode, small programs, working without the KERNAL |
 | [asm](asm/README.md) | Kick Assembler, and how to read source for ACME, 64tass and ca65 |
 | [toolchains](toolchains/README.md) | Build with Kick Assembler, run and debug in VICE |
@@ -88,4 +88,4 @@ Read [AGENTS.md](AGENTS.md) first. Search [ROUTE.md](ROUTE.md) for a topic or [S
 
 ## License
 
-CC BY-NC-SA 4.0, see [ATTRIBUTION.md](ATTRIBUTION.md).
+CC BY-NC-SA 4.0, see [LICENSE](LICENSE). Parts by others keep their own license, see [ATTRIBUTION.md](ATTRIBUTION.md).

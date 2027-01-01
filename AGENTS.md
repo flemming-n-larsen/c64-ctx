@@ -5,7 +5,7 @@ source: c64ref
 ---
 
 # Rules for AI agents
-How to find an answer here, how to use it, and how to change a page.
+How to find an answer here, how to use it, and how to change a page. What the repository is for stands in [README.md](README.md) `## What this is for`.
 
 ## consumption-rules
 Resolve a question in one hop, then read the page. There are two entry paths.
@@ -19,7 +19,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - **Mind the color palette.** RGB values and pictures MUST use the Colodore column of [colors/palette.md](colors/palette.md). The older pepto palette from 2001 MUST only be used to read older pictures. A screenshot from VICE has wrong colors by default, and also with a palette file, until its color settings are neutral. Agents MUST take pictures with `scripts/pictures.ps1`, or with the VICE options in [colors/palettes.md](colors/palettes.md), and MUST NOT read RGB values from other screenshots.
 - Agents MUST treat a page as unverified unless its front matter has `verified`. Unverified pages MAY be used as a starting point, but agents MUST say the content is unverified and MUST test it, or check it against a primary source, before it ends up in code.
 - Information from a source rated `check` or `unreliable` in [sources/README.md](sources/README.md) `## source-trust` MUST be tested or compared with a primary source before it is added to a page as fact. This includes everything from wikis.
-- This repository is a lookup index and MUST hold facts only. After a page has been read and checked, wrong content MUST be deleted, or replaced by tested content, without a note that it was wrong. A page MUST NOT be deleted only because nobody has checked it yet.
+- This repository is a lookup index and MUST hold facts only. After a page has been read and checked, wrong content MUST be deleted, or replaced by tested content, without a note on the page that it was wrong. An error in an outside source is listed in [sources/README.md](sources/README.md) `## known-source-errors`, with the evidence. A page MUST NOT be deleted only because nobody has checked it yet.
 - **The answer is in this repository.** The goal is to have all relevant C64 information in one place, so an agent never depends on an outside page that can move or vanish. Agents MUST answer from local pages. Links in `## sources` give credit and show where a fact came from; they MUST NOT be given as the answer.
 - When no local page covers a question, agents MUST say so. They MUST NOT fill the gap with a link alone. [TOPICS.md](TOPICS.md) lists known gaps and holds no facts.
 - Agents MUST NOT read [sources/README.md](sources/README.md) to answer a question. It is a provenance and maintenance artifact; consult it only when a user asks where a fact came from, when two local pages conflict, or when exact upstream wording is required.
@@ -52,7 +52,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - **Test only what is new or changed.** Agents MUST run tests only for the code and pages they added or changed, and MUST NOT run all tests unless the owner asks. After changes to text only, `scripts/audit.ps1` is enough. Which test belongs to which change: [STYLE.md](STYLE.md) `## verification`.
 - New pages SHOULD be atomic enough for agent context use.
 - Pages MUST be self-contained: the facts, numbers, tables and code a reader needs are written on the page or on another local page it links to. "See this site" is not content.
-- Public pages, manuals and people a page builds on MUST be credited in `## sources`. Text and code MUST NOT be copied unless the license allows it.
+- Public pages, manuals and people a page builds on MUST be credited in `## sources`, with the name of the author when it is known, and in [ATTRIBUTION.md](ATTRIBUTION.md). Text and code MUST NOT be copied unless the license allows it. Parts that follow somebody else's code, data or drawings closely MUST NOT be called our own; see [STYLE.md](STYLE.md) `## verification`.
 - Before a page is deleted or rewritten, it MUST be compared with its old version. Every subject in the old version MUST keep a home: a tested page, or a row in [TOPICS.md](TOPICS.md) until such a page exists.
 - Links between pages MUST point to pages that exist. When a page is moved or deleted, all links to it MUST be changed in the same commit.
 - New links MUST be relative Markdown links when pointing inside this repo.

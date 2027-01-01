@@ -22,13 +22,14 @@ Where the facts in this repository come from, and how far each source can be tru
 | `sid` | [../sid/README.md](../sid/README.md) | [mist64/c64ref I/O category](https://github.com/mist64/c64ref/tree/master/src/c64io) + [codebase64.net SID programming](https://codebase64.net/doku.php?id=base:sid_programming) — CC BY-NC-SA 4.0 | Cover SID registers, tuning, waveforms, filters, samples, chip differences, and detection. |
 | `music` | [../music/README.md](../music/README.md) | [codebase64.net](https://codebase64.net/) — CC BY-NC-SA 4.0 + [HVSC SID file specification](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt) | Cover player integration, timing, banking, effects, tracker notes, and PSID/RSID containers. |
 | `kernal` | [../kernal/README.md](../kernal/README.md) | [mist64/c64ref KERNAL category](https://github.com/mist64/c64ref/tree/master/src/kernal) | Extract KERNAL jump table entries, categories, calling conventions, error returns, and clobbers. |
+| `drive` | [../drive/README.md](../drive/README.md) | Own programs, measured; background from [c64-wiki.com](https://www.c64-wiki.com/wiki/Comparison_of_IRQ_loaders) — GFDL + [Cadaver](https://cadaver.github.io/rants/irqload.html) | Own code in the drive, fast transfer, a loader that runs beside the demo, and a fast `LOAD`. |
 | `basic` (token bytes, ROM routes, vectors) | [../basic/README.md](../basic/README.md) | [mist64/c64ref ROM category](https://github.com/mist64/c64ref/tree/master/src/c64disasm) | Route BASIC tokens, vectors, interpreter workspace, and ROM routine locations. |
 | `basic` (language semantics) | [../basic/README.md](../basic/README.md) | C64 Programmer's Reference Guide (Commodore Business Machines, 1982) | AI-summarized keyword syntax, function semantics, error conditions, variable rules, and BASIC I/O behavior. |
 | `charset` | [../charset/README.md](../charset/README.md) | [mist64/c64ref character category](https://github.com/mist64/c64ref/tree/master/src/charset) | Extract keyboard matrix, PETSCII/control-code facts, screen-code distinctions, and character-set variants. |
 | `colors` | [../colors/README.md](../colors/README.md) | [mist64/c64ref colors category](https://github.com/mist64/c64ref/tree/master/src/colors) | Extract compact color number and palette tables. |
 | `tasks` | [../tasks/README.md](../tasks/README.md) | [mist64/c64ref repository](https://github.com/mist64/c64ref) | Link practical recipes to cited memory, I/O, KERNAL, CPU, charset, and color pages. |
 | `asm` | [../asm/README.md](../asm/README.md) | Assembler-specific upstream docs — no mist64/c64ref route | Cite ACME, KickAssembler, ca65/cc65, and 64tass documentation directly; see [../ATTRIBUTION.md](../ATTRIBUTION.md). |
-| `toolchains` | [../toolchains/README.md](../toolchains/README.md) | Tool-specific upstream docs — no mist64/c64ref route | Cite VICE manual, each assembler's manual, and CBM prg Studio docs directly; see [../ATTRIBUTION.md](../ATTRIBUTION.md). |
+| `toolchains` | [../toolchains/README.md](../toolchains/README.md) | Tool-specific upstream docs — no mist64/c64ref route | Cite the manuals of VICE and Kick Assembler directly; see [../ATTRIBUTION.md](../ATTRIBUTION.md). |
 | `examples` | [../examples/README.md](../examples/README.md) | Cross-domain derived pages — no direct upstream route | Each example cites local `basic/`, `asm/`, `tasks/`, `io/`, `memory/`, `charset/`, `colors/`, and `toolchains/` pages rather than upstream directly. |
 | `effects` | [../effects/README.md](../effects/README.md) | [codebase64.net](https://codebase64.net/) — CC BY-NC-SA 4.0 | Distill technique-level demo/game effect recipes; each page cites the specific codebase64.net article URL and author (where named) in its `## sources` section. |
 | `game` | [../game/README.md](../game/README.md) | [codebase64.net base:game_programming](https://codebase64.net/doku.php?id=base:game_programming) — CC BY-NC-SA 4.0 | Distill game-programming technique recipes (tilemaps, scrolling, frameskip, hiscore, scoring); each page cites the specific codebase64.net article URL. |
@@ -181,7 +182,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 ## local-rules
 - Every derived factual page MUST list local Markdown pages or this provenance page in `## sources`.
 - Facts already represented locally MUST cite the supporting local Markdown pages.
-- Pages derived directly from an upstream article MAY cite its specific upstream URL and MUST also cite this provenance page.
+- Pages derived directly from an upstream article MUST cite its specific upstream URL.
 - General upstream fallback references MUST use the category or repository links from this page, not local absolute paths.
 - Internal navigation MUST use relative Markdown links to local compact files.
 - Agents SHOULD report unresolved source differences instead of suppressing them.

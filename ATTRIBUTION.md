@@ -4,6 +4,8 @@ This repository is licensed under **CC BY-NC-SA 4.0**
 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
 Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
+Parts by others keep their own license. They are listed below.
+
 C64 Atlas collects knowledge that other people found out and shared, checks it, and adds what is missing. This page credits them. Names are written as the people write them on their own pages.
 
 How the work of others is used:
@@ -131,6 +133,14 @@ derived from this manual, covering BASIC V2 language semantics, syntax, error
 conditions, variable rules, file I/O concepts, and runnable program shapes.
 No verbatim text is reproduced. The manual is out of print and widely
 available as a public reference document in the C64 community.
+
+## Commodore 64 User's Guide
+
+- Publisher and copyright: Commodore Business Machines, Inc.
+- Scan: [chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf)
+
+The balloon of "Up, up, and away!" is used as the sprite in several examples,
+see [Code and drawings by others](#code-and-drawings-by-others).
 
 ## Original hardware and format manuals
 
