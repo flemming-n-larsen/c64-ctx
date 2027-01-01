@@ -373,7 +373,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `IAFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `IDA` | [tools/disassemblers.md](tools/disassemblers.md) |  |
 | `IFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `INC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, irq/raster-interrupt.md, concepts/good-to-know.md |
+| `INC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, effects/basic-start.md, irq/raster-interrupt.md, concepts/good-to-know.md |
 | `INLIN` | [basic/routines.md](basic/routines.md) |  |
 | `INPUT` | [basic/routines.md](basic/routines.md) | basic/io.md |
 | `INT` | [basic/routines.md](basic/routines.md) | math/float.md, basic/functions.md |
@@ -445,6 +445,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RDTIM` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/registers.md |
 | `READ` | [basic/routines.md](basic/routines.md) | basic/keywords.md |
 | `READST` | [kernal/file-io.md](kernal/file-io.md) | kernal/registers.md |
+| `READY` | [effects/basic-start.md](effects/basic-start.md) |  |
 | `RECOIL` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `REM` | [basic/keywords.md](basic/keywords.md) |  |
 | `RESTOR` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/registers.md |
@@ -460,7 +461,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RRA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md |
 | `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md, asm/kickassembler.md |
-| `RUN` | [basic/routines.md](basic/routines.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md, basic/keywords.md |
+| `RUN` | [basic/routines.md](basic/routines.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md, basic/keywords.md, effects/basic-start.md |
 | `SAVE` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md, concepts/good-to-know.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md, optimization/advanced.md |

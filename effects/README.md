@@ -12,6 +12,11 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 ![Blue diagonal bands with dithered edges](../images/plasma-1.png)
 
 ## pages
+### The start of a demo
+| topic | page | what you get |
+|---|---|---|
+| Start from the BASIC screen | [basic-start.md](basic-start.md) | The letters of the blue screen fall down, and black closes over screen and border |
+
 ### Text and scrollers
 | topic | page | what you get |
 |---|---|---|

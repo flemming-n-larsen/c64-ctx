@@ -161,6 +161,7 @@ nmi:
 - The handler MUST acknowledge the interrupt. Without this, the handlers ran 24,678 times instead of 451 in the same time.
 - The CIA 1 timer MUST be off, unless the handler tests where the interrupt came from. With the timer on, the handlers also ran on other lines: 803 times instead of 451.
 - Bit 7 of `$D011` MUST be 0 for lines 0–255. With the bit set, the example waited for line 356, which does not exist, and no interrupt came.
+- When the next line is on the other side of 255, write `$D011` before `$D012`. With `$D012` first, the old bit 8 and the new number were line 286 for a moment, just where the beam was, and an interrupt came there: see [../effects/basic-start.md](../effects/basic-start.md).
 - With `$0314`, use `JMP $EA31` in one handler per frame. The clock and keyboard then run once per frame.
 
 ## verification

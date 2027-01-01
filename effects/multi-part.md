@@ -151,6 +151,7 @@ To add a part, give it a segment, a name, a line in `.disk`, and the lines in th
 - Two broken copies fail, as they should: one where a part takes longer than a frame, and one that gives part 2 only 250 frames.
 
 ## links
+- begin on the BASIC screen: [basic-start.md](basic-start.md)
 - the same demo on two disks: [two-disks.md](two-disks.md)
 - the loader: [../drive/irq-loader.md](../drive/irq-loader.md)
 - fades: [../colors/luma-clusters.md](../colors/luma-clusters.md)

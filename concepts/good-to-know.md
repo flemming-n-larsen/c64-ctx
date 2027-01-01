@@ -131,6 +131,8 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 ## lookup — pitfalls
 | good to know | page |
 |---|---|
+| For an interrupt on the other side of line 255, write bit 7 of `$D011` before `$D012`. The other way around, an extra interrupt can come on a wrong line. | [../effects/basic-start.md](../effects/basic-start.md) |
+| Draw the text screen as a bitmap with the letters of the character ROM, and nobody can see the change. Then every pixel can move. | [../effects/basic-start.md](../effects/basic-start.md) |
 | `$D012` has the low 8 bits only: 46 also matches line 302. Check bit 7 of `$D011` too. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 | To measure without bad lines, switch the display off and wait for the next frame. The current one keeps its bad lines. | [../optimization/speed.md](../optimization/speed.md) |
 | `CMP` changes the carry. Between the two halves of a 16-bit addition or subtraction it gives wrong results. | [../optimization/advanced.md](../optimization/advanced.md) |
