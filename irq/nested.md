@@ -113,4 +113,4 @@ leave:
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - The code is this repository's own.
-- idea: codebase64.net, [Rant 9](https://codebase64.net/doku.php?id=base:rant9) — CC BY-NC-SA 4.0
+- idea: codebase64.net, [Rant 9](https://codebase64.net/doku.php?id=base:rant9), by Cadaver — CC BY-NC-SA 4.0

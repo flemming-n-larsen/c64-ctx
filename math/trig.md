@@ -107,5 +107,5 @@ angle_end:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [8-bit atan2 8-bit angle](https://codebase64.net/doku.php?id=base:8bit_atan2_8-bit_angle) — CC BY-NC-SA 4.0
+- idea: codebase64.net, [8-bit atan2 8-bit angle](https://codebase64.net/doku.php?id=base:8bit_atan2_8-bit_angle), by Johan Forslöf (doynax) — CC BY-NC-SA 4.0
 - idea: codebase64.net, [Approximation to distance](https://codebase64.net/doku.php?id=base:approximation_to_distance) — CC BY-NC-SA 4.0. The code is this repository's own.

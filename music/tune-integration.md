@@ -96,4 +96,4 @@ copy: {
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- idea: codebase64.net, [Avoiding the $D000-$DFFF issue for playing music](https://codebase64.net/doku.php?id=base:avoiding_the_d000-_dfff_issue_for_playing_music) — CC BY-NC-SA 4.0. The code is this repository's own.
+- idea: codebase64.net, [Avoiding the $D000-$DFFF issue for playing music](https://codebase64.net/doku.php?id=base:avoiding_the_d000-_dfff_issue_for_playing_music), by Conrad — CC BY-NC-SA 4.0. The code is this repository's own.

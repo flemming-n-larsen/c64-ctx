@@ -110,6 +110,7 @@ nocolors:
 
 ## links
 - the level: [tilemaps.md](tilemaps.md)
+- layers at different speeds: [../effects/parallax.md](../effects/parallax.md)
 - one line of text: [../effects/scrolltext.md](../effects/scrolltext.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - the loop of a game: [../tasks/game-loop.md](../tasks/game-loop.md)

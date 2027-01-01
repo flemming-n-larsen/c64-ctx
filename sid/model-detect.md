@@ -67,4 +67,4 @@ detect_end:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- idea: codebase64.net, [Detecting SID Type — Safe Method](https://codebase64.net/doku.php?id=base:detecting_sid_type_-_safe_method), by SounDemon and Dag Lem — CC BY-NC-SA 4.0
+- idea: codebase64.net, [Detecting SID Type — Safe Method](https://codebase64.net/doku.php?id=base:detecting_sid_type_-_safe_method), by SounDemon, after a tip from Dag Lem; put together by FTC — CC BY-NC-SA 4.0. `detect` is built on that routine

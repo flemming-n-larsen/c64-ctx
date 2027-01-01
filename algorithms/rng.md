@@ -118,5 +118,5 @@ range_end:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [16-bit xorshift random generator](https://codebase64.net/doku.php?id=base:16bit_xorshift_random_generator) — CC BY-NC-SA 4.0
-- idea: codebase64.net, [Small fast 8-bit PRNG](https://codebase64.net/doku.php?id=base:small_fast_8-bit_prng) — CC BY-NC-SA 4.0
+- routine `xorshift`: codebase64.net, [16-bit xorshift random generator](https://codebase64.net/doku.php?id=base:16bit_xorshift_random_generator), by Veikko Sariola, after George Marsaglia and John Metcalf — CC BY-NC-SA 4.0
+- idea: codebase64.net, [Small fast 8-bit PRNG](https://codebase64.net/doku.php?id=base:small_fast_8-bit_prng), by White Flame — CC BY-NC-SA 4.0

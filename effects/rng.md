@@ -57,5 +57,5 @@ rand8:
 - fire effect: [fire.md](fire.md)
 
 ## sources
-- algorithm by EternityForest, C64 version by Wil: [X ABC Random Number Generator (8/16-bit)](https://codebase64.net/doku.php?id=6502_6510_maths:x_abc_random_number_generator_8_16_bit) — CC BY-NC-SA 4.0
+- algorithm by EternityForest, C64 version by Wil: [X ABC Random Number Generator (8/16-bit)](https://codebase64.net/doku.php?id=6502_6510_maths:x_abc_random_number_generator_8_16_bit) — CC BY-NC-SA 4.0. The routine `rand8` is Wil's, in Kick Assembler.
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

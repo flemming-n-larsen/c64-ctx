@@ -38,6 +38,8 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | A logo that bends in two directions | [bent-picture.md](bent-picture.md) | Each column has its own height and each line its own x |
 | Stretch and bend a picture up and down | [fpp.md](fpp.md) | FPP: any line of the picture on any raster line |
 | Twister | [twister.md](twister.md) | A striped bar that turns and bends, in 48 angles |
+| Landscape with depth (parallax) | [parallax.md](parallax.md) | Four bands at their own speed, and sprites in front |
+| Background at half speed behind a level | [parallax-chars.md](parallax-chars.md) | A pattern that moves inside 16 characters |
 | Move the screen down (FLD) | [fld.md](fld.md) | Delays the next bad line with YSCROLL |
 
 ### 3D and stars

@@ -28,6 +28,8 @@ $sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/README.md'
 foreach ($m in [regex]::Matches($sourceIndex, '(?m)^\| `([^`]+\.[^`]+)` \| `(primary|check|unreliable)` \|')) {
     $sourceTrust[$m.Groups[1].Value] = $m.Groups[2].Value
 }
+# Everybody whose site is cited MUST be credited in ATTRIBUTION.md.
+$attribution = Get-Content -LiteralPath (Join-Path $repoRoot 'ATTRIBUTION.md') -Raw
 $warnings = [System.Collections.Generic.List[string]]::new()
 $linkedFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $externalUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
@@ -96,6 +98,9 @@ foreach ($file in $markdownFiles) {
                     if ($site -eq 'github.com') { $site += $m.Groups[2].Value }
                     if ($sourceTrust.ContainsKey($site)) { $sourceTrust[$site] }
                     else { Add-AuditError "${relative}: source '$site' has no trust level in sources/README.md" }
+                    if (-not $attribution.Contains("//$site", [StringComparison]::OrdinalIgnoreCase)) {
+                        Add-AuditError "${relative}: source '$site' is not credited in ATTRIBUTION.md"
+                    }
                 }
                 if ($metadata['verified'] -eq 'source' -and $levels -notcontains 'primary') {
                     Add-AuditError "${relative}: verified: source needs a source rated primary"

@@ -51,12 +51,13 @@ One table that leads from a question to the page that answers it. It is made for
 | Custom character set | [tasks/custom-charset.md](tasks/custom-charset.md) | [charset/README.md](charset/README.md) | Charset base via `$D018`; avoid the ROM holes. |
 | C64 color numbers and palette | [colors/palette.md](colors/palette.md) | [colors/luma-clusters.md](colors/luma-clusters.md) | The 9 brightness levels decide gradients, contrast and mixing. Palettes: [colors/palettes.md](colors/palettes.md). |
 | VIC-II screen modes, enable bits, color sources | [graphics/screen-modes.md](graphics/screen-modes.md) | [io/vic-ii.md](io/vic-ii.md) | All 8 ECM/BMM/MCM combinations. |
-| Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI, PRS…) | [display-modes/README.md](display-modes/README.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |
+| Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI…) | [display-modes/README.md](display-modes/README.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |
 | Demo/game effect technique | [effects/README.md](effects/README.md) | [tasks/README.md](tasks/README.md) | Named effect patterns built on task and I/O facts. |
 | Open the borders | [effects/open-borders.md](effects/open-borders.md) | [irq/stable-timing.md](irq/stable-timing.md) | Top/bottom and side border removal. |
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |
 | Game loop, tile maps, scrolling, score | [game/README.md](game/README.md) | [tasks/game-loop.md](tasks/game-loop.md) | Routes to game/, effects/, sprites/, tasks/. |
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/README.md](math/README.md) | No native multiply/divide on 6502. |
+| Parallax: layers at different speeds | [effects/parallax.md](effects/parallax.md) | [effects/parallax-chars.md](effects/parallax-chars.md) | Bands, characters or sprites, with the cost of each. |
 | Choose a packer, unpack ZX0 | [algorithms/packers.md](algorithms/packers.md) | [tools/crunchers.md](tools/crunchers.md) | Sizes and cycles measured on the same files. |
 | Algorithms: sort, RNG, conversion, compression, lines, 3D | [algorithms/README.md](algorithms/README.md) | Matching algorithm page | PRNG, sorting, hex/decimal, LZ/RLE, 3D math. |
 | Speed optimization, cycle counting, unrolling | [optimization/speed.md](optimization/speed.md) | [optimization/advanced.md](optimization/advanced.md) | KERNAL avoidance, cycle table, speedcode. |

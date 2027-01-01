@@ -119,5 +119,5 @@ to:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- background: codebase64.net, [Speeding up and optimising demo routines](https://codebase64.net/doku.php?id=base:speeding_up_and_optimising_demo_routines) — CC BY-NC-SA 4.0
+- background: codebase64.net, [Speeding up and optimising demo routines](https://codebase64.net/doku.php?id=base:speeding_up_and_optimising_demo_routines), by Conrad — CC BY-NC-SA 4.0
 - 64tass options: [64tass manual](https://tass64.sourceforge.net/)

@@ -95,6 +95,8 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [effects/line-plasma.md](effects/line-plasma.md) | Plasma with blocks of 4 x 1 pixels in 16 colors, 50 pictures per second, with FPP. | plasma, FLI plasma, FPP, color plasma, sine sum, D018, DD00, line plasma |
 | [effects/no-bad-lines.md](effects/no-bad-lines.md) | Remove all bad lines from a frame and still see sprites and raster bars; tested. | no bad lines, avoid bad lines, DEN trick, line 48, $3FFF, idle graphics, sprites without bad lines |
 | [effects/open-borders.md](effects/open-borders.md) | Open the top, bottom and side borders and show sprites there, with tested code. | open borders, border removal, side border, sprites in border, 24 rows, 38 columns |
+| [effects/parallax-chars.md](effects/parallax-chars.md) | A background at half speed behind a scrolling level, drawn inside 16 characters. | parallax, parallax characters, background layer, character animation, platform game, parallax chars |
+| [effects/parallax.md](effects/parallax.md) | A landscape in bands that each move at their own speed, with sprites in front. | parallax, parallax scrolling, landscape, D016 split, depth, bands, layers |
 | [effects/plasma.md](effects/plasma.md) | Full-screen plasma in text mode, 50 updates per second, with tested code. | plasma, sine sum, dither characters, text mode effect, double buffer |
 | [effects/rasterbars.md](effects/rasterbars.md) | Color bars: a new border and background color on every raster line, with tested code. | rasterbars, color bars, copper bars, raster splits, border color |
 | [effects/rng.md](effects/rng.md) | The X ABC random number generator: 38 cycles, 28 bytes, 8 or 16 bits, tested code. | RNG, PRNG, X-ABC, random numbers, fast random |

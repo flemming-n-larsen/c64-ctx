@@ -106,4 +106,4 @@ done:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [8-bit atan2 using the CORDIC algorithm](https://codebase64.net/doku.php?id=base:8bit_atan2_using_the_cordic_algorithm) — CC BY-NC-SA 4.0. The code is this repository's own, and not made for speed.
+- idea: codebase64.net, [8-bit atan2 using the CORDIC algorithm](https://codebase64.net/doku.php?id=base:8bit_atan2_using_the_cordic_algorithm), by Oswald — CC BY-NC-SA 4.0. The code is this repository's own, and not made for speed.

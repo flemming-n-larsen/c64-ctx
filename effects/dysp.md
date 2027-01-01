@@ -111,6 +111,6 @@ sprite:
 - stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
-- technique: Compyx, [DYSP using $d017](https://codebase64.net/doku.php?id=base:dysp_d017) and [DYSP using a cycle table](https://codebase64.net/doku.php?id=base:dysp_cycle_table) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
+- technique: Compyx, [DYSP using $d017](https://codebase64.net/doku.php?id=base:dysp_d017) and [DYSP using a cycle table](https://codebase64.net/doku.php?id=base:dysp_cycle_table) — CC BY-NC-SA 4.0. The loop `line` is the loop of the first article, in Kick Assembler; the rest of the program is this repository's own.
 - why `$D017` repeats a row: Pasi Ojala, [C= Hacking 5](http://www.ffd2.com/fridge/chacking/c=hacking5.txt), "Stretching Sprites"

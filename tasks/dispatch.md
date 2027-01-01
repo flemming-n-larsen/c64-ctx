@@ -97,4 +97,4 @@ bytwohalves_end:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [Dispatch on a byte](https://codebase64.net/doku.php?id=base:dispatch_on_a_byte) — CC BY-NC-SA 4.0. The code is this repository's own.
+- idea: codebase64.net, [Dispatch on a byte](https://codebase64.net/doku.php?id=base:dispatch_on_a_byte), by White Flame and Krill — CC BY-NC-SA 4.0. The code is this repository's own.

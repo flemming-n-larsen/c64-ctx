@@ -131,9 +131,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D01E` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
 | `$D01F` | [io/vic-ii.md](io/vic-ii.md) | sprites/collisions.md |
 | `$D020` | [io/vic-ii.md](io/vic-ii.md) | basic/graphics-sound.md, asm/kickassembler.md, basic/machine-code-bridge.md, effects/rasterbars.md |
-| `$D021` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, display-modes/rgbx.md, concepts/color-mixing.md, basic/machine-code-bridge.md |
-| `$D022` | [io/vic-ii.md](io/vic-ii.md) | effects/text-animation.md, effects/fire.md, display-modes/ecm.md, display-modes/text-interlace.md |
-| `$D023` | [io/vic-ii.md](io/vic-ii.md) | effects/fire.md, display-modes/ecm.md, display-modes/text-interlace.md, graphics/screen-modes.md |
+| `$D021` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, display-modes/rgbx.md, concepts/color-mixing.md, effects/parallax.md |
+| `$D022` | [io/vic-ii.md](io/vic-ii.md) | effects/parallax-chars.md, effects/text-animation.md, effects/fire.md, display-modes/ecm.md |
+| `$D023` | [io/vic-ii.md](io/vic-ii.md) | effects/parallax-chars.md, effects/fire.md, display-modes/ecm.md, display-modes/text-interlace.md |
 | `$D024` | [io/vic-ii.md](io/vic-ii.md) | display-modes/ecm.md, graphics/screen-modes.md |
 | `$D025` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mufli.md, display-modes/xfli.md, display-modes/rgbx.md, sprites/display.md |
 | `$D026` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mufli.md, display-modes/xfli.md, display-modes/rgbx.md, sprites/display.md |
