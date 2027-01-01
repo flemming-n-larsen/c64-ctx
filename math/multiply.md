@@ -330,6 +330,7 @@ signedtest: .byte 0
 - The test was seen to fail on a copy with one table moved by one.
 
 ## links
+- squares instead of multiplication: [../effects/fractals.md](../effects/fractals.md)
 - divide: [divide.md](divide.md)
 - numbers with a fraction: [fixed-point.md](fixed-point.md)
 - rough products in fewer cycles: [logarithm.md](logarithm.md)

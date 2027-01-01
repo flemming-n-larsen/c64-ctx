@@ -594,6 +594,7 @@ exact_side: .for (var n = 0; n < SIDES; n++) .fill 256, Side(side_list.get(n*3),
 - The test was seen to fail on a copy with a wrong sign in the second turn.
 
 ## links
+- 144 dots in depth, 50 pictures per second: [../effects/3d-dots.md](../effects/3d-dots.md)
 - the lines: [line.md](line.md)
 - multiplication: [../math/multiply.md](../math/multiply.md)
 - sine: [../math/trig.md](../math/trig.md)

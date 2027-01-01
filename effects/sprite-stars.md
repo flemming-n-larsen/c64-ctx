@@ -174,6 +174,7 @@ shape: .fill 72, SHAPES/64 + mod(r.get(i + 100), 15)
 - The test was seen to fail on a copy with everything one line lower.
 
 ## links
+- dots that fly towards you: [3d-dots.md](3d-dots.md)
 - stars in characters, without sprites: [starfield.md](starfield.md)
 - sprites at any Y: [sprite-multiplexer.md](sprite-multiplexer.md)
 - cycles that sprites take: [../sprites/cost.md](../sprites/cost.md)

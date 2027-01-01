@@ -235,6 +235,7 @@ show:   .fill 256, i < LINES ? d018(i) : d018(LINES - 1) // after the picture: i
 - The test was seen to fail on a copy that waits 8 cycles more.
 
 ## links
+- a plasma with the same loop: [line-plasma.md](line-plasma.md)
 - a bar that turns, with the same loop: [twister.md](twister.md)
 - new colors on every line: [../display-modes/fli.md](../display-modes/fli.md)
 - movement to the sides, line by line: [swing.md](swing.md)

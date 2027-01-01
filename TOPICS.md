@@ -27,13 +27,10 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | AGSP | any-direction bitmap scrolling from the two above | — |
 | Music together with full-screen sprite effects | cycles a player takes per frame, and what fits: the player in the free lines; a tune written for a call every 2nd, 3rd or 4th frame; the player split over several frames; SID registers recorded in advance and only copied | [sprites/full-screen.md](sprites/full-screen.md) |
 | TRIFLI, MRFLI, ASSLACE, Megatext, MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found. George Taylor describes TRI-FLI in 1996 as an idea, not as a finished mode ([disC=overy 1](http://www.devili.iki.fi/pub/Commodore/docs/magazines/discovery/issue1.txt)) | a program that shows them, taken apart |
-| 3D dots | a field of dots that flies towards you, plotted with generated code; dots per frame | [algorithms/3d-math.md](algorithms/3d-math.md) |
-| Fractals | Mandelbrot and Julia sets with table multiplication; time per picture | [math/multiply.md](math/multiply.md) |
 | Picture that bends up, down and sideways | a logo moved by two waves at once, in characters and in a bitmap | [effects/swing.md](effects/swing.md), [effects/dycp.md](effects/dycp.md) |
 | Filled 3D objects | sides filled line by line, sorted from back to front; also objects made of sprites; pictures per second | [algorithms/3d-math.md](algorithms/3d-math.md) |
 | Multicolor sprites behind ordinary text or a bitmap | more colors without FLI, and the cycles it costs | [display-modes/rgbx.md](display-modes/rgbx.md) |
 | Two multicolor text screens in turn | mixed colors with little memory | [display-modes/interlace.md](display-modes/interlace.md) |
-| Plasma with FLI | a plasma where each block is 4 × 2 pixels or smaller; pictures per second | [effects/plasma.md](effects/plasma.md), [display-modes/fli.md](display-modes/fli.md) |
 | Letters as sprites on a wave | a scroller of sprites, with more than 8 letters | [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) |
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |

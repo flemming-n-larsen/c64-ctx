@@ -114,7 +114,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D010` | [io/vic-ii.md](io/vic-ii.md) | graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
-| `$D011` | [io/vic-ii.md](io/vic-ii.md) | effects/credits.md, irq/screen-split.md, memory/hidden-ram.md, concepts/vic-bad-lines.md |
+| `$D011` | [io/vic-ii.md](io/vic-ii.md) | effects/credits.md, effects/line-plasma.md, irq/screen-split.md, memory/hidden-ram.md |
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, irq/stable-timing.md, music/irq-music-player.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -203,7 +203,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DCFF` | [memory/map.md](memory/map.md) |  |
 | `$DD00` | [io/cia2.md](io/cia2.md) | irq/screen-split.md, sid/frequency-table.md, memory/map.md, io/vic-ii.md |
 | `$DD01` | [io/cia2.md](io/cia2.md) |  |
-| `$DD02` | [io/cia2.md](io/cia2.md) | concepts/good-to-know.md |
+| `$DD02` | [io/cia2.md](io/cia2.md) | effects/line-plasma.md, concepts/good-to-know.md |
 | `$DD03` | [io/cia2.md](io/cia2.md) |  |
 | `$DD04` | [io/cia2.md](io/cia2.md) |  |
 | `$DD0D` | [io/cia2.md](io/cia2.md) | irq/nmi.md, irq/stable-timing.md, irq/overview.md, irq/raster-interrupt.md |

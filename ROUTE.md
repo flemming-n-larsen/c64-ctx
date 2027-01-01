@@ -72,6 +72,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [display-modes/shfli.md](display-modes/shfli.md) | SHFLI: hires FLI under two sprite layers, eight sprites and a bad line on every line. | SHFLI, SHIFLI, SHF-XL, super hires FLI, FLI with sprites, late bad line |
 | [display-modes/ufli.md](display-modes/ufli.md) | UFLI: hires bitmap with a bad line every two lines, over six wide sprites; tested code. | UFLI, UIFLI, underlayed FLI, sprite underlay, FLI every two lines, 288 pixels |
 | [display-modes/xfli.md](display-modes/xfli.md) | XFLI: hires FLI over eight multicolor sprites, with a new sprite color every second line. | XFLI, XIFLI, extended FLI, multicolor sprites under FLI, 192 pixels, late bad line |
+| [effects/3d-dots.md](effects/3d-dots.md) | 144 dots that fly towards you, 50 pictures per second: one piece of code for each dot. | 3D dots, 3D starfield, dot field, perspective, generated code, plot |
 | [effects/blending.md](effects/blending.md) | Fade text in pixel by pixel through the character set, with tested code. | fade in, dissolve, charset blend, pixel fade, scattered order, blending |
 | [effects/credits.md](effects/credits.md) | Text that scrolls up over the whole screen with $D011, one pixel per frame, one screen. | credits, vertical scroll, scroll up, D011, YSCROLL, 24 rows, end text |
 | [effects/dycp.md](effects/dycp.md) | DYCP scroller: every character of the text has its own height, drawn into a charset. | DYCP, different Y character position, sine scroller, wobble scroller, character graphics |
@@ -79,6 +80,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [effects/fire.md](effects/fire.md) | Fire in multicolor text mode: each cell is the mean of four cells below it, tested code. | fire, flames, heat, neighbour mean, multicolor characters, dithering |
 | [effects/fld.md](effects/fld.md) | Flexible Line Distance: push the screen down by delaying the next bad line. | FLD, flexible line distance, vertical movement, bad line delay, bounce |
 | [effects/fpp.md](effects/fpp.md) | FPP: show any line of a picture on any raster line, to stretch and bend it up and down. | FPP, flexible pixel position, stretcher, line doubling, rubber picture, D018, D011 |
+| [effects/fractals.md](effects/fractals.md) | Mandelbrot and Julia sets on the whole screen in about 32 seconds each, only with squares. | fractal, Mandelbrot, Julia set, table of squares, fixed point, fractals |
+| [effects/line-plasma.md](effects/line-plasma.md) | Plasma with blocks of 4 x 1 pixels in 16 colors, 50 pictures per second, with FPP. | plasma, FLI plasma, FPP, color plasma, sine sum, D018, DD00, line plasma |
 | [effects/no-bad-lines.md](effects/no-bad-lines.md) | Remove all bad lines from a frame and still see sprites and raster bars; tested. | no bad lines, avoid bad lines, DEN trick, line 48, $3FFF, idle graphics, sprites without bad lines |
 | [effects/open-borders.md](effects/open-borders.md) | Open the top, bottom and side borders and show sprites there, with tested code. | open borders, border removal, side border, sprites in border, 24 rows, 38 columns |
 | [effects/plasma.md](effects/plasma.md) | Full-screen plasma in text mode, 50 updates per second, with tested code. | plasma, sine sum, dither characters, text mode effect, double buffer |

@@ -171,6 +171,7 @@ sine:   .fill 256, round(63.5 + 63.5*sin(toRadians(i*360/256)))
 - The test was seen to fail on a copy that starts one line later.
 
 ## links
+- smaller blocks, 4 × 1 pixels, in 16 colors: [line-plasma.md](line-plasma.md)
 - fire in the same style: [fire.md](fire.md)
 - custom characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 - faster loops: [../optimization/INDEX.md](../optimization/INDEX.md)

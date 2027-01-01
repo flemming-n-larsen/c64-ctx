@@ -33,8 +33,11 @@ For FLI, IFLI, NUFLI, UFLI, ECI and all other display mode technique specs → s
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
+| 144 dots that fly towards you, 50 pictures per second: one piece of code for each dot. | [3d-dots.md](3d-dots.md) | 3D dots, 3D starfield, dot field, perspective, generated code, plot |
 | Text that scrolls up over the whole screen with $D011, one pixel per frame, one screen. | [credits.md](credits.md) | credits, vertical scroll, scroll up, D011, YSCROLL, 24 rows, end text |
 | FPP: show any line of a picture on any raster line, to stretch and bend it up and down. | [fpp.md](fpp.md) | FPP, flexible pixel position, stretcher, line doubling, rubber picture, D018, D011 |
+| Mandelbrot and Julia sets on the whole screen in about 32 seconds each, only with squares. | [fractals.md](fractals.md) | fractal, Mandelbrot, Julia set, table of squares, fixed point |
+| Plasma with blocks of 4 x 1 pixels in 16 colors, 50 pictures per second, with FPP. | [line-plasma.md](line-plasma.md) | plasma, FLI plasma, FPP, color plasma, sine sum, D018, DD00 |
 | 72 stars at any place from 8 sprites: one pixel each, used again in 9 bands of the screen. | [sprite-stars.md](sprite-stars.md) | sprite stars, starfield, sprite multiplexer, parallax, stars over picture |
 | Water, fire and a pulsing menu line with two writes per frame: $D018 and $D022. | [text-animation.md](text-animation.md) | character animation, charset animation, pulsing text, D018, ECM, water, menu |
 | Twister: a striped bar that turns and bends, one angle per raster line, 48 angles. | [twister.md](twister.md) | twister, turning bar, FPP, D018, rotation, column |

@@ -66,6 +66,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Reading a SID register that cannot be read gives the last value written to any of them. It looks right in a test, and is not. | [../sid/registers.md](../sid/registers.md) |
 | Three of four mixed waveforms are silent on a 6581 and not on an 8580. | [../sid/waveforms.md](../sid/waveforms.md) |
 | One table of n² / 256 multiplies two signed bytes in 10–12 cycles when one of them stays the same: 8 corners of a cube turn in 2050 cycles. | [../algorithms/3d-math.md](../algorithms/3d-math.md) |
+| `x² − y²` and `2xy` need no multiplication: 2xy = (x + y)² − x² − y², so a table of squares gives both. | [../effects/fractals.md](../effects/fractals.md) |
+| With code written for each object, a fixed number stands in an address. Place × size then takes 10 cycles, and a 3D dot about 70. | [../effects/3d-dots.md](../effects/3d-dots.md) |
 | Random bytes masked with `AND` and thrown away when too large are fair. The rest of a division is not. | [../algorithms/rng.md](../algorithms/rng.md) |
 | LZ with a copy from one byte back is RLE. A packed file can be unpacked over itself with a few bytes of space. | [../algorithms/compression.md](../algorithms/compression.md) |
 
@@ -76,6 +78,7 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | In multicolor, pair `01` counts as background: sprites go in front of it and do not collide with it. | [../sprites/collisions.md](../sprites/collisions.md) |
 | Make the bad line before cycle 12 instead of after cycle 14, and the FLI bug is gone: all 40 columns are right. But each line then shows the top line of the same row. | [../effects/fpp.md](../effects/fpp.md) |
 | A loop where every line is a bad line before cycle 12 puts itself right. A plain interrupt is enough, without a stable raster. | [../effects/fpp.md](../effects/fpp.md) |
+| One byte can go to both `$D018` and `$DD00`: they use different bits. That chooses between 16 color matrices for one load per line. | [../effects/line-plasma.md](../effects/line-plasma.md) |
 | In the FLI bug area, the opcode of the next instruction sets the third color. | [../display-modes/fli-background.md](../display-modes/fli-background.md) |
 | Two multicolor pictures in turn, half a pixel apart, give 320 wide steps and more colors for two writes per frame. | [../display-modes/interlace.md](../display-modes/interlace.md) |
 | A sprite behind the picture hides sprites with higher numbers, also where the picture covers it. | [../sprites/priority.md](../sprites/priority.md) |

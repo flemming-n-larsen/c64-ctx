@@ -117,6 +117,7 @@ codes:
 - The test was seen to fail on a copy that starts one line later.
 
 ## links
+- dots that fly towards you: [3d-dots.md](3d-dots.md)
 - 72 stars from 8 sprites: [sprite-stars.md](sprite-stars.md)
 - text scroller: [scrolltext.md](scrolltext.md)
 - more than eight sprites: [sprite-multiplexer.md](sprite-multiplexer.md)
