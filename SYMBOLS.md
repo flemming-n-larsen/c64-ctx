@@ -396,7 +396,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LIST` | [basic/keywords.md](basic/keywords.md) |  |
 | `LISTEN` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `LNKPRG` | [basic/routines.md](basic/routines.md) |  |
-| `LOAD` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md |
+| `LOAD` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md, drive/fast-load.md |
 | `LOCK` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `LOG` | [math/float.md](math/float.md) | basic/functions.md |
 | `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |

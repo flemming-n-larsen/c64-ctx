@@ -43,6 +43,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| One address makes every `LOAD` fast, also in BASIC: put your own routine in `$0330`, and hand over to the old address what it cannot do. | [../drive/fast-load.md](../drive/fast-load.md) |
 | With a fast loader the disk is the slow part. Of 94 milliseconds for a sector, only 35 go to the transfer. | [../drive/irq-loader.md](../drive/irq-loader.md) |
 | Sectors closer together do not load faster with every loader. With a distance of 9 instead of 10, ours takes over 50 % longer, because each sector has just gone by. | [../drive/irq-loader.md](../drive/irq-loader.md) |
 | Let the C64 change ATN for each pair of bits. Then bad lines, sprites and interrupts do no harm while loading. | [../drive/fast-transfer.md](../drive/fast-transfer.md) |

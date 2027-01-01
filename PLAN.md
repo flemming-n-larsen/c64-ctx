@@ -21,7 +21,7 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | Every page written for people too, with the `humanizer` skill, see [STYLE.md](STYLE.md) `## plain-text` | done |
 | Front page with pictures, for people who see the repository for the first time | done |
 | The subjects in [TOPICS.md](TOPICS.md) | next |
-| Disk drive: own code in the drive, fast transfer, own loader | done |
+| Disk drive: own code in the drive, fast transfer, own loader, fast `LOAD` | done |
 | Packers compared on the same files | done |
 | Parallax | next |
 
