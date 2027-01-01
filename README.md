@@ -28,7 +28,6 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `music` | [music/INDEX.md](music/INDEX.md) | Play tunes, write a player, hard restart, PAL/NTSC speed, `.sid` files |
 | `kernal` | [kernal/INDEX.md](kernal/INDEX.md) | Jump table, API families, calling conventions, error returns |
 | `basic` | [basic/INDEX.md](basic/INDEX.md) | Tokens, keywords, functions, errors, variables, I/O, machine-code bridge |
-| `rom` | [rom/INDEX.md](rom/INDEX.md) | BASIC/KERNAL ROM routine routing (not full disassemblies) |
 | `charset` | [charset/INDEX.md](charset/INDEX.md) | PETSCII, screen codes, control codes, keyboard matrix, chargen bitmaps |
 | `colors` | [colors/INDEX.md](colors/INDEX.md) | Color numbers, palette, luma clusters |
 | `graphics` | [graphics/INDEX.md](graphics/INDEX.md) | All 8 ECM/BMM/MCM VIC-II mode combinations; memory layout; color sources |

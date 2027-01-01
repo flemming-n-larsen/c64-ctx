@@ -21,7 +21,6 @@ source: c64ref
 | `kernal` | [../kernal/INDEX.md](../kernal/INDEX.md) | [mist64/c64ref KERNAL category](https://github.com/mist64/c64ref/tree/master/src/kernal) | Extract KERNAL jump table entries, categories, calling conventions, error returns, and clobbers. |
 | `basic` (token bytes, ROM routes, vectors) | [../basic/INDEX.md](../basic/INDEX.md) | [mist64/c64ref ROM category](https://github.com/mist64/c64ref/tree/master/src/c64disasm) | Route BASIC tokens, vectors, interpreter workspace, and ROM routine locations. |
 | `basic` (language semantics) | [../basic/INDEX.md](../basic/INDEX.md) | C64 Programmer's Reference Guide (Commodore Business Machines, 1982) | AI-summarized keyword syntax, function semantics, error conditions, variable rules, and BASIC I/O behavior. |
-| `rom` | [../rom/INDEX.md](../rom/INDEX.md) | [mist64/c64ref ROM category](https://github.com/mist64/c64ref/tree/master/src/c64disasm) | Create compact routine-location routing, not full disassembly copies. |
 | `charset` | [../charset/INDEX.md](../charset/INDEX.md) | [mist64/c64ref character category](https://github.com/mist64/c64ref/tree/master/src/charset) | Extract keyboard matrix, PETSCII/control-code facts, screen-code distinctions, and character-set variants. |
 | `colors` | [../colors/INDEX.md](../colors/INDEX.md) | [mist64/c64ref colors category](https://github.com/mist64/c64ref/tree/master/src/colors) | Extract compact color number and palette tables. |
 | `tasks` | [../tasks/INDEX.md](../tasks/INDEX.md) | [mist64/c64ref repository](https://github.com/mist64/c64ref) | Link practical recipes to cited memory, I/O, KERNAL, CPU, charset, and color pages. |
@@ -163,7 +162,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 |---|---|---|---|
 | `6502` | `6502 Family CPU Reference` | `cpu/6502` | CPU-family data is not exclusively C64-specific. |
 | `kernal` | `C64 KERNAL API` | `kernal` | API calls are organized by jump address and category. |
-| `c64disasm` | `C64 BASIC & KERNAL ROM Disassembly` | `rom`, `basic`, `kernal` | Large source files SHOULD be summarized as route tables. |
+| `c64disasm` | `C64 BASIC & KERNAL ROM Disassembly` | `basic`, `kernal` | Large source files SHOULD be summarized as route tables. |
 | `c64mem` | `C64 Memory Map` | `memory`, `concepts`, `irq` | Multiple source editions MAY differ; keep provenance visible. |
 | `c64io` | `C64 I/O Map` | `io`, `irq` | Marked WIP in upstream generator; facts SHOULD be cross-checked. |
 | `charset` | `Character Set · PETSCII · Keyboard` | `charset` | Includes keyboard and character-code data. |

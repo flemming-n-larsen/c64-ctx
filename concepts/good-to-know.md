@@ -34,6 +34,10 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| `CHROUT` changes no register, and `CHRIN` and `ACPTR` only change A. X and Y can count in the loop. The manual says something else. | [../kernal/registers.md](../kernal/registers.md) |
+| The KERNAL interrupt takes about 220 cycles, but 1750 as long as a key is held: 28 raster lines. An effect can tremble when somebody presses a key. | [../kernal/time-irq.md](../kernal/time-irq.md) |
+| The KERNAL clock `$A2` counts 60 per second on PAL too, since a CIA timer drives it. | [../kernal/time-irq.md](../kernal/time-irq.md) |
+| `OPEN` does not tell that a file is missing. Ask the drive through channel 15. | [../kernal/file-io.md](../kernal/file-io.md) |
 | `DEC $01` switches from `$35` to `$34`, and `INC $01` back: 5 cycles, and no register is used. Good for writing to the RAM under the I/O chips. | [../io/processor-port.md](../io/processor-port.md) |
 | `$02A7`–`$02FF` and, without a tape recorder, `$033C`–`$03FB` are free. Each can hold one or more sprites in the first VIC bank. | [../memory/map.md](../memory/map.md) |
 | Without a cartridge, a read of `$DE00` gives the byte the VIC-II reads in the same cycle. | [../memory/map.md](../memory/map.md) |

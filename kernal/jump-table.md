@@ -51,9 +51,8 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 | `$FFF3` | `IOBASE` | `MEM` | Return I/O base address. |
 
 ## constraints
-- Callers MUST follow each routine's register contract from the local KERNAL API pages; this table is only a route table.
+- This table does not tell what goes in and out. For that, see [registers.md](registers.md).
 - `IEEE` in the category column covers the serial bus calls.
-- Agents MUST NOT infer clobbers from the compact purpose column.
 
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address and symbol of all 39 calls.
@@ -63,7 +62,7 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 - file I/O: [file-io.md](file-io.md)
 - serial bus: [serial-bus.md](serial-bus.md)
 - keyboard/screen: [keyboard-screen.md](keyboard-screen.md)
-- memory calls: [memory.md](memory.md)
+- inputs, outputs, changed registers: [registers.md](registers.md)
 - time/IRQ: [time-irq.md](time-irq.md)
 
 ## sources
