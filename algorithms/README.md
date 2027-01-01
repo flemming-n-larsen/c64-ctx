@@ -30,6 +30,7 @@ The plain arithmetic behind them, such as multiplication and sine, is in [math](
 | topic | page | what you get |
 |---|---|---|
 | Pack and unpack data | [compression.md](compression.md) | RLE and LZ, with packers in Kick Assembler script |
+| Choose a packer | [packers.md](packers.md) | ZX0, Exomizer, TSCrunch and others on the same files, and a ZX0 unpacker |
 
 ### Drawing
 | topic | page | what you get |

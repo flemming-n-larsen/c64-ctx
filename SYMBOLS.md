@@ -400,6 +400,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LOCK` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `LOG` | [math/float.md](math/float.md) | basic/functions.md |
 | `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
+| `LZSA1` | [algorithms/packers.md](algorithms/packers.md) |  |
+| `LZSA2` | [algorithms/packers.md](algorithms/packers.md) |  |
 | `MCI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MEMBOT` | [kernal/registers.md](kernal/registers.md) |  |
 | `MEMTOP` | [kernal/registers.md](kernal/registers.md) |  |
@@ -445,7 +447,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RGCD` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `RIGHT` | [basic/functions.md](basic/functions.md) |  |
 | `RLA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `RLE` | [algorithms/compression.md](algorithms/compression.md) | concepts/good-to-know.md |
+| `RLE` | [algorithms/packers.md](algorithms/packers.md) | algorithms/compression.md, concepts/good-to-know.md |
 | `RND` | [basic/routines.md](basic/routines.md) | basic/functions.md |
 | `ROL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
@@ -527,3 +529,4 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `XIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `XSCROLL` | [display-modes/ifli.md](display-modes/ifli.md) |  |
 | `YSCROLL` | [effects/credits.md](effects/credits.md) | concepts/vic-bad-lines.md, effects/text-without-bad-lines.md, concepts/good-to-know.md |
+| `ZX0` | [algorithms/packers.md](algorithms/packers.md) |  |

@@ -56,6 +56,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |
 | Game loop, tile maps, scrolling, score | [game/README.md](game/README.md) | [tasks/game-loop.md](tasks/game-loop.md) | Routes to game/, effects/, sprites/, tasks/. |
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/README.md](math/README.md) | No native multiply/divide on 6502. |
+| Choose a packer, unpack ZX0 | [algorithms/packers.md](algorithms/packers.md) | [tools/crunchers.md](tools/crunchers.md) | Sizes and cycles measured on the same files. |
 | Algorithms: sort, RNG, conversion, compression, lines, 3D | [algorithms/README.md](algorithms/README.md) | Matching algorithm page | PRNG, sorting, hex/decimal, LZ/RLE, 3D math. |
 | Speed optimization, cycle counting, unrolling | [optimization/speed.md](optimization/speed.md) | [optimization/advanced.md](optimization/advanced.md) | KERNAL avoidance, cycle table, speedcode. |
 | Self-modifying code | [optimization/self-modifying-code.md](optimization/self-modifying-code.md) | [optimization/speedcode.md](optimization/speedcode.md) | Change number, address, opcode or jump. |

@@ -115,7 +115,7 @@ wait:
 - programs in the drive: [own-code.md](own-code.md)
 - directory and sectors: [../io/disk-formats.md](../io/disk-formats.md)
 - finished loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
-- packed data: [../algorithms/compression.md](../algorithms/compression.md)
+- load less: [../algorithms/packers.md](../algorithms/packers.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

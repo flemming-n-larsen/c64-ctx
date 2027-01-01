@@ -13,7 +13,7 @@ A cruncher packs a program or its data so that it takes less space. Here are cru
 ## facts
 - You can pack a whole program so that it unpacks itself. You can also pack data that your code or loader unpacks while the demo runs.
 - Loader systems often come with their own cruncher. Choose the loader first; see [irq-loaders.md](irq-loaders.md).
-- You have to choose between small size and fast unpacking. A packer that codes whole bytes unpacks fast; one that codes single bits packs smaller. Measure with your own data.
+- You have to choose between small size and fast unpacking. A packer that codes whole bytes unpacks fast; one that codes single bits packs smaller. Measured on the same three files: [../algorithms/packers.md](../algorithms/packers.md).
 - How the methods work, with tested unpackers, is in [../algorithms/compression.md](../algorithms/compression.md).
 
 ## lookup — PC

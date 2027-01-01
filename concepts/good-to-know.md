@@ -51,6 +51,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | `.text` in Kick Assembler makes screen codes. For `CHROUT` and file names, use `.encoding "petscii_upper"`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
 | Define your zero page labels above the code. Each use of one that is defined below costs one more byte and one more cycle. | [../asm/kickassembler.md](../asm/kickassembler.md) |
 | `<address + 1` means something else in ca65 than in Kick Assembler and ACME. | [../asm/rosetta.md](../asm/rosetta.md) |
+| For data from disk, small size counts more than fast unpacking. 750 bytes less save half a second with a fast loader, and two with the KERNAL. Exomizer is the exception: its last 1 % costs more than it saves. | [../algorithms/packers.md](../algorithms/packers.md) |
 | Two commands of the VICE monitor time a piece of code without changing it: `sw reset` and `sw`. | [../toolchains/vice.md](../toolchains/vice.md) |
 | The VIC bank can be changed with `$DD02` alone. Then a loader can write whole bytes to `$DD00`, and the picture stays. | [../io/cia2.md](../io/cia2.md) |
 | When you read color RAM, the upper half of the byte is rubbish from the byte the VIC-II has just read. Use `AND #$0F`. | [../io/color-ram.md](../io/color-ram.md) |
