@@ -21,6 +21,8 @@ source: codebase64.net
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
+| Game logic in every second frame, and movement in every frame: half the work, same smoothness. | [half-rate.md](half-rate.md) | interpolation, half rate, 25 Hz logic, smooth movement, frame time |
+| Names in the high score table with the joystick, and the table on disk. | [hiscore-names.md](hiscore-names.md) | high score, enter name, initials, save scores, scratch file, drive status, file exists |
 | Keep positions as tile and place in the tile: collision lookup in 26 cycles, sprite X in 73. | [positions.md](positions.md) | object position, world coordinates, map collision, subpixel, sprite position |
 <!-- /GENERATED:routes -->
 

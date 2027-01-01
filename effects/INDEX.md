@@ -36,6 +36,7 @@ For FLI, IFLI, NUFLI, UFLI, ECI and all other display mode technique specs → s
 | 144 dots that fly towards you, 50 pictures per second: one piece of code for each dot. | [3d-dots.md](3d-dots.md) | 3D dots, 3D starfield, dot field, perspective, generated code, plot |
 | A logo that bends in two directions: each column has its own height, each line its own x. | [bent-picture.md](bent-picture.md) | bending logo, bent picture, two waves, rubber, tech-tech, D016, distort |
 | Text that scrolls up over the whole screen with $D011, one pixel per frame, one screen. | [credits.md](credits.md) | credits, vertical scroll, scroll up, D011, YSCROLL, 24 rows, end text |
+| A demo from start to end: two parts with fades, and music and scroller that never stop. | [demo.md](demo.md) | demo, demo structure, parts, script, fade, transition, intro, sequencer |
 | A turning cube with filled sides, 16 pictures per second: draw the edges, then fill with EOR. | [filled-3d.md](filled-3d.md) | filled 3D, filled vectors, EOR fill, EOR filler, solid cube, polygon, multicolor |
 | FPP: show any line of a picture on any raster line, to stretch and bend it up and down. | [fpp.md](fpp.md) | FPP, flexible pixel position, stretcher, line doubling, rubber picture, D018, D011 |
 | Mandelbrot and Julia sets on the whole screen in about 32 seconds each, only with squares. | [fractals.md](fractals.md) | fractal, Mandelbrot, Julia set, table of squares, fixed point |

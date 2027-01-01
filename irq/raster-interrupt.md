@@ -198,6 +198,8 @@ nmi:
 - The test was seen to fail on copies without the acknowledge.
 
 ## links
+- a whole demo built on two interrupts: [../effects/demo.md](../effects/demo.md)
+- long work that others can break into: [nested.md](nested.md)
 - picture above, text below: [screen-split.md](screen-split.md)
 - vectors and sources: [overview.md](overview.md)
 - same cycle in every frame: [stable-timing.md](stable-timing.md)

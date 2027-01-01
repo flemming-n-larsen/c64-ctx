@@ -53,6 +53,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | The 105 undocumented NMOS opcodes: bytes, flags, and the documented code they equal. | illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable |
 | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | Documented 6502 opcode semantics: operation class, flag effects, cycle counts. | instruction set, mnemonics, opcodes, flag effects, cycle counts |
 | [cpu/6502/registers-flags.md](cpu/6502/registers-flags.md) | Registers and flags: what ADC, SBC, CMP, BIT and decimal mode do to them, and the stack. | registers, status flags, carry, overflow, decimal mode, signed compare, stack pointer, registers flags |
+| [cpu/detect-cpu.md](cpu/detect-cpu.md) | Which CPU runs the program: a 6510, a 65C02 or a 65816, in 13 bytes. | detect CPU, 65C02, 65816, SuperCPU, 6510, 8500, 8502 |
 | [cpu/pitfalls.md](cpu/pitfalls.md) | Small mistakes in 6502 code that no assembler finds, each next to the code that works. | pitfalls, common mistakes, missing #, 16-bit increment, signed compare, loop mistakes |
 | [display-modes/afli.md](display-modes/afli.md) | Hires FLI: two new colors in every 8 x 1 pixels, with tested code. | AFLI, advanced FLI, hires FLI, HFLI, AFL, per-line color |
 | [display-modes/char-matrix.md](display-modes/char-matrix.md) | A plot area of 128 x 128 pixels made of 256 characters; one plot in 29 cycles, tested. | character matrix, 16x16 matrix, plot area, plot pixel, software bitmap, char bitmap, char matrix |
@@ -77,6 +78,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [effects/bent-picture.md](effects/bent-picture.md) | A logo that bends in two directions: each column has its own height, each line its own x. | bending logo, bent picture, two waves, rubber, tech-tech, D016, distort |
 | [effects/blending.md](effects/blending.md) | Fade text in pixel by pixel through the character set, with tested code. | fade in, dissolve, charset blend, pixel fade, scattered order, blending |
 | [effects/credits.md](effects/credits.md) | Text that scrolls up over the whole screen with $D011, one pixel per frame, one screen. | credits, vertical scroll, scroll up, D011, YSCROLL, 24 rows, end text |
+| [effects/demo.md](effects/demo.md) | A demo from start to end: two parts with fades, and music and scroller that never stop. | demo, demo structure, parts, script, fade, transition, intro, sequencer |
 | [effects/dycp.md](effects/dycp.md) | DYCP scroller: every character of the text has its own height, drawn into a charset. | DYCP, different Y character position, sine scroller, wobble scroller, character graphics |
 | [effects/dysp.md](effects/dysp.md) | Different Y Sprite Position: eight sprites at different heights in open side borders. | DYSP, sprite stretching, D017, side border sprites, different y sprite position |
 | [effects/filled-3d.md](effects/filled-3d.md) | A turning cube with filled sides, 16 pictures per second: draw the edges, then fill with EOR. | filled 3D, filled vectors, EOR fill, EOR filler, solid cube, polygon, multicolor |
@@ -103,6 +105,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [examples/basic-read-key.md](examples/basic-read-key.md) | Complete BASIC program that polls the keyboard and acts on the keypress. | BASIC example, GET keypress, keyboard polling, basic read key |
 | [examples/basic-sys-loader.md](examples/basic-sys-loader.md) | Complete BASIC loader that POKEs machine code from DATA and SYSes it. | BASIC example, DATA loader, SYS loader, machine code from BASIC, basic sys loader |
 | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | The smallest Kick Assembler program that shows a sprite; tested. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
+| [game/half-rate.md](game/half-rate.md) | Game logic in every second frame, and movement in every frame: half the work, same smoothness. | interpolation, half rate, 25 Hz logic, smooth movement, frame time |
+| [game/hiscore-names.md](game/hiscore-names.md) | Names in the high score table with the joystick, and the table on disk. | high score, enter name, initials, save scores, scratch file, drive status, file exists, hiscore names |
 | [game/hiscore.md](game/hiscore.md) | Put a score in the right place in a high score table and move the rest down. | high score, score table, insert, ranking, hiscore |
 | [game/positions.md](game/positions.md) | Keep positions as tile and place in the tile: collision lookup in 26 cycles, sprite X in 73. | object position, world coordinates, map collision, subpixel, sprite position, positions |
 | [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
@@ -121,6 +125,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [io/processor-port.md](io/processor-port.md) | The port of the 6510 at $00 and $01: memory banking, tape recorder and unused bits. | processor port, LORAM, HIRAM, CHAREN, direction register, tape recorder, fast bank switch |
 | [io/vic-ii.md](io/vic-ii.md) | Every VIC-II register with its bit fields: raster, screen, sprites, interrupts, color. | VIC-II registers, bit fields, raster register, memory pointers, 6569, vic ii |
 | [irq/cooperative-threads.md](irq/cooperative-threads.md) | Several endless programs at once: each has a part of the stack; switched by interrupt or by JSR. | threads, cooperative threads, multitasking, context switch, stack slice, yield |
+| [irq/nested.md](irq/nested.md) | Long work in an interrupt that other interrupts can break into, with a guard. | nested interrupts, re-entrant, CLI in interrupt, guard, long work, priority, nested |
 | [irq/nmi.md](irq/nmi.md) | Switch the RESTORE key off by holding the NMI line with CIA 2; tested code. | NMI, RESTORE key, NMI lock, disable RESTORE, CIA2 timer |
 | [irq/overview.md](irq/overview.md) | How IRQ, BRK and NMI reach a handler, with the KERNAL on and off; tested vectors. | interrupts, NMI, IRQ vectors, BRK, I flag, page 3 vectors, overview |
 | [irq/raster-interrupt.md](irq/raster-interrupt.md) | Install raster interrupts with and without the KERNAL; two tested programs and the usual mistakes. | raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexistence |
@@ -140,6 +145,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [math/float.md](math/float.md) | Use BASIC's floating-point routines from assembly: addresses, format and cycles. | floating point, FAC, ARG, BASIC ROM math, power, float |
 | [math/logarithm.md](math/logarithm.md) | Rough products and ratios in at most 22 cycles, with two 256-byte logarithm tables. | logarithm, log table, fast division, perspective |
 | [math/multiply.md](math/multiply.md) | Multiply 8- and 16-bit numbers: 38-42 cycles with tables, 128-160 without. | multiplication, square table, shift and add, signed multiply, multiply |
+| [math/power.md](math/power.md) | Whole powers: x^n with 16 bits and a check for too large, and the low 16 bits by squaring. | power, exponent, x^n, squaring, exponentiation |
 | [math/sqrt.md](math/sqrt.md) | Square root of a 16-bit number, rounded down, in 268-348 cycles without big tables. | square root, integer root, distance, sqrt |
 | [math/trig.md](math/trig.md) | Sine table, angle from dx and dy (atan2) in 47-89 cycles, and a quick distance. | sine table, cosine, atan2, direction, distance, trig |
 | [memory/hidden-ram.md](memory/hidden-ram.md) | Write and read the two RAM bytes behind the processor port at $00 and $01. | hidden RAM, processor port, RAM under port, sprite collision, copy protection |

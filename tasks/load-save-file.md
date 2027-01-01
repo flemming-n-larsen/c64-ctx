@@ -187,6 +187,7 @@ passed:                         //! pal: line=100 hits>=100
 - The test was seen to fail on a copy that saved one byte less.
 
 ## links
+- replace a file, and ask the drive if it went well: [../game/hiscore-names.md](../game/hiscore-names.md)
 - KERNAL calls: [../kernal/file-io.md](../kernal/file-io.md)
 - loaders for demos: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 - packing: [../tools/crunchers.md](../tools/crunchers.md)

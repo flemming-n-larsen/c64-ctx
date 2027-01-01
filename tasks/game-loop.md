@@ -181,6 +181,7 @@ heavy: .byte 0
 - The test was seen to fail on a copy that calculates one step per picture.
 
 ## links
+- logic in every second frame only: [../game/half-rate.md](../game/half-rate.md)
 - interrupts: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - sprites: [../sprites/display.md](../sprites/display.md)
 - score: [../game/scoring.md](../game/scoring.md)

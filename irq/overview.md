@@ -146,6 +146,7 @@ cpuTable: .word cpuNmi, start, cpuIrq
 - The test was seen to fail on a copy without the write to `$0316` and up.
 
 ## links
+- an interrupt inside an interrupt: [nested.md](nested.md)
 - raster interrupt: [raster-interrupt.md](raster-interrupt.md)
 - CPU flags: [../cpu/6502/registers-flags.md](../cpu/6502/registers-flags.md)
 - VIC-II: [../io/vic-ii.md](../io/vic-ii.md)

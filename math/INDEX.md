@@ -20,7 +20,9 @@ source: codebase64.net
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Whole powers: x^n with 16 bits and a check for too large, and the low 16 bits by squaring. | [power.md](power.md) | power, exponent, x^n, squaring, exponentiation |
 <!-- /GENERATED:routes -->
 
 ## related

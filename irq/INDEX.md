@@ -19,6 +19,7 @@ source: codebase64.net
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
+| Long work in an interrupt that other interrupts can break into, with a guard. | [nested.md](nested.md) | nested interrupts, re-entrant, CLI in interrupt, guard, long work, priority |
 | Picture above and text below on one screen: when to write each register for a clean edge. | [screen-split.md](screen-split.md) | screen split, bitmap and text, split screen, D011, D018, adventure game |
 <!-- /GENERATED:routes -->
 

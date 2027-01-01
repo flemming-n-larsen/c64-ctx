@@ -119,10 +119,10 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, concepts/good-to-know.md, sprites/display.md, basic/graphics-sound.md |
-| `$D016` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, effects/dycp.md, sprites/open-sides-over-text.md, effects/bent-picture.md |
+| `$D016` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, effects/demo.md, effects/dycp.md, sprites/open-sides-over-text.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mufli.md, irq/screen-split.md, display-modes/rgbx.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md, cpu/6502/addressing-modes.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/nested.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/rgbx.md, sprites/priority.md, effects/sprite-stars.md, sprites/masking.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mufli.md, display-modes/rgbx.md, sprites/display.md |
@@ -301,7 +301,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `CLALL` | [kernal/registers.md](kernal/registers.md) |  |
 | `CLC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
 | `CLD` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
-| `CLI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `CLI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
 | `CLOSE` | [kernal/file-io.md](kernal/file-io.md) | kernal/registers.md, basic/keywords.md, basic/io.md |
 | `CLR` | [basic/keywords.md](basic/keywords.md) |  |
 | `CLRCHN` | [kernal/file-io.md](kernal/file-io.md) | kernal/registers.md |
@@ -434,12 +434,12 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RLE` | [algorithms/compression.md](algorithms/compression.md) | concepts/good-to-know.md |
 | `RND` | [basic/functions.md](basic/functions.md) |  |
 | `ROL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
 | `RRA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md |
 | `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md, asm/kickassembler.md |
 | `RUN` | [basic/keywords.md](basic/keywords.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
-| `SAVE` | [kernal/registers.md](kernal/registers.md) | basic/keywords.md, tasks/load-save-file.md |
+| `SAVE` | [kernal/registers.md](kernal/registers.md) | basic/keywords.md, tasks/load-save-file.md, concepts/good-to-know.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md, optimization/advanced.md |
 | `SBX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |

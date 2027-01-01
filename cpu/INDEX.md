@@ -17,7 +17,9 @@ source: c64ref
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Which CPU runs the program: a 6510, a 65C02 or a 65816, in 13 bytes. | [detect-cpu.md](detect-cpu.md) | detect CPU, 65C02, 65816, SuperCPU, 6510, 8500, 8502 |
 <!-- /GENERATED:routes -->
 
 ## related

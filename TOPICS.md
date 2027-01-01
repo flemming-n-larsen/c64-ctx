@@ -66,9 +66,4 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Games and programs
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Game logic in every second frame | objects moved halfway in the frames between, so the picture still runs at 50 per second; cycles saved | [tasks/game-loop.md](tasks/game-loop.md), Cadaver rant 9 |
-| An interrupt inside an interrupt | long work that a raster interrupt can break into, with a guard against running twice | [irq/overview.md](irq/overview.md) |
-| A demo from start to end | the parts of one screen: start, interrupts, music, effect, the change to the next part | [irq/raster-interrupt.md](irq/raster-interrupt.md) |
-| Whole powers, x^n | by squaring, with cycles | [math/multiply.md](math/multiply.md) |
-| Names in the high score table | the player picks letters with joystick or keyboard; the table kept on disk, and what to do the first time | [game/hiscore.md](game/hiscore.md) |
 | Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |

@@ -149,6 +149,7 @@ want2: .fill COUNT * PLACES, bcd(floor(wanttable.get(mod(i, COUNT) * PLACES + fl
 - The test was seen to fail on a copy with the comparison turned round.
 
 ## links
+- names, and the table on disk: [hiscore-names.md](hiscore-names.md)
 - keeping the score: [scoring.md](scoring.md)
 - 16-bit comparison: [../math/compare.md](../math/compare.md)
 

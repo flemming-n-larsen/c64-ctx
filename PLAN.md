@@ -12,8 +12,8 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | Effects, interrupts, colors, VIC-II, sprites, optimization, display modes, math, tasks, game, algorithms, SID, music | done |
 | Lookup domains: I/O, KERNAL, memory, CPU, assemblers, VICE, concepts | done |
 | Compare every deleted or rewritten page with its old version on `main`; lost subjects are rows in [TOPICS.md](TOPICS.md) | done |
-| Tested pages for those lost subjects: screen tricks, games and programs | next |
-| BASIC corrected and tested, then tools, examples, unofficial modes | then |
+| Tested pages for those lost subjects: screen tricks, games and programs | done |
+| BASIC corrected and tested, then tools, examples, unofficial modes | next |
 | Merge to `main`, see below | when every page is verified |
 | Large examples as files: move long programs from the pages to `.asm` files in `examples/`, with a link and the few important lines left on the page. Small routines stay. The test scripts must read the files too | before the web site |
 | Data files: pictures, character sets, sprites, tunes and levels as files beside the example, read with `.import binary`, `LoadPicture` or `LoadSid`. Only our own work, or work with a license that allows it. Tables that a formula makes stay in the code | together with the examples |

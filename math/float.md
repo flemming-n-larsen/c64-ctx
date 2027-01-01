@@ -230,6 +230,7 @@ end:
 - The test was seen to fail on a copy with `EXP` one byte too high.
 
 ## links
+- whole powers, much faster: [power.md](power.md)
 - fast fractions: [fixed-point.md](fixed-point.md)
 - fast sine: [trig.md](trig.md)
 - fast logarithms: [logarithm.md](logarithm.md)
