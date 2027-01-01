@@ -85,7 +85,7 @@ answer: .fill 40, 0
 - `$90` MUST be 0 before you begin, because the calls only set bits in it.
 - The channel is a number from 0 to 15 plus `$60`. Channel 15, `$6F`, is for commands.
 - `CIOUT` always holds one byte back. Only `UNLSN` sends the last one, so never leave it out.
-- The input buffer of a 1541 is short. Send a longer program in pieces, each with its own `M-W`.
+- The input buffer of a 1541 is short. Send a longer program in pieces, each with its own `M-W`: see [../drive/own-code.md](../drive/own-code.md).
 - These calls work with every device on the bus. `M-W` and `M-R` depend on the drive: the addresses here are those of a 1541.
 
 ## verification
@@ -99,7 +99,8 @@ answer: .fill 40, 0
 ## links
 - with file numbers: [file-io.md](file-io.md)
 - the lines of the bus: [../io/cia2.md](../io/cia2.md)
-- fast loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
+- run a program in the drive: [../drive/own-code.md](../drive/own-code.md)
+- a fast loader: [../drive/irq-loader.md](../drive/irq-loader.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

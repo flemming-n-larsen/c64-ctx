@@ -9,13 +9,10 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 |---|---|---|
 | Drive memory map and its two 6522 chips | registers read back from the drive | 1541 ROM listings |
 | The first `LOAD` that never returns | in about 1 of 100 runs in VICE the KERNAL waits for ever when the drive is used right after the start; where it waits, and if a real C64 does it too | — |
-| Own code in the drive | upload, run, get a result | [Cadaver: IRQ-loader dissected](https://cadaver.github.io/rants/irqload.html) |
 | Drive as a second CPU | the drive calculates while the C64 shows an effect | — |
-| Two bits at a time | measured speed against the KERNAL | [pagetable: 256-byte fast loader](https://www.pagetable.com/?p=568) |
 | GCR decoding while the disk turns | decoding that keeps up with the disk | [lft: GCR decoding on the fly](https://www.linusakesson.net/programming/gcr-decoding) |
-| Own IRQ loader | loading while music and an effect run | Cadaver, above |
 | Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
-| Loading a picture while another part runs | a packed Koala or FLI picture loaded behind the effect, unpacked, and shown on one frame; seconds from start to picture, with the KERNAL and with a fast loader | Cadaver, above |
+| Loading a picture while another part runs | a packed Koala or FLI picture loaded behind the effect, unpacked, and shown on one frame; seconds from start to picture, with the KERNAL and with a fast loader | [drive/irq-loader.md](drive/irq-loader.md) |
 | How loaders send a byte | one bit or two at a time, with or without the ATN line, at a fixed speed or step by step: speed, and what each one needs, such as one drive on the bus or no sprites | [C64-Wiki: Comparison of IRQ loaders](https://www.c64-wiki.com/wiki/Comparison_of_IRQ_loaders) |
 | Packers compared | the same picture, code and tune through ZX0, Exomizer, ByteBoozer, TSCrunch, LZSA and RLE: size, cycles to unpack, bytes of unpacker | [tools/crunchers.md](tools/crunchers.md) |
 | Unpacking while loading | time from start to picture when the data is unpacked as it arrives | — |

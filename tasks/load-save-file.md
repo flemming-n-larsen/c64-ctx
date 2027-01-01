@@ -99,6 +99,7 @@ name_end:
 - A copy that saved one byte less fails the test, as it should.
 
 ## links
+- load faster, while the demo runs: [../drive/irq-loader.md](../drive/irq-loader.md)
 - replace a file, and ask the drive if all went well: [../game/hiscore-names.md](../game/hiscore-names.md)
 - KERNAL calls: [../kernal/file-io.md](../kernal/file-io.md)
 - loaders for demos: [../tools/irq-loaders.md](../tools/irq-loaders.md)

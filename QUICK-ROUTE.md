@@ -38,7 +38,8 @@ One table that leads from a question to the page that answers it. It is made for
 | Keyboard and joysticks in one game, extra buttons | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | [io/joystick.md](io/joystick.md) | Port 1 disturbs the keyboard; nine keys are safe. |
 | Mouse, paddles | [io/mouse-1351.md](io/mouse-1351.md) | [io/joystick.md](io/joystick.md) | Counter from 0 to 63 in the SID registers. |
 | D64/D71/D81 disk image format | [io/disk-formats.md](io/disk-formats.md) | [kernal/file-io.md](kernal/file-io.md) | Track/sector layout, BAM, directory. |
-| Serial bus, drive commands, fast loaders | [kernal/serial-bus.md](kernal/serial-bus.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | KERNAL calls, and loaders that run with music. |
+| Serial bus, drive commands | [kernal/serial-bus.md](kernal/serial-bus.md) | [drive/own-code.md](drive/own-code.md) | KERNAL calls, and your own program in the drive. |
+| Load while music and an effect run | [drive/irq-loader.md](drive/irq-loader.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | A small loader with source, and the finished ones. |
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
