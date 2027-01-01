@@ -17,6 +17,8 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - Agents MUST treat a page as unverified unless its front matter has `verified`. Unverified pages MAY be used as a starting point, but agents MUST say the content is unverified and MUST test it, or check it against a primary source, before it ends up in code.
 - Information from a source rated `check` or `unreliable` in [sources/INDEX.md](sources/INDEX.md) `## source-trust` MUST be tested or compared with a primary source before it is added to a page as fact. This includes everything from wikis.
 - This repository is a lookup index and MUST hold facts only. After a page has been read and checked, wrong content MUST be deleted, or replaced by tested content, without a note that it was wrong. A page MUST NOT be deleted only because nobody has checked it yet.
+- **The answer is in this repository.** The goal is to have all relevant C64 information in one place, so an agent never depends on an outside page that can move or vanish. Agents MUST answer from local pages. Links in `## sources` give credit and show where a fact came from; they MUST NOT be given as the answer.
+- When no local page covers a question, agents MUST say so. They MUST NOT fill the gap with a link alone. [TOPICS.md](TOPICS.md) lists known gaps and holds no facts.
 - Agents MUST NOT read [sources/INDEX.md](sources/INDEX.md) to answer a question. It is a provenance and maintenance artifact; consult it only when a user asks where a fact came from, when two local pages conflict, or when exact upstream wording is required.
 - Agents MUST look up how a graphics mode or picture file is built in the RECOIL source before describing it, and MUST NOT guess it from its name; see [tools/graphics-converters.md](tools/graphics-converters.md).
 - Agents MUST NOT invent C64 addresses, symbols, register bits, KERNAL entry points, or opcode behavior without a citation.
@@ -40,6 +42,10 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 ## maintenance-rules
 - New factual pages MUST include front-matter `summary` and `keywords`, and a `## sources` section.
 - New pages SHOULD be atomic enough for agent context use.
+- Pages MUST be self-contained: the facts, numbers, tables and code a reader needs are written on the page or on another local page it links to. "See this site" is not content.
+- Public pages, manuals and people a page builds on MUST be credited in `## sources`. Text and code MUST NOT be copied unless the license allows it.
+- Before a page is deleted or rewritten, it MUST be compared with its old version. Every subject in the old version MUST keep a home: a tested page, or a row in [TOPICS.md](TOPICS.md) until such a page exists.
+- Links between pages MUST point to pages that exist. When a page is moved or deleted, all links to it MUST be changed in the same commit.
 - New links MUST be relative Markdown links when pointing inside this repo.
 - New factual pages MUST cite supporting local Markdown pages when the facts are already represented locally.
 - Pages derived directly from an upstream article MUST cite that specific upstream URL in `## sources`.
