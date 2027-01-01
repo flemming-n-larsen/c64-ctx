@@ -7,12 +7,15 @@ summary: "Half Char Bitmap: four new colors in every 4 x 4 pixels, also from col
 keywords: [HCB, half char bitmap, color RAM per half row, 4x4 colors, forced bad line]
 ---
 
+# HCB: new colors every four lines
+HCB (half char bitmap) is a multicolor bitmap that gets new colors twice in every character row. Each block of 4 × 4 pixels then has four new colors. This page shows the timing of one row, compares the mode with FLI, and gives the layout of the HCB editor's file.
+
 ## facts
-- HCB is a multicolor bitmap where each character row is split in two halves of four lines. Each half has its own screen matrix and its own background color.
-- The upper half has its normal bad line. The lower half gets an extra one: the program writes YSCROLL 7 to `$D011` on line 4, after cycle 14.
-- **All of color RAM can be changed too.** The VIC-II reads color RAM on bad lines only, so the program has the three other lines for writing. 37 `STA` and at most 16 `LDA #` take 180 cycles.
-- With that, every block of 4 × 4 multicolor pixels has four new colors. The background is shared by the whole width.
-- FLI changes colors more often, but only two of them. HCB changes all four and needs 2 matrices instead of 8.
+- HCB is a multicolor bitmap where each character row is split in two halves of four lines. Each half has its own screen matrix (a block of screen RAM with colors) and its own background color.
+- The upper half has its normal [bad line](../concepts/vic-bad-lines.md), where the VIC-II reads the colors. The lower half gets an extra one: the program writes YSCROLL 7 to `$D011` on line 4, after cycle 14.
+- **All of color RAM can be changed too.** The VIC-II reads color RAM only on bad lines, so the program can write to it on the three other lines. 37 `STA` and at most 16 `LDA #` take 180 cycles.
+- This gives every block of 4 × 4 multicolor pixels four new colors. The whole width shares the background.
+- FLI changes colors more often, but only two of them. HCB changes all four, and needs 2 matrices instead of 8.
 
 | | colors change every | new colors at each change |
 |---|---|---|
@@ -27,7 +30,7 @@ Columns 2–5 of the first two rows, ten times larger:
 
 ![One column with gray in the lower half, then cells where all colors change in the middle](../images/hcb-zoom.png)
 
-Column 3 in the first row. All eight lines have the bitmap byte `%01101100`:
+Column 3 in the first row. The bitmap byte is `%01101100` on all eight lines:
 
 | lines | `01` | `10` | `11` | `00` |
 |---|---|---|---|---|
@@ -56,9 +59,9 @@ Column 3 in the first row. All eight lines have the bitmap byte `%01101100`:
 RECOIL does not use the 2,048 bytes before the matrices, and takes pair `11` from the same nibble as `10`.
 
 ## constraints
-- The usable width is 296 hires pixels: the extra bad line has the FLI bug in the first three columns. Only the lower halves are hit.
-- 40 columns of color RAM would take 192 cycles, and there is no room for that.
-- The code for a picture is written out by the assembler, about 8 KB. It takes all CPU time while the picture is drawn.
+- The usable width is 296 hires pixels, because the extra bad line has the FLI bug in the first three columns. Only the lower halves are hit.
+- Writing 40 columns of color RAM would take 192 cycles, and there is no room for that.
+- The assembler writes out the code for a picture, about 8 KB. The code takes all CPU time while the picture is drawn.
 
 ## examples
 The whole program: [../examples/display-modes/hcb.asm](../examples/display-modes/hcb.asm)
@@ -108,8 +111,8 @@ rows:
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model: no wrong pixel in columns 3–39 in all 200 lines.
-- The test was seen to fail on a copy with `PAD` = 15.
+- The picture was compared with a separate model: no wrong pixel in columns 3–39 on all 200 lines.
+- A copy with `PAD` = 15 fails the test, as it should.
 
 ## links
 - new colors on every line: [fli.md](fli.md)

@@ -7,11 +7,14 @@ summary: "MUFLI: like UFLI, but sprites switch between hires and multicolor ever
 keywords: [MUFLI, MUIFLI, multicolor underlayed FLI, D01C per line, multicolor underlay]
 ---
 
+# MUFLI: sprites that change mode under the picture
+MUFLI lays six wide sprites under a hires bitmap and gives each of them a new color and a new mode, hires or multicolor, every two lines. A group of 8 × 2 pixels can then show five colors. This page explains the colors, the time it takes, and the MUFLI file.
+
 ## facts
-- MUFLI is [UFLI](ufli.md) where each of the six sprites gets a new color **and** a new mode, hires or multicolor, every two lines.
+- MUFLI is [UFLI](ufli.md) with one addition: each of the six sprites gets a new color **and** a new mode, hires or multicolor, every two lines.
 - A multicolor sprite adds three colors instead of one: its own, and `$D025` and `$D026`, which all sprites share. Its pixels are four pixels wide, because the sprites are doubled.
 - A group of 8 × 2 pixels can then show five colors: two from the matrix and three from the sprite.
-- There is no sprite over the FLI bug: the picture is 296 pixels wide.
+- No sprite covers the FLI bug, so the picture is 296 pixels wide.
 
 | sprite pixels | in hires | in multicolor |
 |---|---|---|
@@ -23,7 +26,7 @@ keywords: [MUFLI, MUIFLI, multicolor underlayed FLI, D01C per line, multicolor u
 ## pictures
 ![Test pattern in all colors](../images/mufli.png)
 
-Columns 7–10, lines 0–15, eight times larger. Column 9 begins sprite 2. The two sprites are in different modes, and change mode every two lines:
+Columns 7–10, lines 0–15, eight times larger. Sprite 2 begins at column 9. The two sprites are in different modes, and change mode every two lines:
 
 ![Dots of two and four pixels in different colors](../images/mufli-zoom.png)
 
@@ -37,8 +40,8 @@ Sprite 1, columns 3–8. `$D025` is ![white](../images/color-1.png) white and `$
 | 5–6 | multicolor | ![blue](../images/color-6.png) blue |
 
 ## facts — two cycles for the right numbers
-- The six sprites have numbers 1–6, not 0–5. The VIC-II reads sprite 1 two cycles later than sprite 0, so the CPU gets cycles 55 and 56 between the bad line and the sprites.
-- The cycles are moved, not won: see [../sprites/cost.md](../sprites/cost.md). With them, the `$D01C` write is done before the beam reaches the first sprite.
+- The program uses sprites 1–6, not 0–5. The VIC-II reads sprite 1 two cycles later than sprite 0, so the CPU gets cycles 55 and 56 between the bad line and the sprites.
+- These cycles are moved, not won: see [../sprites/cost.md](../sprites/cost.md). They let the program finish the `$D01C` write before the beam reaches the first sprite.
 
 | work in 50 cycles | cycles |
 |---|---:|
@@ -48,7 +51,7 @@ Sprite 1, columns 3–8. `$D025` is ![white](../images/color-1.png) white and `$
 | padding | 2 |
 
 ## lookup — MUFLI file, `.muf`, 21,826 bytes
-From the RECOIL decoder. Offsets include the 2-byte load address.
+The offsets come from the RECOIL decoder and include the 2-byte load address.
 
 | offset | content |
 |---|---|
@@ -120,11 +123,11 @@ rows:                               // line 51 has its normal bad line now
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: 0 wrong pixels. 
-- The test was seen to fail on a copy with `DELAY` = 199.
+- A copy with `DELAY` = 199 fails the test, as it should.
 
 ## links
-- one mode, one color per sprite: [ufli.md](ufli.md)
-- the FLI bug covered: [nufli.md](nufli.md)
+- one mode and one color per sprite: [ufli.md](ufli.md)
+- the same idea with the FLI bug covered: [nufli.md](nufli.md)
 - what sprites cost: [../sprites/cost.md](../sprites/cost.md)
 
 ## sources

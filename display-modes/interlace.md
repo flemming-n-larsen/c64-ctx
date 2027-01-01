@@ -7,12 +7,15 @@ summary: "Two multicolor pictures in turn, half a pixel apart: 320 wide steps fo
 keywords: [MCI, multicolor interlace, Drazlace, True Paint, hires interlace, frame flipping, half pixel shift]
 ---
 
+# Multicolor interlace: two pictures in turn
+Show two multicolor pictures in turn, the second moved half a pixel, and the eye sees more shades and finer edges. It takes two register writes per frame. This page explains the method and gives the file layouts of True Paint, Fuckpaint and Drazlace.
+
 ## facts
 - MCI (multicolor interlace) shows two multicolor bitmaps in turn. The second is moved one hires pixel to the right, which is half a multicolor pixel.
-- Two effects at once: the eye mixes the two colors of each pixel, and edges can lie on every hires pixel.
-- The work is two register writes per frame, `$DD00` and `$D016`. The measured interrupt needs no stable timing, because it runs below the picture.
-- Color RAM is shared by both pictures. The screen matrix can be shared too, or be different in each.
-- Four grays give seven shades when neighbors are mixed. Neighbors also flicker least; see [../colors/luma-clusters.md](../colors/luma-clusters.md).
+- This does two things at once: the eye mixes the two colors of each pixel, and edges can lie on every hires pixel.
+- The work is two register writes per frame, `$DD00` and `$D016`. The interrupt runs below the picture, so it needs no stable timing.
+- Both pictures share color RAM. They can share the screen matrix too, or have one each.
+- Four grays give seven shades when you mix neighbors in brightness. Neighbors also flicker least; see [../colors/luma-clusters.md](../colors/luma-clusters.md).
 
 | shade | frame A | frame B |
 |---:|---|---|
@@ -48,7 +51,7 @@ Offsets include the 2-byte load address.
 | background | `$03EA` | `$2B42` | `$2742` |
 | shift of B | 1 pixel | 1 pixel | 0 or 1, at `$2744` |
 
-Hires pictures can be shown in turn too, without the shift. RECOIL lists that for `.hlf`, 24,578 bytes: bitmap A `$0002`, screen A `$2802`, bitmap B `$4002`, screen B `$2402`.
+You can show two hires pictures in turn too, without the shift. RECOIL has this layout for such a file, `.hlf`, 24,578 bytes: bitmap A `$0002`, screen A `$2802`, bitmap B `$4002`, screen B `$2402`.
 
 ## examples
 The whole program: [../examples/display-modes/interlace.asm](../examples/display-modes/interlace.asm)
@@ -100,7 +103,7 @@ irq:
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Both frames were compared with a separate model of the ball: 0 wrong pixels.
-- The test was seen to fail on a copy without the XSCROLL change.
+- A copy without the XSCROLL change fails the test, as it should.
 
 ## links
 - the same with character sets, in 5 KB: [text-interlace.md](text-interlace.md)

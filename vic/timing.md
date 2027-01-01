@@ -7,12 +7,15 @@ summary: "Cycles the CPU gets per line: normal, bad line, and with every combina
 keywords: [raster timing, cycles per line, sprite DMA, cycle stealing, CPU budget, raster time]
 ---
 
+# How many cycles the CPU gets per line
+The VIC-II stops the CPU when it reads characters and sprites. The tables here show how many cycles are left on a line with a bad line, with any number of sprites, and with both. Use them to see what fits on a line, and which sprites to choose.
+
 ## facts
-- A PAL line has 63 cycles and an NTSC line 65. The CPU has them all, except when the VIC-II needs the bus.
-- A bad line costs up to 43 cycles: 40 for the characters and up to 3 before them.
-- A sprite costs 2 cycles on each of its 21 lines, and up to 3 before them. Sprites that follow each other in number share those 3.
-- The 3 cycles are lost only while the CPU wants to read. If it is writing, it can use them.
-- Double height gives 42 lines instead of 21.
+- A PAL line has 63 cycles and an NTSC line 65. The CPU gets all of them, except when the VIC-II needs the bus.
+- A [bad line](../concepts/vic-bad-lines.md) costs up to 43 cycles: 40 for the characters and up to 3 before them.
+- A sprite costs 2 cycles on each of its 21 lines, and up to 3 before them. Sprites with consecutive numbers share those 3.
+- The CPU loses the 3 cycles only while it wants to read. If it is writing, it can use them.
+- A sprite with double height takes 42 lines instead of 21.
 
 ## lookup — sprites 0 to n on the same line
 | number of sprites | cycles taken | left, PAL | left, NTSC |
@@ -55,7 +58,7 @@ So use sprites with neighboring numbers on the same lines.
 | left | 18,182 | 15,621 |
 
 ## examples
-The program measures all 256 combinations of sprites, then bad lines, then both together. It reaches `passed` only when every number is right.
+The program measures all 256 combinations of sprites, then bad lines, then both together. It only reaches `passed` when every number is right.
 
 The whole program: [../examples/vic/timing.asm](../examples/vic/timing.asm)
 
@@ -101,13 +104,13 @@ subtract:                       // cycles taken = none - time
 
 ## constraints
 - Cycle-exact code MUST be written for one set of sprites on its lines. Another set changes the timing.
-- The numbers are for code that reads all the time, like `NOP`. A write in the 3 cycles before the VIC-II takes the bus makes the loss smaller. So measure exact code; do not only calculate it.
+- The numbers are for code that reads all the time, like `NOP`. A write in the 3 cycles before the VIC-II takes the bus makes the loss smaller. So measure exact code as well as calculating it.
 
 ## verification
-- Covers: PAL in VICE. The NTSC columns are the same losses taken from 65 cycles; NTSC and real hardware have not been run.
+- Covers: PAL in VICE. The NTSC columns are calculated: the same losses, taken from 65 cycles. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy where one sprite costs one cycle more.
+- A copy where one sprite costs one cycle more fails the test, as it should.
 
 ## links
 - a frame without bad lines: [../effects/no-bad-lines.md](../effects/no-bad-lines.md)

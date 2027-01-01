@@ -7,11 +7,14 @@ summary: "VIC-II banks, $DD00 and $D018 values with a tested formula, and where 
 keywords: [VIC bank, bank select, screen base, charset base, screen setup, bank calculation, character ROM]
 ---
 
+# Where the VIC-II finds its graphics
+The VIC-II sees only 16 KB of memory at a time. Two registers decide which 16 KB, and where in them the screen and the graphics are. This page shows how to calculate both values, and where the character ROM hides your RAM.
+
 ## facts
-- The VIC-II sees 16 KB of memory at a time, a bank. Bits 0 and 1 of `$DD00` choose it, and they count backwards.
-- `$D018` chooses the screen and the graphics inside the bank. Its value does not say which bank.
+- The VIC-II sees 16 KB of memory at a time. This is called a bank. Bits 0 and 1 of `$DD00` choose it, and they count backwards.
+- `$D018` chooses the screen and the graphics inside the bank. Its value does not tell you which bank.
 - In banks 0 and 2 the VIC-II sees character ROM at `$1000`-`$1FFF` of the bank, never the RAM there. In banks 1 and 3 it sees RAM.
-- The VIC-II always sees RAM in all other places, also under BASIC, KERNAL and I/O. `$01` does not matter to it.
+- Everywhere else the VIC-II always sees RAM, also under BASIC, KERNAL and I/O. `$01` does not matter to it.
 - Color RAM is always at `$D800`.
 
 ## lookup — banks
@@ -47,7 +50,7 @@ Let the assembler calculate both from normal addresses:
 ## pictures
 ![Four bands: text, checkerboard, text, checkerboard](../images/vic-banks.png)
 
-`$D018` is `$14` in all four bands. RAM at `$1000` in banks 1, 2 and 3 holds a checkerboard pattern:
+`$D018` is `$14` in all four bands. The RAM at `$1000` in banks 1, 2 and 3 holds a checkerboard pattern:
 
 | band | bank | background | seen |
 |---|:---:|---|---|
@@ -96,16 +99,16 @@ colors: .byte 0, 11, 2, 6
 ## constraints
 - Writes to `$DD00` MUST keep bits 2–7. They belong to the serial bus and the user port.
 - Screen and graphics MUST be in the same bank.
-- RAM at `$1000`-`$1FFF` and `$9000`-`$9FFF` cannot be used for graphics or sprites. Code and music can be there.
-- To write to RAM under I/O, switch I/O off with `$01` and interrupts off, as the example does.
+- You cannot use RAM at `$1000`-`$1FFF` and `$9000`-`$9FFF` for graphics or sprites. Code and music can be there.
+- To write to RAM under I/O, switch I/O off with `$01`, and interrupts off too, as the example does.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model that uses the character ROM: 0 wrong pixels of 104,448. The test locks it.
+- The picture was compared with a separate model that uses the character ROM: 0 wrong pixels of 104,448. The test locks the picture.
 - The values in the last table were calculated with the two functions.
-- The test was seen to fail on a copy with two banks exchanged.
+- A copy with two banks exchanged fails the test, as it should.
 
 ## links
 - screen modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)

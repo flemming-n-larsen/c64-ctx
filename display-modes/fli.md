@@ -7,11 +7,14 @@ summary: "Flexible Line Interpretation: new bitmap colors on every raster line, 
 keywords: [FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle loop, per-line color]
 ---
 
+# FLI: new bitmap colors on every line
+A normal bitmap gets new colors once in eight lines. FLI makes the VIC-II read them again on every raster line, so each line can have its own. This page explains how that works, what it costs, and how to write the loop that does it.
+
 ## facts
-- In a normal bitmap the VIC-II reads the colors in screen RAM once per character row, on a bad line. FLI makes every raster line a bad line, so the colors are read again on every line.
-- A line is a bad line when the lowest three bits of the raster line equal YSCROLL (`$D011` bits 0–2). FLI writes the matching YSCROLL on every line.
-- FLI also writes `$D018` on every line, to select one of eight screen matrices. Line `k` of every character row takes its colors from matrix `k`.
-- In multicolor mode, bit pairs `01` and `10` then get new colors for each 4 × 1 pixel group. Color RAM (`11`) cannot change per line: there is no time to rewrite it.
+- In a normal bitmap the VIC-II reads the colors in screen RAM once per character row, on a [bad line](../concepts/vic-bad-lines.md). FLI makes every raster line a bad line, so the VIC-II reads the colors again on every line.
+- A line is a bad line when the lowest three bits of its number equal YSCROLL (`$D011` bits 0–2). FLI writes the matching YSCROLL on every line.
+- FLI also writes `$D018` on every line, to choose one of eight screen matrices. A screen matrix is a block of 1000 bytes of screen RAM. Line `k` of every character row takes its colors from matrix `k`.
+- In multicolor mode, bit pairs `01` and `10` then get new colors for each group of 4 × 1 pixels. Pair `11` comes from color RAM and cannot change per line, because there is no time to rewrite color RAM.
 - A PAL line has 63 cycles and a bad line takes 40, so 23 are left. The loop in the example uses exactly 23.
 
 ## facts — limits seen in the picture
@@ -22,17 +25,17 @@ keywords: [FLI, flexible line interpretation, FLI bug, forced bad line, 23-cycle
 | columns 0–2 on line 0 | Depends on the start cycle: `DELAY` 42 gives no gray column, 43 one, 44 two |
 | lines 197–199 | Repeat the colors of line 196: raster lines 248–250 are past the last possible bad line, 247 |
 
-- The matrix value seen in columns 0–2 is `$FF`. Bit pair `11` gets its color there from the next opcode; see [fli-background.md](fli-background.md).
+- In columns 0–2 the picture shows the matrix value `$FF`. Bit pair `11` gets its color there from the next opcode; see [fli-background.md](fli-background.md).
 - Give those three columns a fixed look, or cover them.
 
 ## pictures
 ![Colored stripes that change on every line, with a gray strip at the left](../images/fli.png)
 
-The top left corner, ten times larger: six characters wide and two high. The gray lines are the character borders.
+The top left corner, ten times larger. It is six characters wide and two high. The gray lines are the character borders.
 
 ![Three gray characters, then characters with a new color on each line](../images/fli-zoom.png)
 
-Column 8 in the first character row shows how it works. All eight lines have the same bitmap data, and the color comes from another matrix on each line:
+Column 8 in the first character row shows how it works. All eight lines have the same bitmap data, but each line takes its color from another matrix:
 
 | line in character row | screen matrix | `$D018` | color |
 |---:|---|---|---|
@@ -60,18 +63,18 @@ Column 8 in the first character row shows how it works. All eight lines have the
 1. Put the eight matrices and the bitmap in one VIC bank. Bank 1 or 3 is easiest: banks 0 and 2 show the character ROM at offset `$1000`, where matrix 4 belongs.
 2. Set bitmap mode with a YSCROLL that does not match the line before the picture, so no early bad line starts.
 3. Get a stable raster; see [../irq/stable-timing.md](../irq/stable-timing.md).
-4. Wait so the first `$D018` and `$D011` writes land right for line 51.
+4. Wait until the first `$D018` and `$D011` writes land at the right time for line 51.
 5. Run the 23-cycle loop for 200 lines.
 6. Restore `$D011` after the last line.
 
 ## constraints
-- The loop MUST start on the same cycle in every frame. In the example 3 start positions work (`DELAY` 42–44); others give wrong colors.
-- The table reads (`lda d018,x`) MUST NOT cross a page, or they take one more cycle.
-- Sprites on FLI lines take cycles the loop does not have.
-- The processor does nothing else while the picture is drawn: in the example from line 47 to 249, of 312.
+- The loop MUST start on the same cycle in every frame. In the example, 3 start positions work (`DELAY` 42–44). The others give wrong colors.
+- The table reads (`lda d018,x`) MUST NOT cross a page, because then they take one more cycle.
+- Sprites on FLI lines take cycles that the loop does not have.
+- The CPU does nothing else while the picture is drawn. In the example that is from line 47 to 249, of 312.
 
 ## examples
-The test picture gives every cell and line its own expected color: `(column + row + line in row) and 15`.
+In the test picture, every cell and line has its own expected color: `(column + row + line in row) and 15`.
 
 The whole program: [../examples/display-modes/fli.asm](../examples/display-modes/fli.asm)
 
@@ -110,13 +113,13 @@ line:                               // 23 cycles: all a bad line leaves over
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example. `cycle=` shows that the raster is stable, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the picture was locked, it was compared with a separate model, using colors read from an ordinary text screen: 0 wrong pixels in lines 0–196, including the gray columns.
-- `DELAY` 41 to 45 were run the same way: 42–44 are correct in lines 1–196, 41 and 45 are not. The test repeats only 43.
-- The test was seen to fail on a copy with `DELAY` = 40.
+- `DELAY` 41 to 45 were run the same way. 42–44 are correct in lines 1–196; 41 and 45 are not. The test repeats only 43.
+- A copy with `DELAY` = 40 fails the test, as it should.
 
 ## links
 - bad lines that start earlier, without the FLI bug: [../effects/fpp.md](../effects/fpp.md)
 - two frames of FLI: [ifli.md](ifli.md)
-- hires version: [afli.md](afli.md)
+- the hires version: [afli.md](afli.md)
 - FLI with sprites under it: [ufli.md](ufli.md), [nufli.md](nufli.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - editors that save FLI pictures: [../tools/graphics-editors.md](../tools/graphics-editors.md)

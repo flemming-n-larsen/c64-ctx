@@ -7,12 +7,15 @@ summary: "Interlaced FLI: two FLI pictures in turn, shifted one hires pixel, wit
 keywords: [IFLI, interlaced FLI, Gunpaint, Funpaint, Pixel Perfect, flicker, color mixing]
 ---
 
+# IFLI: two FLI pictures in turn
+IFLI switches between two [FLI](fli.md) pictures, one per frame. The eye mixes their colors, and a small shift between them gives finer steps. This page shows which registers change, where both pictures stand in memory, and how the files of three editors are laid out.
+
 ## facts
-- IFLI shows two complete FLI pictures in turn, one per frame. Each has its own bitmap and its own eight screen matrices.
-- The second picture is moved one hires pixel to the right with XSCROLL. Multicolor pixels are two hires pixels wide, so the two pictures together give steps of one hires pixel.
-- The eye mixes the two colors of each pixel. 16 colors give 136 mixes: 120 pairs and the 16 plain colors.
-- Color RAM is shared: there is only one, and no time to rewrite it. A `11` pixel has the same color in both pictures.
-- Each picture is shown 25 times a second on PAL. The larger the difference in brightness between the two colors, the more it flickers; see [../colors/luma-clusters.md](../colors/luma-clusters.md).
+- IFLI shows two complete FLI pictures in turn, one per frame. Each has its own bitmap and its own eight screen matrices, the blocks of screen RAM that hold the colors.
+- XSCROLL moves the second picture one hires pixel to the right. Multicolor pixels are two hires pixels wide, so the two pictures together give steps of one hires pixel.
+- The eye mixes the two colors of each pixel. The 16 colors give 136 mixes: 120 pairs and the 16 plain colors.
+- The pictures share color RAM: there is only one, and no time to rewrite it. A `11` pixel has the same color in both pictures.
+- Each picture is shown 25 times a second on PAL. The more the two colors differ in brightness, the more the picture flickers; see [../colors/luma-clusters.md](../colors/luma-clusters.md).
 
 | changes | value in frame A | value in frame B |
 |---|---|---|
@@ -21,13 +24,13 @@ keywords: [IFLI, interlaced FLI, Gunpaint, Funpaint, Pixel Perfect, flicker, col
 | on every frame: XSCROLL, `$D016` bits 0–2 | 0 | 1 |
 
 ## pictures
-Frame A has one color per column, frame B one per line. Together 16 lines show all pairs of colors.
+Frame A has one color per column, and frame B one per line. Together, 16 lines show all pairs of colors.
 
 | frame A | frame B | mean of both |
 |---|---|---|
 | ![Vertical stripes](../images/ifli-1.png) | ![Horizontal lines](../images/ifli-2.png) | ![All color mixes](../images/ifli-eye.png) |
 
-Columns 9 and 10 of the first row, twelve times larger. The last two pixels of each cell are black, and that gap shows the shift:
+Columns 9 and 10 of the first row, twelve times larger. The last two pixels of each cell are black, and you can see the shift in that gap:
 
 | frame A | frame B | mean of both |
 |---|---|---|
@@ -62,7 +65,7 @@ Offsets include the load address or header.
 Gunpaint changes `$D021` on every line; [fli-background.md](fli-background.md) shows how.
 
 ## constraints
-- Matrices B lie under the I/O area, `$D000`–`$DFFF`. The VIC-II reads the RAM there, but the CPU must switch I/O off to write it.
+- Matrices B lie under the I/O area, `$D000`–`$DFFF`. The VIC-II reads the RAM there, but the CPU must switch I/O off to write to it.
 - Change bank and XSCROLL before the picture starts. The example does it on line 47.
 - The other timing rules are those of [fli.md](fli.md).
 
@@ -115,11 +118,11 @@ line:                               // 23 cycles: all a bad line leaves over
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Both frames were compared with a separate model: no wrong pixel in lines 1–199, including the gray FLI bug area. Line 0 has the difference described in [fli.md](fli.md).
-- The test was seen to fail on a copy without the XSCROLL change.
+- A copy without the XSCROLL change fails the test, as it should.
 
 ## links
 - one frame: [fli.md](fli.md)
-- hires version: [eci.md](eci.md)
+- the hires version: [eci.md](eci.md)
 - the same idea without FLI, and almost no CPU time: [interlace.md](interlace.md)
 - editors: [../tools/graphics-editors.md](../tools/graphics-editors.md)
 

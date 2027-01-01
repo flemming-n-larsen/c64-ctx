@@ -7,11 +7,14 @@ summary: "UFLI: hires bitmap with a bad line every two lines, over six wide spri
 keywords: [UFLI, UIFLI, underlayed FLI, sprite underlay, FLI every two lines, 288 pixels]
 ---
 
+# UFLI: hires FLI over wide sprites
+UFLI puts six wide sprites under a hires bitmap and gives the bitmap new colors every two lines. A group of 8 × 2 pixels then has three colors. This page explains where each color comes from, what the program does on each pair of lines, and how a UFLI file is laid out.
+
 ## facts
-- UFLI has a hires bitmap and a layer of six hires sprites **under** it. The sprites are twice as wide and twice as high, so six of them cover 288 pixels: columns 3–38.
-- The bitmap gets new colors every two lines instead of every line. That leaves time for the sprites.
+- UFLI has a hires bitmap with a layer of six hires sprites **under** it. The sprites are twice as wide and twice as high, so six of them cover 288 pixels: columns 3–38.
+- The bitmap gets new colors every two lines, where [FLI](fli.md) gives new ones on every line. That leaves time for the sprites.
 - A group of 8 × 2 pixels has three colors: two from the matrix, and the color of the sprite behind it.
-- Sprite pixels are two pixels wide and one line high: the rows are doubled, but every second line shows another sprite pointer or row.
+- Sprite pixels are two pixels wide and one line high. The sprite rows are doubled, but every second line shows another sprite pointer or row.
 
 | bitmap pixel | sprite pixel | color from |
 |---|---|---|
@@ -22,7 +25,7 @@ keywords: [UFLI, UIFLI, underlayed FLI, sprite underlay, FLI every two lines, 28
 ## pictures
 ![Test pattern in all colors, with dotted columns](../images/ufli.png)
 
-Columns 3 and 4, lines 0–7, sixteen times larger. The left half of each cell has bitmap `1`. The right half has `0`, and a dot from the sprite that moves on every line:
+Columns 3 and 4, lines 0–7, sixteen times larger. The left half of each cell has bitmap `1`. The right half has bitmap `0`, and a dot from the sprite that moves on every line:
 
 ![Color blocks of two lines, with red dots two pixels wide](../images/ufli-zoom.png)
 
@@ -36,7 +39,7 @@ Column 3:
 | 6–7 | ![blue](../images/color-6.png) blue | ![light blue](../images/color-e.png) light blue | ![red](../images/color-2.png) red |
 
 ## lookup — two lines
-Six sprites leave 48 cycles on a line, 7–54.
+Six sprites leave the CPU 48 cycles on a line, 7–54.
 
 | line | cycles | work |
 |---|---|---|
@@ -55,8 +58,8 @@ Six sprites leave 48 cycles on a line, 7–54.
 UIFLI, `.uif`, is two UFLI pictures in turn.
 
 ## constraints
-- Columns 0–2 have the FLI bug on three of four pairs, and no sprite. Column 39 has no sprite.
-- Sprites need new Y registers every 42 lines, and new pointers every 40.
+- Columns 0–2 have the FLI bug on three of four pairs, and no sprite. Column 39 has no sprite either.
+- The sprites need new Y registers every 42 lines, and new pointers every 40.
 
 ## examples
 The whole program: [../examples/display-modes/ufli.asm](../examples/display-modes/ufli.asm)
@@ -117,10 +120,10 @@ rows:                               // line 51 has its normal bad line now
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: 0 wrong pixels. 
-- The test was seen to fail on a copy with `DELAY` = 203.
+- A copy with `DELAY` = 203 fails the test, as it should.
 
 ## links
-- new sprite colors too, and the full width: [nufli.md](nufli.md)
+- with new sprite colors too, and the full width: [nufli.md](nufli.md)
 - hires or multicolor sprites: [mufli.md](mufli.md)
 - what sprites cost: [../sprites/cost.md](../sprites/cost.md)
 

@@ -7,11 +7,14 @@ summary: "Super Hires: hires bitmap plus two layers of hires sprites, four color
 keywords: [SH, super hires, SHI, ISH, hires sprite overlay, sprite layers, sprite rows]
 ---
 
+# Super Hires: a bitmap with two layers of sprites
+Super Hires gives every pixel one of four colors at full resolution, in a picture 96 pixels wide. It does not flicker. This page explains how the two sprite layers work, how to change all sprites between two lines, and which file formats use the method.
+
 ## facts
 - Super Hires puts two layers of hires sprites on top of a hires bitmap. Every pixel is one of four colors, at full resolution, without FLI and without flicker.
-- Four sprites side by side cover 96 pixels. The other four lie at the same places and form the second layer. That is why the picture is only 96 pixels wide.
+- Four sprites side by side cover 96 pixels. The other four lie in the same places and form the second layer. That is why the picture is only 96 pixels wide.
 - Each sprite has its own color, so the two layer colors can change every 24 pixels.
-- Eight rows of 21 lines make 168 lines. The sprites are used again in every row.
+- Eight rows of 21 lines make 168 lines. Every row uses the same sprites again.
 
 | pixel | color from | in the example |
 |---|---|---|
@@ -23,16 +26,16 @@ keywords: [SH, super hires, SHI, ISH, hires sprite overlay, sprite layers, sprit
 ## pictures
 ![A shaded ball in white and blues, with fine dots](../images/sh.png)
 
-A part of the ball, eight times larger. All dots are one hires pixel:
+A part of the ball, eight times larger. Every dot is one hires pixel:
 
 ![White, light blue, blue and black pixels mixed](../images/sh-zoom.png)
 
 ## facts — new sprites every 21 lines
-- Eight new pointers must be in place between two lines. There is no time to write them there.
-- The program has two matrices with the same colors. One is shown; the next eight pointers are written into the other. On the last line of a row, one `$D018` write changes all pointers together.
-- That write must land after the pointers for the line are read, cycle 11, and before the next reading, cycle 58. With eight sprites on a bad line that is not possible.
-- So no row may end on a bad line. Rows are 21 lines and bad lines 8 apart, so one of eight rows always does. With the picture from line 60 it is the last row, where nothing follows.
-- Y can be written while a sprite is shown: it only looks at Y again when it has ended.
+- At the end of a row, eight new sprite pointers must be in place between two lines. There is no time to write them in between.
+- The program has two matrices (screen RAM blocks) with the same colors. While one is shown, the program writes the next eight pointers into the other. On the last line of a row, one `$D018` write changes all pointers together.
+- That write must come after the VIC-II has read the pointers for the line, cycle 11, and before it reads the next ones, cycle 58. With eight sprites on a [bad line](../concepts/vic-bad-lines.md) that is not possible.
+- So no row may end on a bad line. Rows are 21 lines high and bad lines are 8 apart, so one of the eight rows always does. When the picture starts at line 60 it is the last row, where nothing follows.
+- The program can write Y while a sprite is shown, because the sprite only looks at Y again when it has ended.
 
 ## lookup — formats
 From the RECOIL decoders:
@@ -105,7 +108,7 @@ spritecolor: .byte 1, 1, 1, 1, 14, 14, 14, 14
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: 0 wrong pixels. 
-- The test was seen to fail on a copy with `FIRST` = 59, where a row ends on a bad line.
+- A copy with `FIRST` = 59, where a row ends on a bad line, fails the test, as it should.
 
 ## links
 - with new colors on every line: [shfli.md](shfli.md)

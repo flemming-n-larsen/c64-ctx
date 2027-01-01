@@ -7,11 +7,14 @@ summary: "Picture files: Koala, Art Studio, FLI and more with sizes and offsets,
 keywords: [Koala, KLA, Art Studio, OCP, picture file format, file offsets, Drazpaint, picture viewer]
 ---
 
+# Picture files and how to show them
+Where the bitmap, the screen and the colors stand in picture files from Koala Painter, Art Studio and other programs. Look up a format here to find its parts when you write a viewer or a converter. The example is a viewer for Koala pictures.
+
 ## facts
-- A picture file is the memory of the picture, one part after another. Only the order differs from program to program.
-- The first two bytes are the load address. All offsets below count them: subtract 2 for the place in memory.
-- A multicolor picture has 8000 bytes of bitmap, 1000 of screen, 1000 of color RAM and the background color. A hires picture has bitmap and screen only.
-- The extension does not always tell the format. Check the size too.
+- A picture file is a copy of the picture's memory, one part after another. Only the order differs from program to program.
+- The first two bytes are the load address. All offsets below count them, so subtract 2 to get the place in memory.
+- A multicolor picture has 8000 bytes of bitmap, 1000 of screen, 1000 of color RAM and the background color. A hires picture has only the bitmap and the screen.
+- The extension does not always tell you the format. Check the size too.
 
 ## pictures
 ![A yellow and orange balloon with the C= sign over green ground](../images/koala.png)
@@ -20,10 +23,10 @@ A Koala picture, shown by the example. The bits of each pixel choose the color:
 
 | bits | color from | in the picture |
 |---|---|---|
-| `00` | background byte | ![blue](../images/color-6.png) blue blue |
-| `01` | screen, high half | ![yellow](../images/color-7.png) yellow yellow |
-| `10` | screen, low half | ![orange](../images/color-8.png) orange orange |
-| `11` | color RAM | ![green](../images/color-5.png) green green |
+| `00` | background byte | ![blue](../images/color-6.png) blue |
+| `01` | screen, high half | ![yellow](../images/color-7.png) yellow |
+| `10` | screen, low half | ![orange](../images/color-8.png) orange |
+| `11` | color RAM | ![green](../images/color-5.png) green |
 
 ## lookup — multicolor, 160 × 200
 | format | extension | size | bitmap | screen | color RAM | background |
@@ -33,9 +36,9 @@ A Koala picture, shown by the example. The bits of each pixel choose the color:
 | Advanced Art Studio | `.ocp`, `.mpi`, `.mpic` | 10,018 | `$0002` | `$1F42` | `$233A` | `$232B` |
 | Blazing Paddles | `.bpl` | 10,242 | `$0002` | `$2002` | `$2402` | `$1F82` |
 | name not known | `.dol`, `.bed`, `.vid` | 10,242<br>10,241<br>10,050 | `$0802` | `$0402` | `$0002` | `$07EA` |
-| Drazpaint, unpacked | `.drz`, `.drp` | packed | `$0802` | `$0402` | `$0002` | `$2742` |
+| Drazpaint, offsets after unpacking | `.drz`, `.drp` | packed | `$0802` | `$0402` | `$0002` | `$2742` |
 
-Packed Koala: `$FE`, value, count stands for a repeated byte. All other bytes stand for themselves.
+In a packed Koala file, a repeated byte is stored as three bytes: `$FE`, the value, and the count. All other bytes stand for themselves.
 
 ## lookup — hires, 320 × 200
 | format | extension | size | bitmap | screen |
@@ -56,12 +59,12 @@ Packed Koala: `$FE`, value, count stands for a repeated byte. All other bytes st
 | Multicolor interlace | `.mci` | 19,434 | screens `$0002` and `$4402`, bitmaps `$0402` and `$2402`, color RAM `$4802`, background `$03EA`; see [interlace.md](interlace.md) |
 | Hires interlace | `.hle` | 32,770 | bitmaps `$0002` and `$6002`, screens `$2002` and `$4002` |
 
-Files for UFLI, NUFLI, MUFLI and other sprite modes: see their pages in [README.md](README.md).
+For files of UFLI, NUFLI, MUFLI and other modes with sprites, see their pages in [README.md](README.md).
 
 ## constraints
-- The offsets come from the RECOIL decoder. Of these formats, only Koala has been shown on the C64 for this page.
-- Screen and color RAM are 1000 bytes. A loop over 4 × 256 bytes copies 24 bytes too many, among them the sprite pointers.
-- A picture at `$6000` can stay there: use VIC bank 1 with the bitmap at `$6000`.
+- The offsets come from the decoder in RECOIL. Of these formats, only Koala has been shown on the C64 for this page.
+- Screen and color RAM are 1000 bytes each. A loop over 4 × 256 bytes copies 24 bytes too many, and the sprite pointers are among them.
+- A picture that loads at `$6000` can stay there: use VIC bank 1 with the bitmap at `$6000`.
 - Other formats: [how to look them up in RECOIL](../tools/graphics-converters.md).
 
 ## examples
@@ -123,7 +126,7 @@ finished:
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that reads a 10,003 byte file with the offsets above: 0 wrong pixels.
-- The test was seen to fail on a copy that takes the colors 24 bytes too late.
+- A copy that takes the colors 24 bytes too late fails the test, as it should.
 
 ## links
 - multicolor bitmap: [../graphics/screen-modes.md](../graphics/screen-modes.md)

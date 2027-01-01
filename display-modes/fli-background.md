@@ -7,14 +7,17 @@ summary: "FLI with a new background color on every line: three free colors per l
 keywords: [FLI background, FLI bars, FED, Gunpaint, Flash FLI, FLI bug color, D021 per line]
 ---
 
+# FLI with a new background on every line
+An [FLI](fli.md) picture gets new colors on every raster line, but normally keeps one background. This version changes the background on every line too. The page also shows how to choose a color for the FLI bug, the strip at the left where the colors go wrong.
+
 ## facts
-- FLI leaves 23 cycles per line. Three writes with ready values take 18: `LDA #` and `STA` for `$D021`, `$D018` and `$D011`. So the background can change on every line too, and 5 cycles are left.
-- There is no time for a loop or a table. The code is written out for all 200 lines: 200 × 15 bytes and the padding.
-- Pair `00` then has a new color on every line, the same in the whole width. `01` and `10` have new colors in every cell and line, and `11` stays for a whole cell.
-- After raster line 247 there are no bad lines. The last three lines need 40 cycles more of waiting, or the colors come too early.
+- FLI leaves the CPU 23 cycles per line. Three writes with ready values take 18: one `LDA #` and `STA` each for `$D021`, `$D018` and `$D011`. So the background can change on every line too, and 5 cycles are left.
+- There is no time for a loop or a table. The code is therefore written out for all 200 lines: 200 × 15 bytes, and the padding.
+- Pair `00` then has a new color on every line, the same across the whole width. `01` and `10` have new colors in every cell and on every line. `11` keeps one color for a whole cell.
+- After raster line 247 there are no bad lines. On the last three lines the program must wait 40 cycles more, or the colors come too early.
 
 ## facts — color of the FLI bug
-In the first three columns the VIC-II does not get its data from memory. Pairs `01` and `10` are light gray, 15. Pair `11` takes the **low nibble of the opcode after `STA $D011`**:
+In the first three columns the data that the VIC-II gets does not come from memory. Pairs `01` and `10` are light gray, 15. Pair `11` takes the **low nibble of the opcode after `STA $D011`**:
 
 | next instruction | opcode | color of pair `11` |
 |---|---|---|
@@ -24,12 +27,12 @@ In the first three columns the VIC-II does not get its data from memory. Pairs `
 | `LDA $02` | `$A5` | ![green](../images/color-5.png) green |
 | `LDA #` ([hcb.md](hcb.md)) | `$A9` | ![brown](../images/color-9.png) brown |
 
-So the bug area has three usable colors on each line: light gray, the background, and one chosen by an instruction.
+So the bug area has three usable colors on each line: light gray, the background, and one that you choose with an instruction.
 
 ## pictures
 ![Color stripes, and thin lines in all colors between them](../images/fli-background.png)
 
-Columns 2–4 of the first two rows, ten times larger. Every cell has the pairs `01`, `10`, `11`, `00`:
+Columns 2–4 of the first two rows, ten times larger. Every cell shows the pairs `01`, `10`, `11` and `00`:
 
 ![Gray cell, then two cells with four stripes each](../images/fli-background-zoom.png)
 
@@ -88,12 +91,12 @@ stable:
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model: no wrong pixel from column 3 on. The four other rows of the opcode table were run by changing that instruction.
-- The test was seen to fail on a copy with `DELAY` = 48.
+- The picture was compared with a separate model: no wrong pixel from column 3 on. The four other rows of the opcode table were tested by changing that instruction.
+- A copy with `DELAY` = 48 fails the test, as it should.
 
 ## links
 - how FLI works: [fli.md](fli.md)
-- new background every four lines: [hcb.md](hcb.md)
+- a new background every four lines: [hcb.md](hcb.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.

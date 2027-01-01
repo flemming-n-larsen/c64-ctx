@@ -5,7 +5,7 @@ source: c64ref
 ---
 
 # Colors
-The C64 has 16 fixed colors. Here you find their numbers, how bright each one is, and why they look different from one screen or emulator to the next. Brightness matters more than you might think: fades and mixed colors look right when they follow it.
+The C64 has 16 fixed colors. Here you find their numbers, how bright each one is, and why they look different from one screen or emulator to the next. Fades and mixed colors look right when they follow the brightness.
 
 ![Sixteen vertical bars in color order, black at the left](../images/palette.png)
 

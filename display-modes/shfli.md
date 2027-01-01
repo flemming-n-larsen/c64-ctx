@@ -7,11 +7,14 @@ summary: "SHFLI: hires FLI under two sprite layers, eight sprites and a bad line
 keywords: [SHFLI, SHIFLI, SHF-XL, super hires FLI, FLI with sprites, late bad line]
 ---
 
+# SHFLI: hires FLI under two layers of sprites
+SHFLI is Super Hires with new bitmap colors on every line. Eight sprites and a bad line leave almost no time, so the program starts each bad line late. This page explains that trick, what it costs, and how 64 sprites are shown without writing a pointer.
+
 ## facts
-- SHFLI is [Super Hires](sh.md) with a bitmap in hires FLI, [AFLI](afli.md). Two of the four colors are new on every line.
-- Eight sprites and a whole bad line leave the CPU 1 cycle per line. SHFLI starts the bad line **late**, at column 12, so the VIC-II reads only the last 28 characters and the CPU gets 16 cycles.
-- 16 cycles are just enough: `LDA #` + `STA` for `$D018` and `$D011` take 12, and one `STY` moves one sprite down for the next row.
-- The price: nothing new can be shown left of column 12, and columns 12–14 have the FLI bug. That leaves room for a picture of 96 pixels, from column 15.
+- SHFLI is [Super Hires](sh.md) with its bitmap in hires FLI, [AFLI](afli.md). Two of the four colors are new on every line.
+- Eight sprites and a whole [bad line](../concepts/vic-bad-lines.md) leave the CPU 1 cycle per line. SHFLI starts the bad line **late**, at column 12. The VIC-II then reads only the last 28 characters, and the CPU gets 16 cycles.
+- 16 cycles are just enough. `LDA #` + `STA` for `$D018` and `$D011` take 12, and one `STY` moves one sprite down for the next row.
+- The price is width: nothing new can be shown left of column 12, and columns 12–14 have the FLI bug. That leaves room for a picture of 96 pixels, from column 15.
 
 | | free cycles | from–to |
 |---|---:|---|
@@ -25,7 +28,7 @@ The gray bar is the FLI bug. The edge of the ball, eight times larger:
 
 ![Fine gray dots of the ball, and a new sky color on every line](../images/shfli-zoom.png)
 
-The ball has one color from each source. The sky is the `0` pixels of the bitmap:
+The ball has one color from each source. The sky is made of the `0` pixels of the bitmap:
 
 | pixel | color from | in the example |
 |---|---|---|
@@ -36,9 +39,9 @@ The ball has one color from each source. The sky is the `0` pixels of the bitmap
 
 ## facts — 64 sprites without writing a pointer
 - FLI shows another matrix on each of 8 lines, and every matrix has its own eight sprite pointers. So eight sets of sprites are shown in turn.
-- Sprite rows repeat after 21 lines, matrices after 8. Together they repeat only after 168 lines: no row of a sprite is needed twice before that.
-- One line is lost because pointers are read at the end of the line before. The picture has 167 lines.
-- The 64 sprites lie in parts of the bitmap and of the matrices that are not seen.
+- Sprite rows repeat after 21 lines, and matrices after 8. Together they repeat only after 168 lines, so no row of a sprite is needed twice before that.
+- One line is lost, because the VIC-II reads the pointers at the end of the line before. The picture has 167 lines.
+- The 64 sprites lie in parts of the bitmap and the matrices that are not seen.
 
 ## lookup — formats
 From the RECOIL decoders:
@@ -50,7 +53,7 @@ From the RECOIL decoders:
 | `.shx`, SHF-XL | 144 × 168 | six sprites side by side, one layer |
 
 ## constraints
-- Every cycle between the lines is used. A program can do nothing else while the picture is drawn.
+- The program uses every cycle between the lines. It can do nothing else while the picture is drawn.
 
 ## examples
 The whole program: [../examples/display-modes/shfli.asm](../examples/display-modes/shfli.asm)
@@ -95,8 +98,8 @@ rows:
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model: 0 wrong pixels. That includes the gray bar.
-- The test was seen to fail on a copy with `DELAY` = 219.
+- The picture was compared with a separate model: 0 wrong pixels, including the gray bar.
+- A copy with `DELAY` = 219 fails the test, as it should.
 
 ## links
 - without FLI: [sh.md](sh.md)

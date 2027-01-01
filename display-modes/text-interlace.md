@@ -7,12 +7,15 @@ summary: "Two multicolor character sets in turn: 7 shades from 4 colors with 5 K
 keywords: [text interlace, multicolor text, flicker, mixed colors, charset, D018, D016]
 ---
 
+# Seven shades in text mode: two character sets in turn
+Switch between two multicolor character sets in every frame, and the eye mixes their colors: 4 colors become 7 shades. It needs much less memory than two bitmaps. This page shows the two writes it takes, where each shade comes from, and which colors you can use.
+
 ## facts
 - The VIC-II shows one character set in even frames and another in odd frames. The eye mixes the two colors of each dot.
-- This is [interlace.md](interlace.md) for text mode. The screen and the colors stay the same, and only the shapes change.
-- The second set is moved one hires pixel to the right with `$D016`. Edges can then lie on every pixel, although dots are two pixels wide.
-- The work is two stores in each frame, below the picture.
-- The program can put the characters anywhere, also more than once. So maps, large letters and scrolling work as in ordinary text mode.
+- This is the method of [interlace.md](interlace.md), used in text mode. The screen and the colors stay the same, and only the shapes change.
+- `$D016` moves the second set one hires pixel to the right. Edges can then lie on every pixel, although dots are two pixels wide.
+- The work is two stores in each frame, done below the picture.
+- The program can put the characters anywhere, and use them more than once. So maps, large letters and scrolling work as in ordinary text mode.
 
 ## lookup
 | shade | set A | set B |
@@ -84,16 +87,16 @@ irq:
 
 ## constraints
 - The color of pair `11` comes from color memory and can only be 0 to 7. Gray and the other light colors must be in `$D021`, `$D022` or `$D023`.
-- Three of the four colors are the same on the whole screen. They can change between rows with an interrupt.
-- It flickers 25 times per second. Mix only neighbours in brightness. See [../colors/luma-clusters.md](../colors/luma-clusters.md).
-- There are 256 characters in each set. A picture without repeats is at most 128 × 128 pixels; for more, use the next pair of sets further down the screen.
+- Three of the four colors are the same on the whole screen. An interrupt can change them between rows.
+- The picture flickers 25 times per second. Mix only colors that are neighbors in brightness. See [../colors/luma-clusters.md](../colors/luma-clusters.md).
+- There are 256 characters in each set. A picture without repeats is at most 128 × 128 pixels. For more, use the next pair of sets further down the screen.
 - Both sets MUST be in the same VIC bank, or `$DD00` must change too.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - The hashes of both pictures are part of the test.
 - `scripts/test-vice.ps1` runs the program. It compares the hashes of both pictures. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that moves the second picture 3 pixels.
+- A copy that moves the second picture 3 pixels fails the test, as it should.
 
 ## links
 - two bitmaps in turn: [interlace.md](interlace.md)

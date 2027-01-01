@@ -15,7 +15,7 @@ The price is time. In many of these modes the CPU has no time for anything else 
 ### New colors on every line
 | topic | page | what you get |
 |---|---|---|
-| FLI: per-line `$D018` color trick | [fli.md](fli.md) | Forced bad line on every line; 8 screen matrices; FLI bug |
+| FLI: a new `$D018` on every line | [fli.md](fli.md) | How every line becomes a bad line; 8 screen matrices; the FLI bug |
 | AFLI: hires FLI | [afli.md](afli.md) | Two new colors in every 8 × 1 pixels |
 | FLI with a new background on every line; color of the FLI bug | [fli-background.md](fli-background.md) | `$D021`, `$D018` and `$D011` in 23 cycles |
 | HCB: half char bitmap | [hcb.md](hcb.md) | Four new colors in every 4 × 4 pixels; color RAM rewritten every four lines |
@@ -58,5 +58,5 @@ The price is time. In many of these modes the CPU has no time for anything else 
 - [Color mixing](../concepts/color-mixing.md): how to get more colors, with links to tested code.
 - [Raster interrupt](../irq/raster-interrupt.md): the setup most of these modes need.
 - [Stable timing](../irq/stable-timing.md): needed when a mode writes registers on an exact cycle.
-- [Open borders](../effects/open-borders.md): the border trick used by SHIFXL and similar modes.
+- [Open borders](../effects/open-borders.md): show sprites outside the normal picture.
 - [Effects](../effects/README.md): raster bars, fire, plasma and other moving effects.

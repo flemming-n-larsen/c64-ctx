@@ -7,6 +7,9 @@ summary: "All eight ECM/BMM/MCM combinations in one tested program: bits, memory
 keywords: [screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM]
 ---
 
+# The screen modes of the VIC-II
+Three bits choose how the VIC-II shows memory: as text or as a bitmap, with two or four colors in a cell. Three of the eight combinations show only black. This page shows all eight in one picture, where each mode takes its colors from, and what it reads from memory.
+
 ## lookup — the modes
 | ECM | BMM | MCM | mode | pixels | colors in one cell |
 |:---:|:---:|:---:|---|---|---|
@@ -22,7 +25,7 @@ keywords: [screen modes, bitmap mode, multicolor, hires, extended color mode, EC
 ECM is bit 6 and BMM bit 5 of `$D011`. MCM is bit 4 of `$D016`.
 
 ## pictures
-The same bytes in memory, shown in all eight modes. Only the three mode bits change, every three rows:
+All eight modes show the same bytes in memory. Only the three mode bits change, every three rows:
 
 ![Bands of patterned cells in different colors, then a black area, then one row of the first pattern](../images/screen-modes.png)
 
@@ -90,12 +93,12 @@ colors:   .fill 40, mod(floor(i / 5), 2) == 0 ? 1 : 10
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model of the eight modes: 0 wrong pixels of 104,448. The test locks it.
 - The same comparison with 6 to 10 `NOP`s in `wait` gave no wrong pixels either. 5 and 12 did.
-- The test was seen to fail on a copy with one color changed.
+- A copy with one color changed fails the test, as it should.
 
 ## links
 - set a pixel, and where its byte is: [plot.md](plot.md)
 - two modes on one screen: [../irq/screen-split.md](../irq/screen-split.md)
-- VIC-II hub: [../vic/README.md](../vic/README.md)
+- everything about the VIC-II: [../vic/README.md](../vic/README.md)
 - modes made with timing: [unofficial-modes.md](unofficial-modes.md)
 - ECM: [../display-modes/ecm.md](../display-modes/ecm.md)
 - registers: [../io/vic-ii.md](../io/vic-ii.md)

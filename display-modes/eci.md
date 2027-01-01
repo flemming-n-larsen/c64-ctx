@@ -7,11 +7,14 @@ summary: "ECI: two hires FLI pictures in turn, four mixed colors per 8 x 1 pixel
 keywords: [ECI, IAFLI, AIFLI, hires FLI interlace, two-frame hires, flicker]
 ---
 
+# ECI: two hires FLI pictures in turn
+ECI switches between two hires FLI pictures, one per frame, and the eye mixes them. That gives four mixed colors in every 8 × 1 pixels. This page shows how the mixes come about, what the program must do in each frame, and where the parts stand in an ECI file.
+
 ## facts
-- ECI shows two [AFLI](afli.md) pictures (hires FLI) in turn, one per frame. Each has its own bitmap and its own eight screen matrices.
-- Each picture has two free colors per 8 × 1 pixels. Together a group can show four mixes, because every pixel picks one color from each picture.
-- There is no shift between the pictures: a hires pixel is already the smallest step.
-- The only extra work compared with AFLI is one change of `$DD00` per frame.
+- ECI shows two [AFLI](afli.md) pictures (hires FLI) in turn, one per frame. Each has its own bitmap and its own eight screen matrices, the blocks of screen RAM that hold the colors.
+- Each picture has two free colors per 8 × 1 pixels. Together a group can show four mixes, because every pixel takes one color from each picture.
+- There is no shift between the pictures, because a hires pixel is already the smallest step.
+- Compared with AFLI, the only extra work is one change of `$DD00` per frame.
 
 | pixel in A | pixel in B | seen |
 |---|---|---|
@@ -25,7 +28,7 @@ keywords: [ECI, IAFLI, AIFLI, hires FLI interlace, two-frame hires, flicker]
 |---|---|---|
 | ![Vertical stripes](../images/eci-1.png) | ![Fine horizontal lines](../images/eci-2.png) | ![Mixed colors](../images/eci-eye.png) |
 
-Columns 9 and 10 of the first row, twelve times larger. A has the bitmap byte `%11110000` and B `%11001100`, so every line of a cell shows all four mixes:
+Columns 9 and 10 of the first row, twelve times larger. The bitmap byte is `%11110000` in A and `%11001100` in B, so every line of a cell shows all four mixes:
 
 | frame A | frame B | mean of both |
 |---|---|---|
@@ -49,8 +52,8 @@ Column 9, line 0:
 | `$6002` | 8 × 1024 | matrices B |
 
 ## constraints
-- The usable width is 296 pixels, because of the FLI bug.
-- Timing and flicker are those of [fli.md](fli.md) and [ifli.md](ifli.md).
+- The FLI bug limits the usable width to 296 pixels.
+- For the timing see [fli.md](fli.md), and for the flicker [ifli.md](ifli.md). Both are the same here.
 
 ## examples
 The whole program: [../examples/display-modes/eci.asm](../examples/display-modes/eci.asm)
@@ -100,7 +103,7 @@ line:                               // 23 cycles: all a bad line leaves over
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Both frames were compared with a separate model: no wrong pixel in lines 1–199. Line 0 has the difference described in [fli.md](fli.md).
-- The test was seen to fail on a copy that never changes the bank.
+- A copy that never changes the bank fails the test, as it should.
 
 ## links
 - one frame: [afli.md](afli.md)

@@ -7,6 +7,9 @@ summary: "PAL, NTSC, old NTSC and PAL-N: lines, cycles and frame rate, with a te
 keywords: [PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection]
 ---
 
+# PAL, NTSC and the other VIC-II versions
+The VIC-II comes in versions with different numbers of lines and cycles. This page lists them, shows what to change in a PAL program to run it on NTSC, and has a routine that finds out which version the machine has.
+
 ## lookup
 | | chips | lines | cycles per line | cycles per frame | CPU clock | frames per second |
 |---|---|---:|---:|---:|---:|---:|
@@ -15,7 +18,7 @@ keywords: [PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection
 | old NTSC | 6567R56A | 262 | 64 | 16,768 | 1,022,730 Hz | 60.99 |
 | PAL-N (Drean) | 6572 | 312 | 65 | 20,280 | 1,023,440 Hz | 50.47 |
 
-- Lines are numbered from 0. NTSC has no line above 262, and old NTSC none above 261. An interrupt set there never comes.
+- Lines are numbered from 0. NTSC has no line above 262, and old NTSC has none above 261. If you set an interrupt there, it never comes.
 - 6569R1, the first PAL chip, has 5 brightness levels instead of 9; see [../colors/luma-clusters.md](../colors/luma-clusters.md).
 
 ## lookup — what to change for NTSC
@@ -27,7 +30,7 @@ keywords: [PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection
 | time outside the screen, lines 251–50 | 112 lines, 7,056 cycles | 63 lines, 4,095 cycles |
 
 ## examples
-A timer counts the cycles of one frame. The high byte alone tells the four apart: `$4C`, `$42`, `$41` or `$4F`. The name is printed in the top left corner.
+A timer counts the cycles of one frame. The high byte alone tells the four versions apart: `$4C`, `$42`, `$41` or `$4F`. The program prints the name in the top left corner.
 
 The whole program: [../examples/vic/variants.asm](../examples/vic/variants.asm)
 
@@ -75,14 +78,14 @@ names:  .text "PAL     NTSC    OLD NTSCPAL-N   "
 ```
 
 ## constraints
-- The display MUST be off or the interrupts disabled while counting; the example does both.
-- Detection by the highest line number alone cannot tell PAL from PAL-N.
+- The display MUST be off or the interrupts disabled while the program counts. The example does both.
+- The highest line number alone cannot tell PAL from PAL-N.
 
 ## verification
 - Covers: PAL and NTSC in the test. Old NTSC and PAL-N were run once with the VICE models `oldntsc` and `drean`, and were recognized. Real hardware has not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong number for NTSC.
+- A copy with a wrong number for NTSC fails the test, as it should.
 - Measured cycles per frame: 19,657, 17,095, 16,773 and 20,280. The waiting loop is exact to 7 cycles.
 - The clock rates are those in the source code of VICE. Frames per second is the clock divided by cycles per frame.
 

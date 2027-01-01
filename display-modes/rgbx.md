@@ -7,14 +7,17 @@ summary: "RGBX: 64 mixed colors in text mode, colored sprites seen through black
 keywords: [RGBX, XRGB, RGB mode, CMY, shadow mask, sprite underlay, frame blending, Colors demo]
 ---
 
+# RGBX: 64 mixed colors in text mode
+Colored sprites shine through holes in black characters, and the colors change places in every frame. The eye mixes them, which gives 64 colors in ordinary text mode. This page explains the mode, its registers, and how to choose the three colors. The C64 demo *Colors* uses it.
+
 ## facts
 - **The name:** this is the mode of the C64 demo *Colors* by Lethargy (X'2026). A viewer calls it "RGBX" on Pouët.
-- Seven multicolor sprites lie **behind** the text and show a fixed pattern of three colors. Black hires characters lie in front. A `0` bit in a character is a hole that lets the color through; the number of holes sets the brightness of that color.
-- One sprite pixel is 4 screen pixels wide (multicolor + double width), so each half of a character cell shows one color per line. A line holds two of the three colors, and the pair changes on every line with a period of 3.
+- Seven multicolor sprites lie **behind** the text and show a fixed pattern of three colors. Black hires characters lie in front. A `0` bit in a character is a hole that lets the color through. The number of holes sets how bright that color is.
+- One sprite pixel is 4 screen pixels wide (multicolor + double width), so each half of a character cell shows one color per line. A line holds two of the three colors. The pair changes on every line and repeats after 3 lines.
 - Each frame moves the colors one step. After 3 frames every pixel has shown all three colors, and the eye blends them.
-- A character must know which color is behind each of its pixels. That depends on `(row + frame) mod 3`, so every mixed color needs 3 versions of its character.
-- The CPU does no work per raster line. The example uses 11 short interrupts per frame: 9 to repeat the sprites downwards, 1 to change palette, 1 to start the next frame.
-- 21 sprite rows are exactly 7 periods of 3, so sprites stacked every 21 lines continue the pattern without a seam.
+- A character must fit the colors behind its pixels. Which color is where depends on `(row + frame) mod 3`, so every mixed color needs 3 versions of its character.
+- The CPU does no work per raster line. The example uses 11 short interrupts per frame: 9 repeat the sprites further down, 1 changes the palette, and 1 starts the next frame.
+- A sprite has 21 rows, exactly 7 periods of 3. Sprites stacked every 21 lines therefore continue the pattern without a seam.
 
 ## pictures
 | frame 1 | frame 2 | frame 3 | mean of the three |
@@ -54,14 +57,14 @@ Each line shows all three colors once, in another order. The pattern repeats eve
 | 1 screen, 3 charsets (the demo *Colors*) | up to 256 characters per charset | One `$D018` write every 8 lines, timed between two character rows. |
 
 ## facts — orange or yellow
-The top half of the example mixes purple, cyan and **orange**. The bottom half shows the same picture with **yellow**. Measured on the block where all three colors are at full strength, using the colors of [../colors/palette.md](../colors/palette.md):
+The top half of the example mixes purple, cyan and **orange**. The bottom half shows the same picture with **yellow**. The numbers were measured on the block where all three colors are at full strength, using the colors of [../colors/palette.md](../colors/palette.md):
 
 | palette | mean color (R, G, B) | brightness change between frames, per line (0–255) |
 |---|---|---:|
 | ![purple](../images/color-4.png) purple 4<br>![cyan](../images/color-3.png) cyan 3<br>![orange](../images/color-8.png) orange 8 | 134, 115, 131 (slightly purple) | 42 |
 | ![purple](../images/color-4.png) purple 4<br>![cyan](../images/color-3.png) cyan 3<br>![yellow](../images/color-7.png) yellow 7 | 165, 169, 155 (nearly neutral) | 65 |
 
-Orange has the same brightness as purple (94 and 95; cyan is 179, yellow 225). It gives less flicker than yellow, and a less neutral white. *Colors* uses orange.
+Orange has almost the same brightness as purple (94 and 95; cyan is 179, yellow 225). It flickers less than yellow, but its white is less neutral. *Colors* uses orange in one of the three parts we looked at.
 
 ## examples
 The whole program: [../examples/display-modes/rgbx.asm](../examples/display-modes/rgbx.asm)
@@ -119,8 +122,8 @@ sprx:   .fill 7, [<(24 + i * 48), 0]
 - `scripts/test-vice.ps1` assembles and runs the example. `image:` locks the three frames the picture alternates between, and `line=` states where the interrupts run. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the images were locked, three consecutive PAL frames were compared with a separate model of the mode: 0 wrong pixels of 64,000 in each frame.
 - The numbers under `orange or yellow` come from the same three frames. The test does not repeat them.
-- The test was seen to fail on a copy with one palette color changed.
-- *Colors*, side 1, was traced in VICE at three points (40, 70 and 100 million cycles). All three had seven sprites behind the text, multicolor and double width; color RAM 0 in all 1000 cells; one `$D021` write per frame; and `$D018` cycling through three charsets every 8 lines. The colors were 2, 5, 6 in two parts and 3, 4, 8 in one.
+- A copy with one palette color changed fails the test, as it should.
+- *Colors*, side 1, was traced in VICE at three points (40, 70 and 100 million cycles). All three had seven sprites behind the text, multicolor and double width. Color RAM was 0 in all 1000 cells, there was one `$D021` write per frame, and `$D018` cycled through three charsets every 8 lines. The colors were 2, 5, 6 in two parts and 3, 4, 8 in one.
 
 ## links
 - sprites under a bitmap: [ufli.md](ufli.md), [nufli.md](nufli.md)

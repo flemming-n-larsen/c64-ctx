@@ -7,11 +7,14 @@ summary: "XFLI: hires FLI over eight multicolor sprites, with a new sprite color
 keywords: [XFLI, XIFLI, extended FLI, multicolor sprites under FLI, 192 pixels, late bad line]
 ---
 
+# XFLI: hires FLI over multicolor sprites
+XFLI puts eight multicolor sprites under a hires FLI bitmap. The picture is 192 pixels wide, and each group of 8 × 1 pixels gets three colors from the sprites and two from the bitmap. This page explains where the colors come from and how the few free cycles are used.
+
 ## facts
-- XFLI has a hires FLI bitmap, with two new colors in every 8 × 1 pixels, over eight multicolor sprites side by side.
-- The sprites cover 192 pixels and add three colors under each group of 8 × 1: two shared ones and the sprite's own.
-- As in [SHFLI](shfli.md), the bad line starts late, at column 12. The CPU gets 16 cycles per line.
-- 12 of them go to `$D018` and `$D011`. In the other 4 there is time to load a value on one line and store it on the next: one new sprite color every second line.
+- XFLI has a [hires FLI](afli.md) bitmap, with two new colors in every 8 × 1 pixels. Under it lie eight multicolor sprites side by side.
+- The sprites cover 192 pixels and add three colors under each group of 8 × 1: two that all sprites share, and the sprite's own.
+- As in [SHFLI](shfli.md), the [bad line](../concepts/vic-bad-lines.md) starts late, at column 12. The CPU gets 16 cycles per line.
+- 12 of them go to `$D018` and `$D011`. In the other 4, the program loads a value on one line and stores it on the next. That gives one new sprite color every second line.
 
 | bitmap pixel | sprite pixels | color from |
 |---|---|---|
@@ -24,11 +27,11 @@ keywords: [XFLI, XIFLI, extended FLI, multicolor sprites under FLI, 192 pixels, 
 ## pictures
 ![Test pattern of 192 pixels in many colors, and a gray bar at the left](../images/xfli.png)
 
-Columns 16–19, lines 9–24, eight times larger. Two pixels in each cell are bitmap `1`. The rest is the sprite, or bitmap color `0`:
+Columns 16–19, lines 9–24, eight times larger. Two pixels in each cell are bitmap `1`. The rest shows the sprite, or bitmap color `0`:
 
 ![Cells with one narrow stripe, new on every line, and wider blocks from the sprites](../images/xfli-zoom.png)
 
-The gray bar is the FLI bug, columns 12–14. Column 15 is not used.
+The gray bar is the FLI bug, in columns 12–14. Column 15 is not used.
 
 ## lookup — how the 4 cycles are used
 | lines, in rounds of 42 | work |
@@ -38,10 +41,10 @@ The gray bar is the FLI bug, columns 12–14. Column 15 is not used.
 | 9–41 | load a color, store it, load the next, … |
 
 ## facts — memory
-- Double-high sprites show each row on two lines, and FLI shows eight matrices in turn, each with its own sprite pointers. 64 sprites are enough for the whole picture and no pointer is written.
-- The sprites lie in parts of the bitmap and of the matrices that are not seen.
+- Double-high sprites show each row on two lines. FLI shows eight matrices in turn, and each has its own sprite pointers. So 64 sprites are enough for the whole picture, and the program writes no pointers.
+- The sprites lie in parts of the bitmap and the matrices that are not seen.
 
-XFLI files, `.xfl`, are 192 × 167 pixels, with a table that names a color register and a color for every second line. XIFLI is two pictures in turn, by its name on C64-Wiki.
+XFLI files, `.xfl`, are 192 × 167 pixels. They have a table that names a color register and a color for every second line. XIFLI is two pictures in turn, by its name on C64-Wiki.
 
 ## examples
 The whole program: [../examples/display-modes/xfli.asm](../examples/display-modes/xfli.asm)
@@ -102,12 +105,12 @@ rows:
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The picture was compared with a separate model: 0 wrong pixels. That includes the gray bar.
-- The test was seen to fail on a copy with `DELAY` = 219.
+- The picture was compared with a separate model: 0 wrong pixels, including the gray bar.
+- A copy with `DELAY` = 219 fails the test, as it should.
 
 ## links
 - why a late bad line gives time: [shfli.md](shfli.md)
-- hires FLI alone, full width: [afli.md](afli.md)
+- hires FLI alone, in full width: [afli.md](afli.md)
 - what sprites cost: [../sprites/cost.md](../sprites/cost.md)
 
 ## sources

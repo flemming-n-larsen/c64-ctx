@@ -7,6 +7,9 @@ summary: "The 16 C64 colors with names, luma level, and RGB values: Colodore and
 keywords: [color numbers, palette, RGB values, Colodore, pepto, color RAM nibble]
 ---
 
+# The 16 colors
+The number, name, brightness and RGB values of every C64 color. Use the number in your program, and the Colodore RGB values in pictures.
+
 ## lookup
 | index | symbol | luma | RGB, Colodore (2016) | RGB, pepto (2001) |
 |---:|---|:---:|---:|---:|
@@ -29,12 +32,12 @@ keywords: [color numbers, palette, RGB values, Colodore, pepto, color RAM nibble
 
 ## facts
 - Use the Colodore column. All pictures here use it.
-- The pepto column is the same author's older palette. It is here to read older pictures.
-- [palettes.md](palettes.md) compares them with the Commodore 64 Ultimate and VICE, and has the options for exact colors in VICE.
+- The pepto column is an older palette by the same author. You need it to read older pictures.
+- [palettes.md](palettes.md) compares both with the Commodore 64 Ultimate and VICE, and has the options for exact colors in VICE.
 
 ## constraints
 - Color RAM values MUST be treated as 4-bit color indices `$0-$F`.
-- Luma is on a scale from 0 to 32, for the most common VIC-II revision. The first revision, 6569R1, has only 5 levels — see [luma-clusters.md](luma-clusters.md).
+- Luma is brightness, on a scale from 0 to 32, for the most common VIC-II revision. The first revision, 6569R1, has only 5 levels; see [luma-clusters.md](luma-clusters.md).
 - Color control-code examples SHOULD cite [../charset/control-codes.md](../charset/control-codes.md).
 
 ## examples
@@ -69,7 +72,7 @@ row:
 
 ## links
 
-- luma clusters: [luma-clusters.md](luma-clusters.md)
+- colors in order of brightness: [luma-clusters.md](luma-clusters.md)
 - color RAM: [../io/color-ram.md](../io/color-ram.md)
 - VIC-II: [../io/vic-ii.md](../io/vic-ii.md)
 

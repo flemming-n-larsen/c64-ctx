@@ -7,8 +7,11 @@ summary: "Four ways to mix hires bitmap colors: checkerboard, inverted, line pai
 keywords: [DCM, ALM, checkerboard dither, RGBA demo, 136 colors, PAL delay line, frame blending]
 ---
 
+# Mixing colors in a hires bitmap
+Put two colors close together, or switch between them in every frame, and they look like a new one. This page compares four ways to do that in an ordinary hires bitmap: how each is set up, how many colors it uses, and how much it flickers.
+
 ## facts
-All four methods use an ordinary hires bitmap. They need two screens at most and one `$D018` write per frame, so almost all CPU time stays free.
+All four methods use an ordinary hires bitmap. They need at most two screens and one `$D018` write per frame, so almost all CPU time stays free.
 
 | band in the example | bitmap pattern | screen 0 | screen 1 | colors per cell |
 |---|---|---|---|---:|
@@ -17,11 +20,11 @@ All four methods use an ordinary hires bitmap. They need two screens at most and
 | 2 alternating lines | `$FF`, `$00` | a, b | the same | 2 |
 | 3 four colors | `$AA`, `$55` | a, b | c, d | 4 |
 
-- Band 1 inverts the checkerboard without touching the bitmap: screen 1 holds the same two colors with the nibbles swapped.
-- Band 1 is called DCM (Dynamic Chequerboard Method) and band 2 ALM (Alternate Line Method) in [../concepts/color-mixing.md](../concepts/color-mixing.md).
+- Band 1 inverts the checkerboard without touching the bitmap. Screen 1 holds the same two colors with the nibbles swapped.
+- [../concepts/color-mixing.md](../concepts/color-mixing.md) calls band 1 DCM (Dynamic Chequerboard Method) and band 2 ALM (Alternate Line Method).
 - Two colors give 136 mixes: 120 pairs plus the 16 plain colors.
-- The mix belongs to a whole 8 × 8 cell, so resolution is 40 × 25 when every cell has its own mix.
-- Seen in a demo: *RGBA* by DaCapo (2011) uses a static checkerboard with a separate color pair per cell. Its name does not mean an alpha channel; we saw no transparency in it.
+- A mix fills a whole 8 × 8 cell, so the resolution is 40 × 25 when every cell has its own mix.
+- The demo *RGBA* by DaCapo (2011) uses a static checkerboard with a separate color pair per cell. Its name does not mean an alpha channel; we saw no transparency in it.
 
 ## pictures
 | frame 1 | frame 2 | mean of both |
@@ -37,10 +40,10 @@ One cell from each band, twelve times larger. Bands 0–2 mix white and cyan; ba
 | 2 alternating lines | ![Band 2, frame 1](../images/hires-mix-band2-1.png) | ![Band 2, frame 2](../images/hires-mix-band2-2.png) | ![Band 2, mean](../images/hires-mix-band2-eye.png) |
 | 3 four colors | ![Band 3, frame 1](../images/hires-mix-band3-1.png) | ![Band 3, frame 2](../images/hires-mix-band3-2.png) | ![Band 3, mean](../images/hires-mix-band3-eye.png) |
 
-Only band 1 is even in the mean. In the other bands the pixels keep different colors, and the eye or the PAL signal must do the rest of the mixing.
+Only band 1 is even in the mean. In the other bands the pixels keep different colors, so the eye or the PAL signal must do the rest of the mixing.
 
 ## facts — flicker
-Measured from the two frames of the example, as change in brightness between frames (0–255, colors of [../colors/palette.md](../colors/palette.md)):
+This is how much the brightness changes from one frame to the next, measured from the two frames of the example (0–255, colors of [../colors/palette.md](../colors/palette.md)):
 
 | band | mean change per pixel | mean change per cell | largest change per cell |
 |---|---:|---:|---:|
@@ -50,7 +53,7 @@ Measured from the two frames of the example, as change in brightness between fra
 | 3 four colors | 17.6 | 9.6 | 29.3 |
 
 - Band 1 changes every pixel, but the brightness of a whole cell stays constant.
-- Band 3 keeps the change small by choosing colors that are neighbors in brightness and crossing them: frame 0 shows the darker of one pair with the lighter of the other, and frame 1 the opposite.
+- Band 3 keeps the change small. It uses colors that are neighbors in brightness, and crosses them: frame 0 shows the darker of one pair with the lighter of the other, and frame 1 the opposite.
 - Brightness order, dark to light: 0, 6, 9, 2, 11, 4, 8, 14, 12, 5, 10, 3, 15, 13, 7, 1. In this palette 2/11, 4/8, 5/10 and 3/15 are practically equal.
 
 ## examples
@@ -68,12 +71,12 @@ frameend:
 ```
 
 ## verification
-- Covers: PAL in VICE. NTSC and real hardware have not been run. The picture is taken before any video signal exists, so blending by a PAL signal or a screen is not part of it.
+- Covers: PAL in VICE. NTSC and real hardware have not been run. The picture is taken before any video signal exists, so the test does not cover blending by a PAL signal or a screen.
 - `scripts/test-vice.ps1` assembles and runs the example. `image:` locks both frames, and `line=` states where the interrupt runs. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - Before the images were locked, both frames were compared with a separate model of the four bands: 0 wrong pixels of 64,000 in each frame.
 - The flicker table comes from the same two frames. The test does not repeat it.
-- The test was seen to fail on a copy with one bitmap pattern changed.
-- *RGBA* was run in VICE and sampled at three points: bitmap mode (`$D011` = `$3B`) and two-color checkerboards that change from cell to cell.
+- A copy with one bitmap pattern changed fails the test, as it should.
+- *RGBA* was run in VICE and sampled at three points. It was in bitmap mode (`$D011` = `$3B`) and showed two-color checkerboards that change from cell to cell.
 
 ## links
 - three colors over three frames: [rgbx.md](rgbx.md)

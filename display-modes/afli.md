@@ -7,11 +7,14 @@ summary: "Hires FLI: two new colors in every 8 x 1 pixels, with tested code."
 keywords: [AFLI, advanced FLI, hires FLI, HFLI, AFL, per-line color]
 ---
 
+# AFLI: a hires picture with new colors on every line
+AFLI is FLI for hires pictures. FLI makes the VIC-II read new colors on every raster line, and here that gives two free colors in every 8 × 1 pixels. This page shows what to change in the FLI program, and how the files of AFLI-Editor are laid out.
+
 ## facts
-- AFLI is FLI with a **hires** bitmap: 1 bit per pixel instead of 2. The program is the one in [fli.md](fli.md) with one changed value, `$D016` = `$08` instead of `$18`.
-- Every group of 8 × 1 pixels has two free colors, both from the screen matrix of that line: `1` pixels take the high nibble, `0` pixels the low.
+- AFLI is FLI with a **hires** bitmap: 1 bit per pixel instead of 2. The program is the one in [fli.md](fli.md) with one value changed: `$D016` is `$08` instead of `$18`.
+- Every group of 8 × 1 pixels has two free colors. Both come from the screen matrix of that line, the block of screen RAM that holds its colors: `1` pixels take the high nibble, `0` pixels the low.
 - Color RAM and `$D021` are not used.
-- The usable width is 296 pixels: the FLI bug takes the first three columns. Both pixel values are light gray there.
+- The usable width is 296 pixels, because the FLI bug takes the first three columns. Both pixel values are light gray there.
 
 | mode | pixel width | colors in 8 × 1 pixels | from |
 |---|---|---:|---|
@@ -22,11 +25,11 @@ keywords: [AFLI, advanced FLI, hires FLI, HFLI, AFL, per-line color]
 ## pictures
 ![Narrow color stripes that change on every line, gray at the left](../images/afli.png)
 
-Columns 2–5 of the first two rows, ten times larger. Each cell is split in the middle: left half `1` pixels, right half `0` pixels.
+Columns 2–5 of the first two rows, ten times larger. Each cell is split in the middle: `1` pixels in the left half, `0` pixels in the right half.
 
 ![One gray column, then cells with two colors on every line](../images/afli-zoom.png)
 
-Column 3 in the first row. All eight lines have the bitmap byte `%11110000`:
+Column 3 in the first row. The bitmap byte is `%11110000` on all eight lines:
 
 | line | matrix | byte | `1` pixels | `0` pixels |
 |---:|---|---|---|---|
@@ -46,7 +49,7 @@ Column 3 in the first row. All eight lines have the bitmap byte `%11110000`:
 | `$2002` | 8000 | bitmap |
 
 ## constraints
-- All timing rules of [fli.md](fli.md) apply: same loop, same start cycle, no sprites on these lines.
+- All timing rules of [fli.md](fli.md) apply: the same loop, the same start cycle, and no sprites on these lines.
 
 ## examples
 The whole program: [../examples/display-modes/afli.asm](../examples/display-modes/afli.asm)
@@ -89,10 +92,10 @@ line:                               // 23 cycles: all a bad line leaves over
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: no wrong pixel in lines 1–199. On line 0 the gray area is one column wide, as in [fli.md](fli.md).
-- The test was seen to fail on a copy with `DELAY` = 40.
+- A copy with `DELAY` = 40 fails the test, as it should.
 
 ## links
-- multicolor version and the timing: [fli.md](fli.md)
+- the multicolor version, and the timing: [fli.md](fli.md)
 - two AFLI pictures in turn: [eci.md](eci.md)
 - editors: [../tools/graphics-editors.md](../tools/graphics-editors.md)
 
