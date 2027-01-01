@@ -157,7 +157,7 @@ To notice a lost frame, the interrupt sets a flag when the work starts and clear
 - `line_end` is right for work of up to 255 lines on PAL. NTSC has other numbers of lines.
 - The timer counts to 65,535 cycles, more than three frames.
 - The counter does not see free time that is spent waiting inside a routine, such as a loop that waits for a line.
-- Keep some time free. Music players do not take equally long in every frame: [../music/irq-music-player.md](../music/irq-music-player.md).
+- Keep some time free. Music players do not take equally long in every frame: [../music/tight-time.md](../music/tight-time.md).
 - Take the measuring out of the finished program, or keep it behind a `.if`, so it costs nothing.
 
 ## verification

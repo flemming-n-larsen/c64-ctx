@@ -17,6 +17,7 @@ How the sound itself is made is in [SID](../sid/README.md). Programs for composi
 | Tune behind the ROM or the I/O chips | [tune-integration.md](tune-integration.md) | `$01`, copy of the SID registers |
 | The right speed on PAL and NTSC | [pal-ntsc-playback.md](pal-ntsc-playback.md) | Timer values |
 | Sound effects while the tune plays | [sound-effects.md](sound-effects.md) | For any tune: one write starts an effect |
+| Music beside a heavy effect | [tight-time.md](tight-time.md) | Notes calculated in advance or recorded: 193 cycles in every frame |
 | `.sid` files | [sid-file-format.md](sid-file-format.md) | PSID and RSID, versions 1 to 5 |
 
 ### Write a player

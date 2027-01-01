@@ -182,8 +182,8 @@ syntax summaries in our own words. Respective upstream sources:
 | Philip Timmermann | The colors of the VIC-II: the pepto palette and Colodore | [www.pepto.de](https://www.pepto.de/projects/colorvic/), [www.colodore.com](https://www.colodore.com/) |
 | Andrea Mazzoleni | Scale2x: larger pictures with round corners | [www.scale2x.it](https://www.scale2x.it/) |
 | Ilkka Sjöstedt | Old VIC-II colors and color blending | [ilesj.wordpress.com](https://ilesj.wordpress.com/2016/03/30/old-vic-ii-colors-and-color-blending/) |
-| Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops and IRQ loaders; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
-| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping* | [www.linusakesson.net](https://www.linusakesson.net/) |
+| Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops, IRQ loaders and music players; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
+| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping*; a player of one raster line in *Air on a Rasterline* | [www.linusakesson.net](https://www.linusakesson.net/) |
 | SounDemon | Samples with 8 bits on one SID voice, from Vandalism News 50 | [forum.midibox.org](https://forum.midibox.org/t/combined-waveforms-with-noise-uses-for-waveform-fragments/13019) |
 | Jon Woods (Kodiak) | Graphics that use luma; games in ECM | [kodiak64.co.uk](https://kodiak64.co.uk/) |
 | Piotr Fusik | RECOIL: how more than 100 picture formats are stored (MIT) | [recoil.sourceforge.net](https://recoil.sourceforge.net/), [sourceforge.net](https://sourceforge.net/p/recoil/code/) |

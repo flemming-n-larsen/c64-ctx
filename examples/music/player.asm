@@ -1,6 +1,9 @@
 // Explained in music/player.md: A small music player: three voices, arpeggio, vibrato, slides and hard restart.
-BasicUpstart2(start)
 //! run: cycles=16000000
+// Another program can use the player alone: #define PLAYER_ONLY, then #import "player.asm"
+#if !PLAYER_ONLY
+BasicUpstart2(start)
+#endif
 
 .const p = $fb                  // the only two bytes in page zero
 // effects of a sound
@@ -315,6 +318,7 @@ melody:
 tune_end:
 
 // ---- test: two rounds of the tune ----
+#if !PLAYER_ONLY
 .const count = $02
 start:
     TestInit()
@@ -356,3 +360,4 @@ passed:                         //! pal: line=100 hits>=1
 sum: .word 0
 
 #import "measure.asm"
+#endif

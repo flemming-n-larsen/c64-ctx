@@ -120,6 +120,7 @@ The most important lines:
 - A copy with `DELAY` = 329 fails the test, as it should.
 
 ## links
+- music in the little time that is left: [../music/tight-time.md](../music/tight-time.md)
 - a large object that moves over text: [giant-object.md](giant-object.md)
 - a smaller object, four sprites wide: [big-objects.md](big-objects.md)
 - open borders: [../effects/open-borders.md](../effects/open-borders.md)

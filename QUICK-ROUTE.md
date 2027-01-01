@@ -47,6 +47,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Play samples | [sid/digi-samples.md](sid/digi-samples.md) | [sid/samples-8bit.md](sid/samples-8bit.md) | 4 bits through the volume, or 8 bits on one voice. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
+| Music when there is little time | [music/tight-time.md](music/tight-time.md) | [toolchains/raster-time.md](toolchains/raster-time.md) | A queue of finished frames, or recorded registers. |
 | Sound effects over music | [music/sound-effects.md](music/sound-effects.md) | [music/hard-restart.md](music/hard-restart.md) | Works with finished tunes too. |
 | ROM routines outside the jump table | [optimization/sizecoding.md](optimization/sizecoding.md) | [basic/routines.md](basic/routines.md) | Tested calls into BASIC and KERNAL. |
 | BASIC V2 keywords, functions, tokens | [basic/keywords.md](basic/keywords.md) | [basic/tokens.md](basic/tokens.md) | Distinguish token bytes from PETSCII. |
