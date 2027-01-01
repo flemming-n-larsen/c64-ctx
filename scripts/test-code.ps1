@@ -55,7 +55,7 @@ function Get-SkipReason($Block) {
     if ($Block.Lang -eq 'kickass') { return $null }
     if ($Block.File -match $otherDialectPaths -or $Block.Heading -match $otherDialectHeading) { return 'other-assembler' }
     if ($Block.Lang -eq 'asm') { return $null }
-    if ($Block.Lang -in @('basic', 'md', 'yaml', 'text')) { return "lang-$($Block.Lang)" }
+    if ($Block.Lang -in @('basic', 'screen', 'md', 'yaml', 'text')) { return "lang-$($Block.Lang)" }
 
     $code = @($Block.Body | Where-Object { $_.Trim() })
     if ($code.Count -eq 0) { return 'empty' }

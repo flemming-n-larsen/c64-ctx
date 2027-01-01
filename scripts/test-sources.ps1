@@ -96,6 +96,8 @@ foreach ($file in Get-CorpusMarkdownFiles $repoRoot | Sort-Object FullName) {
     $page = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
     if ($page -notmatch '/' -or $page -match 'INDEX\.md$') { continue }
     foreach ($row in Get-TableRows $page) {
+        # These are BASIC keywords, not symbols; they are compared with the ROM below.
+        if ($page -eq 'basic/routines.md' -and $row.Heading -match '(statements|functions)$') { continue }
         if ($row.Cells.Count -lt 2) { continue }
         $address, $name = $row.Cells[0], $row.Cells[1]
         if ($address -notmatch '^\$[0-9A-Fa-f]{4}') { $address, $name = $name, $address }
@@ -340,6 +342,90 @@ foreach ($row in Get-TableRows $page) {
     }
     Test-Value $page $row.Line "gray of level $($row.Cells[0])" ([regex]::Match($row.Cells[1], '#[0-9A-F]{6}').Value) (Get-Colodore ([double]$row.Cells[0]) $null 0)
 }
+
+# --- BASIC ROM ------------------------------------------------------------------------
+$rom = @{}
+$labels = @{}       # label -> address, from Microsoft's source beside the ROM bytes
+$pending = @()
+foreach ($line in Read-Source 'c64disasm/c64disasm_ms.txt') {
+    $text = if ($line.Length -gt 32) { $line.Substring(32) } else { '' }
+    $found = if ($text -match '^([A-Z]\w*):') { @($matches[1]) } else { @() }
+    if ($line -match '^\.[:,]([0-9A-F]{4}) ((?:[0-9A-F]{2} ?)+)') {
+        $address = [Convert]::ToInt32($matches[1], 16); $n = 0
+        foreach ($byte in -split $matches[2]) { $rom[$address + $n++] = [Convert]::ToInt32($byte, 16) }
+        foreach ($label in $pending + $found) { if (-not $labels.ContainsKey($label)) { $labels[$label] = '$' + $address.ToString('X4') } }
+        $pending = @()
+    }
+    elseif ($line -match '^\s{32}') { $pending += $found }
+}
+function Get-RomWord([int]$address) { $rom[$address] + 256 * $rom[$address + 1] }
+# A list of words; the last letter of each has bit 7 set.
+function Get-RomText([int]$address) {
+    $text = ''
+    do { $byte = $rom[$address++]; $text += [char]($byte -band 127) } while ($byte -lt 128)
+    $text
+}
+$keywords = @(); $address = 0xa09e
+foreach ($i in 0..75) { $word = Get-RomText $address; $keywords += $word; $address += $word.Length }
+
+# The tokenizer takes the first keyword whose letters fit; SHIFT ends the comparison, but not on the last letter.
+function Get-ShortForm([string]$word) {
+    for ($n = 1; $n -lt $word.Length - 1; $n++) {
+        $first = $keywords | Where-Object { $_.Length -gt $n + 1 -and $_.StartsWith($word.Substring(0, $n + 1), [StringComparison]::Ordinal) } | Select-Object -First 1
+        if ($first -ceq $word) { return $word.Substring(0, $n) + '{shift-' + $word.Substring($n, 1).ToLowerInvariant() + '}' }
+    }
+    return '—'
+}
+$page = 'basic/tokens.md'; $seen = @{}
+foreach ($row in Get-TableRows $page) {
+    if ($row.Cells[0] -notmatch '^\$([0-9A-F]{2})$' -or $row.Cells[0] -eq '$FF') { continue }
+    $token = [Convert]::ToInt32($matches[1], 16); $seen[$row.Cells[0]] = $true
+    $word = $keywords[$token - 128]
+    Test-Value $page $row.Line "decimal of $($row.Cells[0])" $row.Cells[1] $token
+    Test-Value $page $row.Line "keyword of $($row.Cells[0])" $row.Cells[2] $word.Replace('^', '{up}')
+    Test-Value $page $row.Line "short form of $word" $row.Cells[3] $(if ($word -eq 'PRINT') { '?' } else { Get-ShortForm $word })
+}
+Test-Complete $page 'tokens' (0x80..0xcb | ForEach-Object { '$' + $_.ToString('X2') }) $seen
+
+$page = 'basic/errors.md'; $seen = @{}
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -ne 'lookup' -or $row.Cells[0] -notmatch '^\d+$') { continue }
+    $seen[$row.Cells[0]] = $true
+    $message = Get-RomText (Get-RomWord (0xa328 + 2 * ([int]$row.Cells[0] - 1)))
+    Test-Value $page $row.Line "message $($row.Cells[0])" $row.Cells[1] ($message -replace "\0.*")
+}
+Test-Complete $page 'messages' (1..30 | ForEach-Object { "$_" }) $seen
+
+$page = 'basic/vectors.md'
+foreach ($row in Get-TableRows $page) {
+    if ($row.Cells[0] -match '^\$(03[0-9A-F]{2})$') {
+        $expected = Get-RomWord (0xe447 + [Convert]::ToInt32($matches[1], 16) - 0x300)
+        Test-Value $page $row.Line "start of $($row.Cells[1])" $row.Cells[2] ('$' + $expected.ToString('X4'))
+    }
+    elseif ($row.Cells[0] -match '^\$([0-9A-F]{4})$') {
+        Test-Value $page $row.Line "decimal of $($row.Cells[0])" $row.Cells[1] ([Convert]::ToInt32($matches[1], 16))
+        $known = @($symbols[$row.Cells[2]] | ForEach-Object { '$' + $_.ToString('X4') })
+        Test-Value $page $row.Line "address of $($row.Cells[2])" $row.Cells[0] $(if ($row.Cells[0] -in $known) { $row.Cells[0] } else { $known -join '/' })
+    }
+}
+
+$page = 'basic/routines.md'; $seen = @{}
+$romAddress = @{}
+foreach ($i in 0..0x22) { $romAddress[$keywords[$i]] = 1 + (Get-RomWord (0xa00c + 2 * $i)) }
+foreach ($i in 0..22) { $romAddress[$keywords[0x34 + $i]] = Get-RomWord (0xa052 + 2 * $i) }
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -match 'own commands$' -and $row.Cells[1] -match '^\$') {
+        Test-Value $page $row.Line "address of $($row.Cells[0])" $row.Cells[1] $labels[$row.Cells[0]]
+    }
+    if ($row.Heading -match '(statements|functions)$' -and $row.Cells[1] -match '^\$') {
+        for ($i = 0; $i -lt $row.Cells.Count; $i += 2) {
+            if (-not $row.Cells[$i]) { continue }
+            $seen[$row.Cells[$i]] = $true
+            Test-Value $page $row.Line "address of $($row.Cells[$i])" $row.Cells[$i + 1] ('$' + $romAddress[$row.Cells[$i]].ToString('X4'))
+        }
+    }
+}
+Test-Complete $page 'keywords' $romAddress.Keys $seen
 
 # --- SID file format ------------------------------------------------------------------
 $page = 'music/sid-file-format.md'

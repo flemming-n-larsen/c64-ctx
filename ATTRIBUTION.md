@@ -25,8 +25,8 @@ and CIA2 (`io/cia2.md`) — including register addresses, bit fields, and timing
 is derived from `src/c64io` in this repository. The curated `vic/` and
 `sprites/` pages use the same register names.
 
-BASIC token byte values in `basic/tokens.md`, `basic/keywords.md`, and `basic/functions.md`,
-along with BASIC ROM routine routing in `basic/routines.md` and `rom/basic-disassembly.md`,
+BASIC token byte values in `basic/tokens.md`, error messages in `basic/errors.md`, vectors in
+`basic/vectors.md` and BASIC ROM addresses in `basic/routines.md`
 are derived from `src/c64disasm` in this repository.
 
 Charset facts in `charset/petscii.md`, `charset/screen-codes.md`,

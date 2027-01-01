@@ -31,6 +31,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Dividing by 10 takes 30 cycles with shifts. A general 8-bit division takes 168–200. | [../math/divide.md](../math/divide.md) |
 | The direction to a point (atan2) takes 47–89 cycles with logarithm tables. | [../math/trig.md](../math/trig.md) |
 | One sine from the BASIC ROM takes more than a whole PAL frame. Make a table. | [../math/float.md](../math/float.md) |
+| In BASIC, `POKE P,0` is more than twice as fast as `POKE 1024,0`: numbers in the program are read digit by digit every time. | [../basic/program-structure.md](../basic/program-structure.md) |
+| A BASIC program with 500 short strings can stand still for 22 seconds, when memory is full or at `FRE(0)`. Twice as many strings take four times as long. | [../basic/variables.md](../basic/variables.md) |
 | `JMP (table)` with the number written into its address is the fastest way to one of 128 routines: 11 cycles. | [../tasks/dispatch.md](../tasks/dispatch.md) |
 | A split between bitmap and text needs no stable raster: 18 cycles are free for the stores, and three of them need 8. | [../irq/screen-split.md](../irq/screen-split.md) |
 | `$D018` or `$DD00` one cycle too late in a split spoils the whole row. `$D011` and `$D016` spoil one line. | [../irq/screen-split.md](../irq/screen-split.md) |

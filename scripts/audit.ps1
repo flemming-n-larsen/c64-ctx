@@ -152,8 +152,10 @@ foreach ($file in $markdownFiles) {
                     }
                 }
                 $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
-                if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0) {
-                    Add-AuditError "${relative}: verified page has no kickass block with //! claims"
+                # BASIC examples are typed by scripts/test-basic.ps1: a listing with its screen, or a table of them.
+                $typed = $content -match '(?ms)^```basic[^\n]*$.*?^```\s*^```screen\s*$' -or $content -match '(?m)^\|.*\| typed \| shown \|\s*$'
+                if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0 -and -not $typed) {
+                    Add-AuditError "${relative}: verified page has no kickass block with //! claims and no BASIC example with its screen"
                 }
                 # These domains are about what is seen on the screen, so a tested page shows it.
                 if ($metadata['verified'] -eq 'vice' -and $metadata['domain'] -in @('effects', 'display-modes', 'sprites', 'graphics') -and $content -notmatch '!\[[^\]]+\]\(\.\./images/') {

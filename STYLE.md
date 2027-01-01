@@ -110,13 +110,14 @@ keywords: [serial input, byte read, IEC receive]
 - `source-coverage` is retired; it restated the sibling `routes` and `related` rows, and is rejected by the audit.
 
 ## verification
-A page is verified when a test reproduces its claims, not when someone has read it. `scripts/test-code.ps1`, `scripts/test-vice.ps1` and `scripts/test-sources.ps1` are run locally; they are not part of CI.
+A page is verified when a test reproduces its claims, not when someone has read it. `scripts/test-code.ps1`, `scripts/test-vice.ps1`, `scripts/test-basic.ps1` and `scripts/test-sources.ps1` are run locally; they are not part of CI.
 
 | item | rule |
 |---|---|
 | Code fence tag `kickass` | A complete Kick Assembler source. It MAY import `measure.asm`, and nothing else. `scripts/test-code.ps1` assembles it exactly as written. |
 | `//!` directive | A measured claim inside a `kickass` block. `scripts/test-vice.ps1` runs the block in x64sc and fails unless the measurement equals the claim. |
-| `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
+| Code fence tags `basic` and `screen` | A BASIC example and the text that stands on the screen after it. `scripts/test-basic.ps1` types it into x64sc and compares. A table with the columns `typed` and `shown` is tested row by row. How to write them stands at the top of the script. |
+| `verified: vice` | Front matter. The page MUST hold a `kickass` block with `//!` directives or a tested BASIC example, and a `## verification` section that starts with what the test covers (`- Covers: ...`). |
 | `verified: source` | Front matter. `scripts/test-sources.ps1` MUST compare the page's tables with a primary source at a pinned version, `## sources` MUST link that version, and the page MUST have a `## verification` section. The source MUST be rated `primary` in [sources/INDEX.md](sources/INDEX.md) `## source-trust`. |
 | `verified: pages` | Front matter of a page that only collects facts from other pages. Every table row MUST link to a page with `verified: vice` or `verified: source`; the audit checks it. |
 | `## verification` | What was measured or compared, how to read the directives, tool versions, and any result the test does not repeat. |
@@ -169,6 +170,7 @@ A picture shows what a mode or effect looks like; tables beside it show why.
 - Atomic files SHOULD fit one concept, address range, chip, API family, or table.
 - Atomic files MUST omit empty sections.
 - Atomic files SHOULD prefer source pointers over copied prose.
+- A fact MUST stand in one place: on the page whose main subject it is. Other pages link to it. A page MAY repeat a number that its own example needs. Before a copy is removed, the main page MUST have the fact.
 - Large source categories SHOULD be split by task, chip, address range, or API family.
 
 ## provenance

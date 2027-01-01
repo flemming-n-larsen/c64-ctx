@@ -2,96 +2,126 @@
 type: reference
 domain: basic
 granularity: family
-summary: "Non-function BASIC V2 keywords and operators with token byte, syntax and example."
-keywords: [BASIC keywords, statements, commands, reserved words]
+verified: vice
+summary: "Every BASIC V2 statement and operator: syntax, an example, and what the C64 answers."
+keywords: [BASIC keywords, statements, commands, operator precedence, flow control]
 ---
 
 ## facts
-- BASIC V2 defines 76 reserved keywords/operators occupying token bytes `$80-$CB`.
-- Statements (e.g., `PRINT`, `POKE`, `IF`) execute inside programs and in immediate mode.
-- Commands (e.g., `RUN`, `LIST`, `LOAD`, `NEW`) are typically issued in immediate mode but parse anywhere.
-- Operators (`+`, `-`, `*`, `/`, `↑`, `AND`, `OR`, `NOT`, `>`, `=`, `<`) are tokenized like keywords.
-- Clauses (`THEN`, `TO`, `STEP`, `FN`, `TAB(`, `SPC(`, `GO`) are syntactic sub-parts of larger statements and never stand alone.
-- Functions (e.g., `ABS`, `CHR$`, `PEEK`, `INT`) occupy tokens `$B4-$CA` and are documented in [functions.md](functions.md); they are omitted from the table below to avoid duplication.
+- Statements end at `:` or at the end of the line. Every command can also stand in a program: `LIST` and `NEW` then end it.
+- True is -1 and false is 0, so `NOT`, `AND` and `OR` work on all 16 bits and also serve as logic.
+- `FOR` tests at `NEXT`, so the loop always runs once.
+- `GOTO`, `GOSUB`, `THEN` and `RESTORE` take no variables. `GOTO A` is read as `GOTO 0`, and `RESTORE 10` is a syntax error.
+- Functions are in [functions.md](functions.md), and `PRINT`, `INPUT`, `GET` and the file statements in [io.md](io.md). Byte values and short forms are in [tokens.md](tokens.md).
 
 ## lookup
-| keyword | token | type | syntax | example |
-|---|---:|---|---|---|
-| `END` | `$80` | statement | `END` | `END` |
-| `FOR` | `$81` | statement | `FOR var=start TO end [STEP n]` | `FOR I=1 TO 10` |
-| `NEXT` | `$82` | statement | `NEXT [var[,var...]]` | `NEXT I` |
-| `DATA` | `$83` | statement | `DATA const[,const...]` | `DATA 1,2,"HI"` |
-| `INPUT#` | `$84` | statement | `INPUT# file,var[,var...]` | `INPUT#2,A$` |
-| `INPUT` | `$85` | statement | `INPUT ["prompt";] var[,var...]` | `INPUT "NAME";N$` |
-| `DIM` | `$86` | statement | `DIM var(dim1[,dim2...])[,...]` | `DIM A(10,10)` |
-| `READ` | `$87` | statement | `READ var[,var...]` | `READ A,B$` |
-| `LET` | `$88` | statement | `[LET] var=expr` | `LET A=5` |
-| `GOTO` | `$89` | statement | `GOTO line` | `GOTO 100` |
-| `RUN` | `$8A` | command | `RUN [line]` | `RUN 100` |
-| `IF` | `$8B` | statement | `IF expr THEN line\|statement` | `IF A>5 THEN 100` |
-| `RESTORE` | `$8C` | statement | `RESTORE` | `RESTORE` |
-| `GOSUB` | `$8D` | statement | `GOSUB line` | `GOSUB 500` |
-| `RETURN` | `$8E` | statement | `RETURN` | `RETURN` |
-| `REM` | `$8F` | statement | `REM text` | `REM MAIN LOOP` |
-| `STOP` | `$90` | statement | `STOP` | `STOP` |
-| `ON` | `$91` | statement | `ON expr GOTO\|GOSUB line[,line...]` | `ON X GOTO 10,20,30` |
-| `WAIT` | `$92` | statement | `WAIT addr,mask[,xor]` | `WAIT 197,64` |
-| `LOAD` | `$93` | command | `LOAD ["name"[,dev[,sec]]]` | `LOAD "*",8,1` |
-| `SAVE` | `$94` | command | `SAVE ["name"[,dev[,sec]]]` | `SAVE "PROG",8` |
-| `VERIFY` | `$95` | command | `VERIFY ["name"[,dev[,sec]]]` | `VERIFY "PROG",8` |
-| `DEF` | `$96` | statement | `DEF FN name(var)=expr` | `DEF FN S(X)=X*X` |
-| `POKE` | `$97` | statement | `POKE addr,byte` | `POKE 53280,0` |
-| `PRINT#` | `$98` | statement | `PRINT# file,list` | `PRINT#2,A$` |
-| `PRINT` | `$99` | statement | `PRINT [list]` | `PRINT "HELLO"` |
-| `CONT` | `$9A` | command | `CONT` | `CONT` |
-| `LIST` | `$9B` | command | `LIST [range]` | `LIST 100-200` |
-| `CLR` | `$9C` | command | `CLR` | `CLR` |
-| `CMD` | `$9D` | statement | `CMD file[,list]` | `CMD 4,"HEADER"` |
-| `SYS` | `$9E` | statement | `SYS addr` | `SYS 49152` |
-| `OPEN` | `$9F` | statement | `OPEN file,dev[,sec[,"name"]]` | `OPEN 2,8,2,"DATA,S,R"` |
-| `CLOSE` | `$A0` | statement | `CLOSE file` | `CLOSE 2` |
-| `GET` | `$A1` | statement | `GET var[,var...]` | `GET A$` |
-| `NEW` | `$A2` | command | `NEW` | `NEW` |
-| `TAB(` | `$A3` | clause | `TAB(col)` | `PRINT TAB(10);"X"` |
-| `TO` | `$A4` | clause | `FOR ... TO end` | `FOR I=1 TO 10` |
-| `FN` | `$A5` | clause | `FN name(expr)` | `Y=FN S(3)` |
-| `SPC(` | `$A6` | clause | `SPC(n)` | `PRINT SPC(5);"X"` |
-| `THEN` | `$A7` | clause | `IF expr THEN ...` | `IF A=0 THEN 100` |
-| `NOT` | `$A8` | operator | `NOT expr` | `IF NOT A THEN 100` |
-| `STEP` | `$A9` | clause | `FOR ... TO end STEP n` | `FOR I=10 TO 1 STEP -1` |
-| `+` | `$AA` | operator | `expr + expr` | `A=B+C` |
-| `-` | `$AB` | operator | `expr - expr` or `-expr` | `A=B-C` |
-| `*` | `$AC` | operator | `expr * expr` | `A=B*C` |
-| `/` | `$AD` | operator | `expr / expr` | `A=B/C` |
-| `↑` | `$AE` | operator | `expr ↑ expr` | `A=B↑2` |
-| `AND` | `$AF` | operator | `expr AND expr` | `IF A>0 AND B>0 THEN 100` |
-| `OR` | `$B0` | operator | `expr OR expr` | `IF A=0 OR B=0 THEN 100` |
-| `>` | `$B1` | operator | `expr > expr` | `IF A>5 THEN 100` |
-| `=` | `$B2` | operator | `expr = expr` | `IF A=5 THEN 100` |
-| `<` | `$B3` | operator | `expr < expr` | `IF A<5 THEN 100` |
-| `GO` | `$CB` | clause | `GO TO line` | `GO TO 100` |
+What is typed, and what stands on the screen. Brackets mark what can be left out.
+
+| statement | does | typed | shown |
+|---|---|---|---|
+| `[LET] var=expr` | sets a variable | `10 LET A=5:B=6:PRINT A;B` | ` 5  6` |
+| `GOTO line` | goes on at a line | `10 GOTO 30`<br>`20 PRINT 20`<br>`30 PRINT 30` | ` 30` |
+| `GO TO line` | the same | `10 GO TO 30`<br>`20 PRINT 20`<br>`30 PRINT 30` | ` 30` |
+| `GOSUB line`, `RETURN` | calls a subroutine, comes back | `10 X=5:PRINT X;:GOSUB 100:PRINT X:END`<br>`100 X=6:RETURN` | ` 5  6` |
+| `IF expr THEN line` | jumps if the value is not 0 | `10 IF 1 THEN 30`<br>`20 PRINT 20`<br>`30 PRINT 30` | ` 30` |
+| `IF expr GOTO line` | the same | `10 IF 1 GOTO 30`<br>`20 PRINT 20`<br>`30 PRINT 30` | ` 30` |
+| `IF expr THEN statements` | runs the rest of the line, or skips all of it | `10 IF 0 THEN PRINT 1:PRINT 2`<br>`20 IF 1 THEN PRINT 3:PRINT 4` | ` 3`<br>` 4` |
+| `ON expr GOTO line,...` | takes line number 1, 2, 3 ... of the list; none if there is no such one | `10 ON 2 GOTO 20,30`<br>`20 PRINT 20`<br>`30 ON 5 GOTO 20:PRINT 30` | ` 30` |
+| `ON expr GOSUB line,...` | the same with a subroutine | `10 ON 1 GOSUB 20:PRINT "B":END`<br>`20 PRINT "A":RETURN` | `A`<br>`B` |
+| `FOR var=a TO b [STEP c]`, `NEXT [var,...]` | loop; afterwards the variable is one step past the end | `10 FOR I=3 TO 1 STEP -1:PRINT I;:NEXT:PRINT I` | ` 3  2  1  0` |
+| | `NEXT J,I` ends two loops | `10 FOR I=1 TO 2:FOR J=1 TO 2`<br>`20 PRINT I;J:NEXT J,I` | ` 1  1`<br>` 1  2`<br>` 2  1`<br>` 2  2` |
+| | runs once even if the end is passed | `10 FOR I=1 TO 0:PRINT I:NEXT` | ` 1` |
+| `DATA`, `READ var,...`, `RESTORE` | constants in the program; `RESTORE` starts over from the first | `10 READ A:RESTORE:READ B:PRINT A;B`<br>`20 DATA 4,5` | ` 4  4` |
+| | text needs quotes only for `,`, `:` and leading blanks; an empty item is 0 or "" | `10 READ A$,B,C$:PRINT "("A$")"B;C$`<br>`20 DATA HELLO WORLD,,"A,B"` | `(HELLO WORLD) 0 A,B` |
+| `DIM var(n,...)` | makes an array, see [variables.md](variables.md) | `10 N=5:DIM A$(N):A$(5)="X":PRINT A$(5)` | `X` |
+| `DEF FN name(var)=expr` | makes a function of one number; the variable outside keeps its value | `10 DEF FN A(X)=X*2`<br>`20 X=5:PRINT FN A(3);X` | ` 6  5` |
+| `POKE addr,byte` | writes to memory | `10 POKE 2,7:PRINT PEEK(2)` | ` 7` |
+| `WAIT addr,mask[,flip]` | waits until `(PEEK(addr) XOR flip) AND mask` is not 0 | `10 WAIT 197,64:PRINT "NO KEY"` | `NO KEY` |
+| `SYS addr` | calls machine code, see [machine-code-bridge.md](machine-code-bridge.md) | `10 POKE 828,96:SYS 828:PRINT "BACK"` | `BACK` |
+| `REM text` | a comment to the end of the line, `:` included | `10 PRINT 1:REM X:PRINT 2` | ` 1` |
+| `END` | ends the program | `10 PRINT "A":END:PRINT "B"` | `A` |
+| `STOP`, `CONT` | stops; `CONT` goes on | `10 PRINT 1:STOP`<br>`20 PRINT 2`<br>`RUN`<br>`CONT` | ` 1`<br>` `<br>`BREAK IN 10`<br>`READY.`<br>`CONT`<br>` 2` |
+| `RUN [line]` | clears the variables and starts | `10 PRINT "A":GOTO 30`<br>`20 PRINT "B"`<br>`30 END`<br>`RUN 20` | `B` |
+| `CLR` | clears variables, arrays, `GOSUB` and `FOR` | `10 A=5:CLR:PRINT A` | ` 0` |
+| `LIST [line][-][line]` | shows the program | `10 PRINT 1`<br>`20 PRINT 2`<br>`30 PRINT 3`<br>`LIST 20-` | `20 PRINT 2`<br>`30 PRINT 3` |
+| `NEW` | removes the program | `10 PRINT 1:NEW:PRINT 2` | ` 1` |
+| `LOAD`, `SAVE`, `VERIFY` `["name"[,device[,channel]]]` | files, see [io.md](io.md) | `SAVE "X",8:VERIFY "X",8` | `SAVING X`<br>`SEARCHING FOR X`<br>`VERIFYING`<br>`OK` |
+
+### operators
+The highest first. Operators in one row are done from left to right.
+
+| operator | does | typed | shown |
+|---|---|---|---|
+| `{up}` (up arrow) | power | `PRINT 2{up}3{up}2;2*3{up}2` | ` 64  18` |
+| `-` before a number | changes the sign, after the power | `PRINT -3{up}2;(-3){up}2;2{up}-1` | `-9  9  .5` |
+| `*` `/` | | `PRINT 6/2*3;3*-2` | ` 9 -6` |
+| `+` `-` | `+` also joins text | `PRINT 1+2*3;"A"+"B"` | ` 7 AB` |
+| `<` `=` `>` `<=` `>=` `<>` | -1 or 0; text is compared like in a dictionary | `PRINT 1=1;1=2;"AB">"A";"10"<"9"` | `-1  0 -1 -1` |
+| `NOT` | flips 16 bits | `PRINT NOT 0;NOT 5;NOT 1=2` | `-1 -6 -1` |
+| `AND` | | `PRINT 10 AND 6;255 AND NOT 15` | ` 2  240` |
+| `OR` | | `PRINT 10 OR 6;1 OR 2 AND 0` | ` 14  1` |
 
 ## constraints
-- Multiple statements on one line MUST be separated by `:`.
-- `LET` MAY be omitted; bare assignments like `A=5` are valid statements.
-- `IF...THEN` accepts either a target line number or a statement to execute when the expression is true.
-- `REM` consumes the rest of the line; bytes after `REM` are NOT tokenized and SHOULD be treated as ASCII text.
-- Operator precedence (highest to lowest): unary `-`, `↑`, `*` and `/`, `+` and `-`, comparisons (`<` `=` `>`), `NOT`, `AND`, `OR`.
-- `GO TO` tokenizes as two bytes (`GO` `$CB` + `TO` `$A4`); `GOTO` tokenizes as one byte (`$89`); both parse identically at runtime.
-- Tokens `$B4-$CA` are reserved for functions and MUST be looked up in [functions.md](functions.md).
-- Keywords MUST match longest-prefix at tokenization (e.g., `INPUT#` is matched before `INPUT`).
-- Token `$FF` denotes the function `π` (PI) and is documented in [functions.md](functions.md).
+- `A<B<3` is not "between": the first answer, -1 or 0, is compared with 3. Write `A<B AND B<3`.
+- `AND`, `OR` and `NOT` take -32768 to 32767. `PRINT 32768 AND 1` gives `?ILLEGAL QUANTITY  ERROR`.
+- There is no `ELSE`, and no exclusive or.
+- A loop variable must be a float: `FOR I%` is a syntax error.
+- At most 9 `FOR` loops or 23 `GOSUB`s can be open at once; they share the stack. See [errors.md](errors.md), `OUT OF MEMORY`.
+- Leave a loop early by setting the variable to its last value, not with `GOTO`; an open `FOR` keeps its place on the stack.
+- Changing a line, or any error, makes `CONT` impossible. Variables survive an error and a stop, and `GOTO line` starts again with them.
+
+## examples
+Steps with fractions are not exact: this loop runs 10 times, not 11, because the sum has become a little more than 1.
+
+```basic
+10 FOR I=0 TO 1 STEP .1:N=N+1:NEXT
+20 PRINT N
+```
+
+```screen
+ 10
+```
+
+Leaving a loop early:
+
+```basic
+10 FOR I=1 TO 100
+20 IF I*I>50 THEN F=I:I=100
+30 NEXT:PRINT F
+```
+
+```screen
+ 8
+```
+
+Starting again with the variables kept:
+
+```basic
+10 A=5
+20 PRINT A
+RUN
+A=7
+GOTO 20
+```
+
+```screen
+ 5
+
+READY.
+A=7
+
+READY.
+GOTO 20
+ 7
+```
+
+## verification
+- Covers: every row with a `typed` cell and every listing. `scripts/test-basic.ps1` types them into a C64 in VICE 3.11 and compares the screen.
+- The test was seen to fail on a copy where `NOT 5` gives -5.
 
 ## links
-
-- function keywords (`$B4-$CA`): [functions.md](functions.md)
-- line layout and listing format: [program-structure.md](program-structure.md)
-- runtime error codes: [errors.md](errors.md)
-- `OPEN`/`CLOSE`/`PRINT#`/`INPUT#`/`GET`/`CMD` device I/O: [io.md](io.md)
-- `SYS` and `POKE` for machine code: [machine-code-bridge.md](machine-code-bridge.md)
-- variable typing rules for `LET`/`DIM`/`READ`/`INPUT`: [variables.md](variables.md)
+- errors: [errors.md](errors.md)
+- line layout in memory: [program-structure.md](program-structure.md)
 
 ## sources
-
-- token byte assignments: [tokens.md](tokens.md)
-- BASIC index: [INDEX.md](INDEX.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)

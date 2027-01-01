@@ -8,9 +8,7 @@ source: cross-domain
 | need | read | notes |
 |---|---|---|
 | Sprite reference + runnable sprite example | [../sprites/INDEX.md](../sprites/INDEX.md) | Curated sprite hub plus the linked KickAssembler example. |
-| BASIC program changing border + background colors | [basic-border-background.md](basic-border-background.md) | Cites [../basic/graphics-sound.md](../basic/graphics-sound.md), [../colors/INDEX.md](../colors/INDEX.md), [../io/vic-ii.md](../io/vic-ii.md). |
-| BASIC program reading a keypress | [basic-read-key.md](basic-read-key.md) | Cites [../basic/io.md](../basic/io.md), [../tasks/read-keyboard.md](../tasks/read-keyboard.md), [../charset/petscii.md](../charset/petscii.md). |
-| BASIC `DATA`+`POKE`+`SYS` loader for ML | [basic-sys-loader.md](basic-sys-loader.md) | Cites [../basic/machine-code-bridge.md](../basic/machine-code-bridge.md), [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md), [../memory/map.md](../memory/map.md). |
+| BASIC programs: keys, menu, machine code loader, game | [../basic/examples.md](../basic/examples.md) | Tested. |
 | The smallest sprite program | [kickassembler-sprite.md](kickassembler-sprite.md) | Tested. More in [../sprites/display.md](../sprites/display.md). |
 
 ## pages
