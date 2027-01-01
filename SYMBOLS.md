@@ -114,7 +114,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00D` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) |  |
-| `$D010` | [io/vic-ii.md](io/vic-ii.md) | effects/sprite-wave.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
+| `$D010` | [io/vic-ii.md](io/vic-ii.md) | effects/fireworks.md, effects/sprite-wave.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md |
 | `$D011` | [io/vic-ii.md](io/vic-ii.md) | effects/credits.md, effects/line-plasma.md, irq/screen-split.md, memory/hidden-ram.md |
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, irq/stable-timing.md, music/irq-music-player.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -461,7 +461,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RRA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `RTI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/nmi.md |
 | `RTS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md, asm/kickassembler.md |
-| `RUN` | [basic/routines.md](basic/routines.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md, basic/keywords.md, effects/basic-start.md |
+| `RUN` | [basic/routines.md](basic/routines.md) | io/keyboard-with-joysticks.md, charset/keyboard-matrix.md, basic/keywords.md, effects/fireworks.md |
 | `SAVE` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md, concepts/good-to-know.md |
 | `SAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SBC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | cpu/6502/instruction-set.md, optimization/advanced.md |

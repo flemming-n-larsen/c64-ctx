@@ -42,6 +42,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Make the normal `LOAD` fast | [drive/fast-load.md](drive/fast-load.md) | [drive/fast-transfer.md](drive/fast-transfer.md) | Through the vector at `$0330`. |
 | Ask for another disk | [effects/two-disks.md](effects/two-disks.md) | [drive/irq-loader.md](drive/irq-loader.md) | The demo notices the new disk by itself. |
 | Start a demo from the BASIC screen | [effects/basic-start.md](effects/basic-start.md) | [effects/multi-part.md](effects/multi-part.md) | The letters fall, black closes over screen and border. |
+| Letters or objects that burst like fireworks | [effects/fireworks.md](effects/fireworks.md) | [effects/basic-start.md](effects/basic-start.md) | Sprites with the pixels of the letters. |
 | A demo in several parts from disk | [effects/multi-part.md](effects/multi-part.md) | [drive/load-picture.md](drive/load-picture.md) | Parts loaded while the one before runs; makes the disk. |
 | Load a picture while another part runs | [drive/load-picture.md](drive/load-picture.md) | [algorithms/packers.md](algorithms/packers.md) | Packed Koala picture, shown on one frame. |
 | Load by track and sector | [drive/direct-load.md](drive/direct-load.md) | [drive/irq-loader.md](drive/irq-loader.md) | The table is made with the disk; frames saved for each file. |

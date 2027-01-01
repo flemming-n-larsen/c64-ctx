@@ -26,12 +26,12 @@ Many demos begin on the blue screen with `READY.` and `RUN`, just as the user le
 | what moves | a whole column | each letter for itself |
 | time for the work in each frame | ends before the top of the picture | the same, with 9 letters at a time |
 | memory | the program | the program, 9 KB for the bitmap and its colors, 4 KB for the list of letters and the character set |
-| from the first frame to black | 4.1 s | 5.9 s, with the 95 letters of a screen with `RUN` |
+| from the first frame to black | 4.1 s | 5.9 s, with the 66 letters of a screen with `RUN` |
 
 ### Memory of the version with a bitmap
 | address | what |
 |---|---|
-| `$0801`–`$0E11` | program |
+| `$0801`–`$0E21` | program |
 | `$5C00`–`$5FE7` | colors of the cells |
 | `$6000`–`$7F3F` | bitmap |
 | `$8000`–`$87FF` | column and row of each letter |
@@ -153,6 +153,7 @@ One letter, drawn or taken away:
 - A copy with 14 letters at a time fails the test, as it should.
 
 ## links
+- the letters as fireworks: [fireworks.md](fireworks.md)
 - load the first part meanwhile: [multi-part.md](multi-part.md)
 - raster interrupts: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 - fades for the next step: [../colors/luma-clusters.md](../colors/luma-clusters.md)

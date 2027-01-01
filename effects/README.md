@@ -16,6 +16,7 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | topic | page | what you get |
 |---|---|---|
 | Start from the BASIC screen | [basic-start.md](basic-start.md) | The letters of the blue screen fall down, and black closes over screen and border |
+| Fireworks from the BASIC screen | [fireworks.md](fireworks.md) | Letters become sprites, fly in a curve and burst in colors |
 
 ### Text and scrollers
 | topic | page | what you get |

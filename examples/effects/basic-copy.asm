@@ -12,8 +12,10 @@
 .const COLUMN  = $8000          // a list of all letters: column, row
 .const ROW     = $8400
 .const FONT    = $8800          // the character set that is on the screen
+#if !FIREWORKS
 .const SLOTS   = 9              // so many letters fall at the same time: more would meet the beam
 .const GRAVITY = $90            // 1/256 pixel per frame, faster in every frame
+#endif
 .const REST    = 30             // frames before the first letter, and after the last one
 .const p = $f7                  // page zero, 2 bytes each
 .const q = $f9
@@ -103,7 +105,12 @@ copy: {
     cpx #250
     beq !+
     jmp !-
-!:  lda #<BITMAP
+!:  lda #0                      // the rest of the last page, for the test
+    ldx #$40
+!:  sta BITMAP + $1f00,x
+    inx
+    bne !-
+    lda #<BITMAP
     sta p
     lda #>BITMAP
     sta p+1
@@ -176,6 +183,7 @@ letter: {
     rts
 }
 
+#if !FIREWORKS                  // fireworks.asm has another effect here
 // ---- 1: the letters fall. Once per frame, below the last row ----
 fall:
     pha
@@ -296,13 +304,36 @@ done:
     rts
 save: .byte 0
 }
-// Slot X gets a letter that is not falling yet, from any place in the list
+// Slot X gets a letter that is not falling yet
 new: {
     lda letters
     ora letters+1
     bne !+
     rts
-!:  jsr random                  // a number below "letters"
+!:  jsr pick
+    lda q
+    sta font_low,x
+    lda q+1
+    sta font_high,x
+    lda pick.y
+    asl
+    asl
+    asl
+    sta y_high,x
+    lda #0
+    sta y_low,x
+    sta speed_low,x
+    sta speed_high,x
+    lda #1
+    sta active,x
+    inc busy
+    rts
+}
+#endif
+
+// Take a letter from any place in the list: column in "column,x", row in pick.y, its eight bytes at q
+pick: {
+    jsr random                  // a number below "letters"
     sta p
     lda seed+1
     and #3
@@ -352,22 +383,6 @@ new: {
     jsr letter
     pla
     tax
-    lda q
-    sta font_low,x
-    lda q+1
-    sta font_high,x
-    lda y
-    asl
-    asl
-    asl
-    sta y_high,x
-    lda #0
-    sta y_low,x
-    sta speed_low,x
-    sta speed_high,x
-    lda #1
-    sta active,x
-    inc busy
     rts
 y:  .byte 0
 }
@@ -389,6 +404,11 @@ white_cells:
     bpl !-
     rts
 
+#if FIREWORKS
+.label pixels_after = nothing   // no letter is left
+#else
+.label pixels_after = pixels_before
+#endif
 // ---- black. The test: the letters have only moved, so there MUST be as many pixels as before ----
 demo:
     jsr count
@@ -410,10 +430,10 @@ demo:
     ora letters+1
     bne bad
     lda pixels
-    cmp pixels_before
+    cmp pixels_after
     bne bad
     lda pixels+1
-    cmp pixels_before+1
+    cmp pixels_after+1
     bne bad
     lda latest                  // and the work MUST be done before the first row
     cmp #51
@@ -422,7 +442,11 @@ demo:
     cmp #120
     bne !-
 all_there:                      //! pal: line=120 hits>=1
+#if FIREWORKS
+    jmp gone
+#else
     jmp begin
+#endif
 bad:
     jmp wrong
 count: {
@@ -454,6 +478,7 @@ empty:
 }
 pixels: .word 0
 pixels_before: .word 0
+nothing: .word 0
 old_d018: .byte 0
 old_dd00: .byte 0
 seed:    .word $a55a
@@ -461,8 +486,9 @@ letters: .word 0
 busy:    .byte 0
 closed:  .byte 0
 wait:    .byte REST
-active:     .fill SLOTS, 0
 column:     .fill SLOTS, 0
+#if !FIREWORKS
+active:     .fill SLOTS, 0
 y_low:      .fill SLOTS, 0
 y_high:     .fill SLOTS, 0
 speed_low:  .fill SLOTS, 0
@@ -470,6 +496,7 @@ speed_high: .fill SLOTS, 0
 font_low:   .fill SLOTS, 0
 font_high:  .fill SLOTS, 0
 floor:      .fill 40, 192       // for each column: where the next letter stops
+#endif
 line_low:   .fill 25, <(BITMAP + i*320)
 line_high:  .fill 25, >(BITMAP + i*320)
 screen_low:  .fill 25, <($0400 + i*40)
