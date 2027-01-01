@@ -38,7 +38,9 @@ One table that leads from a question to the page that answers it. It is made for
 | Keyboard and joysticks in one game, extra buttons | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | [io/joystick.md](io/joystick.md) | Port 1 disturbs the keyboard; nine keys are safe. |
 | Mouse, paddles | [io/mouse-1351.md](io/mouse-1351.md) | [io/joystick.md](io/joystick.md) | Counter from 0 to 63 in the SID registers. |
 | D64/D71/D81 disk image format | [io/disk-formats.md](io/disk-formats.md) | [kernal/file-io.md](kernal/file-io.md) | Track/sector layout, BAM, directory. |
-| Serial bus, drive commands, fast loaders | [kernal/serial-bus.md](kernal/serial-bus.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | KERNAL calls, and loaders that run with music. |
+| Serial bus, drive commands | [kernal/serial-bus.md](kernal/serial-bus.md) | [drive/own-code.md](drive/own-code.md) | KERNAL calls, and your own program in the drive. |
+| Make the normal `LOAD` fast | [drive/fast-load.md](drive/fast-load.md) | [drive/fast-transfer.md](drive/fast-transfer.md) | Through the vector at `$0330`. |
+| Load while music and an effect run | [drive/irq-loader.md](drive/irq-loader.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | A small loader with source, and the finished ones. |
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
@@ -55,6 +57,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |
 | Game loop, tile maps, scrolling, score | [game/README.md](game/README.md) | [tasks/game-loop.md](tasks/game-loop.md) | Routes to game/, effects/, sprites/, tasks/. |
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/README.md](math/README.md) | No native multiply/divide on 6502. |
+| Choose a packer, unpack ZX0 | [algorithms/packers.md](algorithms/packers.md) | [tools/crunchers.md](tools/crunchers.md) | Sizes and cycles measured on the same files. |
 | Algorithms: sort, RNG, conversion, compression, lines, 3D | [algorithms/README.md](algorithms/README.md) | Matching algorithm page | PRNG, sorting, hex/decimal, LZ/RLE, 3D math. |
 | Speed optimization, cycle counting, unrolling | [optimization/speed.md](optimization/speed.md) | [optimization/advanced.md](optimization/advanced.md) | KERNAL avoidance, cycle table, speedcode. |
 | Self-modifying code | [optimization/self-modifying-code.md](optimization/self-modifying-code.md) | [optimization/speedcode.md](optimization/speedcode.md) | Change number, address, opcode or jump. |

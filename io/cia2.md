@@ -87,6 +87,7 @@ setbank2: {
 
 ## links
 - what lies in a bank: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
+- two bits at a time from the drive: [../drive/fast-transfer.md](../drive/fast-transfer.md)
 - serial bus with the KERNAL: [../kernal/serial-bus.md](../kernal/serial-bus.md)
 - NMI: [../irq/nmi.md](../irq/nmi.md)
 - timers and clock: [cia1.md](cia1.md)

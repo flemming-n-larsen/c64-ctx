@@ -11,7 +11,7 @@ keywords: [trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d6
 Loaders that read from disk while your effects and music keep running, and tools that make disk images. The table says what each loader brings with it.
 
 ## facts
-- An IRQ loader loads from disk while your interrupts keep music and effects running. A trackmo is a demo that loads this way from start to end.
+- An IRQ loader loads from disk while your interrupts keep music and effects running. How one works, with tested source, is in [../drive/irq-loader.md](../drive/irq-loader.md). A trackmo is a demo that loads this way from start to end.
 - Sparkle, Spindle and Bitfire also build the disk image and unpack data. Krill's loader and Covert Bitops are only loaders, so you make the disk yourself.
 - The demo *Colors* (X'2026) used Sparkle, according to its loader message and credits.
 

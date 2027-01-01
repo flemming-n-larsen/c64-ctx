@@ -107,6 +107,8 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `sourceforge.net` | `primary` | The tool's own page: authority on that tool only. |
 | `martin-piper.itch.io` | `primary` | The tool's own page: authority on that tool only. |
 | `github.com/luigidifraia/ByteBoozer2` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/einar-saukas/ZX0` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/emmanuel-marty/lzsa` | `primary` | The tool's own project: authority on that tool only. |
 | `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. Its source shows the file layouts. |
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |
 | `deepsid.chordian.net` | `check` | Online SID player. |

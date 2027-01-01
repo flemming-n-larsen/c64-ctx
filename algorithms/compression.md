@@ -111,6 +111,7 @@ forward:
 - A copy with a wrong address to copy from fails the test, as it should.
 
 ## links
+- stronger packers, measured: [packers.md](packers.md)
 - packers as tools: [../tools/crunchers.md](../tools/crunchers.md)
 - numbers with fewer than 8 bits: [../tasks/bitstream.md](../tasks/bitstream.md)
 - levels from tiles: [../game/tilemaps.md](../game/tilemaps.md)

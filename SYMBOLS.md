@@ -204,7 +204,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DCFF` | [memory/map.md](memory/map.md) |  |
 | `$DD00` | [io/cia2.md](io/cia2.md) | irq/screen-split.md, sid/frequency-table.md, memory/map.md, io/vic-ii.md |
 | `$DD01` | [io/cia2.md](io/cia2.md) |  |
-| `$DD02` | [io/cia2.md](io/cia2.md) | effects/line-plasma.md, concepts/good-to-know.md |
+| `$DD02` | [io/cia2.md](io/cia2.md) | drive/fast-transfer.md, drive/irq-loader.md, effects/line-plasma.md, concepts/good-to-know.md |
 | `$DD03` | [io/cia2.md](io/cia2.md) |  |
 | `$DD04` | [io/cia2.md](io/cia2.md) |  |
 | `$DD0D` | [io/cia2.md](io/cia2.md) | irq/nmi.md, irq/stable-timing.md, irq/overview.md, irq/raster-interrupt.md |
@@ -265,7 +265,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFFE` | [memory/map.md](memory/map.md) | memory/symbols.md, effects/fpp.md, effects/twister.md, cpu/6502/instruction-set.md |
 | `$FFFF` | [io/cia2.md](io/cia2.md) | memory/map.md, optimization/self-modifying-code.md, concepts/cartridge-modes.md, cpu/6502/instruction-set.md |
 | `ABS` | [basic/routines.md](basic/routines.md) | math/float.md, basic/functions.md, cpu/6502/addressing-modes.md |
-| `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md, concepts/good-to-know.md |
+| `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md, drive/fast-transfer.md, concepts/good-to-know.md |
 | `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/self-modifying-code.md, concepts/good-to-know.md |
 | `AFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/afli.md, tools/graphics-editors.md |
 | `AIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
@@ -276,7 +276,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ASL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
 | `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `ATN` | [math/float.md](math/float.md) | basic/functions.md |
+| `ATN` | [math/float.md](math/float.md) | basic/functions.md, concepts/good-to-know.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
 | `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
 | `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
@@ -396,10 +396,12 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LIST` | [basic/keywords.md](basic/keywords.md) |  |
 | `LISTEN` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `LNKPRG` | [basic/routines.md](basic/routines.md) |  |
-| `LOAD` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md |
+| `LOAD` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md, drive/fast-load.md |
 | `LOCK` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `LOG` | [math/float.md](math/float.md) | basic/functions.md |
 | `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
+| `LZSA1` | [algorithms/packers.md](algorithms/packers.md) |  |
+| `LZSA2` | [algorithms/packers.md](algorithms/packers.md) |  |
 | `MCI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `MEMBOT` | [kernal/registers.md](kernal/registers.md) |  |
 | `MEMTOP` | [kernal/registers.md](kernal/registers.md) |  |
@@ -445,7 +447,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RGCD` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `RIGHT` | [basic/functions.md](basic/functions.md) |  |
 | `RLA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `RLE` | [algorithms/compression.md](algorithms/compression.md) | concepts/good-to-know.md |
+| `RLE` | [algorithms/packers.md](algorithms/packers.md) | algorithms/compression.md, concepts/good-to-know.md |
 | `RND` | [basic/routines.md](basic/routines.md) | basic/functions.md |
 | `ROL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `ROR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
@@ -527,3 +529,4 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `XIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `XSCROLL` | [display-modes/ifli.md](display-modes/ifli.md) |  |
 | `YSCROLL` | [effects/credits.md](effects/credits.md) | concepts/vic-bad-lines.md, effects/text-without-bad-lines.md, concepts/good-to-know.md |
+| `ZX0` | [algorithms/packers.md](algorithms/packers.md) |  |

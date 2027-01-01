@@ -1,0 +1,24 @@
+---
+type: index
+domain: drive
+source: cross-domain
+---
+
+# The disk drive as a computer
+A 1541 has its own 6502 processor, 2 KB of RAM and two I/O chips. It is a small computer on the other end of the serial cable, and you can send it programs.
+
+These pages go from a first program in the drive to a loader that fetches files while your effect and music keep running. Begin with [own-code.md](own-code.md). If you only want to load a file and nothing else has to happen meanwhile, the KERNAL is enough: see [../tasks/load-save-file.md](../tasks/load-save-file.md).
+
+## pages
+| topic | page | what you get |
+|---|---|---|
+| Run your own program in the drive | [own-code.md](own-code.md) | Send it, start it, read a sector, fetch the result; the drive's memory |
+| Send data fast | [fast-transfer.md](fast-transfer.md) | Two bits at a time, 15 times as fast as the KERNAL |
+| Load while the demo runs | [irq-loader.md](irq-loader.md) | A complete loader: 235 bytes in the C64, 391 in the drive |
+| Make the normal `LOAD` fast | [fast-load.md](fast-load.md) | `LOAD"GAME",8,1` in less than half the time, through `$0330` |
+
+## related
+- [Serial bus with the KERNAL](../kernal/serial-bus.md): find a drive, send commands, read answers.
+- [Disk formats](../io/disk-formats.md): tracks, sectors, directory and files.
+- [Finished loaders](../tools/irq-loaders.md): Sparkle, Spindle, Bitfire and others.
+- [Crunchers](../tools/crunchers.md): less data to load.

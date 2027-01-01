@@ -36,6 +36,7 @@ Each folder has its own introduction and a list of its pages.
 | [io](io/README.md) | VIC-II, SID, CIA1, CIA2, color RAM, processor port, disk formats |
 | [vic](vic/README.md) | VIC-II hardware, timing, banking, screen modes, chip variants |
 | [kernal](kernal/README.md) | Jump table, groups of calls, how to call them, error returns |
+| [drive](drive/README.md) | Your own programs in the 1541: fast transfer, and a loader that runs beside the demo |
 | [basic](basic/README.md) | Tokens, keywords, functions, errors, variables, input and output, and how to call machine code |
 | [charset](charset/README.md) | PETSCII, screen codes, control codes, keyboard matrix, the characters in ROM |
 | [colors](colors/README.md) | Color numbers, palette, groups of equal brightness |

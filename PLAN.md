@@ -6,7 +6,7 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 
 ## 1. Content
 
-**Self-contained:** everything important stands in the repository, with credit to the public pages behind it. Known gaps: how fast loaders work (now only links in `tools/irq-loaders.md`; the `drive` domain fills it), crunchers and their unpackers, and the subjects in [TOPICS.md](TOPICS.md).
+**Self-contained:** everything important stands in the repository, with credit to the public pages behind it. Known gaps: the subjects in [TOPICS.md](TOPICS.md).
 | step | status |
 |---|---|
 | Effects, interrupts, colors, VIC-II, sprites, optimization, display modes, math, tasks, game, algorithms, SID, music | done |
@@ -21,7 +21,9 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | Every page written for people too, with the `humanizer` skill, see [STYLE.md](STYLE.md) `## plain-text` | done |
 | Front page with pictures, for people who see the repository for the first time | done |
 | The subjects in [TOPICS.md](TOPICS.md) | next |
-| Disk drive: own code in the drive, loaders; packers compared; parallax | after them |
+| Disk drive: own code in the drive, fast transfer, own loader, fast `LOAD` | done |
+| Packers compared on the same files | done |
+| Parallax | next |
 
 ## 2. Make it easy to find
 Do this when every page is verified.
