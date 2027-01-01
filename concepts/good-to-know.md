@@ -34,6 +34,11 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| Hard restart needs two frames, and GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
+| Filter cutoff 0 is nearly silent on an 8580, but lets 360 Hz through on a 6581. The same value is another frequency on each. | [../sid/filter-sweep.md](../sid/filter-sweep.md) |
+| Samples on an 8580 are 5 times louder when the three voices stand still with control `$49` and sustain 15. | [../sid/digi-samples.md](../sid/digi-samples.md) |
+| Reading a SID register that cannot be read gives the last value written to any of them. It looks right in a test, and is not. | [../sid/registers.md](../sid/registers.md) |
+| Three of four mixed waveforms are silent on a 6581 and not on an 8580. | [../sid/waveforms.md](../sid/waveforms.md) |
 | One table of n² / 256 multiplies two signed bytes in 10–12 cycles when one of them stays the same: 8 corners of a cube turn in 2050 cycles. | [../algorithms/3d-math.md](../algorithms/3d-math.md) |
 | Random bytes masked with `AND` and thrown away when too large are fair. The rest of a division is not. | [../algorithms/rng.md](../algorithms/rng.md) |
 | LZ with a copy from one byte back is RLE. A packed file can be unpacked over itself with a few bytes of space. | [../algorithms/compression.md](../algorithms/compression.md) |

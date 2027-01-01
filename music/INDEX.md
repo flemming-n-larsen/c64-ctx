@@ -7,15 +7,13 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| IRQ-driven music playback loop | [irq-music-player.md](irq-music-player.md) | Call player init once, then play once per video frame |
-| Integrate a compiled tune into your program | [tune-integration.md](tune-integration.md) | Init/play entry points, ROM banking, embedded tune payloads |
-| Place music safely across ROM/I/O banking boundaries | [music-memory-banking.md](music-memory-banking.md) | `$01` banking rules, `$D000-$DFFF` hazards, ghost registers |
-| Keep playback timing sane across PAL and NTSC | [pal-ntsc-playback.md](pal-ntsc-playback.md) | Timer values plus remaining pitch/effect caveats |
-| Arpeggio, vibrato, portamento patterns | [music-patterns.md](music-patterns.md) | Per-frame tune effects layered on SID frequency writes |
-| Clean ADSR retrigger inside a player | [hard-restart.md](hard-restart.md) | Two-frame hard-restart scheduling for fast notes |
-| Tracker/player file-layout notes | [player-file-formats.md](player-file-formats.md) | JCH 20.G4 structure and sequence byte meanings |
-| PSID/RSID `.sid` container format | [sid-file-format.md](sid-file-format.md) | Header fields, byte order, payload loading, flags, and strict RSID constraints |
-| Raw SID chip registers and waveform/filter setup | [../sid/INDEX.md](../sid/INDEX.md) | Hardware-facing route for direct SID programming |
+| Play a finished tune | [irq-music-player.md](irq-music-player.md) | Raster interrupt, `LoadSid`, time on the screen |
+| Tune behind the ROM or the I/O chips | [tune-integration.md](tune-integration.md) | `$01`, copy of the SID registers |
+| The right speed on PAL and NTSC | [pal-ntsc-playback.md](pal-ntsc-playback.md) | Timer values |
+| Write a player: arpeggio, vibrato, slides | [player.md](player.md) | Complete, with a tune |
+| Notes that start late or not at all | [hard-restart.md](hard-restart.md) | Two frames, GATE first |
+| `.sid` files | [sid-file-format.md](sid-file-format.md) | PSID and RSID, versions 1 to 5 |
+| SID registers, waveforms, filter | [../sid/INDEX.md](../sid/INDEX.md) | |
 
 ## pages
 <!-- GENERATED:routes -->

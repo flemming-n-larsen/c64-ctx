@@ -24,8 +24,8 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `vic` | [vic/INDEX.md](vic/INDEX.md) | VIC-II hardware, timing, banking, screen modes, chip variants |
 | `sprites` | [sprites/INDEX.md](sprites/INDEX.md) | Sprite registers, display, collisions, multiplexers, border effects |
 | `irq` | [irq/INDEX.md](irq/INDEX.md) | IRQ/NMI setup, raster timing, stable sync, cooperative flow |
-| `sid` | [sid/INDEX.md](sid/INDEX.md) | SID registers, waveforms, frequency tables, filter, digi, chip detection |
-| `music` | [music/INDEX.md](music/INDEX.md) | IRQ players, tune integration, banking, PAL/NTSC playback, tracker formats |
+| `sid` | [sid/INDEX.md](sid/INDEX.md) | SID registers, waveforms, envelope, note tables, filter, samples, chip detection |
+| `music` | [music/INDEX.md](music/INDEX.md) | Play tunes, write a player, hard restart, PAL/NTSC speed, `.sid` files |
 | `kernal` | [kernal/INDEX.md](kernal/INDEX.md) | Jump table, API families, calling conventions, error returns |
 | `basic` | [basic/INDEX.md](basic/INDEX.md) | Tokens, keywords, functions, errors, variables, I/O, machine-code bridge |
 | `rom` | [rom/INDEX.md](rom/INDEX.md) | BASIC/KERNAL ROM routine routing (not full disassemblies) |

@@ -341,6 +341,37 @@ foreach ($row in Get-TableRows $page) {
     Test-Value $page $row.Line "gray of level $($row.Cells[0])" ([regex]::Match($row.Cells[1], '#[0-9A-F]{6}').Value) (Get-Colodore ([double]$row.Cells[0]) $null 0)
 }
 
+# --- SID file format ------------------------------------------------------------------
+$page = 'music/sid-file-format.md'
+$sidHash = '153e14fef37b4e54189425b3c35b035140532a97a554a536238fd4cf0a1a46e7'
+$sidFile = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "c64-ctx/SID_file_format-$($sidHash.Substring(0, 8)).txt"
+if (-not (Test-Path -LiteralPath $sidFile)) {
+    Invoke-WebRequest -Uri 'https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt' -OutFile "$sidFile.new"
+    if ((Get-FileHash -LiteralPath "$sidFile.new").Hash -eq $sidHash) { Move-Item -LiteralPath "$sidFile.new" -Destination $sidFile }
+    else { $failures.Add("${page}:1  HVSC has changed the specification; compare the page with $sidFile.new and lock the new hash") }
+}
+if (Test-Path -LiteralPath $sidFile) {
+    $spec = @(Get-Content -LiteralPath $sidFile -Encoding latin1)
+    $fields = @{}; $bits = @{}
+    foreach ($line in $spec) {
+        if ($line -cmatch "^(\+[0-9A-F]{2})\s+(STRING|WORD|LONGWORD|BYTE)\s+'?<?(\w+)") { $fields["$($matches[1]) $($matches[3])"] = $matches[2] }
+        if ($line -match '^(\d+(?:-\d+)?)\s{2,}(\S.*\S)\s*$') { if (-not $bits[$matches[1]]) { $bits[$matches[1]] = $matches[2] } }
+    }
+    $map = @([regex]::Matches(($spec -join "`n"), '-> (0x3[0-9]) //') | ForEach-Object { $_.Groups[1].Value.Replace('0x', '$') })
+    $timer = [regex]::Match(($spec -join ' '), '\(0x(\w{4}) for PAL and 0x(\w{4})\s+for NTSC\)')
+    $seen = @{}; $n = 0
+    foreach ($row in Get-TableRows $page) {
+        if ($row.Heading -eq 'header' -and $row.Cells[0] -match '^\+') {
+            $key = "$($row.Cells[0]) $($row.Cells[2])"; $seen[$key] = $true
+            Test-Value $page $row.Line "type of $key" $row.Cells[1] $fields[$key]
+        }
+        if ($row.Heading -eq 'flags' -and $row.Cells[0] -match '^\d') { Test-Value $page $row.Line "flag bits $($row.Cells[0])" $row.Cells[1] $bits[$row.Cells[0]] }
+        if ($row.Heading -match '^memory map' -and $row.Cells[1] -match '^\$3') { Test-Value $page $row.Line "memory map row $($n + 1)" $row.Cells[1] $map[$n]; $n++ }
+        if ($row.Heading -match '^CIA' -and $row.Cells[0] -in 'PAL', 'NTSC') { Test-Value $page $row.Line "timer $($row.Cells[0])" $row.Cells[1] ('$' + $timer.Groups[$row.Cells[0] -eq 'PAL' ? 1 : 2].Value) }
+    }
+    foreach ($key in $fields.Keys) { if (-not $seen[$key] -and $key -ne '+16 metadata') { Test-Value $page 1 "header field $key" 'missing' $fields[$key] } }
+}
+
 # --- markers --------------------------------------------------------------------------
 $marked = 0
 foreach ($file in Get-CorpusMarkdownFiles $repoRoot) {

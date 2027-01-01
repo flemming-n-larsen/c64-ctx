@@ -7,10 +7,8 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 ## 1. Content
 | step | status |
 |---|---|
-| Effects, interrupts, colors, VIC-II, sprites, optimization, display modes, math, tasks | done |
-| Game: scrolling and tile maps | now |
-| Algorithms, SID, music | next |
-| Lookup domains: I/O, KERNAL, memory, CPU, ROM, assemblers, concepts | then |
+| Effects, interrupts, colors, VIC-II, sprites, optimization, display modes, math, tasks, game, algorithms, SID, music | done |
+| Lookup domains: I/O, KERNAL, memory, CPU, ROM, assemblers, concepts | next |
 | Tools, toolchains, examples, BASIC | then |
 | Merge to `main`, see below | when every page is verified |
 | Large examples as files: move long programs from the pages to `.asm` files in `examples/`, with a link and the few important lines left on the page. Small routines stay. The test scripts must read the files too | before the web site |

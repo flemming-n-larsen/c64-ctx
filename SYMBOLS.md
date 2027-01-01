@@ -33,8 +33,10 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$0041` | [basic/vectors.md](basic/vectors.md) | basic/machine-code-bridge.md |
 | `$004D` | [math/fixed-point.md](math/fixed-point.md) |  |
 | `$0073` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md |
+| `$0076` | [music/sid-file-format.md](music/sid-file-format.md) |  |
 | `$0079` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md |
 | `$007A` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md |
+| `$007C` | [music/sid-file-format.md](music/sid-file-format.md) |  |
 | `$008F` | [memory/map.md](memory/map.md) | memory/zero-page.md, memory/symbols.md |
 | `$0090` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md, memory/map.md, basic/io.md |
 | `$0091` | [memory/zero-page.md](memory/zero-page.md) | memory/symbols.md |
@@ -71,29 +73,29 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$0100` | [memory/map.md](memory/map.md) | memory/zero-page.md, math/float.md, cpu/6502/registers-flags.md, cpu/6502/instruction-set.md |
 | `$0102` | [display-modes/file-formats.md](display-modes/file-formats.md) |  |
 | `$010A` | [memory/zero-page.md](memory/zero-page.md) |  |
-| `$010C` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$010C` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0116` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$011C` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$011C` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0127` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$012D` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$012D` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0139` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$013F` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$013F` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$014B` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$0152` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$0152` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$015F` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$0166` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$0166` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0174` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$017B` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$017B` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$018A` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$0192` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$0192` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01A1` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$01AA` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$01AA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01BA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$01C3` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$01C3` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01D4` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$01DE` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$01DE` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01F0` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$01FA` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$01FA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, optimization/secret-opcodes.md, cpu/6502/instruction-set.md |
 | `$D000` | [io/vic-ii.md](io/vic-ii.md) | io/processor-port.md, memory/io-area.md, memory/map.md, asm/64tass.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md, basic/graphics-sound.md |
@@ -112,8 +114,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00E` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D010` | [io/vic-ii.md](io/vic-ii.md) | graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
-| `$D011` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, concepts/vic-bad-lines.md, effects/fld.md, tasks/game-loop.md |
-| `$D012` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, sid/model-detect.md, effects/no-bad-lines.md, effects/sprite-multiplexer.md |
+| `$D011` | [io/vic-ii.md](io/vic-ii.md) | concepts/vic-bad-lines.md, effects/fld.md, tasks/game-loop.md, display-modes/hires-color-mixing.md |
+| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, concepts/good-to-know.md, irq/stable-timing.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, concepts/good-to-know.md, sprites/display.md, basic/graphics-sound.md |
@@ -144,38 +146,39 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D02E` | [io/vic-ii.md](io/vic-ii.md) | memory/io-area.md, display-modes/sh.md, display-modes/shfli.md, display-modes/xfli.md |
 | `$D02F` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D03F` | [io/vic-ii.md](io/vic-ii.md) |  |
-| `$D080` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$D099` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$D3FF` | [memory/map.md](memory/map.md) | io/vic-ii.md |
-| `$D400` | [sid/registers.md](sid/registers.md) | memory/io-area.md, sid/frequency-table.md, sid/ntsc-frequency-table.md, sid/play-note.md |
-| `$D401` | [sid/registers.md](sid/registers.md) | sid/frequency-table.md, sid/ntsc-frequency-table.md, sid/play-note.md, music/music-patterns.md |
+| `$D400` | [sid/registers.md](sid/registers.md) | sid/play-note.md, memory/io-area.md, memory/map.md, music/tune-integration.md |
+| `$D401` | [sid/registers.md](sid/registers.md) | sid/play-note.md, basic/graphics-sound.md |
 | `$D402` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
 | `$D403` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
-| `$D404` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, basic/graphics-sound.md |
+| `$D404` | [sid/registers.md](sid/registers.md) | sid/play-note.md, basic/graphics-sound.md |
 | `$D405` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
 | `$D406` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
-| `$D407` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
-| `$D408` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
+| `$D407` | [sid/registers.md](sid/registers.md) |  |
+| `$D408` | [sid/registers.md](sid/registers.md) |  |
 | `$D409` | [sid/registers.md](sid/registers.md) |  |
 | `$D40A` | [sid/registers.md](sid/registers.md) |  |
-| `$D40B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, basic/graphics-sound.md |
+| `$D40B` | [sid/registers.md](sid/registers.md) | basic/graphics-sound.md |
 | `$D40C` | [sid/registers.md](sid/registers.md) |  |
 | `$D40D` | [sid/registers.md](sid/registers.md) |  |
-| `$D40E` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
-| `$D40F` | [sid/registers.md](sid/registers.md) | sid/play-note.md |
-| `$D410` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md |
+| `$D40E` | [sid/registers.md](sid/registers.md) |  |
+| `$D40F` | [sid/registers.md](sid/registers.md) |  |
+| `$D410` | [sid/registers.md](sid/registers.md) |  |
 | `$D411` | [sid/registers.md](sid/registers.md) |  |
-| `$D412` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/waveforms.md, sid/model-detect.md, basic/graphics-sound.md |
-| `$D413` | [sid/registers.md](sid/registers.md) | music/hard-restart.md |
-| `$D414` | [sid/registers.md](sid/registers.md) | music/hard-restart.md |
-| `$D415` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md, sid/play-note.md |
+| `$D412` | [sid/model-detect.md](sid/model-detect.md) | sid/registers.md, basic/graphics-sound.md |
+| `$D413` | [sid/registers.md](sid/registers.md) |  |
+| `$D414` | [sid/registers.md](sid/registers.md) |  |
+| `$D415` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md |
 | `$D416` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md |
-| `$D417` | [sid/registers.md](sid/registers.md) | sid/noise-reduction.md, sid/filter-sweep.md, sid/model-detect.md, sid/play-note.md |
-| `$D418` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/filter-sweep.md, sid/model-detect.md, sid/play-note.md |
-| `$D419` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md, io/pointing-devices.md, sid/play-note.md, basic/graphics-sound.md |
+| `$D417` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md |
+| `$D418` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/filter-sweep.md, sid/play-note.md, basic/examples.md |
+| `$D419` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md, io/pointing-devices.md, basic/graphics-sound.md |
 | `$D41A` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md, io/pointing-devices.md |
 | `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md |
-| `$D41C` | [sid/registers.md](sid/registers.md) | sid/play-note.md, basic/graphics-sound.md |
-| `$D4E7` | [sid/ntsc-frequency-table.md](sid/ntsc-frequency-table.md) |  |
+| `$D41C` | [sid/registers.md](sid/registers.md) | basic/graphics-sound.md |
+| `$D420` | [sid/registers.md](sid/registers.md) | music/sid-file-format.md |
+| `$D4E7` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$D7FF` | [memory/io-area.md](memory/io-area.md) | memory/map.md, sid/registers.md |
 | `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/io-area.md, memory/map.md, display-modes/fli.md |
 | `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md, concepts/screen-memory.md, basic/graphics-sound.md |
@@ -222,7 +225,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DE38` | [io/midi.md](io/midi.md) |  |
 | `$DEFF` | [io/midi.md](io/midi.md) | memory/map.md |
 | `$DF00` | [memory/map.md](memory/map.md) |  |
-| `$DFFF` | [io/processor-port.md](io/processor-port.md) | memory/io-area.md, memory/map.md, music/tune-integration.md, concepts/memory-banking.md |
+| `$DFFF` | [io/processor-port.md](io/processor-port.md) | memory/io-area.md, memory/map.md, concepts/memory-banking.md, basic/machine-code-bridge.md |
 | `$FF48` | [memory/symbols.md](memory/symbols.md) | irq/overview.md, irq/raster-interrupt.md |
 | `$FF81` | [kernal/jump-table.md](kernal/jump-table.md) | memory/kernal-rom.md, kernal/keyboard-screen.md, rom/kernal-disassembly.md, asm/common-patterns.md |
 | `$FF84` | [kernal/jump-table.md](kernal/jump-table.md) |  |
@@ -265,19 +268,18 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFF3` | [kernal/jump-table.md](kernal/jump-table.md) | memory/kernal-rom.md, kernal/memory.md, rom/kernal-disassembly.md |
 | `$FFF5` | [asm/common-patterns.md](asm/common-patterns.md) |  |
 | `$FFF9` | [memory/map.md](memory/map.md) |  |
-| `$FFFA` | [memory/symbols.md](memory/symbols.md) | memory/kernal-rom.md, memory/map.md, irq/nmi.md, tasks/bank-switch-rom-ram.md |
+| `$FFFA` | [memory/symbols.md](memory/symbols.md) | memory/kernal-rom.md, memory/map.md, irq/nmi.md, music/tune-integration.md |
 | `$FFFB` | [memory/map.md](memory/map.md) | irq/nmi.md |
 | `$FFFC` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/addressing-modes.md |
 | `$FFFD` | [memory/map.md](memory/map.md) |  |
 | `$FFFE` | [memory/symbols.md](memory/symbols.md) | memory/map.md, cpu/6502/instruction-set.md, tasks/bank-switch-rom-ram.md, irq/overview.md |
-| `$FFFF` | [io/processor-port.md](io/processor-port.md) | memory/kernal-rom.md, sid/model-detect.md, io/cia2.md, memory/map.md |
+| `$FFFF` | [io/processor-port.md](io/processor-port.md) | memory/kernal-rom.md, io/cia2.md, memory/map.md, optimization/self-modifying-code.md |
 | `ABS` | [basic/functions.md](basic/functions.md) | math/float.md |
 | `ACIA` | [io/midi.md](io/midi.md) |  |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) |  |
 | `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md, concepts/good-to-know.md |
 | `AFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/afli.md, tools/graphics-editors.md |
 | `AIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `AIN` | [sid/noise-reduction.md](sid/noise-reduction.md) |  |
 | `ALM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
 | `ANC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `ARR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
@@ -285,7 +287,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ASL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | irq/raster-interrupt.md |
 | `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `ASSLACE` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `ATDCY` | [sid/play-note.md](sid/play-note.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `ATN` | [basic/functions.md](basic/functions.md) | math/float.md, tools/irq-loaders.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
@@ -361,6 +362,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `FPWRT` | [math/float.md](math/float.md) |  |
 | `FRE` | [basic/functions.md](basic/functions.md) |  |
 | `FSUB` | [math/float.md](math/float.md) |  |
+| `GATE` | [music/hard-restart.md](music/hard-restart.md) | concepts/good-to-know.md |
 | `GB64` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `GET` | [basic/io.md](basic/io.md) | basic/keywords.md, examples/basic-read-key.md |
 | `GETADR` | [math/float.md](math/float.md) |  |
@@ -432,14 +434,13 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `OPEN` | [basic/io.md](basic/io.md) | kernal/file-io.md, basic/keywords.md |
 | `ORA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `ORG` | [asm/mads.md](asm/mads.md) |  |
-| `OSC3` | [sid/model-detect.md](sid/model-detect.md) |  |
 | `PEEK` | [basic/functions.md](basic/functions.md) | basic/machine-code-bridge.md |
 | `PHA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `PHP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `PLA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `PLOT` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) |  |
 | `PLP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `POKE` | [basic/keywords.md](basic/keywords.md) | sid/play-note.md, examples/basic-sys-loader.md, basic/machine-code-bridge.md |
+| `POKE` | [basic/keywords.md](basic/keywords.md) | examples/basic-sys-loader.md, basic/machine-code-bridge.md |
 | `POS` | [basic/functions.md](basic/functions.md) |  |
 | `PRINT` | [basic/io.md](basic/io.md) | basic/keywords.md |
 | `PROC` | [asm/mads.md](asm/mads.md) |  |

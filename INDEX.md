@@ -37,7 +37,7 @@ source: c64ref
 | Mouse, paddles, light pen | [io/pointing-devices.md](io/pointing-devices.md) | [io/mouse-1351.md](io/mouse-1351.md) | 1351 proportional mode vs joystick mode. |
 | D64/D71/D81 disk image format | [io/disk-formats.md](io/disk-formats.md) | [kernal/file-io.md](kernal/file-io.md) | Track/sector layout, BAM, directory. |
 | Serial bus, fast loaders, tape | [io/disk-tape-io.md](io/disk-tape-io.md) | [io/fast-loaders.md](io/fast-loaders.md) | IEC protocol and custom transfer routines. |
-| SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/waveforms.md](sid/waveforms.md) | ADSR, gate, ring modulation, sync. |
+| SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
 | BASIC or KERNAL ROM routine locations | [rom/basic-disassembly.md](rom/basic-disassembly.md) | [rom/kernal-disassembly.md](rom/kernal-disassembly.md) | Compact routing aids, not full disassemblies. |

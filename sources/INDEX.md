@@ -104,7 +104,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. Its source shows the file layouts. |
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |
 | `deepsid.chordian.net` | `check` | Online SID player. |
-| `codebase64.net` | `check` | Wiki with many authors and no common review. Most used source in this repository. |
+| `codebase64.net` | `unreliable` | Wiki with many authors and no common review. Most used source in this repository. |
 | `www.nesdev.org` | `check` | Wiki for another machine with the same instruction set. |
 | `tass64.sourceforge.net` | `primary` | The tool's own manual: authority on that tool only. |
 | `codebase.c64.org` | `check` | Older address of the same wiki. |
@@ -146,7 +146,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 ## known-source-errors
 | source | wrong claim | evidence |
 |---|---|---|
-| (none found yet) | | |
+| codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) | timer `$4550` for an NTSC tune on PAL | The ratio is used the wrong way round. Measured in [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md): `$4054`. |
 
 ## source-authority
 | source type | authority | rules |
