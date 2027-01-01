@@ -31,7 +31,11 @@ For FLI, IFLI, NUFLI, UFLI, ECI and all other display mode technique specs → s
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Text that scrolls up over the whole screen with $D011, one pixel per frame, one screen. | [credits.md](credits.md) | credits, vertical scroll, scroll up, D011, YSCROLL, 24 rows, end text |
+| 72 stars at any place from 8 sprites: one pixel each, used again in 9 bands of the screen. | [sprite-stars.md](sprite-stars.md) | sprite stars, starfield, sprite multiplexer, parallax, stars over picture |
+| Water, fire and a pulsing menu line with two writes per frame: $D018 and $D022. | [text-animation.md](text-animation.md) | character animation, charset animation, pulsing text, D018, ECM, water, menu |
 <!-- /GENERATED:routes -->
 
 ## related

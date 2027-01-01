@@ -33,12 +33,9 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Twister, and FLI on every second line | a column that turns, built from line pieces; cycles left on the lines between | [display-modes/fli.md](display-modes/fli.md) |
 | Picture that bends up, down and sideways | a logo moved by two waves at once, in characters and in a bitmap | [effects/swing.md](effects/swing.md), [effects/dycp.md](effects/dycp.md) |
 | Filled 3D objects | sides filled line by line, sorted from back to front; also objects made of sprites; pictures per second | [algorithms/3d-math.md](algorithms/3d-math.md) |
-| Flashing text and animation without redrawing | the colors of ECM changed per frame, and character sets changed with `$D018` | [display-modes/ecm.md](display-modes/ecm.md) |
-| Picture above, text below | bitmap and text on one screen, with the exact cycle to change `$D011`, `$D016` and `$D018` | [irq/raster-interrupt.md](irq/raster-interrupt.md) |
 | Multicolor sprites behind ordinary text or a bitmap | more colors without FLI, and the cycles it costs | [display-modes/rgbx.md](display-modes/rgbx.md) |
 | Two multicolor text screens in turn | mixed colors with little memory | [display-modes/interlace.md](display-modes/interlace.md) |
 | Plasma with FLI | a plasma where each block is 4 × 2 pixels or smaller; pictures per second | [effects/plasma.md](effects/plasma.md), [display-modes/fli.md](display-modes/fli.md) |
-| Stars made of sprites or of pixels in a bitmap | stars at any place and speed; how many fit in a frame | [effects/starfield.md](effects/starfield.md) |
 | Letters as sprites on a wave | a scroller of sprites, with more than 8 letters | [effects/sprite-multiplexer.md](effects/sprite-multiplexer.md) |
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
@@ -52,7 +49,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Parallax by lines | bands with their own speed: a new `$D016` for each band | [effects/scrolltext.md](effects/scrolltext.md) |
 | Parallax inside characters | a background that moves inside the character set while the screen scrolls the other way | — |
 | Layers with sprites | sprites in front of or behind a scrolling screen, at another speed | [sprites/layers.md](sprites/layers.md) |
-| Text that scrolls up | credits with `$D011`, and the bad line that moves with them; PAL and NTSC | [effects/scrolltext.md](effects/scrolltext.md) |
 
 ## Sound
 | topic | what a tested page would show | where to start |

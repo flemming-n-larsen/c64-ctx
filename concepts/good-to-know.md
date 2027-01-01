@@ -32,6 +32,9 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | The direction to a point (atan2) takes 47–89 cycles with logarithm tables. | [../math/trig.md](../math/trig.md) |
 | One sine from the BASIC ROM takes more than a whole PAL frame. Make a table. | [../math/float.md](../math/float.md) |
 | `JMP (table)` with the number written into its address is the fastest way to one of 128 routines: 11 cycles. | [../tasks/dispatch.md](../tasks/dispatch.md) |
+| A split between bitmap and text needs no stable raster: 18 cycles are free for the stores, and three of them need 8. | [../irq/screen-split.md](../irq/screen-split.md) |
+| `$D018` or `$DD00` one cycle too late in a split spoils the whole row. `$D011` and `$D016` spoil one line. | [../irq/screen-split.md](../irq/screen-split.md) |
+| Map positions with the tile in the high byte: the tile under an object is found in 26 cycles instead of 93. | [../game/positions.md](../game/positions.md) |
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |

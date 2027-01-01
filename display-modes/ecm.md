@@ -102,6 +102,7 @@ text:
 - The test was seen to fail on a copy with `$1B` in `$D011`, which is normal text.
 
 ## links
+- a pulsing menu line and moving water: [../effects/text-animation.md](../effects/text-animation.md)
 - all eight modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 - own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 - registers: [../io/vic-ii.md](../io/vic-ii.md)

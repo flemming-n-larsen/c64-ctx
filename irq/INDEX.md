@@ -17,7 +17,9 @@ source: codebase64.net
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Picture above and text below on one screen: when to write each register for a clean edge. | [screen-split.md](screen-split.md) | screen split, bitmap and text, split screen, D011, D018, adventure game |
 <!-- /GENERATED:routes -->
 
 ## related

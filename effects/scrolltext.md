@@ -125,6 +125,7 @@ message:
 - The test was seen to fail on a copy that starts one line later.
 
 ## links
+- text that moves up: [credits.md](credits.md)
 - text as a wave: [dycp.md](dycp.md)
 - wide sideways movement: [swing.md](swing.md)
 - interrupt setup: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)

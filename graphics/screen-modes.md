@@ -149,6 +149,7 @@ colors:   .fill 40, mod(floor(i / 5), 2) == 0 ? 1 : 10
 - The test was seen to fail on a copy with one color changed.
 
 ## links
+- two modes on one screen: [../irq/screen-split.md](../irq/screen-split.md)
 - VIC-II hub: [../vic/INDEX.md](../vic/INDEX.md)
 - modes made with timing: [unofficial-modes.md](unofficial-modes.md)
 - ECM: [../display-modes/ecm.md](../display-modes/ecm.md)

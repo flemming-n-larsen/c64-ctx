@@ -198,6 +198,7 @@ nmi:
 - The test was seen to fail on copies without the acknowledge.
 
 ## links
+- picture above, text below: [screen-split.md](screen-split.md)
 - vectors and sources: [overview.md](overview.md)
 - same cycle in every frame: [stable-timing.md](stable-timing.md)
 - RESTORE key: [nmi.md](nmi.md)
