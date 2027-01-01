@@ -8,7 +8,7 @@ keywords: [self-testing, self-checking test, green border, red border, debugcart
 ---
 
 # Let a program test itself
-How to write a small program that runs your routine, compares the results with the right answers and shows green or red in the border. It works on a real C64 too, and VICE can run it without anybody looking at the screen.
+How to write a small program that runs your routine, compares the results with the right answers and shows green or red in the border. The program needs no tools on the C64, and VICE can run it without anybody looking at the screen.
 
 ## facts
 - This is called a self-checking test. The border is a good place for the result: one write to `$D020` is enough, and it can be seen on any screen and in any mode.
