@@ -89,7 +89,7 @@ On the other disks that line is a `DEL` too, and the files are hidden:
 [../examples/drive/petmate-to-art.py](../examples/drive/petmate-to-art.py) makes the lines for Kick Assembler from a drawing. It needs Python 3 and nothing else.
 
 1. Make a screen of 16 characters in width, with one line for each line of the directory. Draw one screen for each disk, each with its own number.
-2. Export all screens as JSON.
+2. Choose `File`, `Export As...`, `JSON`. Take away the mark at `Current screen only`, or you get one screen.
 3. Run the script:
 
 ```
@@ -107,7 +107,7 @@ It writes one list for each screen, `ART1`, `ART2` and so on. Use them in the `.
 }
 ```
 
-If a character cannot be used, the script stops and says where it is.
+If a character cannot be used, the script stops and says where it is. One of them is the reversed space, `$A0`, which Petmate draws with when it starts.
 
 ## constraints
 - A name MUST NOT have more than 16 characters, and the title of the disk neither.
@@ -119,9 +119,10 @@ If a character cannot be used, the script stops and says where it is.
 ## verification
 - Covers: the directories of three disks as `LIST` shows them, the change from one disk to the next, and `LOAD"*",8,1` with art above the program, in VICE with a 1541. Real hardware has not been run.
 - The program loads and lists the directory, and compares the title and all seven lines on the screen, 16 characters each, with the drawing.
-- The script was tried with every screen code that it accepts, in a file with the fields that Petmate writes, as its source and website describe them. The names were put on a disk, and every character of the listing in VICE was the same as in the drawing. Petmate itself has not been run.
+- The script was tried with every screen code that it accepts, and every character of the listing in VICE was the same as in the drawing.
+- It was also run on files from Petmate 0.8.3 on Windows. Petmate read the directories of the three disks, a screen was drawn by mouse, and all four were exported. The disks made from that file had the same seven names as the first ones, byte for byte, and VICE listed the drawn screen right.
 - Quotes, codes that cannot be used, and a screen of another width stop the script with a message.
-- The tools in the table have not been run. What they do is taken from their own pages, and for DART from a news page.
+- The other tools in the table have not been run. What they do is taken from their own pages, and for DART from a news page.
 - `scripts/test-vice.ps1` builds the disks and runs the program. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 
 ## links
