@@ -118,4 +118,4 @@ forward:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [RLE pack/unpack](https://codebase64.net/doku.php?id=base:rle_pack_unpack) — CC BY-NC-SA 4.0. The code is this repository's own.
+- idea: codebase64.net, [RLE pack/unpack](https://codebase64.net/doku.php?id=base:rle_pack_unpack), by MagerValp — CC BY-NC-SA 4.0. The code is this repository's own.

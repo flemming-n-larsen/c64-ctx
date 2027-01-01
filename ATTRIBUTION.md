@@ -4,7 +4,30 @@ This repository is licensed under **CC BY-NC-SA 4.0**
 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
 Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-This repository derives facts, data, and structure from the following upstream sources.
+C64 Atlas collects knowledge that other people found out and shared, checks it, and adds what is missing. This page credits them. Names are written as the people write them on their own pages.
+
+How the work of others is used:
+
+- **Facts and methods** are explained in our own words. The page names the source in `## sources`.
+- **Programs and pictures** were made for this repository, except for the parts under [Code and drawings by others](#code-and-drawings-by-others).
+- **Tables** of registers, addresses, opcodes and characters come mostly from mist64/c64ref, which allows it.
+- **Tools** are described and linked. They are not included here.
+
+Is a name missing or wrong, or do you not want your work used here? Open an issue in the repository, and it will be corrected or removed.
+
+## Code and drawings by others
+
+| what | by | license | used in |
+|---|---|---|---|
+| CPU detection | Ullrich von Bassewitz | CC BY-NC-SA 4.0, from codebase64.net | `cpu/detect-cpu.md` |
+| The inner loop of the DYSP | Compyx | CC BY-NC-SA 4.0, from codebase64.net | `effects/dysp.md` |
+| Random numbers, `rand8` | Wil, after an algorithm by EternityForest | CC BY-NC-SA 4.0, from codebase64.net | `effects/rng.md` |
+| Random numbers, `xorshift` | Veikko Sariola, after George Marsaglia and John Metcalf | CC BY-NC-SA 4.0, from codebase64.net | `algorithms/rng.md` |
+| SID model detection | SounDemon, after a tip from Dag Lem; put together by FTC | CC BY-NC-SA 4.0, from codebase64.net | `sid/model-detect.md` |
+| The shape of the C= sign | Alien426, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Commodore_C%3D_logo.svg) | CC BY-SA 4.0 | the balloon programs in `sprites/`, `display-modes/file-formats.md` |
+| The small balloon sprite, 63 bytes | Commodore Business Machines, [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!" | Commodore's copyright; no free license known | `examples/kickassembler-sprite.md`, `effects/text-without-bad-lines.md`, and `collisions`, `cost`, `display`, `layers` and `masking` in `sprites/` |
+
+The routines were written again for Kick Assembler, and some were changed to fit the example. The C= sign itself is a trademark of its owner.
 
 ## mist64/c64ref
 
@@ -137,16 +160,65 @@ syntax summaries in our own words. Respective upstream sources:
 - **CA65 / cc65** — cc65 contributors; https://cc65.github.io/ (zlib license)
 - **64tass** — Soci/Singular; https://sourceforge.net/projects/tass64/
 
+## Articles and sites
+
+| who | what | where |
+|---|---|---|
+| Christian Bauer | "The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64": bad lines, borders, sprites and the timing of the VIC-II | [pc.sux.org](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf) |
+| Pasi Ojala | C= Hacking 4 to 7: FLI, sprite stretching, open borders, DYCP, tech-tech; the packer Pucrunch | [www.ffd2.com](http://www.ffd2.com/fridge/chacking/), [a1bert.kapsi.fi](https://a1bert.kapsi.fi/Dev/pucrunch/) |
+| Marek Klampar | C= Hacking 7: FLD | [www.ffd2.com](http://www.ffd2.com/fridge/chacking/c=hacking7.txt) |
+| Bruce Vrieling | C= Hacking 3: rasters | [www.ffd2.com](http://www.ffd2.com/fridge/chacking/c=hacking3.txt) |
+| Philip Timmermann | The colors of the VIC-II: the pepto palette and Colodore | [www.pepto.de](https://www.pepto.de/projects/colorvic/), [www.colodore.com](https://www.colodore.com/) |
+| Ilkka Sjöstedt | Old VIC-II colors and color blending | [ilesj.wordpress.com](https://ilesj.wordpress.com/2016/03/30/old-vic-ii-colors-and-color-blending/) |
+| Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops and IRQ loaders; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
+| Linus Åkesson (lft) | Bit streams; the loader Spindle; Sidreloc | [www.linusakesson.net](https://www.linusakesson.net/) |
+| Jon Woods (Kodiak) | Graphics that use luma; games in ECM | [kodiak64.co.uk](https://kodiak64.co.uk/) |
+| Piotr Fusik | RECOIL: how more than 100 picture formats are stored (MIT) | [recoil.sourceforge.net](https://recoil.sourceforge.net/), [sourceforge.net](https://sourceforge.net/p/recoil/code/) |
+| The writers of C64-Wiki | Graphics modes, NUFLI, comparison of IRQ loaders (GFDL) | [www.c64-wiki.com](https://www.c64-wiki.com/) |
+| The writers of the NESdev Wiki | Unofficial opcodes, and how to save cycles on a 6502 | [www.nesdev.org](https://www.nesdev.org/wiki/) |
+| The VICE team | Test programs and notes from real machines | [svn.code.sf.net](https://svn.code.sf.net/p/vice-emu/code/testprogs/) |
+| The High Voltage SID Collection | The tunes' home, and the description of the SID file | [www.hvsc.c64.org](https://www.hvsc.c64.org/) |
+| CSDb and its users | Who made which release, and when | [csdb.dk](https://csdb.dk/) |
+| Pouët and scene.org | Names, dates and the released programs | [www.pouet.net](https://www.pouet.net/), [files.scene.org](https://files.scene.org/) |
+| DaCapo | The demo *RGBA*, run and measured for `display-modes/hires-color-mixing.md` | [www.pouet.net](https://www.pouet.net/prod.php?which=57524) |
+| Lethargy | The demo *Colors*, studied for `display-modes/rgbx.md` | [csdb.dk](https://csdb.dk/release/?id=262141) |
+| Michiel Boland | A capture of *Colors* from a real C64 | [www.youtube.com](https://www.youtube.com/watch?v=EDLYyN89HOo) |
+| commodore.ca, vincenzoscarpa.it and the Asimov archive | Scans of the original manuals | [www.commodore.ca](https://www.commodore.ca/), [www.vincenzoscarpa.it](https://www.vincenzoscarpa.it/), [mirrors.apple2.org.za](https://mirrors.apple2.org.za/) |
+
+## Tools
+
+The pages in `tools/`, `toolchains/` and `algorithms/packers.md` describe these programs, from their makers' own pages.
+
+| kind | programs and makers |
+|---|---|
+| Assemblers and compilers | [64tass copy](https://github.com/andrzejsliwa/64tass) kept by Andrzej Śliwa, with its [manual](https://tass64.sourceforge.net/); [ACME copy](https://github.com/meonwax/acme) kept by meonwax; [cc65](https://github.com/cc65/cc65); [oscar64](https://github.com/drmortalwombat/oscar64) by drmortalwombat; [llvm-mos](https://github.com/llvm-mos/llvm-mos-sdk); [Prog8](https://github.com/irmen/prog8) by Irmen de Jong, with its [manual](https://prog8.readthedocs.io/); [Millfork](https://github.com/KarolS/millfork) by Karol Stasiak |
+| Work on the C64 itself | [Turbo Macro Pro, TMPx and TMPview](https://turbo.style64.org/) and [DirMaster](https://style64.org/dirmaster) from Style |
+| Emulators | [Hoxs64](https://www.hoxs64.net/) by David Horrocks; [CCS64](http://www.ccs64.com/) by Per Håkan Sundell |
+| Debuggers and disassemblers | [Retro Debugger](https://github.com/slajerek/RetroDebugger) by slajerek; [IceBro Lite](https://github.com/Sakrac/IceBroLite) by Carl-Henrik Skårstedt; [C64 Studio](https://github.com/GeorgRottensteiner/C64Studio) by Georg Rottensteiner ([site](https://www.georg-rottensteiner.de/en/index.html), [downloads](https://endurion.itch.io/c64studio)); [Regenerator 2000](https://github.com/ricardoquesada/regenerator2000) by Ricardo Quesada; [JC64dis](https://github.com/ice00/jc64) by ice00; [IDA](https://hex-rays.com/ida-pro) by Hex-Rays ([manual](https://docs.hex-rays.com/)) |
+| Packers | [ZX0](https://github.com/einar-saukas/ZX0) by Einar Saukas; [LZSA](https://github.com/emmanuel-marty/lzsa) by Emmanuel Marty; [TSCrunch](https://github.com/tonysavon/TSCrunch) by Antonio Savona; [ByteBoozer 2](https://github.com/luigidifraia/ByteBoozer2) by David Malmborg (HCL), this version by Luigi Di Fraia; [Exomizer](https://bitbucket.org/magli143/exomizer) by Zagon |
+| Loaders and disk images | [Bitfire and Dali](https://github.com/bboxy/bitfire) by Tobias Bindhammer (Bitbreaker) and others; [Sparkle](https://github.com/spartaomg/Sparkle2) by Sparta; Krill's Loader by Krill; [mkd64](https://github.com/Zirias/c64_tool_mkd64) by Felix Palmen |
+| Graphics | [Pixcen](https://github.com/Hammarberg/pixcen) by Hammarberg; [Multipaint](https://multipaint.kameli.net/); [CharPad and SpritePad](https://subchristsoftware.itch.io/) by Subchrist Software; [Spritemate](https://github.com/Esshahn/spritemate) by Ingo Hinterding ([site](https://www.spritemate.com/)); [VChar64](https://github.com/ricardoquesada/vchar64) by Ricardo Quesada; [Petmate](https://github.com/nurpax/petmate) by Janne Hellsten; [Petmate 9](https://github.com/wbochar/petmate9) by wbochar; [NUFLIX Studio](https://github.com/cobbpg/nuflix-studio) by Patai Gergely; [png2prg](https://github.com/staD020/png2prg) by staD020; [Convertron3000](https://github.com/fieserWolF/convertron3000) by fieserWolF; [SPOT](https://github.com/spartaomg/SPOT) by Sparta; [retropixels](https://github.com/micheldebree/retropixels) by Michel de Bree |
+| Music | [SID Factory II](https://github.com/Chordian/sidfactory2) by JCH (Jens-Christian Huus), Laxity and others ([site](https://blog.chordian.net/sf2/)); [DeepSID](https://deepsid.chordian.net/); [siddump](https://github.com/cadaver/siddump) and GoatTracker by Cadaver; [CheeseCutter](https://github.com/theyamo/CheeseCutter) by Abaddon; [Furnace](https://github.com/tildearrow/furnace) by tildearrow; [defMON](https://defmon.vandervecken.com/) by Hack n' Trade; [Music Studio](https://martin-piper.itch.io/musicstudio) by Martin Piper; SID-Wizard by Hermit; SDI by SHAPE |
+| The C64 Ultimate and other hardware | [Ultimate firmware](https://github.com/GideonZ/1541ultimate) and its [documentation](https://1541u-documentation.readthedocs.io/) by Gideon Zweijtzer; [SD2IEC copy](https://github.com/rkrajnc/sd2iec) kept by Rok Krajnc; [The Final Replay](https://www.oxyron.de/html/freplay.html) by Graham |
+
+The makers of the older programs for the C64 are named in the tables in `tools/`.
+
 ## Codebase64 Wiki
 
 - Site: https://codebase64.net/
 - License: CC Attribution-NonCommercial-Share Alike 4.0 International
   (https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- Contributors: community-authored wiki
+- Contributors: many. The authors named on the articles used here are Achim,
+  Bitbreaker, Cadaver, Compyx, Conrad, Cruzer, EternityForest, FTC,
+  Gordian, JackAsser, Johan Forslöf (doynax), Krill, lft, MagerValp, mixer,
+  Monte Carlos, Ninja, Oswald, Richard Bayliss, Sokrates, SounDemon,
+  Sven Goldt and Marko Mäkelä, Ullrich von Bassewitz, Veikko Sariola, Verz,
+  White Flame and Wil.
 
 Pages in this repository that extract or summarize content from Codebase64
 carry the same CC BY-NC-SA 4.0 license as the source. Each such page notes
-the origin in its `## sources` section. No verbatim text is reproduced;
+the origin in its `## sources` section. No verbatim text is reproduced, and
+code only where it is listed under "Code and drawings by others";
 content is distilled into compact tables and bullets per AGENTS.md rules.
 
 ## Toolchain documentation

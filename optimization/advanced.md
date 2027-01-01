@@ -53,4 +53,4 @@ The whole program: [../examples/optimization/advanced.asm](../examples/optimizat
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- background: codebase64.net, [Advanced optimizing](https://codebase64.net/doku.php?id=base:advanced_optimizing) — CC BY-NC-SA 4.0
+- background: codebase64.net, [Advanced optimizing](https://codebase64.net/doku.php?id=base:advanced_optimizing), by Bitbreaker — CC BY-NC-SA 4.0

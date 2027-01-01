@@ -11,6 +11,19 @@ The facts are tested. Most pages have a program that runs in the emulator VICE, 
 
 All source code is for Kick Assembler.
 
+## What this is for
+
+Almost everything you need to know about programming the C64 has already been found out and written down, but it is spread over wikis, articles, magazines, manuals, forums and source code. C64 Atlas has four aims:
+
+- **Use what exists.** Collect that knowledge in one place, free for everybody.
+- **Avoid passing on mistakes.** Articles and listings can have bugs, and a bug is easily copied from page to page. Here code is run and facts are checked before a page is marked as verified. Errors found in a source are listed with the evidence in [sources/README.md](sources/README.md#known-source-errors), so that others can avoid them too. This repository can have mistakes as well: please report them.
+- **Add what is missing.** Fill the gaps with new pages, measurements and programs.
+- **Be one place to point an AI agent to.** An agent that helps you write C64 code can find the technical documentation here, and does not have to guess.
+
+The knowledge belongs to the people who found it and shared it. C64 Atlas does not claim their discoveries as its own and is not meant to replace their sites: follow the links and visit them. Every page names its sources, and [ATTRIBUTION.md](ATTRIBUTION.md) lists the people, sites, manuals and programs behind the whole collection. It also says which parts are built on somebody else's code or data, and under which license.
+
+Is your work used here without your name, or with a wrong name or link? Or do you not want it used? [Open an issue](https://github.com/flemming-n-larsen/c64-ctx/issues), and it will be corrected or removed.
+
 ## Where to start
 
 | you want to | start here |
@@ -71,17 +84,7 @@ Read [AGENTS.md](AGENTS.md) first. Search [ROUTE.md](ROUTE.md) for a topic or [S
 
 ## Sources
 
-The facts are compared with, or started from, the work of others:
-
-- [mist64/c64ref](https://github.com/mist64/c64ref) (Michael Steil, BSD 2-Clause): CPU, memory, I/O, KERNAL, ROM, character set, colors
-- [codebase64.net](https://codebase64.net/) (CC BY-NC-SA 4.0): effects, game programming, math, algorithms, optimization, SID, music, tools
-- [c64-wiki.com](https://www.c64-wiki.com/) (GFDL): graphics modes and how the unofficial ones work
-- C64 Programmer's Reference Guide (Commodore, 1982): how BASIC V2 works
-- Original manuals from Commodore and others: VIC-II geometry, 1351 mouse, Passport MIDI, and how the 1541 works
-- HVSC SID File Format Description: how PSID and RSID files are built, and their limits
-- The manuals of Kick Assembler, ACME, 64tass and ca65: the `asm/` pages
-
-[ATTRIBUTION.md](ATTRIBUTION.md) has the full credits.
+[ATTRIBUTION.md](ATTRIBUTION.md) credits everybody whose work is used. [sources/README.md](sources/README.md) tells how far each source is trusted, and which errors were found in them.
 
 ## License
 

@@ -104,4 +104,4 @@ generatorEnd:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- background: codebase64.net, [Speedcode](https://codebase64.net/doku.php?id=base:speedcode) — CC BY-NC-SA 4.0
+- background: codebase64.net, [Speedcode](https://codebase64.net/doku.php?id=base:speedcode), by Cruzer — CC BY-NC-SA 4.0

@@ -73,4 +73,4 @@ The whole program: [../examples/optimization/sizecoding.asm](../examples/optimiz
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- background: codebase64.net, [Sizecoding](https://codebase64.net/doku.php?id=base:sizecoding) — CC BY-NC-SA 4.0
+- background: codebase64.net, [Sizecoding](https://codebase64.net/doku.php?id=base:sizecoding), by Gordian — CC BY-NC-SA 4.0

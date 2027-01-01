@@ -127,4 +127,4 @@ system: {                       // changes A and X
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [How to calculate your own SID frequency table](https://codebase64.net/doku.php?id=base:how_to_calculate_your_own_sid_frequency_table) — CC BY-NC-SA 4.0
+- idea: codebase64.net, [How to calculate your own SID frequency table](https://codebase64.net/doku.php?id=base:how_to_calculate_your_own_sid_frequency_table), by FTC — CC BY-NC-SA 4.0

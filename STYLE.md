@@ -162,6 +162,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 - A page MUST NOT be deleted before its subject has a new home: a tested page that covers it, or a row in [TOPICS.md](TOPICS.md). Links to it MUST then point to the page that covers it.
 - The corpus MUST be self-contained: everything important stands here, in our own words and with our own tested code. An outside link is a source or further reading, never the answer, because outside pages disappear. Pages in `tools/` link to the programs, but MUST say themselves what each one does and how to use its result.
 - Public pages that a page builds on MUST be credited in `## sources` with name, author when known, link and license. Text and code MUST NOT be copied unless the license allows it.
+- Every site in `## sources` MUST also be credited in [ATTRIBUTION.md](ATTRIBUTION.md), with the people behind it; the audit checks the site. Code, data or drawings that follow the work of somebody else closely MUST have a row under `## Code and drawings by others` there. Pages MUST NOT call such parts our own.
 - A fact MUST NOT be corrected from memory. A correction needs a test or a primary source; otherwise the statement is deleted once the check is done. Questions, guesses and notes about earlier errors MUST NOT be kept.
 
 ## example-files

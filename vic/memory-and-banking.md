@@ -117,4 +117,4 @@ colors: .byte 0, 11, 2, 6
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- same calculation: codebase64.net, [Quick VIC-II Screen Setup](https://codebase64.net/doku.php?id=base:quick_vicii_screen_setup) — CC BY-NC-SA 4.0
+- same calculation: codebase64.net, [Quick VIC-II Screen Setup](https://codebase64.net/doku.php?id=base:quick_vicii_screen_setup), by White Flame — CC BY-NC-SA 4.0

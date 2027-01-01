@@ -88,4 +88,4 @@ bits: .byte 0
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
-- idea: codebase64.net, [RAM beneath $00 and $01](https://codebase64.net/doku.php?id=base:ram_beneath_00_and_01) — CC BY-NC-SA 4.0. The code is this repository's own.
+- idea: codebase64.net, [RAM beneath $00 and $01](https://codebase64.net/doku.php?id=base:ram_beneath_00_and_01), by Sven Goldt and Marko Mäkelä — CC BY-NC-SA 4.0. The code is this repository's own.

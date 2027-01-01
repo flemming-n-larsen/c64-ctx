@@ -103,4 +103,4 @@ mul8table_end:
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [Seriously fast multiplication](https://codebase64.net/doku.php?id=base:seriously_fast_multiplication) — CC BY-NC-SA 4.0. The code is this repository's own.
+- idea: codebase64.net, [Seriously fast multiplication](https://codebase64.net/doku.php?id=base:seriously_fast_multiplication), by JackAsser — CC BY-NC-SA 4.0. The code is this repository's own.

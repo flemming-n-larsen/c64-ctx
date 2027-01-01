@@ -74,4 +74,4 @@ The program only reaches `right` when one plot takes exactly 29 cycles, measured
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
-- idea: codebase64.net, [16x16 Char Matrix](https://codebase64.net/doku.php?id=base:16x16_char_matrix) — CC BY-NC-SA 4.0
+- idea: codebase64.net, [16x16 Char Matrix](https://codebase64.net/doku.php?id=base:16x16_char_matrix), by Monte Carlos — CC BY-NC-SA 4.0

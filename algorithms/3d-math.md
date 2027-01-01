@@ -118,5 +118,5 @@ m2: adc quarter,y
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
-- idea: codebase64.net, [3D rotation](https://codebase64.net/doku.php?id=base:3d_rotation) — CC BY-NC-SA 4.0
-- idea: codebase64.net, [Backface culling](https://codebase64.net/doku.php?id=base:backface_culling) — CC BY-NC-SA 4.0. The code is this repository's own.
+- idea: codebase64.net, [3D rotation](https://codebase64.net/doku.php?id=base:3d_rotation), by Oswald and Bitbreaker — CC BY-NC-SA 4.0
+- idea: codebase64.net, [Backface culling](https://codebase64.net/doku.php?id=base:backface_culling), by Bitbreaker, with a part by JackAsser — CC BY-NC-SA 4.0. The code is this repository's own.
