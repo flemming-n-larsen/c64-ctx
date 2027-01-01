@@ -244,6 +244,6 @@ seen: .byte 0
 - interrupts: [../../irq/overview.md](../../irq/overview.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../../scripts/test-vice.ps1](../../scripts/test-vice.ps1) and [../../scripts/lib/measure.asm](../../scripts/lib/measure.asm), run against the example on this page.
 - c64ref: [6502/cpu_6502.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/6502/cpu_6502.txt): names of the flags
 - The code is this repository's own.
