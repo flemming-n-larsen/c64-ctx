@@ -7,10 +7,13 @@ summary: "Write and read a file byte by byte, and ask the drive whether it went 
 keywords: [file I/O, OPEN, CHKIN, CHKOUT, sequential file, drive status, error channel]
 ---
 
+# Files byte by byte
+How to write and read a file on disk one byte at a time with the KERNAL, and how to ask the drive whether it went well. You can also look up the error numbers and the answers of the drive.
+
 ## facts
-- `OPEN` gives a file a number. `CHKIN` or `CHKOUT` then makes it the source of `CHRIN` or the target of `CHROUT`. `CLRCHN` goes back to keyboard and screen, and `CLOSE` ends it.
-- `OPEN` does not tell that a file is missing. The carry is clear, and only the drive knows. Ask it through channel 15.
-- After the last byte, `READST` gives `$40`. Look at it after every `CHRIN`.
+- `OPEN` gives a file a number. Then `CHKIN` makes the file the source of `CHRIN`, or `CHKOUT` makes it the target of `CHROUT`. `CLRCHN` goes back to keyboard and screen, and `CLOSE` closes the file.
+- `OPEN` does not tell you that a file is missing. The carry is clear, and only the drive knows. Ask the drive through channel 15.
+- After the last byte, `READST` gives `$40`. Check it after every `CHRIN`.
 - To load or save a whole piece of memory, use `LOAD` and `SAVE`: see [../tasks/load-save-file.md](../tasks/load-save-file.md).
 
 ## lookup
@@ -105,20 +108,20 @@ error:
 ```
 
 ## constraints
-- A file that was written MUST be closed, or it cannot be read later.
+- You MUST close a file that you wrote, or it cannot be read later.
 - Channels 2 to 14 are for files. Channel 15 takes commands and gives the status. Channels 0 and 1 are for `LOAD` and `SAVE`.
 - Names use PETSCII. In Kick Assembler: `.encoding "petscii_upper"`.
-- `CHRIN` MUST NOT be called after the last byte.
+- You MUST NOT call `CHRIN` after the last byte.
 - The KERNAL is slow: see [../tasks/load-save-file.md](../tasks/load-save-file.md). For more than a high score table, load whole files, or use a fast loader.
-- After an error from `OPEN`, `CLOSE` the file number too.
+- If `OPEN` gives an error, `CLOSE` the file number too.
 
 ## verification
 - Covers: writing, reading and three errors with a 1541, in VICE. Real hardware has not been run.
-- 250 bytes are written and read back. A missing file, an existing file and a missing drive give the answers in the tables.
+- The test writes 250 bytes and reads them back. A missing file, an existing file and a missing drive give the answers in the tables.
 - The other error numbers were read in the KERNAL listing at `$F6FB`, and the status bits in the Programmer's Reference Guide.
 - `scripts/test-sources.ps1` compares every address with c64ref.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects error 4 from a missing drive.
+- A copy that expects error 4 from a missing drive fails the test, as it should.
 
 ## links
 - whole files: [../tasks/load-save-file.md](../tasks/load-save-file.md)

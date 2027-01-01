@@ -7,6 +7,9 @@ summary: "Documented 6502 opcode semantics: operation class, flag effects, cycle
 keywords: [instruction set, mnemonics, opcodes, flag effects, cycle counts]
 ---
 
+# All documented instructions
+Every documented instruction of the 6502. Look one up to find its opcode, its size in bytes, how many cycles it takes, and which flags it changes.
+
 ## operation-classes
 | class | mnemonics | flags commonly affected | notes |
 |---|---|---|---|
@@ -23,11 +26,13 @@ keywords: [instruction set, mnemonics, opcodes, flag effects, cycle counts]
 
 ## instruction-set
 
-Key — `bytes`: instruction length including opcode byte; `cycles`: base machine cycles; `cycle-notes`: `+p` = +1 cycle if page boundary crossed; `+b` = +1 if branch taken (same page), +2 if taken and page crossed.
+In the table, `bytes` is the length of the instruction including the opcode byte, and `cycles` is the basic number of machine cycles. The column `cycle-notes` shows what can come on top:
+- `+p` = +1 cycle if a page boundary is crossed
+- `+b` = +1 if the branch is taken (same page), +2 if it is taken and a page is crossed
 
-Mode abbreviations: `imp` implied; `acc` accumulator; `imm` immediate; `zp` zero page; `zpx` zero page,X; `zpy` zero page,Y; `abs` absolute; `abx` absolute,X; `aby` absolute,Y; `ind` indirect; `izx` indexed indirect (addr,X); `izy` indirect indexed (addr),Y; `rel` relative.
+The addressing modes are shortened: `imp` implied; `acc` accumulator; `imm` immediate; `zp` zero page; `zpx` zero page,X; `zpy` zero page,Y; `abs` absolute; `abx` absolute,X; `aby` absolute,Y; `ind` indirect; `izx` indexed indirect (addr,X); `izy` indirect indexed (addr),Y; `rel` relative. They are explained in [addressing-modes.md](addressing-modes.md).
 
-Flags notation: `—` = none affected; `all` = all flags restored from stack (RTI, PLP); named flags = those bits updated.
+In the flags column, `—` means that no flag is affected, and `all` means that all flags are restored from the stack (RTI, PLP). Otherwise the named flags are updated.
 
 | mnemonic | mode | opcode | bytes | cycles | cycle-notes | flags |
 |---|---|---|---:|---:|---|---|
@@ -184,15 +189,15 @@ Flags notation: `—` = none affected; `all` = all flags restored from stack (RT
 | `TYA` | `imp` | `$98` | 1 | 2 | | N,Z |
 
 ## constraints
-- Agents MUST cite exact mnemonic behavior from the local 6502 CPU pages when explaining flag updates.
-- Agents MUST NOT use 65C02-only opcodes as baseline C64 6502-family instructions.
-- Code that uses decimal mode SHOULD explicitly `CLD` when returning to code that expects binary arithmetic.
-- `BRK` sets the `I` flag in `P` and pushes `PC+2` and `P` (with the `B` bit forced to 1 in the stack copy) then vectors through `$FFFE/$FFFF`; the byte after the `BRK` opcode is skipped on `RTI` return.
-- `BIT` sets `N` from bit 7 of the memory operand, `V` from bit 6, and `Z` from the result of `A AND operand` — without modifying `A`.
-- `LSR` always clears `N` (shifts 0 into bit 7); `ROR` sets `N` from the old `C` bit rotated in.
+- When agents explain how flags change, they MUST cite the exact behavior from the 6502 pages here.
+- Agents MUST NOT use opcodes that only the 65C02 has as if the C64 had them.
+- Code that uses decimal mode SHOULD run `CLD` before it returns to code that expects binary arithmetic.
+- `BRK` pushes `PC+2` and then `P` (with the `B` bit forced to 1 in the copy on the stack). It also sets the `I` flag in `P`, and jumps through the vector at `$FFFE/$FFFF`. When `RTI` returns, the byte after the `BRK` opcode is skipped.
+- `BIT` sets `N` from bit 7 of the memory operand, `V` from bit 6, and `Z` from the result of `A AND operand`. It does not change `A`.
+- `LSR` always clears `N`, because it shifts 0 into bit 7. `ROR` sets `N` from the old `C` bit, which it rotates in.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 151 documented opcodes, each with mnemonic, mode, bytes, cycles, page/branch penalty and flags.
+- `scripts/test-sources.ps1` compares all 151 documented opcodes with mist64/c64ref at commit `d9e288a9`: mnemonic, mode, bytes, cycles, page/branch penalty and flags.
 
 ## links
 

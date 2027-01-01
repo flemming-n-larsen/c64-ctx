@@ -7,11 +7,14 @@ summary: "What goes in and comes out of every KERNAL call, and which registers i
 keywords: [KERNAL registers, clobbered registers, calling convention, inputs, outputs, MEMTOP, VECTOR]
 ---
 
+# What KERNAL calls take, give and change
+For every KERNAL call: what you put in the registers before it, what you get back, and which registers it changes. Check it before you keep a value in A, X or Y across a call.
+
 ## facts
-- A call changes only the registers in the last column. All others are as before.
-- `CHROUT`, `CIOUT`, `SETNAM`, `SETLFS` and `SETTIM` change no register at all. `CHRIN` and `ACPTR` keep X and Y, so X or Y can count bytes in a loop.
-- The Programmer's Reference Guide says for some calls that they change more than they do: `CHROUT` changes A, `CHRIN` and `ACPTR` change X. The ROM does not.
-- C means the carry flag. X/Y means an address, low byte in X and high byte in Y.
+- A call changes only the registers in the last column. All the others stay as they were.
+- `CHROUT`, `CIOUT`, `SETNAM`, `SETLFS` and `SETTIM` change no register at all. `CHRIN` and `ACPTR` keep X and Y, so you can count bytes in a loop with X or Y.
+- For some calls, the Programmer's Reference Guide says that they change more than they do. It says that `CHROUT` changes A, and that `CHRIN` and `ACPTR` change X. The ROM does not.
+- C means the carry flag. X/Y means an address, with the low byte in X and the high byte in Y.
 
 ## lookup
 ### Files and channels
@@ -79,21 +82,21 @@ This is a test of the tables, not a routine to copy. The columns `A` to `C` hold
 The whole program: [../examples/kernal/registers.asm](../examples/kernal/registers.asm)
 
 ## constraints
-- Flags are not in the tables. The carry only means something where it says so.
+- The tables do not show what happens to the flags. The carry only means something where the table says so.
 - `CHRIN` from the keyboard waits until the user presses RETURN. `GETIN` does not wait.
-- `RAMTAS` also clears the vectors. `RESTOR` MUST follow before an interrupt comes.
-- `SETTMO` only has a use with an IEEE-488 cartridge.
-- `OPEN`, `LOAD` and `SAVE` can also use RS-232 or tape. That was not run.
-- Interrupts of the KERNAL keep all registers. Your own interrupt must do that too, or these tables are worth nothing.
+- `RAMTAS` also clears the vectors. You MUST call `RESTOR` after it, before an interrupt comes.
+- `SETTMO` is only useful with an IEEE-488 cartridge.
+- `OPEN`, `LOAD` and `SAVE` can also use RS-232 or tape. That has not been tested.
+- The interrupts of the KERNAL keep all registers. Your own interrupt must do that too, or you cannot trust these tables.
 
 ## verification
 - Covers: which registers each of the 39 calls changes, in VICE. Real hardware has not been run.
-- Every call is made twice with other values in the registers that are not inputs. Exactly the registers in the table must be the same afterwards.
-- It was run with an empty disk in a 1541: a file is written, read, saved and loaded. `STOP` was not pressed here; that case is in [time-irq.md](time-irq.md).
+- The test makes every call twice, with other values in the registers that are not inputs. Exactly the registers in the table must be the same afterwards.
+- It runs with an empty disk in a 1541: a file is written, read, saved and loaded. `STOP` is not pressed here. That case is in [time-irq.md](time-irq.md).
 - `scripts/test-sources.ps1` compares every address with c64ref.
 - The case of `CLOSE` with more files was read in the KERNAL listing at `$F2F2`.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every row is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with the claim of the manual that `CHROUT` changes A.
+- A copy with the claim of the manual that `CHROUT` changes A fails the test, as it should.
 
 ## links
 - all calls by address: [jump-table.md](jump-table.md)

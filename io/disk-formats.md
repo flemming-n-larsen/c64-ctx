@@ -7,11 +7,14 @@ summary: "How a 1541 disk is laid out: tracks, free sectors, directory, files; r
 keywords: [D64, disk layout, directory, BAM, track and sector, read sector, D71, D81]
 ---
 
+# How a disk is laid out
+What is where on a 1541 disk: the sectors, the list of free sectors, the directory and the files. With it you can read any sector yourself, and read `.d64`, `.d71` and `.d81` images.
+
 ## facts
-- A disk has 35 tracks with 17 to 21 sectors of 256 bytes. The outer tracks are longer and hold more.
+- A disk has 35 tracks. Each track has 17 to 21 sectors of 256 bytes. The outer tracks are longer and hold more.
 - Track 18 holds the list of free sectors and the directory. The files begin next to it, on track 17.
-- A file is a chain. The first two bytes of a sector say where the next one is, and 254 bytes are left for data.
-- The drive puts the sectors of a file 10 apart on a track, so that the slow bus has time in between.
+- A file is a chain of sectors. The first two bytes of each sector say where the next one is, which leaves 254 bytes for data.
+- The drive places the sectors of a file 10 apart on a track, so that the slow bus has time in between.
 - A `.d64` file holds these sectors one after the other: track 1 sector 0, track 1 sector 1, and so on.
 
 ## lookup
@@ -22,7 +25,7 @@ keywords: [D64, disk layout, directory, BAM, track and sector, read sector, D71,
 | 25–30 | 18 | 0–17 |
 | 31–35 | 17 | 0–16 |
 
-683 sectors together, and 664 of them for files: 168,656 bytes.
+That makes 683 sectors, and 664 of them are for files: 168,656 bytes.
 
 ### Track 18, sector 0
 | offset | holds |
@@ -132,19 +135,21 @@ readsector: {
 ```
 
 ## constraints
-- `U1` takes the numbers of channel, drive, track and sector as text.
-- One buffer MUST be open before `U1`, and both files MUST be closed afterwards.
-- A program that writes sectors itself can destroy the disk. Only reading is shown here.
+- `U1` is the command that reads a sector. It takes the numbers of the channel, drive, track and sector as text.
+- You MUST open one buffer before you send `U1`, and you MUST close both files afterwards.
+- A program that writes sectors itself can destroy the disk. This page only shows how to read.
 - The directory has room for 144 files.
-- The layout of free sectors and directory is that of the 1541. The 1571 has a second list for side 2, and the directory of the 1581 is on track 40.
+- The layout of the free sectors and the directory is the one of the 1541. The 1571 has a second list for side 2, and the directory of the 1581 is on track 40.
 
 ## verification
 - Covers: the tables for the 1541, in VICE with its true drive. Real hardware has not been run.
-- A new disk in a 1541 gets a file of 302 bytes. The program reads the sectors itself and compares: the free sectors of all 35 tracks, name and ID, the directory entry, and the two sectors of the file.
+- The test saves a file of 302 bytes on a new disk in a 1541. The program then reads the sectors itself and compares the free sectors of all 35 tracks, the name and ID, the directory entry, and the two sectors of the file.
 - The sizes of the three images, and the types `$81` to `$83`, were read from images made with c1541 of VICE 3.11.
-- The layout of the 1571 and 1581 was read from images that c1541 made, with a file on them. The longer `.d64` files were made by hand, and c1541 reads them. The places for REL were read after a 1541 in VICE had made such a file.
+- The layout of the 1571 and 1581 was read from images that c1541 made, with a file on them.
+- The longer `.d64` files were made by hand, and c1541 reads them.
+- The places for REL were read after a 1541 in VICE had made such a file.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with 18 sectors in the inner tracks.
+- A copy with 18 sectors in the inner tracks fails the test, as it should.
 
 ## links
 - files with the KERNAL: [../kernal/file-io.md](../kernal/file-io.md)

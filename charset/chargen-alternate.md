@@ -7,12 +7,15 @@ summary: "Glyph bytes for the alternate (lowercase) character ROM set, 8 bytes p
 keywords: [chargen ROM, lowercase set, glyph bytes, character bitmaps]
 ---
 
+# Small and capital letters in the character ROM
+The shapes of the characters in the ROM set with small letters, the alternate set. For each [screen code](screen-codes.md) you get the 8 bytes that draw the character, so you can copy or change it.
+
 ## facts
-- Alternate character set occupies ROM bytes `$0800-$0BFF` (screen codes `$00-$7F`) and `$0C00-$0FFF` (screen codes `$80-$FF`).
-- Each character is 8 bytes; each byte is one 8-pixel row, MSB = leftmost pixel, set bit = foreground.
-- Screen codes `$80-$FF` are bitwise-NOT of `$00-$7F` with one ROM exception: screen code `$80` byte 5 is `$99` not `$9D`.
-- Alternate set shows lowercase letters; selected by `$D018` bit 1 = 1, or by printing PETSCII `$0E`.
-- `sc` = screen code (ROM index); `ic` = interchange (PETSCII printable) code.
+- The alternate character set is at ROM bytes `$0800-$0BFF` (screen codes `$00-$7F`) and `$0C00-$0FFF` (screen codes `$80-$FF`).
+- Each character is 8 bytes, and each byte is one row of 8 pixels. The highest bit is the leftmost pixel. A set bit shows the text color (foreground).
+- Screen codes `$80-$FF` are the same shapes as `$00-$7F` with every bit turned over (bitwise NOT). The ROM has one exception: byte 5 of screen code `$80` is `$99`, not `$9D`.
+- The alternate set shows lowercase letters. To select it, set `$D018` bit 1 = 1, or print PETSCII `$0E`.
+- In the table, `sc` is the screen code (the index into the ROM), and `ic` is the interchange code (the printable PETSCII code).
 
 ## lookup
 | sc | ic | name | bytes |
@@ -275,13 +278,13 @@ keywords: [chargen ROM, lowercase set, glyph bytes, character bitmaps]
 | `$FF` | `$BF` | (reverse video) | `0F 0F 0F 0F F0 F0 F0 F0` |
 
 ## constraints
-- Agents MUST use screen code as the ROM index, not PETSCII/interchange code.
-- Pixel row 0 is the topmost row; row 7 is the bottommost.
-- Reverse-video entries (`$80-$FF`) are the ROM bytes verbatim, not derived at runtime.
+- Agents MUST use the screen code as the index into the ROM, not the PETSCII/interchange code.
+- Row 0 of the pixels is at the top, and row 7 at the bottom.
+- The reversed characters (`$80-$FF`) in the table are the bytes as they stand in the ROM. They were not calculated.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 2,048 glyph bytes against the ROM image, read from ROM offset `$0800`. This also proves the ROM ranges in `## facts`.
-- The `$80` byte 5 exception was checked against the ROM image by a one-off comparison of all 128 pairs; it is the only one.
+- `scripts/test-sources.ps1` compares all 2,048 glyph bytes with the ROM image of mist64/c64ref at commit `d9e288a9`, read from ROM offset `$0800`. This also proves the ROM ranges in `## facts`.
+- The exception in byte 5 of `$80` was checked once against the ROM image, by comparing all 128 pairs. It is the only one.
 
 ## links
 

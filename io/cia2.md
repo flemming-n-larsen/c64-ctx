@@ -7,11 +7,14 @@ summary: "CIA 2: VIC bank, serial bus lines, user port and NMI, with two ways to
 keywords: [CIA2, 6526, VIC bank, serial bus, user port, NMI, DD00, DD02]
 ---
 
+# CIA 2: VIC bank, serial bus and NMI
+CIA 2 chooses which part of memory the video chip sees, and it controls the lines of the serial bus that the disk drive uses. Here you can look up its registers and find two ways to change the VIC bank without disturbing the drive.
+
 ## facts
-- CIA 2 is the same chip as CIA 1, so timers, clock and control bits are in [cia1.md](cia1.md). Its interrupts are NMI, which `SEI` does not stop.
-- Port A holds the VIC bank and the lines of the serial bus in the same byte. Changing one MUST NOT change the other.
-- A `1` in an output of the serial bus pulls the line down. The inputs then read `0`.
-- The VIC bank can also be changed through `$DD02`. Then a loader can use `$DD00` alone, and the bank stays.
+- CIA 2 is the same chip as CIA 1, so its timers, clock and control bits are described in [cia1.md](cia1.md). Its interrupts are NMI, which `SEI` does not stop.
+- Port A holds the VIC bank and the lines of the serial bus in the same byte. When you change one, you MUST NOT change the other.
+- Writing `1` to an output of the serial bus pulls the line down. The inputs then read `0`.
+- You can also change the VIC bank through `$DD02`. A loader can then have `$DD00` to itself, and the bank stays.
 
 ## lookup
 | address | name | does |
@@ -69,18 +72,18 @@ setbank2: {
 
 ## constraints
 - After loading, `$DD00` is `$97`: bank 0, and the C64 holds CLOCK down. So do not write a fixed number such as `$03` while the KERNAL still uses the drive.
-- `setbank` reads and writes. If an interrupt also changes `$DD00`, one of the two can get lost. Use `setbank2` then.
+- `setbank` reads `$DD00` and then writes it. If an interrupt also changes `$DD00`, one of the two changes can get lost. In that case, use `setbank2`.
 - With `setbank2` the bank stays while the KERNAL uses the serial bus. But the KERNAL reads bits 0 and 1 as 1 and writes them back. Clear them in `$DD00` again before the next `setbank2`.
-- `IOINIT`, and so RUN/STOP with RESTORE, sets `$DD00` and `$DD02` back.
-- Writing `$81` to `$DD0D` starts NMIs, and the program needs its own handler first: see [../irq/nmi.md](../irq/nmi.md).
-- RS-232 of the KERNAL uses the user port and the timers of CIA 2.
+- `IOINIT` sets `$DD00` and `$DD02` back, and so does RUN/STOP with RESTORE.
+- Writing `$81` to `$DD0D` starts NMIs. The program needs its own handler before that: see [../irq/nmi.md](../irq/nmi.md).
+- The RS-232 routines of the KERNAL use the user port and the timers of CIA 2.
 
 ## verification
 - Covers: VIC bank and serial lines, in VICE. Real hardware has not been run.
-- All four banks in both ways: the byte that the VIC-II reads shows the bank. CLOCK and DATA pulled down and free, with no drive connected.
-- ATN, the user port and RS-232 were not run.
+- All four banks were tested in both ways: the byte that the VIC-II reads shows which bank it is in. CLOCK and DATA were pulled down and set free, with no drive connected.
+- ATN, the user port and RS-232 have not been tested.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that writes to the wrong register.
+- A copy that writes to the wrong register fails the test, as it should.
 
 ## links
 - what lies in a bank: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)

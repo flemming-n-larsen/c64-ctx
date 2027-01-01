@@ -7,6 +7,9 @@ summary: "Every KERNAL jump table entry with address and category; a route table
 keywords: [jump table, KERNAL API, entry points, call addresses]
 ---
 
+# All KERNAL calls
+Every call of the KERNAL with its address and a few words on what it does. Use it to find the call you need, or to see what a `JSR` to one of these addresses does.
+
 ## lookup
 | address | symbol | category | compact purpose |
 |---:|---|---|---|
@@ -51,11 +54,11 @@ keywords: [jump table, KERNAL API, entry points, call addresses]
 | `$FFF3` | `IOBASE` | `MEM` | Return I/O base address. |
 
 ## constraints
-- This table does not tell what goes in and out. For that, see [registers.md](registers.md).
+- This table does not tell you what goes in and comes out. For that, see [registers.md](registers.md).
 - `IEEE` in the category column covers the serial bus calls.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: address and symbol of all 39 calls.
+- `scripts/test-sources.ps1` compares the address and symbol of all 39 calls with mist64/c64ref at commit `d9e288a9`.
 
 ## links
 

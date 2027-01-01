@@ -7,13 +7,18 @@ summary: "The 105 undocumented NMOS opcodes: bytes, flags, and the documented co
 keywords: [illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable]
 ---
 
+# Undocumented instructions
+The CPU of the C64 has 105 opcodes that its documentation does not mention, also called illegal opcodes. Here you can look up what each one does, which documented code it equals, and which ones you should not rely on.
+
 ## facts
 - The NMOS 6510 in the C64 has 105 undocumented opcodes.
 - Most of them combine two documented instructions; see `## equivalents`.
 - `JAM` stops the CPU until a reset.
-- Flag column: `*` = affected, `0`/`1` = forced, `-` = unaffected.
-- Kick Assembler 5.25 accepts every mnemonic below except `JAM`. It also accepts `ALR`, `DCM`, `INS`, `ISB`, `AXS`, `AHX`, `TAS`, `ANE` and `LXA`, but not `HLT`, `KIL`, `ASO` or `LSE`. `ANC2` gives `$2B` and `SBC2` gives `$EB`.
-- For `NOP` with an operand, Kick Assembler picks `$80`, `$04`, `$14`, `$0C` or `$1C`. Write other variants with `.byte`.
+- In the flag column, `*` = affected, `0`/`1` = forced, `-` = unaffected.
+- Kick Assembler 5.25 accepts every mnemonic below except `JAM`. It also accepts `ALR`, `DCM`, `INS`, `ISB`, `AXS`, `AHX`, `TAS`, `ANE` and `LXA`, but not `HLT`, `KIL`, `ASO` or `LSE`.
+- V in the column `operation` is a value that the instruction brings itself: for `SHA` the high byte of the address + 1, and for `XAA` a constant. See `## unstable-opcodes`.
+- `ANC2` gives `$2B` and `SBC2` gives `$EB`.
+- For `NOP` with an operand, Kick Assembler picks `$80`, `$04`, `$14`, `$0C` or `$1C`. Write the other variants with `.byte`.
 
 ## lookup
 | mnemonic | opcodes | operation | flags `NV-BDIZC` | alt names |
@@ -41,8 +46,8 @@ keywords: [illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable]
 | `XAA` | `$8B #$nn` | (A ∨ V) ∧ X ∧ M → A | `*-----*-` | VICE, groepaz: ANE |
 
 ## nop-variants
-- Illegal `NOP` opcodes consume the instruction bytes without visible side effects.
-- Useful for in-place patching: replace an instruction with a matching-size NOP to disable it.
+- The illegal `NOP` opcodes take up their bytes and do nothing that you can see.
+- You can use them to switch off an instruction in a running program: write a `NOP` of the same size over it.
 
 | opcode | mode | bytes | cycles |
 |---:|---|---:|---:|
@@ -75,7 +80,7 @@ keywords: [illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable]
 | `$FC` | absolute,X | 3 | 4+ |
 
 ## equivalents
-One undocumented opcode leaves the same registers, flags and memory as the documented sequence (binary mode).
+Each undocumented opcode in this table leaves the registers, flags and memory in the same state as the documented code beside it (binary mode).
 
 | opcode | same as |
 |---|---|
@@ -100,8 +105,8 @@ One undocumented opcode leaves the same registers, flags and memory as the docum
 | `LAX #n` (`$AB`) | A = X = (A OR `$EE`) AND n |
 | `SHA`, `SHX`, `SHY` | store the register value AND (high byte of the address + 1); when the index crosses a page, the byte does not end up at the expected address |
 
-- c64ref states that `XAA` depends on the individual processor. The constant `$EE` is VICE's.
-- `XAA`, `LAX #`, `SHA`, `SHX`, `SHY` and `SHS` SHOULD NOT be used in code that must run on every C64.
+- c64ref says that the result of `XAA` depends on the individual processor. The constant `$EE` is the one VICE uses.
+- You SHOULD NOT use `XAA`, `LAX #`, `SHA`, `SHX`, `SHY` and `SHS` in code that must run on every C64.
 
 ## examples
 ```kickass
@@ -118,14 +123,15 @@ counter: .byte 0
 ```
 
 ## constraints
-- Agents MUST say that these opcodes are undocumented when they use them.
-- `JAM` MUST NOT be in a path that should return.
+- Agents that use these opcodes MUST say that they are undocumented.
+- `JAM` MUST NOT be in code that should return.
 
 ## verification
 - `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 105 undocumented opcodes with mnemonic and mode, the operation and flags per mnemonic, and bytes and cycles in `## nop-variants`.
 - The same script compares the `alt names` column with that file.
-- 91 of the 105 opcodes were executed in VICE 3.11 x64sc with six sets of input each, screen off. Registers, flags, memory and cycles equalled a separate model of `## equivalents`, with and without a crossed page. `XAA`, `LAX #`, `SHA`, `SHX` and `SHY` have no model there; `## unstable-opcodes` states what VICE did.
-- Not executed: the 12 `JAM` opcodes, `LAS` and `SHS`. Decimal mode was not run.
+- 91 of the 105 opcodes were executed in VICE 3.11 x64sc with six sets of input each, screen off. Registers, flags, memory and cycles equalled a separate model of `## equivalents`, with and without a crossed page.
+- `XAA`, `LAX #`, `SHA`, `SHX` and `SHY` have no model there. `## unstable-opcodes` states what VICE did.
+- The 12 `JAM` opcodes, `LAS` and `SHS` were not executed. Decimal mode was not run.
 - Kick Assembler's names were tested by assembling each one.
 
 ## links

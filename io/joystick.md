@@ -7,11 +7,14 @@ summary: "Read a joystick with new presses only, move an object, and keep the ke
 keywords: [joystick, fire button, control port, newly pressed, edge detection, move with joystick]
 ---
 
+# Reading a joystick
+How to read a joystick, tell a new press from a held button, and move an object with it. You also see why a stick in port 1 looks like the keyboard, and how to keep the two apart.
+
 ## facts
-- Port 2 is at `$DC00` and port 1 at `$DC01`. Five bits, and a `0` means pressed.
-- Port 1 uses the lines where the keyboard is read. The KERNAL takes a stick in port 1 for keys. Use port 2 for one player.
-- Port 2 uses the lines that choose a row of the keyboard. Write `$FF` to `$DC00` first, or the chosen row looks like a direction.
-- A menu or a jump needs the moment when fire is pressed, not that it is held. The routine gives both.
+- Port 2 is at `$DC00` and port 1 at `$DC01`. Each uses five bits, and a `0` means pressed.
+- Port 1 shares its lines with the keyboard: keys are read there. The KERNAL therefore takes a stick in port 1 for keys. For one player, use port 2.
+- Port 2 shares its lines with the keyboard too, but those lines choose a row of keys. Write `$FF` to `$DC00` first, or the chosen row looks like a direction.
+- A menu or a jump needs to know the moment when fire is pressed, not that it is held. The routine gives both.
 
 ## lookup
 | bit | pressed when 0 |
@@ -78,17 +81,17 @@ y:      .byte 100
 ```
 
 ## constraints
-- Read once per frame. If the routine runs more often, `new` is gone before the game has seen it.
-- When the interrupt of the KERNAL runs, it also writes `$DC00`. Read the stick inside your own interrupt, or with `SEI`.
-- Two opposite directions can come at the same time from a broken stick or from keys. `move` then stands still.
+- Read the stick once per frame. If the routine runs more often, `new` is gone before the game has seen it.
+- The interrupt of the KERNAL also writes `$DC00`. While it runs, read the stick inside your own interrupt, or with `SEI`.
+- A broken stick or the keyboard can give two opposite directions at the same time. `move` then stands still.
 - Keys and sticks together need care: see [keyboard-with-joysticks.md](keyboard-with-joysticks.md).
 
 ## verification
 - Covers: the routines and the key table, in VICE. Real hardware has not been run.
-- Six frames with a stick that the test moves: held, new, and the place of the object. Then the five lines of port 1, each pulled down while the KERNAL reads the keyboard.
-- The sticks are simulated by the test.
+- The test moves the stick for six frames and checks held, new, and the place of the object. Then it pulls down each of the five lines of port 1 while the KERNAL reads the keyboard.
+- The test simulates the sticks.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that reports a held button again and again.
+- A copy that reports a held button again and again fails the test, as it should.
 
 ## links
 - with keyboard: [keyboard-with-joysticks.md](keyboard-with-joysticks.md)

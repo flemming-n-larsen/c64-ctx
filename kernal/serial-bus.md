@@ -7,11 +7,14 @@ summary: "Talk to a drive directly: find it, send commands, read answers, write 
 keywords: [serial bus, IEC, LISTEN, TALK, drive command, M-W, M-R, find drive]
 ---
 
+# Talking to a disk drive directly
+The disk drive is connected through the serial bus. With the calls on this page you can check whether a drive is there, send it commands, read its answers, and write to its memory.
+
 ## facts
-- The bus calls need no open file and no file number. They are good for short commands to the drive.
-- **Send:** `LISTEN`, `SECOND`, `CIOUT` for every byte, `UNLSN`. The drive does the command after `UNLSN`.
-- **Receive:** `TALK`, `TKSA`, `ACPTR` for every byte, `UNTLK`. Bit 6 of `$90` is set at the last byte.
-- `M-W` puts bytes into the memory of the drive, and `M-R` reads them. So a program for the drive's own CPU gets there: this is how a fast loader begins.
+- The bus calls need no open file and no file number, so they are good for short commands to the drive.
+- **Send:** call `LISTEN`, `SECOND`, `CIOUT` for every byte, then `UNLSN`. The drive carries out the command after `UNLSN`.
+- **Receive:** call `TALK`, `TKSA`, `ACPTR` for every byte, then `UNTLK`. Bit 6 of `$90` is set at the last byte.
+- `M-W` puts bytes into the memory of the drive, and `M-R` reads them. This is how you get a program to the drive's own CPU, and how a fast loader begins.
 
 ## lookup
 | symbol | address | does |
@@ -79,19 +82,19 @@ answer: .fill 40, 0
 ```
 
 ## constraints
-- `$90` MUST be 0 before you begin: the calls only set bits in it.
+- `$90` MUST be 0 before you begin, because the calls only set bits in it.
 - The channel is a number from 0 to 15 plus `$60`. Channel 15, `$6F`, is for commands.
-- `CIOUT` holds one byte back. Only `UNLSN` sends the last one, so never leave it out.
+- `CIOUT` always holds one byte back. Only `UNLSN` sends the last one, so never leave it out.
 - The input buffer of a 1541 is short. Send a longer program in pieces, each with its own `M-W`.
-- These calls work with every device on the bus. `M-W` and `M-R` depend on the drive: the addresses are those of a 1541.
+- These calls work with every device on the bus. `M-W` and `M-R` depend on the drive: the addresses here are those of a 1541.
 
 ## verification
 - Covers: all eight calls with a 1541, in VICE. Real hardware has not been run.
-- Drive 8 is found, and drive 9 is not. The first answer is 73, and after `I` it is `00, OK,00,00`.
-- Four bytes go to `$0500` in the 1541 and come back.
+- The test finds drive 8, and does not find drive 9. The first answer is 73, and after `I` it is `00, OK,00,00`.
+- Four bytes are sent to `$0500` in the 1541 and read back.
 - `scripts/test-sources.ps1` compares every address with c64ref.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that reads from another address.
+- A copy that reads from another address fails the test, as it should.
 
 ## links
 - with file numbers: [file-io.md](file-io.md)

@@ -7,9 +7,12 @@ summary: "Small mistakes in 6502 code that no assembler finds, each next to the 
 keywords: [pitfalls, common mistakes, missing #, 16-bit increment, signed compare, loop mistakes]
 ---
 
+# Mistakes the assembler does not find
+Small mistakes that are easy to make in 6502 code. When a program does something strange, go through the table: each mistake stands next to the code that works.
+
 ## facts
-- The assembler cannot see these mistakes: every line is valid.
-- The example has the wrong and the right code side by side, and the test shows what each of them does.
+- The assembler cannot see these mistakes, because every line is valid.
+- The example has the wrong and the right code side by side. The test shows what each of them does.
 
 ## lookup
 | wrong | what happens | right |
@@ -78,15 +81,15 @@ loop_right: {
 ```
 
 ## constraints
-- `BPL` loops work up to 128 rounds, with X from 127 or less down to 0.
-- The signed comparison gives its answer in N. A is changed.
+- A loop with `BPL` works for up to 128 rounds, with X from 127 or less down to 0.
+- The comparison of signed numbers gives its answer in N. It changes A.
 - A loop with `DEX` and `BNE` never runs with X = 0. Its table is read at the address minus 1.
 
 ## verification
 - Covers: every wrong and right pair, in VICE. Real hardware has not been run.
-- All rows but the last. The wrong routines must give the wrong result that the table tells.
+- The test runs all rows but the last. The wrong routines must give the wrong result that the table describes.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without the `CLC` in the right routine.
+- A copy without the `CLC` in the right routine fails the test, as it should.
 
 ## links
 - flags: [6502/registers-flags.md](6502/registers-flags.md)

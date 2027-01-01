@@ -7,10 +7,13 @@ summary: "The whole address space: what is where after power on, mirrors, and th
 keywords: [memory map, address ranges, mirrors, free memory, unknown address, start values]
 ---
 
+# Memory map
+What is at each address from `$0000` to `$FFFF` after you switch the C64 on. Use it to look up an unknown address, find free memory, or check the start value of a pointer or vector.
+
 ## facts
-- The CPU sees 64 KB. In three areas it can see something else than RAM: `$A000`–`$BFFF`, `$D000`–`$DFFF` and `$E000`–`$FFFF`. `$01` decides: see [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md).
-- A chip answers at many addresses. Every copy is the same register, so `$D420` is `$D400`.
-- Without a cartridge, `$DE00`–`$DFFF` is empty. A read there gives the byte that the VIC-II read in the same cycle.
+- The CPU sees 64 KB. In three areas it can see something other than RAM: `$A000`–`$BFFF`, `$D000`–`$DFFF` and `$E000`–`$FFFF`. The value in `$01` decides what: see [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md).
+- A chip answers at many addresses. Every copy is the same register, so `$D420` is the same as `$D400`.
+- Without a cartridge, `$DE00`–`$DFFF` is empty. If you read there, you get the byte that the VIC-II read in the same cycle.
 - The VIC-II has its own view of the memory: see [../vic/memory-and-banking.md](../vic/memory-and-banking.md).
 
 ## lookup
@@ -68,17 +71,17 @@ This is a test of the tables, not a routine to copy.
 The whole program: [../examples/memory/map.asm](../examples/memory/map.asm)
 
 ## constraints
-- Free places are free when BASIC and the KERNAL run as normal. Other software, such as a loader, can use them too.
-- Tape uses its buffer, and RS-232 takes 512 bytes at the top of BASIC memory.
-- Use the first address of a chip. An extra SID chip can be placed at the address of a copy, such as `$D420`.
-- Reading `$DE00` or `$DF00` with a cartridge in the computer can switch it. Do not read there without a reason.
+- The free places are free when BASIC and the KERNAL run as normal. Other software, such as a loader, can use them too.
+- Tape uses its buffer. RS-232 takes 512 bytes at the top of BASIC memory.
+- Always use the first address of a chip. An extra SID chip can be placed at the address of a copy, such as `$D420`.
+- With a cartridge in the computer, reading `$DE00` or `$DF00` can switch it. Do not read there without a reason.
 
 ## verification
 - Covers: start values, copies of the chips, color RAM and empty I/O, in VICE. Real hardware has not been run.
-- Every start value, every copy of the four chips, all 1024 places of the color RAM, and the empty I/O areas.
+- The test checks every start value, every copy of the four chips, all 1024 places of the color RAM, and the empty I/O areas.
 - The free places were read in c64ref. Three of its sources agree on them.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every value is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects 15 copies of the VIC-II.
+- A copy that expects 15 copies of the VIC-II fails the test, as it should.
 
 ## links
 - names of addresses: [symbols.md](symbols.md)

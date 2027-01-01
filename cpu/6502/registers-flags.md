@@ -7,11 +7,14 @@ summary: "Registers and flags: what ADC, SBC, CMP, BIT and decimal mode do to th
 keywords: [registers, status flags, carry, overflow, decimal mode, signed compare, stack pointer]
 ---
 
+# Registers and flags
+The 6502 has the registers A, X and Y, a stack pointer and a set of flags. This page shows what each flag means after an addition, subtraction or comparison, and which branch to use.
+
 ## facts
-- A, X, Y and S have 8 bits, and the program counter has 16. S points to the next free byte in the stack, `$0100` + S.
-- Carry after an addition: the sum was 256 or more. After a subtraction or a comparison it is turned around: set means that nothing was borrowed.
-- V only has a meaning for numbers with a sign: the result did not fit in −128 to 127.
-- An interrupt does not clear the decimal flag. A handler that adds or subtracts needs `CLD` first, if the main program uses decimal mode.
+- A, X, Y and the stack pointer S have 8 bits, and the program counter has 16. S points to the next free byte in the stack, `$0100` + S.
+- After an addition, carry means that the sum was 256 or more. After a subtraction or a comparison it is the other way around: a set carry means that nothing was borrowed.
+- V only has a meaning for signed numbers. It says that the result did not fit in −128 to 127.
+- An interrupt does not clear the decimal flag. If the main program uses decimal mode, a handler that adds or subtracts needs `CLD` first.
 
 ## lookup
 | bit | flag | set when |
@@ -83,18 +86,18 @@ yes:
 ```
 
 ## constraints
-- `CLC` MUST stand before `ADC`, and `SEC` before `SBC`, unless the carry is part of the sum.
-- `CMP` with `BCC` and `BCS` is for numbers without sign. For numbers with sign see [../pitfalls.md](../pitfalls.md).
-- In decimal mode only A and the carry can be used. Z, N and V follow other rules on this CPU.
+- You MUST put `CLC` before `ADC`, and `SEC` before `SBC`, unless the carry is part of the sum.
+- `CMP` with `BCC` and `BCS` is for unsigned numbers. For signed numbers see [../pitfalls.md](../pitfalls.md).
+- In decimal mode you can only use A and the carry. Z, N and V follow other rules on this CPU.
 - `STA`, `STX`, `STY`, `TXS`, `PHA` and the branches change no flag.
 - The stack has 256 bytes and wraps around without a warning: after `$0100` comes `$01FF`.
 
 ## verification
 - Covers: the tables on this page, in VICE. Real hardware has not been run.
-- Every row of the calculations, `CMP`, `BIT`, `PHP`, decimal mode, the decimal flag inside an interrupt, and the stack at its end.
-- B in the byte of an interrupt: see [../../irq/overview.md](../../irq/overview.md), where it is run.
+- The test checks every row of the calculations, `CMP`, `BIT`, `PHP`, decimal mode, the decimal flag inside an interrupt, and the stack at its end.
+- The value of B in the byte that an interrupt saves is tested in [../../irq/overview.md](../../irq/overview.md).
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects no overflow from `$50` + `$50`.
+- A copy that expects no overflow from `$50` + `$50` fails the test, as it should.
 
 ## links
 - every instruction: [instruction-set.md](instruction-set.md)

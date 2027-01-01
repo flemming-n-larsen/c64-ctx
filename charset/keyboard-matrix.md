@@ -7,12 +7,15 @@ summary: "The 8x8 keyboard matrix as scanned through CIA1, with modifiers and de
 keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 ---
 
+# The keyboard matrix
+The keys of the C64 are wired in 8 rows and 8 columns. Here you can look up where each key is, so that your program can read keys itself, and which PETSCII code each key gives alone or with SHIFT, C= or CTRL.
+
 ## facts
-- The C64 keyboard is an 8×8 matrix scanned through CIA1: pull one `$DC00` (PRA, output) bit low, then read `$DC01` (PRB, input, active low). In the tables below `row` is the `$DC00` bit and `col` is the `$DC01` bit.
-- Scancode = `row × 8 + col`; values `$00-$3F` are matrix positions, NOT PETSCII bytes.
-- KERNAL `GETIN` (`$FFE4`) and `CHRIN` (`$FFCF`) deliver PETSCII bytes after the KERNAL IRQ-driven scan (`SCNKEY` `$FF9F`) and decode tables apply modifier state.
+- The C64 keyboard is an 8×8 matrix that you read through CIA1. Set one bit of `$DC00` (PRA, output) low, then read `$DC01` (PRB, input). A `0` bit there means that the key is down. In the tables below `row` is the `$DC00` bit and `col` is the `$DC01` bit.
+- The scancode of a key is `row × 8 + col`. The values `$00-$3F` are positions in the matrix, NOT PETSCII bytes.
+- The interrupt of the KERNAL scans the keyboard with `SCNKEY` (`$FF9F`). Decode tables then turn the key and its modifiers, such as SHIFT, into PETSCII. That is what `GETIN` (`$FFE4`) and `CHRIN` (`$FFCF`) give you.
 - `RESTORE` is not in the matrix and has no scancode. It triggers an NMI directly.
-- A joystick in port 1 pulls `$DC01` lines low, exactly like a pressed key, so the keyboard scan reports keys that nobody pressed. Port 2 is on `$DC00`, which only selects the row, so many games use port 2. See [../io/joystick.md](../io/joystick.md).
+- A joystick in port 1 pulls lines of `$DC01` low, exactly like a pressed key. The keyboard scan then reports keys that nobody pressed. Port 2 is on `$DC00`, which only selects the row, so many games use port 2. See [../io/joystick.md](../io/joystick.md).
 
 ## lookup — 8×8 matrix
 | row | col 0 | col 1 | col 2 | col 3 | col 4 | col 5 | col 6 | col 7 |
@@ -38,7 +41,7 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 | `SHIFT LOCK` | latch over `L.SHIFT` | Mechanical lock that holds the left SHIFT key down. |
 
 ## lookup — decode tables
-`—` means no byte is delivered. `mod` marks a modifier key.
+`—` means that the key gives no byte. `mod` marks a modifier key.
 
 | modifier | row | col 0 | col 1 | col 2 | col 3 | col 4 | col 5 | col 6 | col 7 |
 |---|---:|---|---|---|---|---|---|---|---|
@@ -76,18 +79,18 @@ keywords: [keyboard matrix, key scan, modifiers, SHIFT, matrix position]
 | CTRL | `7` | `$90` | `$06` | mod | `$05` | — | mod | `$11` | — |
 
 ## constraints
-- Code MUST NOT treat matrix scancodes, PETSCII output bytes, and KERNAL `GETIN` bytes as identical without a stated conversion.
-- Direct matrix scans SHOULD set CIA1 DDR (`$DC02 = $FF`, `$DC03 = $00`) before reading, then select a table row via `$DC00` and read the table columns from `$DC01`.
-- Code that calls `GETIN` SHOULD NOT also reprogram CIA1 DDR/ports unless the KERNAL IRQ scan is disabled.
-- To tell a joystick in port 1 from a key, read `$DC01` with `$DC00` = `$FF`: no row is selected then, so only the joystick can pull a line low.
+- Matrix scancodes, PETSCII output bytes and the bytes from KERNAL `GETIN` are different things. You MUST NOT treat them as the same without a stated conversion.
+- Before you read the matrix yourself, you SHOULD set the directions of the CIA1 ports (`$DC02 = $FF`, `$DC03 = $00`). Then select a row of the table with `$DC00`, and read its columns from `$DC01`.
+- If you call `GETIN`, you SHOULD NOT also change the CIA1 ports or their directions, unless the KERNAL IRQ scan is disabled.
+- To tell a joystick in port 1 from a key, read `$DC01` with `$DC00` = `$FF`. No row is selected then, so only the joystick can pull a line low.
 
 ## verification
-- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 64 key positions and the four decode tables.
+- `scripts/test-sources.ps1` compares all 64 key positions and the four decode tables with mist64/c64ref at commit `d9e288a9`.
 - Which port selects and which is read was checked by hand against the matrix drawing in `c64io_mapc64.txt`.
 
 ## links
 
-- read keyboard task: [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
+- read the keyboard in a program: [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
 - PETSCII: [petscii.md](petscii.md)
 - control codes: [control-codes.md](control-codes.md)
 - KERNAL keyboard/screen: [../kernal/keyboard-screen.md](../kernal/keyboard-screen.md)

@@ -7,12 +7,15 @@ summary: "CIA 1: timers, real-time clock, interrupts, keyboard and sticks; stopw
 keywords: [CIA1, 6526, timer, stopwatch, time of day clock, alarm, interrupt, ICR]
 ---
 
+# CIA 1: timers, clock and interrupts
+CIA 1 is a chip with two timers and a real-time clock. The keyboard and the joysticks are connected to it too. Here you can look up its registers and find code for a stopwatch and for the clock.
+
 ## facts
-- CIA 1 has two timers, a real-time clock, two ports for keyboard and joysticks, and the IRQ of the KERNAL. CIA 2 is the same chip: see [cia2.md](cia2.md).
-- A timer counts down with every cycle. With the number n it ends every **n + 1** cycles, and then begins again.
-- Timer B can count how often timer A ends. Together they count up to 71 minutes, exact to the cycle.
-- The time of day clock (TOD) follows the mains, 50 or 60 Hz. It goes on while the drive loads and while interrupts are off.
-- Reading `$DC0D` gives the events and clears them all at once.
+- CIA 1 has two timers, a real-time clock, and two ports for keyboard and joysticks. The IRQ of the KERNAL comes from it too. CIA 2 is the same chip: see [cia2.md](cia2.md).
+- A timer counts down by one in every cycle. If it starts at the number n, it ends every **n + 1** cycles and then begins again.
+- Timer B can count how often timer A ends. Together they can measure up to 71 minutes, exact to the cycle.
+- The time of day clock (TOD) gets its beat from the mains, 50 or 60 Hz. It keeps running while the drive loads and while interrupts are off.
+- When you read `$DC0D`, you see which events have happened. Reading also clears them all at once.
 
 ## lookup
 | address | name | read | write |
@@ -41,7 +44,7 @@ keywords: [CIA1, 6526, timer, stopwatch, time of day clock, alarm, interrupt, IC
 | 4 | FLAG line: here the signal from the tape recorder |
 | 7 | read: one of them made an interrupt. Write: 1 = switch the given bits on, 0 = switch them off |
 
-`$7F` switches everything off. `$81` lets timer A interrupt.
+Write `$7F` to switch all interrupts off. Write `$81` to let timer A interrupt.
 
 ### `$DC0E` and `$DC0F`
 | bit | 1 | 0 |
@@ -108,20 +111,22 @@ time: .dword 0
 ```
 
 ## constraints
-- The KERNAL uses timer A of CIA 1 for its interrupt. The stopwatch takes CIA 2, so that both can run.
-- The high and low byte of a running timer cannot be read at the same moment. Stop it first, or use only one byte.
-- Hours MUST be read first and tenths last. After reading the hours, the clock looks as if it stands still until the tenths are read.
-- After a reset the clock is set for 60 Hz. In Europe set bit 7 of `$DC0E`, or it runs too slowly.
-- Write the time with 12 hours and PM, not with 24.
-- `IOINIT`, and so RUN/STOP with RESTORE, sets the clock back to 60 Hz.
+- The KERNAL uses timer A of CIA 1 for its interrupt. The stopwatch uses CIA 2 instead, so that both can run.
+- You cannot read the high and low byte of a running timer at the same moment. Stop the timer first, or use only one byte.
+- You MUST read the hours first and the tenths last. After you read the hours, the clock seems to stand still until you read the tenths.
+- After a reset the clock is set for 60 Hz. In Europe, set bit 7 of `$DC0E`, or the clock runs too slowly.
+- Write the time as 12 hours with PM, not as 24 hours.
+- `IOINIT` sets the clock back to 60 Hz, and so does RUN/STOP with RESTORE.
 - The two ports have their own pages: [joystick.md](joystick.md) and [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md).
 
 ## verification
 - Covers: timers, clock, alarm and events, in VICE. Real hardware has not been run.
-- The stopwatch with nothing and with 328,707 cycles. Period, run once, the flag without an interrupt, the move of port B. The clock from 11:59:59 to noon, holding it, and the alarm.
-- The serial port, the CNT line and the tape line were not run.
+- The stopwatch was run with nothing to measure and with 328,707 cycles.
+- For the timers, the test checks the period, running once, the flag without an interrupt, and how the timer moves port B.
+- The clock was run from 11:59:59 to noon. Holding the time and the alarm were tested too.
+- The serial port, the CNT line and the tape line have not been tested.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with 100 instead of 99 in the timer.
+- A copy with 100 instead of 99 in the timer fails the test, as it should.
 
 ## links
 - interrupts: [../irq/overview.md](../irq/overview.md)
