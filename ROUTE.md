@@ -184,6 +184,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [sid/model-detect.md](sid/model-detect.md) | Find out in 34 bytes if the SID is a 6581 or an 8580. | SID detection, 6581, 8580, SID model, OSC3, model detect |
 | [sid/play-note.md](sid/play-note.md) | Start and end a note on any voice, with sounds from a table. | play note, GATE, chord, sound table, instrument |
 | [sid/registers.md](sid/registers.md) | All 29 SID registers, their bits, and what can be read back. | SID registers, 6581, 8580, control register, D418, registers |
+| [sid/samples-8bit.md](sid/samples-8bit.md) | Play 8-bit samples on one SID voice, 7819 per second on PAL, with a picture and a tune. | 8-bit samples, digi, PCM, TEST bit, triangle, oscillator, NMI, jitter, samples 8bit |
 | [sid/waveforms.md](sid/waveforms.md) | What each waveform looks like, on both SID models, and what mixing them does. | waveforms, triangle, sawtooth, pulse, noise, ring modulation, sync |
 | [sources/scene-sites.md](sources/scene-sites.md) | C64 demoscene and game-making sites: databases, forums, archives, video, radio and streams. | demoscene, game development, forum, CSDb, Demozoo, Pouet, YouTube, streaming radio, scene sites |
 | [sprites/behind-text.md](sprites/behind-text.md) | A multicolor picture on the whole screen: 35 sprites behind ordinary text or a bitmap. | sprite underlay, sprites behind text, background picture, more colors, D01B, D018, behind text |

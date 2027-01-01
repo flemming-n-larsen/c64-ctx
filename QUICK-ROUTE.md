@@ -45,6 +45,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Load while music and an effect run | [drive/irq-loader.md](drive/irq-loader.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | A small loader with source, and the finished ones. |
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
+| Play samples | [sid/digi-samples.md](sid/digi-samples.md) | [sid/samples-8bit.md](sid/samples-8bit.md) | 4 bits through the volume, or 8 bits on one voice. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
 | Sound effects over music | [music/sound-effects.md](music/sound-effects.md) | [music/hard-restart.md](music/hard-restart.md) | Works with finished tunes too. |
 | ROM routines outside the jump table | [optimization/sizecoding.md](optimization/sizecoding.md) | [basic/routines.md](basic/routines.md) | Tested calls into BASIC and KERNAL. |

@@ -112,6 +112,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `github.com/emmanuel-marty/lzsa` | `primary` | The tool's own project: authority on that tool only. |
 | `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. Its source shows the file layouts. |
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |
+| `forum.midibox.org` | `check` | Forum. Used for its copy of an article from a disk magazine. |
 | `deepsid.chordian.net` | `check` | Online SID player. |
 | `codebase64.net` | `unreliable` | Wiki with many authors and no common review. Most used source in this repository. |
 | `www.nesdev.org` | `check` | Wiki for another machine with the same instruction set. |

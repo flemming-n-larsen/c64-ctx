@@ -176,7 +176,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D418` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/filter-sweep.md, sid/play-note.md |
 | `$D419` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
 | `$D41A` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
-| `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md, music/sound-effects.md |
+| `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md, sid/samples-8bit.md, music/sound-effects.md |
 | `$D41C` | [sid/registers.md](sid/registers.md) | memory/map.md |
 | `$D420` | [sid/registers.md](sid/registers.md) | memory/map.md, music/sid-file-format.md |
 | `$D4E7` | [sid/frequency-table.md](sid/frequency-table.md) |  |
@@ -207,7 +207,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DD02` | [io/cia2.md](io/cia2.md) | drive/fast-transfer.md, drive/irq-loader.md, effects/multi-part.md, effects/line-plasma.md |
 | `$DD03` | [io/cia2.md](io/cia2.md) |  |
 | `$DD04` | [io/cia2.md](io/cia2.md) |  |
-| `$DD0D` | [io/cia2.md](io/cia2.md) | irq/nmi.md, irq/stable-timing.md, irq/overview.md, irq/raster-interrupt.md |
+| `$DD0D` | [sid/samples-8bit.md](sid/samples-8bit.md) | io/cia2.md, irq/nmi.md, irq/stable-timing.md, irq/overview.md |
 | `$DD0F` | [io/cia2.md](io/cia2.md) | memory/map.md |
 | `$DDFF` | [memory/map.md](memory/map.md) |  |
 | `$DE00` | [io/midi.md](io/midi.md) | memory/map.md, concepts/good-to-know.md |
@@ -259,7 +259,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFED` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md |
 | `$FFF0` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md, basic/machine-code-bridge.md, tasks/print-to-screen.md |
 | `$FFF3` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/registers.md |
-| `$FFFA` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/nmi.md, music/sound-effects.md, music/tune-integration.md |
+| `$FFFA` | [memory/map.md](memory/map.md) | memory/symbols.md, sid/samples-8bit.md, irq/nmi.md, music/sound-effects.md |
 | `$FFFB` | [irq/nmi.md](irq/nmi.md) |  |
 | `$FFFC` | [memory/map.md](memory/map.md) | memory/symbols.md |
 | `$FFFE` | [memory/map.md](memory/map.md) | memory/symbols.md, effects/fpp.md, effects/twister.md, cpu/6502/instruction-set.md |
@@ -420,7 +420,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `NEW` | [basic/keywords.md](basic/keywords.md) |  |
 | `NEWSTT` | [basic/routines.md](basic/routines.md) |  |
 | `NEXT` | [basic/routines.md](basic/routines.md) | basic/keywords.md |
-| `NMI` | [irq/overview.md](irq/overview.md) |  |
+| `NMI` | [irq/overview.md](irq/overview.md) | concepts/good-to-know.md |
 | `NOP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | display-modes/fli-background.md, cpu/6502/instruction-set.md |
 | `NUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | tools/graphics-editors.md |
 | `NUFLIX` | [tools/graphics-converters.md](tools/graphics-converters.md) | tools/graphics-editors.md |

@@ -90,6 +90,7 @@ half: .byte 0
 - A copy that never finds the end of the sample fails the test, as it should.
 
 ## links
+- samples with 8 bits on one voice: [samples-8bit.md](samples-8bit.md)
 - registers: [registers.md](registers.md)
 - NMI: [../irq/nmi.md](../irq/nmi.md)
 - find out which SID it is: [model-detect.md](model-detect.md)

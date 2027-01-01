@@ -26,6 +26,7 @@ Is a name missing or wrong, or do you not want your work used here? Open an issu
 | Random numbers, `rand8` | Wil, after an algorithm by EternityForest | CC BY-NC-SA 4.0, from codebase64.net | `effects/rng.md` |
 | Random numbers, `xorshift` | Veikko Sariola, after George Marsaglia and John Metcalf | CC BY-NC-SA 4.0, from codebase64.net | `algorithms/rng.md` |
 | SID model detection | SounDemon, after a tip from Dag Lem; put together by FTC | CC BY-NC-SA 4.0, from codebase64.net | `sid/model-detect.md` |
+| The NMI for samples with 8 bits: method and order of the writes | SounDemon, in Vandalism News 50; the timer of 126 cycles and the jitter correction after Linus Åkesson | no license known; written again | `sid/samples-8bit.md` |
 | The shape of the C= sign | Alien426, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Commodore_C%3D_logo.svg) | CC BY-SA 4.0 | the balloon programs in `sprites/`, `display-modes/file-formats.md` |
 | The small balloon sprite, 63 bytes | Commodore Business Machines, [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!" | Commodore's copyright; no free license known | `examples/kickassembler-sprite.md`, `effects/text-without-bad-lines.md`, and `collisions`, `cost`, `display`, `layers` and `masking` in `sprites/` |
 
@@ -181,7 +182,8 @@ syntax summaries in our own words. Respective upstream sources:
 | Philip Timmermann | The colors of the VIC-II: the pepto palette and Colodore | [www.pepto.de](https://www.pepto.de/projects/colorvic/), [www.colodore.com](https://www.colodore.com/) |
 | Ilkka Sjöstedt | Old VIC-II colors and color blending | [ilesj.wordpress.com](https://ilesj.wordpress.com/2016/03/30/old-vic-ii-colors-and-color-blending/) |
 | Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops and IRQ loaders; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
-| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc | [www.linusakesson.net](https://www.linusakesson.net/) |
+| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping* | [www.linusakesson.net](https://www.linusakesson.net/) |
+| SounDemon | Samples with 8 bits on one SID voice, from Vandalism News 50 | [forum.midibox.org](https://forum.midibox.org/t/combined-waveforms-with-noise-uses-for-waveform-fragments/13019) |
 | Jon Woods (Kodiak) | Graphics that use luma; games in ECM | [kodiak64.co.uk](https://kodiak64.co.uk/) |
 | Piotr Fusik | RECOIL: how more than 100 picture formats are stored (MIT) | [recoil.sourceforge.net](https://recoil.sourceforge.net/), [sourceforge.net](https://sourceforge.net/p/recoil/code/) |
 | The writers of C64-Wiki | Graphics modes, NUFLI, comparison of IRQ loaders (GFDL) | [www.c64-wiki.com](https://www.c64-wiki.com/) |
