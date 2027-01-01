@@ -22,6 +22,7 @@
 .segmentdef Part4 [start=$3000]
 .segmentdef Picture [start=PACKED]
 
+#if !TWO_DISKS                  // two-disks.asm has its own disks and script
 .disk [filename="multi-part.d64", name="C64 ATLAS", id="01", interleave=DISTANCE] {
     [name="DEMO", type="prg", segments="Base"],
     [name="PART 1", type="prg", segments="Part1"],
@@ -30,6 +31,7 @@
     [name="PICTURE", type="prg", segments="Picture"],
     [name="PART 4", type="prg", segments="Part4"]
 }
+#endif
 // What every part has at its start: three jumps
 .const INIT  = 0                // set everything up, while the screen is black
 .const FRAME = 3                // once per frame, from the interrupt
@@ -42,6 +44,7 @@ BasicUpstart2(start)
 #import "../algorithms/unzx0.asm"
 
 // ---- the script: the whole demo, read from top to bottom ----
+#if !TWO_DISKS
 start:
     jsr loader.install
     jsr setup
@@ -67,6 +70,7 @@ again:
     jsr $3000 + LEAVE
     jsr test
     jmp again
+#endif
 
 .macro Load(name) {
     ldx #<name
@@ -778,6 +782,7 @@ test: {
     inx
     cpx #3
     bcs bad
+#if !TWO_DISKS
     ldx #6                      // the next part was in memory before this one had to end?
 !:  lda ready,x
     cmp shown_for,x
@@ -787,6 +792,7 @@ test: {
     dex
     dex
     bpl !-
+#endif
 !:  lda $d012
     cmp #100
     bne !-

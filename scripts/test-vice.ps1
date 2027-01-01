@@ -30,7 +30,8 @@ every listed picture has been seen; a picture that is not listed fails.
 
 `disk: empty` puts a newly formatted disk in drive 8, a 1541 with true drive emulation.
 `disk: name.d64` is for a source that makes a disk image of that name: the image is put in drive 8,
-and its first program is loaded and run.
+and its first program is loaded and run. `insert: name.d64` stands under a label: when the program gets
+there, this other image from the same source takes the place of the disk in the drive.
 
 `cartridge: 8` starts the block as a cartridge instead of a program: 8 KB from $8000. `16` is 16 KB
 from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000.
@@ -94,7 +95,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Inserts = @(); Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -109,6 +110,11 @@ function Get-Directives($Block) {
         }
         if ($directive -eq 'disk: empty') { $spec.Disk = $true; continue }
         if ($directive -match '^disk:\s*([\w-]+\.d64)$') { $spec.Disk = $matches[1]; continue }
+        if ($directive -match '^insert:\s*([\w-]+\.d64)$') {
+            if (-not $label) { throw "${where}: insert: has no label above it" }
+            $spec.Inserts += @{ Label = $label; Disk = $matches[1] }
+            continue
+        }
         if ($directive -match '^cartridge:\s*(8|16|ultimax)$') { $spec.Cartridge = $matches[1]; continue }
         if ($directive -eq 'midi: passport') { $spec.Options += '-midi', '-miditype', '1'; continue }
         if ($directive -match '^port([12]):\s*(mouse|paddles)$') {
@@ -181,7 +187,7 @@ try {
             $shown = if ($spec.Sids.Count -gt 1) { "$standard SID $sid" } else { $standard }
             $claims = @($spec.Claims | Where-Object { $_.Standard -eq $standard })
             $image = $spec.Images["$standard$sid"] ?? $spec.Images[$standard]
-            $labels = @(@($claims | ForEach-Object { $_.Label }) + @(if ($image) { $image.Label }) | Sort-Object -Unique)
+            $labels = @(@($claims | ForEach-Object { $_.Label }) + @(if ($image) { $image.Label }) + @($spec.Inserts | ForEach-Object { $_.Label }) | Sort-Object -Unique)
             $missing = @($labels | Where-Object { -not $addressOf.ContainsKey($_) })
             if ($missing) { throw "$($block.File):$($block.Line): no such label: $($missing -join ', ')" }
 
@@ -191,7 +197,8 @@ try {
             Set-Content -LiteralPath $commands -Value @(
                 $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
                 # Take the picture at the label: when the run ends, VICE may be halfway through a frame.
-                if ($image) { 'command {0} "screenshot \"{1}\" 2"' -f ([array]::IndexOf($labels, $image.Label) + 1), $picture.Replace('\', '/') })
+                if ($image) { 'command {0} "screenshot \"{1}\" 2"' -f ([array]::IndexOf($labels, $image.Label) + 1), $picture.Replace('\', '/') }
+                foreach ($insert in $spec.Inserts) { 'command {0} "attach \"{1}\" 8"' -f ([array]::IndexOf($labels, $insert.Label) + 1), (Join-Path $dir $insert.Disk).Replace('\', '/') })
             $arguments = {
                 param([int]$Cycles, [string]$Log)
                 $drive = @()

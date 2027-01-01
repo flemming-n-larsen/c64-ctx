@@ -45,7 +45,7 @@ With less than 10, the next sector has already passed the head when the drive is
 | what | bytes |
 |---|---:|
 | loader in the C64, must stay | 240 |
-| program in the drive, from `$0500` | 391 |
+| program in the drive, from `$0500` | 404 |
 | zero page in the C64, `$FB`–`$FE` | 4 |
 
 ## examples
@@ -83,13 +83,27 @@ read:
     sta $06
     stx $07
     ldy #5                      // five tries
-!:  lda #$80                    // the interrupt of the DOS reads the sector
+!:  lda #$80                    // read the sector
+    jsr job
+    bcc !+
+    cmp #11                     // the disk has another ID than the last one: somebody changed it
+    bne again
+    lda #$b0                    // a search takes over the new ID
+    jsr job
+again:
+    dey
+    bne !-
+    sec
+!:  rts
+job:                            // the interrupt of the DOS does it
     sta $00
     cli
 wait:
     lda $00
     bmi wait
     sei
+    cmp #2                      // 1 = done, the others are errors
+    rts
 ```
 
 ## constraints
@@ -98,11 +112,11 @@ wait:
 - A name MUST have 16 characters. Fill it up with `$A0`.
 - The file goes to the address in its first two bytes. The loader does not check whether something else is there.
 - The KERNAL cannot use the drive while the program is in it. Send 16 zero bytes with `send`, and the drive goes back to the DOS. Before the next `load`, call `install` again.
-- When the disk is changed, the ID is another one. Go back to the DOS, and call `install` again.
+- The disk may be changed between two calls of `load`. The program in the drive takes over the ID of the new disk: see [../effects/two-disks.md](../effects/two-disks.md).
 - Errors in a sector: the drive tries five times and then reports an error. Files of a type other than PRG are found too, because only the name is compared.
 
 ## verification
-- Covers: loading, a missing file, and the way back to the DOS, in VICE with a 1541, on PAL and NTSC. Real hardware has not been run. Changing the disk and disks with errors have not been tested.
+- Covers: loading, a missing file, and the way back to the DOS, in VICE with a 1541, on PAL and NTSC. Real hardware has not been run. Changing the disk is tested in [../effects/two-disks.md](../effects/two-disks.md). Disks with errors have not been tested.
 - The test saves a file of 4 KB twice, with distances 10 and 6, and loads both. Every byte is compared. It then asks for a file that is not there, ends the program in the drive, and loads once more with the KERNAL.
 - A timer counts frames during all loads, and the raster interrupt counts too. Both must agree, so no interrupt was lost.
 - The test demands that the KERNAL takes more than 9.8 seconds and this loader less than 2.9, and that distance 6 is slower than 10.

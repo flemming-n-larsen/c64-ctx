@@ -137,7 +137,7 @@ To add a part, give it a segment, a name, a line in `.disk`, and the lines in th
 - All work in the interrupt MUST end before line 251 of the next frame. Otherwise a frame of music is lost.
 - The sectors of the files MUST be far enough apart for the part that takes most time. 18 is right for about 10,500 cycles: see the table in [../drive/load-picture.md](../drive/load-picture.md).
 - Interrupts MUST NOT write to `$DD00`. Parts change the VIC bank with `$DD02`.
-- The disk MUST stay in the drive. The demo has no way to ask for another one.
+- The disk MUST stay in the drive. To use more than one disk, see [two-disks.md](two-disks.md).
 - When a file cannot be read, the script stops there, and the part on the screen goes on.
 - PAL only: the frame counter and the notes are made for it.
 
@@ -151,6 +151,7 @@ To add a part, give it a segment, a name, a line in `.disk`, and the lines in th
 - Two broken copies fail, as they should: one where a part takes longer than a frame, and one that gives part 2 only 250 frames.
 
 ## links
+- the same demo on two disks: [two-disks.md](two-disks.md)
 - the loader: [../drive/irq-loader.md](../drive/irq-loader.md)
 - fades: [../colors/luma-clusters.md](../colors/luma-clusters.md)
 - segments in Kick Assembler: [../asm/kickassembler.md](../asm/kickassembler.md)

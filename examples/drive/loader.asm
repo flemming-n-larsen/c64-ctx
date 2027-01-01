@@ -271,19 +271,27 @@ read:
     sta $06
     stx $07
     ldy #5                      // five tries
-!:  lda #$80                    // the interrupt of the DOS reads the sector
+!:  lda #$80                    // read the sector
+    jsr job
+    bcc !+
+    cmp #11                     // the disk has another ID than the last one: somebody changed it
+    bne again
+    lda #$b0                    // a search takes over the new ID
+    jsr job
+again:
+    dey
+    bne !-
+    sec
+!:  rts
+job:                            // the interrupt of the DOS does it
     sta $00
     cli
 wait:
     lda $00
     bmi wait
     sei
-    cmp #2                      // 1 = done
-    bcc !+
-    dey
-    bne !-
-    sec
-!:  rts
+    cmp #2                      // 1 = done, the others are errors
+    rts
 
 ack:  .byte 0
 char: .byte 0

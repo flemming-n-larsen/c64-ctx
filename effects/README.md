@@ -73,6 +73,7 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | topic | page | what you get |
 |---|---|---|
 | A small demo from start to end | [demo.md](demo.md) | Two parts with fades, and music and scroller that never stop |
+| A demo on two disks | [two-disks.md](two-disks.md) | Asks for the other disk and notices it by itself |
 | Music | [music](../music/README.md) | Play a tune while the effect runs |
 | Sound | [sid](../sid/README.md) | Registers, waveforms and the filter |
 | Pseudo-random number generator | [rng.md](rng.md) | X ABC: 38 cycles, 28 bytes, 8 or 16 bits |
