@@ -31,7 +31,6 @@ Every content page is verified, so this can start.
 
 | step | why |
 |---|---|
-| New description on GitHub. Now it is "Commodore 64 reference documentation indexed for AI agents" | It is for people too. |
 | GitHub topics: `c64`, `commodore-64`, `demoscene`, `6502`, `vic-ii`, `kick-assembler` | The repository has none, so it does not show up in topic lists. |
 | Web site with GitHub Pages, built from the same Markdown files | People can browse and search engines can find it. No second copy of the text. |
 | GitHub Issues with three forms: an error on a page (page, what is wrong, how you know), a suggestion for a new subject, and a missing or wrong credit | Issues are on, but without forms. People can report things without knowing how the repository works. To be ready when the repository moves. |
