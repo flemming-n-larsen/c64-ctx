@@ -7,13 +7,16 @@ summary: "Install raster interrupts with and without the KERNAL; two tested prog
 keywords: [raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexistence]
 ---
 
+# Raster interrupts
+A raster interrupt runs your code when the picture reaches a line that you choose. Here are the steps to install one, two complete programs, with and without the KERNAL, and the usual mistakes.
+
 ## sequence
-1. `SEI`.
+1. Use `SEI`, so that no IRQ comes during the setup.
 2. Switch the CIA interrupts off: `$7F` to `$DC0D` (and `$DD0D`), then read the register.
 3. Set the vector: `$0314` with the KERNAL on, `$FFFE` with it off.
 4. Write the line to `$D012`, and bit 8 of the line to bit 7 of `$D011`.
 5. Write 1 to `$D01A`, acknowledge with `ASL $D019`, then `CLI`.
-6. In the handler: work, set the next line and vector, acknowledge, restore the registers, `RTI`.
+6. In the handler: do the work, set the next line and vector, acknowledge, restore the registers, and end with `RTI`.
 
 ## lookup — which way
 | | KERNAL on, `$0314` | KERNAL off, `$FFFE` |
@@ -34,10 +37,10 @@ keywords: [raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexi
 | 100–200 | ![red](../images/color-2.png) 2 | `top` |
 | 200–311 | ![blue](../images/color-6.png) 6 | `bottom` |
 
-The color changes in the middle of a line. For a clean edge see [stable-timing.md](stable-timing.md).
+The color changes in the middle of a line. For a clean edge, see [stable-timing.md](stable-timing.md).
 
 ## examples
-With the KERNAL. BASIC is still running, and `TI` counts one per frame, 50 per second on PAL instead of 60.
+This program keeps the KERNAL. BASIC is still running, and `TI` counts one per frame, 50 per second on PAL instead of 60.
 
 The whole program: [../examples/irq/raster-interrupt-kernal.asm](../examples/irq/raster-interrupt-kernal.asm)
 
@@ -94,7 +97,7 @@ bottom:
     jmp $ea31                   // long end: clock, cursor and keyboard, once per frame
 ```
 
-Without the KERNAL.
+This program works without the KERNAL.
 
 The whole program: [../examples/irq/raster-interrupt.asm](../examples/irq/raster-interrupt.asm)
 
@@ -155,9 +158,9 @@ nmi:
 | `LDA #0`, `STA $D019` | no |
 
 ## constraints
-- The handler MUST acknowledge. Without it, the handlers ran 24,678 times instead of 451 in the same time.
+- The handler MUST acknowledge the interrupt. Without this, the handlers ran 24,678 times instead of 451 in the same time.
 - The CIA 1 timer MUST be off, unless the handler tests where the interrupt came from. With the timer on, the handlers also ran on other lines: 803 times instead of 451.
-- Bit 7 of `$D011` MUST be 0 for lines 0–255. With the bit set the example waits for line 356, which does not exist, and no interrupt came.
+- Bit 7 of `$D011` MUST be 0 for lines 0–255. With the bit set, the example waited for line 356, which does not exist, and no interrupt came.
 - With `$0314`, use `JMP $EA31` in one handler per frame. The clock and keyboard then run once per frame.
 
 ## verification
@@ -165,7 +168,7 @@ nmi:
 - `scripts/test-vice.ps1` runs both examples in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The ways to acknowledge and the numbers in `## constraints` come from one run each of changed copies, 12,000,000 cycles. The test does not repeat them.
-- The test was seen to fail on copies without the acknowledge.
+- Copies without the acknowledge fail the test, as they should.
 
 ## links
 - a whole demo built on two interrupts: [../effects/demo.md](../effects/demo.md)

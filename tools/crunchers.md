@@ -7,10 +7,13 @@ summary: "Compressors for C64 programs and demo data, on PC and on the C64 itsel
 keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch]
 ---
 
+# Crunchers
+A cruncher packs a program or its data so that it takes less space. Here are crunchers for PC and for the C64 itself, and what to think of when you choose one.
+
 ## facts
-- Two uses: packing a whole program so it unpacks itself, and packing data that your code or loader unpacks while the demo runs.
+- You can pack a whole program so that it unpacks itself. You can also pack data that your code or loader unpacks while the demo runs.
 - Loader systems often come with their own cruncher. Choose the loader first; see [irq-loaders.md](irq-loaders.md).
-- Packed size and unpacking time pull against each other: a packer that codes whole bytes unpacks fast, one that codes single bits packs smaller. Measure with your own data.
+- You have to choose between small size and fast unpacking. A packer that codes whole bytes unpacks fast; one that codes single bits packs smaller. Measure with your own data.
 - How the methods work, with tested unpackers, is in [../algorithms/compression.md](../algorithms/compression.md).
 
 ## lookup — PC
@@ -34,8 +37,8 @@ keywords: [crunchers, packer, decruncher, Exomizer, TSCrunch, Dali, ByteBoozer, 
 | Level-Crusher V1.0 | Taboo | [69129](https://csdb.dk/release/?id=69129) |
 
 ## constraints
-- The decruncher needs memory too: plan its address, its zero-page use and any buffer.
-- Packed data often has to overlap the unpacked data in a certain way; read the tool's manual before you unpack in place.
+- The decruncher, the code that unpacks, needs memory too. Plan its address, its zero-page use and any buffer.
+- When you unpack in place, the packed data often has to overlap the unpacked data in a certain way. Read the tool's manual first.
 
 ## verification
 - Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run.

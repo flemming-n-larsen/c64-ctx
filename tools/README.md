@@ -11,14 +11,14 @@ Programs that help you make things for the C64, both on a modern computer and on
 ### Graphics and music
 | topic | page | what you get |
 |---|---|---|
-| Pixel/sprite/charset graphics editor | [graphics-editors.md](graphics-editors.md) | PC editors, and native editors with file format and display mode |
+| Draw pictures, sprites and character sets | [graphics-editors.md](graphics-editors.md) | PC editors, and native editors with file format and display mode |
 | Turn an image into C64 data | [graphics-converters.md](graphics-converters.md) | png2prg, Convertron3000, SPOT, NUFLIX Studio |
-| SID music composition and export | [music-editors.md](music-editors.md) | SID Factory II, GoatTracker, SID-Wizard, defMON, JCH, DMC, and more |
+| Write SID music and export it | [music-editors.md](music-editors.md) | SID Factory II, GoatTracker, SID-Wizard, defMON, JCH, DMC, and more |
 
 ### Pack and load
 | topic | page | what you get |
 |---|---|---|
-| Compress/crunch a `.prg` or demo data | [crunchers.md](crunchers.md) | Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch; PC and native |
+| Pack a `.prg` or demo data | [crunchers.md](crunchers.md) | Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch; PC and native |
 | Load from disk while effects run (trackmo) | [irq-loaders.md](irq-loaders.md) | Sparkle, Spindle, Bitfire, Krill; disk image tools |
 
 ### Write and examine code
@@ -30,13 +30,13 @@ Programs that help you make things for the C64, both on a modern computer and on
 | Debug running code | [debuggers.md](debuggers.md) | VICE monitor, Retro Debugger, IceBro Lite |
 | Cross-assembler syntax and features | [asm](../asm/README.md) | Kick Assembler, ACME, 64tass, ca65 |
 | Build and run | [toolchains](../toolchains/README.md) | Kick Assembler and VICE |
-| Run/debug on VICE emulator | [toolchains/vice.md](../toolchains/vice.md) | Autostart, monitor, command-line flags |
+| Run and debug in VICE | [toolchains/vice.md](../toolchains/vice.md) | Autostart, monitor, command-line flags |
 
 ### Run it
 | topic | page | what you get |
 |---|---|---|
-| Emulate a C64 on PC | [emulators.md](emulators.md) | VICE, Hoxs64, CCS64 |
-| Transfer files to/from real C64 hardware | [transfer.md](transfer.md) | Ultimate over the network, Final Replay, SD card |
+| Run C64 programs on a PC | [emulators.md](emulators.md) | VICE, Hoxs64, CCS64 |
+| Move files to and from a real C64 | [transfer.md](transfer.md) | Ultimate over the network, Final Replay, SD card |
 
 ## related
 - [Music](../music/README.md): play the tunes you made, from an interrupt.

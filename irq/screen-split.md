@@ -7,14 +7,18 @@ summary: "Picture above and text below on one screen: when to write each registe
 keywords: [screen split, bitmap and text, split screen, D011, D018, adventure game]
 ---
 
+# Picture above, text below
+How to show a bitmap in the upper part of the screen and text in the lower part. The table says when to write each register so that the edge is clean.
+
 ## facts
-- The VIC-II reads its registers all the time. Change them between two lines, and the screen has another mode from there on.
-- For a clean edge, all stores must fall between the last pixel of the upper part and the moment the VIC-II fetches the first row of the lower part.
-- There are 18 cycles from the first possible start of a `STA` to the last one. Three stores with their values ready in A, X and Y start within 8 cycles. So 10 cycles are left, and an ordinary raster interrupt, which comes 0 to 6 cycles late, is good enough. No stable raster is needed.
+- The VIC-II reads its registers all the time. If you change them between two lines, the screen has another mode from there on.
+- For a clean edge, all stores must fall in a certain time: after the last pixel of the upper part, and before the VIC-II fetches the first row of the lower part.
+- There are 18 cycles from the first possible start of a `STA` to the last one. Three stores with their values ready in A, X and Y start within 8 cycles, so 10 cycles are left.
+- An ordinary raster interrupt comes 0 to 6 cycles late, which is good enough. You do not need a [stable raster](stable-timing.md).
 - Use the same background color in both parts, or write `$D021` as a fourth register with a stable raster.
 
 ## lookup
-The edge here is at a row of text: line 178 is the last one of the upper part, and line 179 the first one of the lower part. The numbers are where `STA` begins, as the monitor of VICE counts: cycle 0 to 62.
+The edge here is at a row of text: line 178 is the last one of the upper part, and line 179 the first one of the lower part. The numbers say where `STA` begins, as the monitor of VICE counts: cycle 0 to 62.
 
 | register | changes | first clean start | last clean start | too early | too late |
 |---|---|---|---|---|---|
@@ -78,19 +82,19 @@ next:
 ```
 
 ## constraints
-- The split MUST be at a row of text: 51 + 8 × rows, when YSCROLL is 3. Inside a row, the lower part starts with the rest of a row that was read before.
+- The split MUST be at a row of text: 51 + 8 × rows, when YSCROLL is 3. If it is inside a row, the lower part starts with the rest of a row that was read before.
 - The interrupt line MUST NOT be a bad line. It is the last line of a row here, so it is not one.
 - No sprite may be on the two lines at the edge: it takes cycles away from the stores.
 - With the KERNAL vector `$0314` the program starts 29 cycles later than with `$FFFE`. With `$FFFE`, wait 29 cycles more.
-- The program MUST set the registers back after line 250.
-- Both parts share the screen memory and the color memory: 16 rows belong to the picture, 9 to the text. The lower 9 rows of the bitmap are free: 2880 bytes.
+- You MUST set the registers back after line 250.
+- Both parts share the screen memory and the color memory: 16 rows belong to the picture and 9 to the text. The lower 9 rows of the bitmap are free: 2880 bytes.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
-- The table: each register was changed alone, by a stable interrupt, with the store one cycle later in each run. The picture was compared with the two pictures that are never changed: 0 wrong pixels inside the limits. The test does not repeat this.
+- For the table, a stable interrupt changed each register alone, with the store one cycle later in each run. The picture was compared with the two pictures that are never changed: there were 0 wrong pixels inside the limits. The test does not repeat this.
 - The picture has the same hash with an irregular main program, which makes the interrupt come at all 7 possible cycles.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments, and the hash of the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that changes one line too early.
+- A copy that changes one line too early fails the test, as it should.
 
 ## links
 - setting up the interrupt: [raster-interrupt.md](raster-interrupt.md)

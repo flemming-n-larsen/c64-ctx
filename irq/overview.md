@@ -7,11 +7,14 @@ summary: "How IRQ, BRK and NMI reach a handler, with the KERNAL on and off; test
 keywords: [interrupts, NMI, IRQ vectors, BRK, I flag, page 3 vectors]
 ---
 
+# How interrupts reach your program
+An interrupt makes the CPU leave the program and run a handler. Look up which vector to set for IRQ, `BRK` and NMI, with the KERNAL on or off, and how the handler must end.
+
 ## facts
-- An IRQ waits while the CPU flag `I` is set. An NMI does not wait. In the example both timers start under `SEI`: the NMI handler runs at once, and the IRQ handler runs after `CLI`.
-- The CPU saves the return address and the flags, nothing more. The handler has to save `A`, `X` and `Y`.
-- The CPU reads its vectors at `$FFFA`-`$FFFF`. While the KERNAL is on, these are ROM, and the ROM jumps on through RAM vectors at `$0314`-`$0319`.
-- IRQ and `BRK` use the same CPU vector. Bit 4 of the saved flags is set after `BRK`. The KERNAL tests it and has a RAM vector for each.
+- An IRQ waits while the CPU flag `I` is set. An NMI does not wait. In the example both timers start under `SEI`: the NMI handler runs at once, but the IRQ handler only runs after `CLI`.
+- The CPU only saves the return address and the flags. The handler has to save `A`, `X` and `Y`.
+- The CPU reads its vectors at `$FFFA`-`$FFFF`. While the KERNAL is on, this is ROM, and the ROM jumps on through vectors in RAM at `$0314`-`$0319`.
+- IRQ and `BRK` use the same CPU vector. To tell them apart, look at bit 4 of the saved flags: it is set after `BRK`. The KERNAL tests it and has a RAM vector for each.
 - `BRK` returns to the second byte after its opcode. One byte in between is skipped.
 
 ## lookup — vectors
@@ -82,10 +85,10 @@ cpuTable: .word cpuNmi, start, cpuIrq
 ```
 
 ## constraints
-- Code MUST use `SEI` before it changes an IRQ vector, so that no interrupt sees half an address.
+- You MUST use `SEI` before you change an IRQ vector, so that no interrupt sees half an address.
 - `SEI` does not protect the NMI vector. Switch the NMI sources off first.
 - A handler MUST acknowledge its source. Otherwise an IRQ comes again right after `RTI`, and an NMI from the CIA never comes again.
-- Code that switches the KERNAL off MUST set both `$FFFE` and `$FFFA` first, because the RESTORE key can come at any time.
+- Before you switch the KERNAL off, you MUST set both `$FFFE` and `$FFFA`, because the RESTORE key can come at any time.
 
 ## verification
 - Covers: PAL in VICE. Real hardware has not been run.
@@ -93,7 +96,7 @@ cpuTable: .word cpuNmi, start, cpuIrq
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The labels show that each of the six handlers is reached. The order was read from one trace: NMI, `CLI`, IRQ, `BRK` with the KERNAL on, then the same with it off.
 - The 29 cycles are measured from `$FF48` to the handler in the example of [raster-interrupt.md](raster-interrupt.md).
-- The test was seen to fail on a copy without the write to `$0316` and up.
+- A copy without the write to `$0316` and up fails the test, as it should.
 
 ## links
 - an interrupt inside an interrupt: [nested.md](nested.md)

@@ -7,11 +7,14 @@ summary: "Long work in an interrupt that other interrupts can break into, with a
 keywords: [nested interrupts, re-entrant, CLI in interrupt, guard, long work, priority]
 ---
 
+# Long work in an interrupt
+How to do long work in an interrupt and still let other interrupts come on time. A guard keeps the work from starting again before it has ended.
+
 ## facts
 - While an interrupt runs, the CPU lets no other IRQ in. Long work below the picture then delays the split in the next picture.
-- The handler can open the door itself: acknowledge the interrupt, set line and vector for the next one, and then `CLI`. From there on, the next interrupt breaks in, does its short work, and the long work goes on.
-- This gives three levels: short interrupts that must be on time, work for each frame, and a main program with the time that is left.
-- **The guard:** when the work takes longer than a frame, the same interrupt comes again before it has ended. A counter tells this, and the new one leaves at once. One round of work is lost, but nothing breaks.
+- The handler can let the next one in itself. It [acknowledges](overview.md) the interrupt, sets line and vector for the next one, and then uses `CLI`. From there on the next interrupt can break in and do its short work, and then the long work goes on.
+- This gives three levels: short interrupts that must be on time, work for each frame, and a main program that gets the time that is left.
+- **The guard:** when the work takes longer than a frame, the same interrupt comes again before the work has ended. A counter shows this, and the new interrupt leaves at once. One round of work is lost, but nothing breaks.
 - Put A, X and Y on the stack. An interrupt that saves them in fixed places loses them when another one of the same kind breaks in.
 
 ## lookup
@@ -89,17 +92,17 @@ leave:
 
 ## constraints
 - The next interrupt MUST be ready before `CLI`: line, vector and `$D019`. Otherwise the old one comes again at once.
-- Work in the interrupt and the main program MUST NOT use the same bytes in page zero, unless one of them saves them.
+- Work in the interrupt and the main program MUST NOT use the same bytes in zero page, unless one of them saves them.
 - The long work MUST NOT write the registers that the short interrupts change. Put the values in a table, and let the short ones copy them.
-- Each level takes at least 6 bytes of the stack: 3 for the interrupt and 3 for A, X and Y, and 2 for each `JSR`.
-- With the KERNAL vector `$0314` it works the same way: A, X and Y are on the stack already.
+- Each level takes at least 6 bytes of the stack: 3 for the interrupt and 3 for A, X and Y. Each `JSR` takes 2 more.
+- With the KERNAL vector `$0314` it works the same way, but A, X and Y are on the stack already.
 - An NMI can break in at any time, with or without `CLI`.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
-- After 200 rounds of work the program checks that 250 frames have gone, that each of them had its split, and that the stack pointer is unchanged.
+- After 200 rounds of work the program checks that 250 frames have passed, that each of them had its split, and that the stack pointer is unchanged.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the counts are right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without the guard.
+- A copy without the guard fails the test, as it should.
 
 ## links
 - a game loop without long interrupts: [../tasks/game-loop.md](../tasks/game-loop.md)

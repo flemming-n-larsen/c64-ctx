@@ -7,15 +7,20 @@ summary: "Every BASIC V2 statement and operator: syntax, an example, and what th
 keywords: [BASIC keywords, statements, commands, operator precedence, flow control]
 ---
 
+# BASIC statements and operators
+Every statement and operator of BASIC V2: how to write it, what it does, and an example with the answer of the C64. The order in which operators are calculated is here too.
+
 ## facts
-- Statements end at `:` or at the end of the line. Every command can also stand in a program: `LIST` and `NEW` then end it.
-- True is -1 and false is 0, so `NOT`, `AND` and `OR` work on all 16 bits and also serve as logic.
-- `FOR` tests at `NEXT`, so the loop always runs once.
-- `GOTO`, `GOSUB`, `THEN` and `RESTORE` take no variables. `GOTO A` is read as `GOTO 0`, and `RESTORE 10` is a syntax error.
+- A statement ends at `:` or at the end of the line.
+- You can use every command in a program too, but `LIST` and `NEW` then end the program.
+- True is -1 and false is 0. `NOT`, `AND` and `OR` work on all 16 bits, so they also serve as logic.
+- A `FOR` loop tests for its end at `NEXT`, so it always runs at least once.
+- `GOTO`, `GOSUB` and `THEN` take a line number, but no variable: `GOTO A` is read as `GOTO 0`.
+- `RESTORE` takes nothing: `RESTORE 10` is a syntax error.
 - Functions are in [functions.md](functions.md), and `PRINT`, `INPUT`, `GET` and the file statements in [io.md](io.md). Byte values and short forms are in [tokens.md](tokens.md).
 
 ## lookup
-What is typed, and what stands on the screen. Brackets mark what can be left out.
+The last two columns show what is typed and what the screen shows then. You can leave out the parts in square brackets.
 
 | statement | does | typed | shown |
 |---|---|---|---|
@@ -48,7 +53,7 @@ What is typed, and what stands on the screen. Brackets mark what can be left out
 | `LOAD`, `SAVE`, `VERIFY` `["name"[,device[,channel]]]` | files, see [io.md](io.md) | `SAVE "X",8:VERIFY "X",8` | `SAVING X`<br>`SEARCHING FOR X`<br>`VERIFYING`<br>`OK` |
 
 ### operators
-The highest first. Operators in one row are done from left to right.
+The operators at the top are calculated first. Operators in one row are done from left to right.
 
 | operator | does | typed | shown |
 |---|---|---|---|
@@ -67,8 +72,9 @@ The highest first. Operators in one row are done from left to right.
 - There is no `ELSE`, and no exclusive or.
 - A loop variable must be a float: `FOR I%` is a syntax error.
 - At most 9 `FOR` loops or 23 `GOSUB`s can be open at once; they share the stack. See [errors.md](errors.md), `OUT OF MEMORY`.
-- Leave a loop early by setting the variable to its last value, not with `GOTO`; an open `FOR` keeps its place on the stack.
-- Changing a line, or any error, makes `CONT` impossible. Variables survive an error and a stop, and `GOTO line` starts again with them.
+- To leave a loop early, set the variable to its last value. Do not use `GOTO`: an open `FOR` keeps its place on the stack.
+- `CONT` is impossible after you change a line, and after any error.
+- Variables survive an error and a stop. To start again with them, type `GOTO line`.
 
 ## examples
 Steps with fractions are not exact: this loop runs 10 times, not 11, because the sum has become a little more than 1.
@@ -117,7 +123,7 @@ GOTO 20
 
 ## verification
 - Covers: every row with a `typed` cell and every listing. `scripts/test-basic.ps1` types them into a C64 in VICE 3.11 and compares the screen.
-- The test was seen to fail on a copy where `NOT 5` gives -5.
+- A copy where `NOT 5` gives -5 fails the test, as it should.
 
 ## links
 - errors: [errors.md](errors.md)

@@ -7,13 +7,16 @@ summary: "Graphics and sound from BASIC V2: POKE recipes that work, in decimal, 
 keywords: [POKE graphics, POKE sound, BASIC graphics, BASIC sound, decimal addresses]
 ---
 
+# Graphics and sound from BASIC
+How to set colors, show a sprite and play a tone from BASIC V2 with `POKE`. The addresses are in decimal, ready to type.
+
 ## facts
 - BASIC V2 has no commands for graphics or sound. `POKE` writes to the chips' registers, and `PRINT` with control characters sets colors and moves the cursor.
 - BASIC has no hexadecimal numbers. The VIC-II starts at 53248, so `$D020` is `53248+32`; the SID starts at 54272.
 - `PRINT` is much faster than `POKE` for text. Color characters are in [../charset/petscii.md](../charset/petscii.md).
 
 ## lookup
-What the registers do is on the linked pages; here are the decimal addresses.
+The table gives the decimal addresses. The linked pages say what the registers do.
 
 | for | decimal | page |
 |---|---:|---|
@@ -29,8 +32,8 @@ What the registers do is on the linked pages; here are the decimal addresses.
 ## constraints
 - To change one bit, keep the others: `POKE A,PEEK(A) OR 16` sets bit 4, `POKE A,PEEK(A) AND 239` clears it.
 - The upper bits of color registers read as ones. Use `PEEK(53280) AND 15`.
-- The SID registers 0 to 24 cannot be read. Keep their values in variables.
-- `POKE` of a character does not set its color. Write to the color memory too.
+- You cannot read the SID registers 0 to 24. Keep their values in variables.
+- A `POKE` of a character into the screen does not set its color. Write to the color memory too.
 - One `POKE` in a loop takes 3 to 8 ms, so BASIC cannot follow the raster beam. See [program-structure.md](program-structure.md#speed).
 
 ## examples
@@ -73,7 +76,7 @@ Sprite 0 as a white block:
  1  1
 ```
 
-A tone on voice 1, and its end. 7493 is 440 Hz on PAL; other notes are in [../sid/frequency-table.md](../sid/frequency-table.md):
+Starts a tone on voice 1 and ends it. 7493 is 440 Hz on PAL; other notes are in [../sid/frequency-table.md](../sid/frequency-table.md):
 
 ```basic
 10 S=54272:FOR I=S TO S+24:POKE I,0:NEXT
@@ -88,8 +91,8 @@ A tone on voice 1, and its end. 7493 is 440 Hz on PAL; other notes are in [../si
 ```
 
 ## verification
-- Covers: every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. The sound itself is not heard by the test; the registers are tested in [../sid/play-note.md](../sid/play-note.md).
-- The test was seen to fail on a copy that expects color 8 for the A.
+- Covers: every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. The test does not hear the sound itself. The registers are tested in [../sid/play-note.md](../sid/play-note.md).
+- A copy that expects color 8 for the A fails the test, as it should.
 
 ## links
 - more programs: [examples.md](examples.md)

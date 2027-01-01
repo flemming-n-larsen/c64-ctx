@@ -7,11 +7,14 @@ summary: "Several endless programs at once: each has a part of the stack; switch
 keywords: [threads, cooperative threads, multitasking, context switch, stack slice, yield]
 ---
 
+# Run several programs at once
+How to let several endless programs (threads) share one CPU by giving each a part of the stack. An interrupt can switch between them, or each program can hand over at a point where it can wait.
+
 ## facts
-- The state of a program is its registers, its return addresses on the stack, and the stack pointer. Give each program its own part of the stack, and a change of the stack pointer changes the program.
-- Switched by interrupt: the handler saves the registers on the stack of the running program, changes the stack pointer, and `RTI` returns into the next program.
-- Switched by the programs: each one calls `JSR yield` where it can wait. `RTS` returns into the next program.
-- A new program needs a stack that looks as if it had been stopped before.
+- The state of a program is its registers, its return addresses on the stack, and the stack pointer. Give each program its own part of the stack. To change to another program, change the stack pointer.
+- Switched by interrupt: the handler saves the registers on the stack of the running program and changes the stack pointer. `RTI` then returns into the next program.
+- Switched by the programs: each one calls `JSR yield` where it can wait, and `RTS` returns into the next program.
+- Before a program runs for the first time, its stack must look as if the program had been stopped before.
 
 ## lookup
 | | by interrupt | by `JSR yield` |
@@ -25,7 +28,7 @@ keywords: [threads, cooperative threads, multitasking, context switch, stack sli
 All programs share the 256 bytes of the stack. Three programs with 64 bytes each leave 64 bytes free.
 
 ## examples
-Switched by a raster interrupt, once per frame.
+This version switches by a raster interrupt, once per frame.
 
 The whole program: [../examples/irq/cooperative-threads.asm](../examples/irq/cooperative-threads.asm)
 
@@ -64,7 +67,7 @@ nmi:
     rti
 ```
 
-Switched by the programs.
+In this version the programs switch themselves.
 
 The whole program: [../examples/irq/cooperative-threads-yield.asm](../examples/irq/cooperative-threads-yield.asm)
 
@@ -115,8 +118,8 @@ pointer: .fill THREADS, 0
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs both examples in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The first example was also run with programs that check `A`, `X`, `Y` and the stack in every round, two calls deep: no error in 864 changes and about 29,000 rounds. A copy with one missing `TAY` gave errors in all three. The test does not repeat this.
-- The test was seen to fail on a copy where the switch always picks the first program.
+- The first example was also run with programs that check `A`, `X`, `Y` and the stack in every round, two calls deep. There was no error in 864 changes and about 29,000 rounds. A copy with one missing `TAY` gave errors in all three. The test does not repeat this.
+- A copy where the switch always picks the first program fails the test, as it should.
 
 ## links
 - raster interrupt: [raster-interrupt.md](raster-interrupt.md)

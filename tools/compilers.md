@@ -7,8 +7,11 @@ summary: "C and other high-level compilers that produce C64 programs."
 keywords: [C compiler, cc65, oscar64, llvm-mos, Prog8, Millfork]
 ---
 
+# C and other high-level languages
+Compilers that turn C or another high-level language into a C64 program. The table says which language each one takes, its license and the last change seen.
+
 ## facts
-- Useful for tools, menus and prototypes. Raster-exact code is still written in assembler, because a compiler does not promise cycle counts.
+- These compilers are useful for tools, menus and prototypes. Raster-exact code is still written in assembler, because a compiler does not promise cycle counts.
 
 ## lookup
 | tool | language | license | last change seen |

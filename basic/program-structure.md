@@ -7,12 +7,15 @@ summary: "How a BASIC program lies in memory, how lines are typed, and what make
 keywords: [program structure, line links, tokenized storage, BASIC speed, line numbers]
 ---
 
+# BASIC programs in memory, and their speed
+How BASIC keeps the lines that you type, and how many milliseconds common statements take. Use the times to make a slow program faster.
+
 ## facts
-- A line with a number in front is stored; without one it runs at once.
+- BASIC stores a line that has a number in front. A line without one runs at once.
 - Line numbers go from 0 to 63999. Blanks in the number are skipped: `10 1A=5` becomes line 101.
 - The screen editor takes 80 characters per line, two rows of the screen. The rest is lost without a message.
-- A number alone removes the line. Changing any line clears all variables.
-- `RUN` and `CLR` clear the variables, `NEW` also the program. See [keywords.md](keywords.md).
+- To remove a line, type its number alone. Changing any line clears all variables.
+- `RUN` and `CLR` clear the variables. `NEW` clears the program too. See [keywords.md](keywords.md).
 
 ## lookup
 | bytes | a line in memory |
@@ -23,7 +26,7 @@ keywords: [program structure, line links, tokenized storage, BASIC speed, line n
 | 1 | 0, the end of the line |
 
 - The byte before the program, `$0800`, must be 0, or `RUN` gives a syntax error. The first line starts at `$0801`.
-- After the last line stand two zeros in place of an address.
+- After the last line there are two zeros in place of an address.
 
 ```basic
 10 REM A
@@ -59,7 +62,7 @@ LIST
 ```
 
 ## speed
-Measured in VICE on a PAL C64 with the display on. The loop itself, `FOR I=1 TO 1000:NEXT`, takes 1.0 ms per round and is taken off. The times vary by about 0.1 ms with the place of the variables.
+The times were measured in VICE on a PAL C64 with the display on. The loop itself, `FOR I=1 TO 1000:NEXT`, takes 1.0 ms per round, and this has been subtracted. The times vary by about 0.1 ms with the place of the variables.
 
 | statement | ms |
 |---|---:|
@@ -76,12 +79,12 @@ Measured in VICE on a PAL C64 with the display on. The loop itself, `FOR I=1 TO 
 | `A=SIN(1)` | 29 |
 | `GOSUB` and `RETURN` | 1.9 |
 
-- Numbers in the program are read digit by digit every time. Put them in variables before the loop: `POKE P,0` is more than twice as fast as `POKE 1024,0`.
+- BASIC reads a number in the program digit by digit every time. Put numbers in variables before the loop: `POKE P,0` is more than twice as fast as `POKE 1024,0`.
 - `NEXT` without a name is faster: `NEXT I` costs 0.35 ms more.
-- `GOTO` and `GOSUB` to an earlier line look from the first line. Put subroutines that are used often at the beginning.
-- Filling the screen with `POKE` takes 9 seconds; `PRINT CHR$(147)` clears it in 0.05. Anything per frame needs [machine code](machine-code-bridge.md).
+- `GOTO` and `GOSUB` to an earlier line search from the first line. Put subroutines that you use often at the beginning.
+- Filling the screen with `POKE` takes 9 seconds; `PRINT CHR$(147)` clears it in 0.05. Anything that happens in every frame needs [machine code](machine-code-bridge.md).
 
-The same four loops as one program, in 60ths of a second per 1000:
+The same four loops as one program. It prints the time for 1000 rounds in 60ths of a second, first for the empty loop:
 
 ```basic cycles=18000000
 10 P=1024:K=1234
@@ -102,7 +105,7 @@ The same four loops as one program, in 60ths of a second per 1000:
 
 ## verification
 - Covers: every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. The other times in the table were measured the same way, with `TI` around 1000 rounds.
-- The test was seen to fail on a copy with line number 102.
+- A copy with line number 102 fails the test, as it should.
 
 ## links
 - where the program, variables and text end: [vectors.md](vectors.md)
