@@ -19,7 +19,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$0003` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
 | `$0005` | [memory/symbols.md](memory/symbols.md) |  |
 | `$0007` | [memory/symbols.md](memory/symbols.md) |  |
-| `$0012` | [display-modes/ifli.md](display-modes/ifli.md) |  |
+| `$0012` | [cpu/6502/addressing-modes.md](cpu/6502/addressing-modes.md) | display-modes/ifli.md |
 | `$001A` | [asm/ca65.md](asm/ca65.md) |  |
 | `$002B` | [memory/map.md](memory/map.md) | memory/symbols.md, basic/vectors.md, basic/program-structure.md |
 | `$002D` | [memory/symbols.md](memory/symbols.md) | basic/vectors.md, basic/variables.md |
@@ -67,9 +67,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$00F8` | [memory/zero-page.md](memory/zero-page.md) |  |
 | `$00F9` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
 | `$00FA` | [memory/zero-page.md](memory/zero-page.md) |  |
-| `$00FB` | [memory/zero-page.md](memory/zero-page.md) |  |
+| `$00FB` | [memory/zero-page.md](memory/zero-page.md) | cpu/6502/addressing-modes.md |
 | `$00FE` | [memory/zero-page.md](memory/zero-page.md) |  |
-| `$00FF` | [memory/zero-page.md](memory/zero-page.md) | memory/map.md, memory/symbols.md, cpu/6502/addressing-modes.md |
+| `$00FF` | [memory/zero-page.md](memory/zero-page.md) | memory/map.md, memory/symbols.md |
 | `$0100` | [memory/map.md](memory/map.md) | memory/zero-page.md, math/float.md, cpu/6502/registers-flags.md, cpu/6502/instruction-set.md |
 | `$0101` | [kernal/registers.md](kernal/registers.md) |  |
 | `$0102` | [display-modes/file-formats.md](display-modes/file-formats.md) |  |
@@ -116,14 +116,14 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D00F` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D010` | [io/vic-ii.md](io/vic-ii.md) | graphics/unofficial-modes.md, concepts/screen-geometry.md, effects/sprite-multiplexer.md, sprites/big-objects.md |
 | `$D011` | [io/vic-ii.md](io/vic-ii.md) | memory/hidden-ram.md, concepts/vic-bad-lines.md, effects/fld.md, tasks/game-loop.md |
-| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, irq/stable-timing.md, concepts/good-to-know.md |
+| `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, irq/stable-timing.md, music/irq-music-player.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, concepts/good-to-know.md, sprites/display.md, basic/graphics-sound.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | effects/dycp.md, sprites/open-sides-over-text.md, effects/open-borders.md, effects/scrolltext.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mufli.md, display-modes/rgbx.md, charset/chargen-alternate.md |
-| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md, irq/overview.md |
+| `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md, cpu/6502/addressing-modes.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/rgbx.md, sprites/priority.md, sprites/masking.md, graphics/unofficial-modes.md |
 | `$D01C` | [io/vic-ii.md](io/vic-ii.md) | display-modes/mufli.md, display-modes/rgbx.md, sprites/display.md |
@@ -271,13 +271,13 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFF5` | [asm/common-patterns.md](asm/common-patterns.md) |  |
 | `$FFFA` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/nmi.md, music/tune-integration.md, tasks/bank-switch-rom-ram.md |
 | `$FFFB` | [irq/nmi.md](irq/nmi.md) |  |
-| `$FFFC` | [memory/map.md](memory/map.md) | memory/symbols.md, cpu/6502/addressing-modes.md |
+| `$FFFC` | [memory/map.md](memory/map.md) | memory/symbols.md |
 | `$FFFE` | [memory/map.md](memory/map.md) | memory/symbols.md, cpu/6502/instruction-set.md, tasks/bank-switch-rom-ram.md, irq/overview.md |
 | `$FFFF` | [io/cia2.md](io/cia2.md) | memory/map.md, optimization/self-modifying-code.md, concepts/cartridge-modes.md, cpu/6502/instruction-set.md |
-| `ABS` | [basic/functions.md](basic/functions.md) | math/float.md |
+| `ABS` | [basic/functions.md](basic/functions.md) | math/float.md, cpu/6502/addressing-modes.md |
 | `ACIA` | [io/midi.md](io/midi.md) |  |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md, concepts/good-to-know.md |
-| `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md, concepts/good-to-know.md |
+| `ADC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/self-modifying-code.md, concepts/good-to-know.md |
 | `AFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/afli.md, tools/graphics-editors.md |
 | `AIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `ALM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
@@ -291,13 +291,13 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ATN` | [basic/functions.md](basic/functions.md) | math/float.md, tools/irq-loaders.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
 | `BAM` | [io/disk-formats.md](io/disk-formats.md) |  |
-| `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
 | `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `BEQ` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `BIT` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | display-modes/fli-background.md |
-| `BMI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `BNE` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
-| `BPL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `BMI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
+| `BNE` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md |
+| `BPL` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
 | `BRK` | [irq/overview.md](irq/overview.md) | cpu/6502/instruction-set.md |
 | `BSS` | [asm/ca65.md](asm/ca65.md) |  |
 | `BVC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
@@ -315,16 +315,15 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `CINT` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | kernal/registers.md |
 | `CIOUT` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `CLALL` | [kernal/registers.md](kernal/registers.md) |  |
-| `CLC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
-| `CLD` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `CLC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
+| `CLD` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
 | `CLI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | toolchains/acme-workflow.md, asm/common-patterns.md |
 | `CLOSE` | [kernal/file-io.md](kernal/file-io.md) | kernal/registers.md, basic/keywords.md, basic/io.md |
 | `CLR` | [basic/keywords.md](basic/keywords.md) |  |
 | `CLRCHN` | [kernal/file-io.md](kernal/file-io.md) | kernal/registers.md |
 | `CLV` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `CMD` | [basic/keywords.md](basic/keywords.md) | basic/io.md |
-| `CMOS` | [cpu/detect-cpu.md](cpu/detect-cpu.md) |  |
-| `CMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, concepts/good-to-know.md |
+| `CMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, cpu/6502/registers-flags.md, concepts/good-to-know.md |
 | `CODE` | [asm/ca65.md](asm/ca65.md) |  |
 | `CONT` | [basic/keywords.md](basic/keywords.md) |  |
 | `COS` | [basic/functions.md](basic/functions.md) | math/float.md |
@@ -336,7 +335,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `DEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, concepts/good-to-know.md, irq/raster-interrupt.md |
 | `DEF` | [basic/keywords.md](basic/keywords.md) |  |
-| `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md |
+| `DEX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/self-modifying-code.md |
 | `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `DIM` | [basic/keywords.md](basic/keywords.md) |  |
 | `DMC` | [tools/music-editors.md](tools/music-editors.md) |  |
@@ -378,7 +377,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `IAFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `IDA` | [tools/disassemblers.md](tools/disassemblers.md) |  |
 | `IFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
-| `INC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md, irq/raster-interrupt.md |
+| `INC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, concepts/good-to-know.md, irq/raster-interrupt.md |
 | `INCBIN` | [asm/mads.md](asm/mads.md) |  |
 | `INCLUDE` | [asm/mads.md](asm/mads.md) |  |
 | `INIT` | [asm/ca65.md](asm/ca65.md) |  |
@@ -392,12 +391,12 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ISC` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | toolchains/vice.md |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/sizecoding.md, concepts/good-to-know.md, irq/overview.md |
+| `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/sizecoding.md, cpu/6502/addressing-modes.md, concepts/good-to-know.md |
 | `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md, examples/64tass-hello.md |
 | `LAS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `LAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `LDA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/advanced.md, optimization/self-modifying-code.md, optimization/speedcode.md |
-| `LDX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md |
+| `LDX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/self-modifying-code.md |
 | `LDY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `LEFT` | [basic/functions.md](basic/functions.md) |  |
 | `LEN` | [basic/functions.md](basic/functions.md) |  |
@@ -432,7 +431,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `NEW` | [basic/keywords.md](basic/keywords.md) |  |
 | `NEXT` | [basic/keywords.md](basic/keywords.md) |  |
 | `NMI` | [irq/overview.md](irq/overview.md) |  |
-| `NMOS` | [cpu/detect-cpu.md](cpu/detect-cpu.md) |  |
 | `NOP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | display-modes/fli-background.md, cpu/6502/instruction-set.md |
 | `NUFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | tools/graphics-editors.md |
 | `NUFLIX` | [tools/graphics-converters.md](tools/graphics-converters.md) | tools/graphics-editors.md |
@@ -482,7 +480,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SEC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `SECOND` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `SED` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md |
-| `SEI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | concepts/good-to-know.md, asm/common-patterns.md |
+| `SEI` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | asm/common-patterns.md, concepts/good-to-know.md |
 | `SETLFS` | [tasks/load-save-file.md](tasks/load-save-file.md) | kernal/file-io.md, kernal/registers.md |
 | `SETMSG` | [kernal/registers.md](kernal/registers.md) |  |
 | `SETNAM` | [tasks/load-save-file.md](tasks/load-save-file.md) | kernal/file-io.md, kernal/registers.md |
@@ -539,7 +537,6 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `VECTOR` | [kernal/registers.md](kernal/registers.md) | kernal/time-irq.md |
 | `VERIFY` | [basic/keywords.md](basic/keywords.md) |  |
 | `WAIT` | [basic/keywords.md](basic/keywords.md) |  |
-| `WDC` | [cpu/detect-cpu.md](cpu/detect-cpu.md) |  |
 | `WORD` | [asm/mads.md](asm/mads.md) |  |
 | `XAA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `XFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |

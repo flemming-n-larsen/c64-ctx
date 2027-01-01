@@ -34,6 +34,9 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| `INC $D019` clears the waiting interrupt: `INC` writes the old value back first. 6 cycles, and no register is used. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
+| `STA $xxxx,X` takes 5 cycles even inside a page; `LDA $xxxx,X` takes 4, and 5 into the next page. Keep tables inside a page. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
+| An interrupt does not clear decimal mode. If the main program uses `SED`, a handler that adds needs `CLD`. | [../cpu/6502/registers-flags.md](../cpu/6502/registers-flags.md) |
 | `CHROUT` changes no register, and `CHRIN` and `ACPTR` only change A. X and Y can count in the loop. The manual says something else. | [../kernal/registers.md](../kernal/registers.md) |
 | The KERNAL interrupt takes about 220 cycles, but 1750 as long as a key is held: 28 raster lines. An effect can tremble when somebody presses a key. | [../kernal/time-irq.md](../kernal/time-irq.md) |
 | The KERNAL clock `$A2` counts 60 per second on PAL too, since a CIA timer drives it. | [../kernal/time-irq.md](../kernal/time-irq.md) |
