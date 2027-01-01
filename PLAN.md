@@ -5,6 +5,8 @@ Not corpus content. Work is on branch `verified-code`. Topics nobody has started
 Goal: a reference for the original C64 where every fact is tested by a program that runs in VICE, or taken from a primary source. VICE is not a C64: until a program has run on a real one, we say "tested in VICE", never "proven".
 
 ## 1. Content
+
+**Self-contained:** everything important stands in the repository, with credit to the public pages behind it. Known gaps: how fast loaders work (now only links in `tools/irq-loaders.md`; the `drive` domain fills it), crunchers and their unpackers, and the three effects FPP, 3D dots and fractals in [TOPICS.md](TOPICS.md).
 | step | status |
 |---|---|
 | Effects, interrupts, colors, VIC-II, sprites, optimization, display modes, math, tasks, game, algorithms, SID, music | done |
