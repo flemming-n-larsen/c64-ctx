@@ -7,12 +7,15 @@ summary: "Full-screen plasma in text mode, 50 updates per second, with tested co
 keywords: [plasma, sine sum, dither characters, text mode effect, double buffer]
 ---
 
+# Plasma in text mode
+Soft bands of color that bend and flow over the whole screen. This version runs in ordinary text mode and draws a new picture 50 times per second.
+
 ## facts
-- A plasma is the sum of sine waves. Here every character cell gets one wave value for its column plus one for its row.
-- The sum is written straight to screen RAM as a character code. The character set turns the number into brightness: character `n` is a dither pattern.
-- The patterns go from dark to bright and back to dark, so there is no visible edge where the numbers wrap.
-- Both waves stay below 128, so the sum never sets carry and one `CLC` per column is enough.
-- Two screens are used: one is shown while the other is drawn, so a half-drawn picture is never seen.
+- A plasma is made by adding sine waves. Here each character cell adds one wave value for its column to one for its row.
+- The sum goes straight to screen RAM as a character code. The character set turns that number into brightness, because character `n` is a dither pattern.
+- The patterns go from dark to bright and back to dark, so you see no edge where the numbers wrap.
+- Both waves stay below 128. The sum therefore never sets carry, and one `CLC` per column is enough.
+- The program draws on one screen while the other is shown, so you never see a half-drawn picture.
 
 ## lookup — time
 | event in the example | raster line (PAL) |
@@ -20,7 +23,7 @@ keywords: [plasma, sine sum, dither characters, text mode effect, double buffer]
 | drawing starts | 252 |
 | drawing is finished | 189, in the next frame |
 
-One cell takes 13 cycles in the unrolled loop. All 1000 cells and the waves take about four fifths of a frame.
+The unrolled loop needs 13 cycles per cell. All 1000 cells and the waves together take about four fifths of a frame.
 
 ## pictures
 | one moment | later |
@@ -58,14 +61,14 @@ ready:
 ```
 
 ## constraints
-- Change the numbers added in the two wave loops (5 and 7) for longer or shorter waves, and the `INC`/`DEC` lines for speed.
-- Color RAM can hold a second pattern, but there is little time left to change it in the same frame.
+- To make the waves longer or shorter, change the numbers that the two wave loops add (5 and 7). The `INC`/`DEC` lines set the speed.
+- Color RAM can hold a second pattern, but the frame has little time left for changing it.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the lines where drawing starts and ends. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model of the waves and patterns: 0 wrong pixels of 64,000 in 6 frames. The test does not repeat this, because the picture changes every frame.
-- The test was seen to fail on a copy that starts one line later.
+- A copy that starts one line later fails the test, as it should.
 
 ## links
 - smaller blocks, 4 × 1 pixels, in 16 colors: [line-plasma.md](line-plasma.md)

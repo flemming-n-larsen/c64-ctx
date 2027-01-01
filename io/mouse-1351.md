@@ -7,11 +7,14 @@ summary: "Read the 1351 mouse: choose the port, turn its counter into movement, 
 keywords: [1351 mouse, mouse, paddles, POTX, POTY, pointing device]
 ---
 
+# The 1351 mouse
+How to read the Commodore 1351 mouse in its normal mode: choose its port, turn its counter into movement, and read the two buttons.
+
 ## facts
-- The mouse gives its position as a counter from 0 to 63 in the paddle registers of the SID: X in `$D419`, Y in `$D41A`. It is in bits 1 to 6. Bits 0 and 7 mean nothing.
-- The program subtracts the last value. The difference is the movement, and it is right as long as the mouse has moved less than 32 steps.
-- The SID can measure only one port at a time. Bits 6 and 7 of `$DC00` choose it, the same bits that choose rows of the keyboard.
-- The left button is the fire line of the port, and the right button is the line for up.
+- You read the mouse through the paddle registers of the SID: X in `$D419` and Y in `$D41A`. Each holds a counter from 0 to 63 in bits 1 to 6. Ignore bits 0 and 7.
+- To find out how far the mouse has moved, subtract the last value you read. The answer is right as long as the mouse has moved less than 32 steps.
+- The SID can only measure one port at a time. You choose the port with bits 6 and 7 of `$DC00`, which also select rows of the keyboard.
+- The left button works like the fire button of a joystick, and the right button like pushing the stick up.
 
 ## lookup
 | `$DC00` | the SID measures |
@@ -25,7 +28,7 @@ keywords: [1351 mouse, mouse, paddles, POTX, POTY, pointing device]
 | right button | up: bit 0 of the same | 0 |
 | nothing connected | `$D419` and `$D41A` | `$FF` |
 
-Paddles use the same two registers, one paddle each. Their value is from 0 to 255 and not a counter: use it as it is.
+Paddles use the same two registers, one paddle each. A paddle gives a position from 0 to 255, so you can use the value as it is.
 
 ## examples
 The whole program: [../examples/io/mouse-1351.asm](../examples/io/mouse-1351.asm)
@@ -65,19 +68,20 @@ last:   .byte 0, 0
 ```
 
 ## constraints
-- The port MUST be chosen again and again, since the keyboard routine of the KERNAL changes `$DC00`. The manual asks for more than 1.6 milliseconds before the value is right. `selectport` waits 1.8, so choose the port once and keep it, if the KERNAL interrupt is off.
-- Read the mouse in every frame. Between two reads it may move at most 31 steps.
-- When the right button is held while the C64 is switched on, the 1351 acts as a joystick.
-- The direction of Y is the opposite of the screen: the mouse counts up when it moves away from you. Subtract Y.
-- The buttons look like keys to the KERNAL when the mouse is in port 1, as a joystick does: see [joystick.md](joystick.md).
+- While the KERNAL interrupt runs, you MUST choose the port again before each read, because the keyboard routine changes `$DC00`. With the interrupt off, choose it once and leave it.
+- After you choose a port, the manual asks you to wait more than 1.6 milliseconds before the value is right. `selectport` waits 1.8.
+- Read the mouse in every frame. It may move at most 31 steps between two reads.
+- If you hold the right button while you switch the C64 on, the 1351 acts as a joystick.
+- Y runs the opposite way from the screen: the count goes up when the mouse moves away from you. Subtract Y instead of adding it.
+- In port 1 the buttons look like key presses to the KERNAL, just as a joystick does there. See [joystick.md](joystick.md).
 
 ## verification
 - Covers: the calculation and the choice of the port, in VICE. Real hardware has not been run.
-- 4096 cases: every start with every movement from −32 to 31, and any value in bits 0 and 7.
-- A mouse that stands still in port 1: both values are there when port 1 is chosen, and `$FF` comes back with port 2.
-- No moving mouse was run, and no button. Those facts come from the manual.
+- The calculation was run in 4096 cases: every start with every movement from −32 to 31, and any value in bits 0 and 7.
+- The port was tested with a mouse standing still in port 1. Both values are there when port 1 is chosen, and port 2 gives `$FF`.
+- A moving mouse and the buttons have not been tested. Those facts come from the manual.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong sign for movement backwards.
+- A copy with the wrong sign for backward movement fails the test, as it should.
 
 ## links
 - joystick: [joystick.md](joystick.md)
