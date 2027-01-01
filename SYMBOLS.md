@@ -98,7 +98,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$01F0` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, optimization/secret-opcodes.md, cpu/6502/instruction-set.md |
-| `$D000` | [io/vic-ii.md](io/vic-ii.md) | memory/map.md, tasks/custom-charset.md, concepts/cartridge-modes.md, toolchains/vice.md |
+| `$D000` | [io/vic-ii.md](io/vic-ii.md) | memory/map.md, tasks/custom-charset.md, concepts/cartridge-modes.md, music/sound-effects.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md |
 | `$D002` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D003` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -119,7 +119,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D012` | [io/vic-ii.md](io/vic-ii.md) | effects/no-bad-lines.md, effects/sprite-multiplexer.md, irq/stable-timing.md, music/irq-music-player.md |
 | `$D013` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D014` | [io/vic-ii.md](io/vic-ii.md) |  |
-| `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, concepts/good-to-know.md, sprites/display.md |
+| `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, sprites/display.md, concepts/good-to-know.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, effects/demo.md, effects/dycp.md, sprites/open-sides-over-text.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
 | `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mufli.md, irq/screen-split.md, display-modes/rgbx.md |
@@ -176,7 +176,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D418` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/filter-sweep.md, sid/play-note.md |
 | `$D419` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
 | `$D41A` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
-| `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md |
+| `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md, music/sound-effects.md |
 | `$D41C` | [sid/registers.md](sid/registers.md) | memory/map.md |
 | `$D420` | [sid/registers.md](sid/registers.md) | memory/map.md, music/sid-file-format.md |
 | `$D4E7` | [sid/frequency-table.md](sid/frequency-table.md) |  |
@@ -218,7 +218,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DE38` | [io/midi.md](io/midi.md) |  |
 | `$DEFF` | [memory/map.md](memory/map.md) |  |
 | `$DF00` | [memory/map.md](memory/map.md) |  |
-| `$DFFF` | [memory/map.md](memory/map.md) | concepts/cartridge-modes.md, music/sid-file-format.md, music/tune-integration.md, tasks/bank-switch-rom-ram.md |
+| `$DFFF` | [memory/map.md](memory/map.md) | concepts/cartridge-modes.md, music/sound-effects.md, music/sid-file-format.md, music/tune-integration.md |
 | `$FF48` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/overview.md, irq/raster-interrupt.md |
 | `$FF81` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md |
 | `$FF84` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/registers.md |
@@ -259,7 +259,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFED` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md |
 | `$FFF0` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md, basic/machine-code-bridge.md, tasks/print-to-screen.md |
 | `$FFF3` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/registers.md |
-| `$FFFA` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/nmi.md, music/tune-integration.md, tasks/bank-switch-rom-ram.md |
+| `$FFFA` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/nmi.md, music/sound-effects.md, music/tune-integration.md |
 | `$FFFB` | [irq/nmi.md](irq/nmi.md) |  |
 | `$FFFC` | [memory/map.md](memory/map.md) | memory/symbols.md |
 | `$FFFE` | [memory/map.md](memory/map.md) | memory/symbols.md, effects/fpp.md, effects/twister.md, cpu/6502/instruction-set.md |

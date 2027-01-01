@@ -24,6 +24,7 @@ Goal: one place for what is known about programming the original C64, for people
 | Packers compared on the same files | done |
 | Parallax: in bands, inside characters, and with sprites | done |
 | Line crunch, VSP and AGSP | done |
+| Sound effects over music | done |
 | Purpose on the front page, and everybody credited in [ATTRIBUTION.md](ATTRIBUTION.md); the audit checks it | done |
 | The other subjects in [TOPICS.md](TOPICS.md) | next |
 

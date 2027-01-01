@@ -106,6 +106,7 @@ tune_end:
 - A copy where the hard restart comes one frame before the note fails the test, as it should.
 
 ## links
+- sound effects over the tune: [sound-effects.md](sound-effects.md)
 - start notes in time: [hard-restart.md](hard-restart.md)
 - call it from an interrupt: [irq-music-player.md](irq-music-player.md)
 - waveforms: [../sid/waveforms.md](../sid/waveforms.md)

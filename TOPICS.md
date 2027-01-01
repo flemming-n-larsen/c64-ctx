@@ -50,7 +50,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Samples with 8 bits | more than 16 levels, measured on both SID models | [sid/digi-samples.md](sid/digi-samples.md) |
-| Sound effects over music | one voice borrowed from the tune and given back | [music/player.md](music/player.md) |
 | Song formats of music editors | how a tune is stored in the editor's own file, for a converter | [tools/music-editors.md](tools/music-editors.md) |
 | How the noise of the SID works | its shift register of 23 bits: when it repeats, and how TEST starts it again | [sid/waveforms.md](sid/waveforms.md) |
 

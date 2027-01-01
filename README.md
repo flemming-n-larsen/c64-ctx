@@ -61,7 +61,7 @@ Each folder has its own introduction and a list of its pages.
 | [effects](effects/README.md) | Raster bars, scrollers, parallax, VSP, FLD, DYCP, fire, plasma, starfield, 3D |
 | [irq](irq/README.md) | IRQ and NMI setup, raster timing, stable raster, several tasks at once |
 | [sid](sid/README.md) | Registers, waveforms, envelope, note tables, filter, samples, which SID chip is in the machine |
-| [music](music/README.md) | Play tunes, write a player, hard restart, PAL and NTSC speed, `.sid` files |
+| [music](music/README.md) | Play tunes, sound effects, write a player, hard restart, PAL and NTSC speed, `.sid` files |
 | [game](game/README.md) | Tile maps, scrolling, frameskip, high scores, scoring |
 | **Writing the code** | |
 | [tasks](tasks/README.md) | Short recipes: print, keyboard, load and save, sprites, own character set |

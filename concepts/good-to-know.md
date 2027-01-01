@@ -124,6 +124,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | When you use many `ADC` in a row and the sum passes 255, the carry adds 1 to the next one. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
 | Decimal mode (`SED`) stays on in interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
+| With `$01` = `$34`, a tune that writes to `$D400` writes into RAM. You can read its values there, change some, and send them to the SID: sound effects over any tune. | [../music/sound-effects.md](../music/sound-effects.md) |
 | VSP crashes some C64s. Only bytes at addresses ending in `7` or `F` are damaged. `-VICIIvspbug` in VICE shows if your program survives. | [../effects/dma-delay.md](../effects/dma-delay.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
 

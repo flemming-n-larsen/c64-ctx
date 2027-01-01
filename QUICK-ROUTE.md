@@ -44,6 +44,7 @@ One table that leads from a question to the page that answers it. It is made for
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
+| Sound effects over music | [music/sound-effects.md](music/sound-effects.md) | [music/hard-restart.md](music/hard-restart.md) | Works with finished tunes too. |
 | ROM routines outside the jump table | [optimization/sizecoding.md](optimization/sizecoding.md) | [basic/routines.md](basic/routines.md) | Tested calls into BASIC and KERNAL. |
 | BASIC V2 keywords, functions, tokens | [basic/keywords.md](basic/keywords.md) | [basic/tokens.md](basic/tokens.md) | Distinguish token bytes from PETSCII. |
 | Call machine code from BASIC (`SYS`) | [basic/machine-code-bridge.md](basic/machine-code-bridge.md) | [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Load address, `SYS` stub, parameter passing. |

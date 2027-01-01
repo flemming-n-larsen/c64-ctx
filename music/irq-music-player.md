@@ -102,6 +102,7 @@ irq:
 - A copy with the interrupt in another line fails the test, as it should.
 
 ## links
+- sound effects over the tune: [sound-effects.md](sound-effects.md)
 - a player with source code: [player.md](player.md)
 - tune behind the ROM: [tune-integration.md](tune-integration.md)
 - raster interrupts: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
