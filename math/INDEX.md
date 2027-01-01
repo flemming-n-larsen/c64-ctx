@@ -22,6 +22,7 @@ source: codebase64.net
 <!-- GENERATED:routes -->
 | answers | read | terms |
 |---|---|---|
+| Make tables when the program starts: squares for multiplication, and a sine from its first quarter. | [make-tables.md](make-tables.md) | table generator, sine table, square table, smaller file, intro, quarter sine |
 | Whole powers: x^n with 16 bits and a check for too large, and the low 16 bits by squaring. | [power.md](power.md) | power, exponent, x^n, squaring, exponentiation |
 <!-- /GENERATED:routes -->
 

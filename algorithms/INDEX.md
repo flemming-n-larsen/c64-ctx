@@ -19,6 +19,7 @@ source: codebase64.net
 | answers | read | terms |
 |---|---|---|
 | 32-bit numbers as ten decimal digits: 2262 cycles to BCD, then text without zeros in front. | [number-32bit.md](number-32bit.md) | 32-bit number, decimal digits, BCD, leading zeros, large number |
+| Mix a list in random order: every number is there once, and all orders are equally likely. | [shuffle.md](shuffle.md) | shuffle, random order, permutation, cards, unique random, dissolve |
 | Sort 16-bit numbers with Shell sort: 97 bytes, 4142 cycles for 16, 158634 for 255. | [sort-words.md](sort-words.md) | sort, 16-bit sort, shell sort, sorted words, sort keys |
 <!-- /GENERATED:routes -->
 

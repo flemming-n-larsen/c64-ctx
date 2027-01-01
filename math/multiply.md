@@ -330,6 +330,7 @@ signedtest: .byte 0
 - The test was seen to fail on a copy with one table moved by one.
 
 ## links
+- make the tables when the program starts: [make-tables.md](make-tables.md)
 - whole powers: [power.md](power.md)
 - squares instead of multiplication: [../effects/fractals.md](../effects/fractals.md)
 - divide: [divide.md](divide.md)

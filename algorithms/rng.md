@@ -277,6 +277,7 @@ mark:
 - The test was seen to fail on a copy with a wrong number in the 16-bit shift register.
 
 ## links
+- a list in random order: [shuffle.md](shuffle.md)
 - longer row: [../effects/rng.md](../effects/rng.md)
 - noise of the SID as random numbers: [../sid/waveforms.md](../sid/waveforms.md)
 - CIA timers: [../io/cia1.md](../io/cia1.md)

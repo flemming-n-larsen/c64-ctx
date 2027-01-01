@@ -40,6 +40,8 @@ keywords: [D64, disk layout, directory, BAM, track and sector, read sector, D71,
 | `$02` | type: `$81` SEQ, `$82` PRG, `$83` USR, `$84` REL. `$00` = no file |
 | `$03` | track and sector where the file begins |
 | `$05` | name, 16 characters, filled up with `$A0` |
+| `$15` | REL only: track and sector of the list of its sectors |
+| `$17` | REL only: length of a record |
 | `$1E` | length in sectors, low and high |
 
 ### Sector of a file
@@ -55,6 +57,24 @@ keywords: [D64, disk layout, directory, BAM, track and sector, read sector, D71,
 | `.d64` | 1541 | 35 | 683 | 174,848 |
 | `.d71` | 1571 | 2 × 35 | 1366 | 349,696 |
 | `.d81` | 1581 | 80 | 3200 | 819,200 |
+
+Some `.d64` files are longer. A program that reads images should accept these sizes too:
+
+| bytes | what |
+|---:|---|
+| 175,531 | 35 tracks, and then one byte for each sector: `$01` = no error |
+| 196,608 | 40 tracks, 17 sectors on each of the last five |
+| 197,376 | 40 tracks and the bytes for errors |
+
+### 1571 and 1581
+| | 1571, `.d71` | 1581, `.d81` |
+|---|---|---|
+| sectors on a track | as the 1541. Tracks 36–70 are the other side, in the same way | 40 |
+| directory | track 18, sector 1 | track 40, sector 3 |
+| name of the disk | track 18, sector 0, `$90` | track 40, sector 0, `$04` |
+| free sectors | side 1 as the 1541 | track 40, sector 1 for tracks 1–40, sector 2 for 41–80 |
+| | side 2: the numbers in track 18, sector 0 from `$DD`; the bits in track 53, sector 0, three bytes for each track | from `$10`: 6 bytes for each track, the number and 40 bits |
+| mark | `$80` at `$03` of track 18, sector 0: two sides | `$44` at `$02` of track 40, sector 0 |
 
 ## examples
 The routines stand first. Everything after `// ---- test ----` is only the test.
@@ -289,6 +309,7 @@ sector:  .fill 256, 0
 - Covers: the tables for the 1541, in VICE with its true drive. Real hardware has not been run.
 - A new disk in a 1541 gets a file of 302 bytes. The program reads the sectors itself and compares: the free sectors of all 35 tracks, name and ID, the directory entry, and the two sectors of the file.
 - The sizes of the three images, and the types `$81` to `$83`, were read from images made with c1541 of VICE 3.11.
+- The layout of the 1571 and 1581 was read from images that c1541 made, with a file on them. The longer `.d64` files were made by hand, and c1541 reads them. The places for REL were read after a 1541 in VICE had made such a file.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The test was seen to fail on a copy with 18 sectors in the inner tracks.
 

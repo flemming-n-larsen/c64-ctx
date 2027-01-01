@@ -15,7 +15,9 @@ source: c64ref
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Set one pixel anywhere in a bitmap: 40 cycles in hires, 74 in multicolor. And where its byte is. | [plot.md](plot.md) | plot, pixel, bitmap address, set pixel, hires, multicolor, 320x200 |
 <!-- /GENERATED:routes -->
 
 ## related

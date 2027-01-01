@@ -31,12 +31,22 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
 | Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |
+| Letters of 2 × 2 characters | a font 16 × 16 pixels from the character ROM, and a scroller two rows high | [effects/scrolltext.md](effects/scrolltext.md) |
+| FPP on every second line | `$D018` and `$D011` changed only on every second line: one whole line is free for calculation or sprites; twisters with a shadow, waving carpets, a bar that turns around the other axis | [effects/twister.md](effects/twister.md), [effects/fpp.md](effects/fpp.md) |
+| FLI logo that bends | bitmap and colors together, each part stored in three versions: up, straight, down | [effects/bent-picture.md](effects/bent-picture.md) |
+| Julia set that moves | c changed a little for each picture, in low resolution, calculated over several frames | [effects/fractals.md](effects/fractals.md) |
+| One character set that turns into another | remove the old pixels and add the new ones, in scattered order | [effects/blending.md](effects/blending.md), [algorithms/shuffle.md](algorithms/shuffle.md) |
+| ECM with more than four backgrounds | `$D021`–`$D024` changed in every second frame, or from row to row | [display-modes/ecm.md](display-modes/ecm.md) |
+| Sprites in the open border on NTSC | the frame has 263 lines: which Y comes twice, and what is left of a sprite at the bottom; first and last line that can be seen on real screens | [effects/open-borders.md](effects/open-borders.md) |
+| 3D turned around three axes | nine numbers for each frame, then nine multiplications for each point; objects that move through the room | [algorithms/3d-math.md](algorithms/3d-math.md) |
 
 ## Scrolling
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Levels larger than memory | only the new row or column drawn from the tiles; speeds over 2 pixels per frame; NTSC | [game/scrolling.md](game/scrolling.md) |
 | Free colors while scrolling | a color of its own for every place in the level, copied in time | [game/scrolling.md](game/scrolling.md) |
+| One color for each tile | with tiles 4 characters wide, a step to the side changes only one column of colors in four; cycles saved | [game/scrolling.md](game/scrolling.md) |
+| Scrolling in all directions, one character at a time | scroll values that rest in the middle, 3 or 4, so a turn leaves time; the work spread over the steps; on NTSC the colors written in two halves | [game/scrolling.md](game/scrolling.md) |
 | Parallax by lines | bands with their own speed: a new `$D016` for each band | [effects/scrolltext.md](effects/scrolltext.md) |
 | Parallax inside characters | a background that moves inside the character set while the screen scrolls the other way | — |
 | Layers with sprites | sprites in front of or behind a scrolling screen, at another speed | [sprites/layers.md](sprites/layers.md) |
@@ -47,6 +57,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Samples with 8 bits | more than 16 levels, measured on both SID models | [sid/digi-samples.md](sid/digi-samples.md) |
 | Sound effects over music | one voice borrowed from the tune and given back | [music/player.md](music/player.md) |
 | Song formats of music editors | how a tune is stored in the editor's own file, for a converter | [tools/music-editors.md](tools/music-editors.md) |
+| How the noise of the SID works | its shift register of 23 bits: when it repeats, and how TEST starts it again | [sid/waveforms.md](sid/waveforms.md) |
 
 ## Hardware
 | topic | what a tested page would show | where to start |
@@ -54,6 +65,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | REU | copying with DMA, measured; VICE emulates it | — |
 | Cartridges larger than 16 KB | bank switching, for example Magic Desk | — |
 | MIDI cartridges of other makes | addresses and control values of DATEL, Namesoft and Maplin, tested in VICE; messages where the status byte is left out | [io/midi.md](io/midi.md) |
+| KoalaPad | the drawing tablet: read like paddles | [io/mouse-1351.md](io/mouse-1351.md) |
 | PAL-M, the C64 of Brazil | lines, cycles and frame rate, from a primary source | [vic/variants.md](vic/variants.md) |
 
 ## Tools
@@ -67,3 +79,8 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |
+| Codes of different length | a tree of small tables, as in Huffman codes: short codes for what comes often | [tasks/bitstream.md](tasks/bitstream.md) |
+| Faster jumps through a table | all routines on one page, or each at the start of its own page: only one byte of the `JMP` changes; the table in the stack | [tasks/dispatch.md](tasks/dispatch.md) |
+| Hexadecimal text to a number | both cases of A–F | [algorithms/number-conversion.md](algorithms/number-conversion.md) |
+| Threads switched by an NMI | the IRQ stays free for the screen | [irq/cooperative-threads.md](irq/cooperative-threads.md) |
+| Programs in MADS or Buddy Assembler | how to know them, and their directives in Kick Assembler | [asm/rosetta.md](asm/rosetta.md) |

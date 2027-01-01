@@ -68,6 +68,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | One table of n² / 256 multiplies two signed bytes in 10–12 cycles when one of them stays the same: 8 corners of a cube turn in 2050 cycles. | [../algorithms/3d-math.md](../algorithms/3d-math.md) |
 | `x² − y²` and `2xy` need no multiplication: 2xy = (x + y)² − x² − y², so a table of squares gives both. | [../effects/fractals.md](../effects/fractals.md) |
 | With code written for each object, a fixed number stands in an address. Place × size then takes 10 cycles, and a 3D dot about 70. | [../effects/3d-dots.md](../effects/3d-dots.md) |
+| x without its lowest 3 bits is already the distance to the right byte in a bitmap. So a pixel takes 40 cycles, with no multiplication. | [../graphics/plot.md](../graphics/plot.md) |
+| n² / 4 grows by n / 2 in each step: 2048 bytes of multiplication tables come from 84 bytes of code in 1.5 frames. | [../math/make-tables.md](../math/make-tables.md) |
 | `SAVE` over a file that exists saves nothing, and reports no error. Only the drive knows: status 63. | [../game/hiscore-names.md](../game/hiscore-names.md) |
 | Game logic in every second frame looks as smooth as in every frame: show the objects halfway in the frames between, with one `ADC` and one `ROR`. | [../game/half-rate.md](../game/half-rate.md) |
 | `CLI` inside an interrupt lets long work run while color splits stay in place. | [../irq/nested.md](../irq/nested.md) |

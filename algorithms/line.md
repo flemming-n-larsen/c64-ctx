@@ -294,6 +294,7 @@ end_y: .fill 32, round(64 + 62 * sin(i * PI / 16))
 - The test was seen to fail on a copy where the columns come in a wrong order.
 
 ## links
+- a pixel anywhere on the whole screen: [../graphics/plot.md](../graphics/plot.md)
 - turning cube with this routine: [3d-math.md](3d-math.md)
 - own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 - bitmap: [../graphics/screen-modes.md](../graphics/screen-modes.md)

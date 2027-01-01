@@ -72,11 +72,16 @@ keywords: [Kick Assembler, KickAss, directives, macros, pseudo commands, segment
 | code | does |
 |---|---|
 | `.for (var i = 0; i < 3; i++) { }` | repeats while assembling |
+| `.while (x > 0) { }` | repeats while it is true. Change `x` inside with `.eval` |
 | `.if (x == 1) { } else { }` | only one of them is made |
 | `.function half(n) { .return floor(n / 2) }` | gives a value |
 | `.macro Poke(address, value) { }` | called as `Poke($d020, 6)` |
 | `.pseudocommand mov from : to { }` | called as `mov #1 : $0400`, with any addressing mode |
 | `.errorif (>a) != (>b), "text"` | stops with an error |
+| `.print "size " + (end - start)` | shows a text while assembling. `toHexString($c000)` gives `c000` |
+| `.namespace one { a: }` | its own room for names: `one.a` |
+| `.cpu _6502NoIllegals` | no illegal opcodes from here on. `_6502` has them and is the normal one. `_65c02` is another CPU |
+| `/* */` | a comment over several lines. `//` is one to the end of the line |
 | `#import "file.asm"`, `#importonce` | another source file, and only once |
 | `#define DEBUG`, `#if DEBUG`, `#endif` | parts that can be switched off |
 
@@ -158,6 +163,8 @@ made:
     .byte <$12fe + 1, >$12fe + 2          // the calculation comes first
     .byte 2 + 3 * 4, [2 + 3] * 4, 1 << 3, $ff ^ $0f, mod(17, 5)
     .for (var i = 0; i < 3; i++) .byte i * i
+    .while (row > 0) { .byte row
+        .eval row = row - 1 }            /* 3, 2, 1 */
     .if (COLS == 40) { .byte 1 } else { .byte 2 }
     .byte COLS > 30 ? 5 : 6
     .byte List().add(9, 8, 7).get(1), Hashtable().put("a", 4).get("a")
@@ -181,6 +188,7 @@ want:
     .byte $ff, $13
     .byte 14, 20, 8, $f0, 2
     .byte 0, 1, 4
+    .byte 3, 2, 1
     .byte 1
     .byte 5
     .byte 8, 4

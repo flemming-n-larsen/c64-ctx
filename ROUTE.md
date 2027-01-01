@@ -19,6 +19,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [algorithms/number-32bit.md](algorithms/number-32bit.md) | 32-bit numbers as ten decimal digits: 2262 cycles to BCD, then text without zeros in front. | 32-bit number, decimal digits, BCD, leading zeros, large number, number 32bit |
 | [algorithms/number-conversion.md](algorithms/number-conversion.md) | Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed. | decimal, hexadecimal, BCD, number to text, text to number, bit reversal, number conversion |
 | [algorithms/rng.md](algorithms/rng.md) | Random numbers from shift registers: 5 to 30 cycles, their periods, and a fair range. | random number, LFSR, xorshift, random seed, random range, rng |
+| [algorithms/shuffle.md](algorithms/shuffle.md) | Mix a list in random order: every number is there once, and all orders are equally likely. | shuffle, random order, permutation, cards, unique random, dissolve |
 | [algorithms/sort-words.md](algorithms/sort-words.md) | Sort 16-bit numbers with Shell sort: 97 bytes, 4142 cycles for 16, 158634 for 255. | sort, 16-bit sort, shell sort, sorted words, sort keys, sort words |
 | [algorithms/sort.md](algorithms/sort.md) | Sort bytes: insertion, Shell and counting sort compared, 298 to 816750 cycles. | sort, insertion sort, shell sort, counting sort, sorted list |
 | [asm/kickassembler.md](asm/kickassembler.md) | What each Kick Assembler directive makes, byte by byte, and its pitfalls. | Kick Assembler, KickAss, directives, macros, pseudo commands, segments, encoding, labels, kickassembler |
@@ -112,6 +113,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
 | [game/scrolling.md](game/scrolling.md) | Scroll a level of many screens in all directions, with colors and a fixed panel. | scrolling, multidirectional, double buffer, color RAM scroll, status panel |
 | [game/tilemaps.md](game/tilemaps.md) | Build a level from tiles, and ask what is at a place, for collisions. | tile map, tiles, level data, background collision, map, tilemaps |
+| [graphics/plot.md](graphics/plot.md) | Set one pixel anywhere in a bitmap: 40 cycles in hires, 74 in multicolor. And where its byte is. | plot, pixel, bitmap address, set pixel, hires, multicolor, 320x200 |
 | [graphics/screen-modes.md](graphics/screen-modes.md) | All eight ECM/BMM/MCM combinations in one tested program: bits, memory and color sources. | screen modes, bitmap mode, multicolor, hires, extended color mode, ECM, BMM, MCM |
 | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Names and abbreviations for 30 software display techniques that exploit VIC-II timing. | unofficial modes, FLI family, technique names, mode abbreviations |
 | [io/cia1.md](io/cia1.md) | CIA 1: timers, real-time clock, interrupts, keyboard and sticks; stopwatch and clock code. | CIA1, 6526, timer, stopwatch, time of day clock, alarm, interrupt, ICR |
@@ -144,6 +146,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [math/fixed-point.md](math/fixed-point.md) | Numbers with a fraction in two bytes (8.8), for speeds, positions and rotation. | fixed point, 8.8, fraction, subpixel, negative numbers |
 | [math/float.md](math/float.md) | Use BASIC's floating-point routines from assembly: addresses, format and cycles. | floating point, FAC, ARG, BASIC ROM math, power, float |
 | [math/logarithm.md](math/logarithm.md) | Rough products and ratios in at most 22 cycles, with two 256-byte logarithm tables. | logarithm, log table, fast division, perspective |
+| [math/make-tables.md](math/make-tables.md) | Make tables when the program starts: squares for multiplication, and a sine from its first quarter. | table generator, sine table, square table, smaller file, intro, quarter sine, make tables |
 | [math/multiply.md](math/multiply.md) | Multiply 8- and 16-bit numbers: 38-42 cycles with tables, 128-160 without. | multiplication, square table, shift and add, signed multiply, multiply |
 | [math/power.md](math/power.md) | Whole powers: x^n with 16 bits and a check for too large, and the low 16 bits by squaring. | power, exponent, x^n, squaring, exponentiation |
 | [math/sqrt.md](math/sqrt.md) | Square root of a 16-bit number, rounded down, in 268-348 cycles without big tables. | square root, integer root, distance, sqrt |

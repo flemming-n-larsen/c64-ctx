@@ -246,6 +246,7 @@ distances: .fill 4096, long(signed(mod(i, 64)), signed(floor(i / 64)))
 - The test was seen to fail on a copy with a wrong start angle for one eighth of the circle.
 
 ## links
+- a sine table from 65 bytes: [make-tables.md](make-tables.md)
 - without tables: [cordic.md](cordic.md)
 - exact distance: [sqrt.md](sqrt.md)
 - sine in effects: [../effects/plasma.md](../effects/plasma.md)

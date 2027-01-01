@@ -51,6 +51,8 @@ keywords: [ACME, 64tass, ca65, convert source, translate assembler, port source,
 | local label | `.loop` inside `!zone`, or `@loop` | `_loop` | `@loop` | `!loop:` with `!loop-`, or `{ }` around it |
 | own room for names | `!zone { }` | `.proc` … `.pend`, `.block` … `.bend` | `.proc` … `.endproc`, `.scope` … `.endscope` | `name: { }` |
 | repeat 0, 1, 2 | `!for i, 0, 2 { }` | `.for i := 0, i < 3, i += 1` … `.next` | `.repeat 3, i` … `.endrepeat` | `.for (var i = 0; i < 3; i++) { }` |
+| which CPU, with illegal opcodes | `!cpu 6510` | `.cpu "6502i"` | `.setcpu "6502X"` | `.cpu _6502`, the normal one |
+| without them | `!cpu 6502`, the normal one | `.cpu "6502"` | `.setcpu "6502"` | `.cpu _6502NoIllegals` |
 | only if | `!if x { }` | `.if x` … `.endif` | `.if x` … `.endif` | `.if (x) { }` |
 | macro | `!macro name .a { }` | `name .macro a` … `.endm` | `.macro name a` … `.endmacro` | `.macro name(a) { }` |
 | its value inside | `.a` | `\a` or `\1` | `a` | `a` |
@@ -63,6 +65,30 @@ keywords: [ACME, 64tass, ca65, convert source, translate assembler, port source,
 | 64tass | `64tass game.asm -o game.prg` |
 | ca65 | `ca65 -t c64 game.s`, then `ld65 -C game.cfg -o game.prg game.o` |
 | Kick Assembler | `java -jar KickAss.jar game.asm` |
+
+`c64-asm.cfg` comes with cc65, so a plain program needs no file of its own: `ld65 -C c64-asm.cfg -o game.prg game.o`. It starts at `$0801`. An own `game.cfg`, made from it, for a program at `$1000`:
+
+```text
+MEMORY {
+    ZP:   file = "", start = $0002, size = $00FE;
+    HEAD: file = %O, start = $0FFE, size = $0002;
+    MAIN: file = %O, start = $1000, size = $C000;
+}
+SEGMENTS {
+    ZEROPAGE: load = ZP,   type = zp, optional = yes;
+    LOADADDR: load = HEAD, type = ro;
+    CODE:     load = MAIN, type = rw;
+    DATA:     load = MAIN, type = rw, optional = yes;
+}
+```
+
+The segment `LOADADDR` holds the two bytes at the start of the file: `.segment "LOADADDR"`, then `.addr $1000`.
+
+| labels for the monitor of VICE | |
+|---|---|
+| 64tass | `--vice-labels -l game.vs` |
+| ca65 | `ld65 -Ln game.vs` |
+| Kick Assembler | `-vicesymbols` |
 
 ## examples
 Lines from the two manuals, in Kick Assembler.
