@@ -39,17 +39,17 @@ When the DOS saves a file, it puts the next sector 10 further on along the track
 | 12 | 2.6 s |
 | 14 | 3.1 s |
 
-With less than 10, the next sector has already passed the head when the drive is ready for it. The disk then has to turn once more, which takes 200 milliseconds.
+With less than 10, the next sector has already passed the head when the drive is ready for it. The disk then has to turn once more, which takes 200 milliseconds. An effect that takes more time than this small one needs a larger distance: [load-picture.md](load-picture.md) has the numbers.
 
 ### Memory
 | what | bytes |
 |---|---:|
-| loader in the C64, must stay | 235 |
+| loader in the C64, must stay | 240 |
 | program in the drive, from `$0500` | 391 |
 | zero page in the C64, `$FB`–`$FE` | 4 |
 
 ## examples
-The whole program: [../examples/drive/irq-loader.asm](../examples/drive/irq-loader.asm). Call `install` once while the KERNAL is still there, and then `load` for each file:
+The loader alone, to import in your program: [../examples/drive/loader.asm](../examples/drive/loader.asm). A program that uses and tests it: [../examples/drive/irq-loader.asm](../examples/drive/irq-loader.asm). Its names are in the namespace `loader`, so you write `jsr loader.install` and `jsr loader.load`. Call `install` once while the KERNAL is still there, and then `load` for each file:
 
 ```kickass excerpt
 load:
@@ -94,7 +94,7 @@ wait:
 
 ## constraints
 - Only one drive may be on the bus, and it MUST be a 1541 or work exactly like one.
-- While `load` runs, no interrupt may write to `$DD00`. The VIC bank can be changed with `$DD02`: see [../io/cia2.md](../io/cia2.md).
+- While `load` runs, no interrupt may write to `$DD00`. Change the VIC bank with `$DD02`: `$3C` is bank 0, `$3D` bank 1, `$3E` bank 2 and `$3F` bank 3. This works at any time, because the loader keeps bits 0 and 1 of `$DD00` at 0 and takes them out of what it reads.
 - A name MUST have 16 characters. Fill it up with `$A0`.
 - The file goes to the address in its first two bytes. The loader does not check whether something else is there.
 - The KERNAL cannot use the drive while the program is in it. Send 16 zero bytes with `send`, and the drive goes back to the DOS. Before the next `load`, call `install` again.
@@ -106,7 +106,7 @@ wait:
 - The test saves a file of 4 KB twice, with distances 10 and 6, and loads both. Every byte is compared. It then asks for a file that is not there, ends the program in the drive, and loads once more with the KERNAL.
 - A timer counts frames during all loads, and the raster interrupt counts too. Both must agree, so no interrupt was lost.
 - The test demands that the KERNAL takes more than 9.8 seconds and this loader less than 2.9, and that distance 6 is slower than 10.
-- Eight sprites over each other during the load gave no errors.
+- Eight sprites over each other during the load gave no errors. Neither did a copy whose interrupt changes the VIC bank in every frame.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when all this is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - A copy that waits only 8 cycles before the first reading fails the test, as it should.
 
@@ -115,6 +115,7 @@ wait:
 - programs in the drive: [own-code.md](own-code.md)
 - directory and sectors: [../io/disk-formats.md](../io/disk-formats.md)
 - finished loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
+- a picture behind a running effect: [load-picture.md](load-picture.md)
 - load less: [../algorithms/packers.md](../algorithms/packers.md)
 
 ## sources

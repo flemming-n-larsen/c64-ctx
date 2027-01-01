@@ -65,7 +65,7 @@ Calculated from the two tables, with 1,500 bytes per second for [the loader in t
 | RLE | 5.0 | 18.4 |
 
 ## examples
-The whole program: [../examples/algorithms/zx0.asm](../examples/algorithms/zx0.asm)
+The unpacker alone, to import in your program: [../examples/algorithms/unzx0.asm](../examples/algorithms/unzx0.asm). Its test: [../examples/algorithms/zx0.asm](../examples/algorithms/zx0.asm). Write the addresses to `zx0.from` and `zx0.to` and call `zx0.unzx0`.
 
 Pack the file on your PC with `zx0 level.bin level.zx0`, and include it with `.import binary`. The main loop of the unpacker:
 
@@ -113,6 +113,7 @@ copy:
 - how RLE and LZ work: [compression.md](compression.md)
 - where to get the packers: [../tools/crunchers.md](../tools/crunchers.md)
 - load the packed file: [../drive/irq-loader.md](../drive/irq-loader.md)
+- load and show a packed picture: [../drive/load-picture.md](../drive/load-picture.md)
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.

@@ -90,6 +90,7 @@ name_end:
 ```
 
 ## constraints
+- Turn sprites off before `LOAD`. With eight on the screen it never came back: see [../drive/load-picture.md](../drive/load-picture.md).
 - The KERNAL MUST be visible, and the zero page bytes it uses MUST be intact.
 
 ## verification

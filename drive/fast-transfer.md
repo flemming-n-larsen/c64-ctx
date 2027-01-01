@@ -88,7 +88,7 @@ The drive sends the first four bits. The other four go the same way:
 - Each byte written to `$1800` MUST have bit 4, ATNA, equal to the state of ATN. Otherwise a chip in the drive pulls DATA down by itself, and the bit is lost.
 - Leave at least 10 cycles in your own code between the end of `getbyte` and the next call. `sta $4000,y`, `iny` and `bne` take exactly that.
 - When the drive says that a block is ready, wait a moment before the first `getbyte`. The drive has to look up the first byte. `waitblock` does this.
-- While you fetch data, no interrupt may write to `$DD00`. Change the VIC bank with `$DD02`: see [../io/cia2.md](../io/cia2.md).
+- While you fetch data, no interrupt may write to `$DD00` or change the VIC bank, because the bits of the bank are read together with the data. The [loader](irq-loader.md) takes them out, so there you can change the bank with `$DD02`.
 - The waits were found in VICE. On real machines the lines take time to rise, so test there before you make them shorter.
 
 ## verification

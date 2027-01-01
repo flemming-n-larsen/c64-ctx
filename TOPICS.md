@@ -12,8 +12,8 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Drive as a second CPU | the drive calculates while the C64 shows an effect | — |
 | GCR decoding while the disk turns | decoding that keeps up with the disk | [lft: GCR decoding on the fly](https://www.linusakesson.net/programming/gcr-decoding) |
 | Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
-| Loading a picture while another part runs | a packed Koala or FLI picture loaded behind the effect, unpacked, and shown on one frame; seconds from start to picture, with the KERNAL and with a fast loader | [drive/irq-loader.md](drive/irq-loader.md) |
 | How loaders send a byte | one bit or two at a time, with or without the ATN line, at a fixed speed or step by step: speed, and what each one needs, such as one drive on the bus or no sprites | [C64-Wiki: Comparison of IRQ loaders](https://www.c64-wiki.com/wiki/Comparison_of_IRQ_loaders) |
+| A picture from disk on NTSC | fewer lines below the picture: the colors split in another way, or two steps with the text already black | [drive/load-picture.md](drive/load-picture.md) |
 | Unpacking while loading | time from start to picture when the data is unpacked as it arrives | — |
 | Multi-part demos | hiding the load between parts, memory plan, disk change | — |
 

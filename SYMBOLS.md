@@ -181,7 +181,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D420` | [sid/registers.md](sid/registers.md) | memory/map.md, music/sid-file-format.md |
 | `$D4E7` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$D7FF` | [sid/registers.md](sid/registers.md) | memory/map.md |
-| `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/map.md, display-modes/fli.md, tasks/custom-charset.md |
+| `$D800` | [charset/screen-codes.md](charset/screen-codes.md) | io/color-ram.md, memory/map.md, drive/load-picture.md, display-modes/fli.md |
 | `$DBE7` | [io/color-ram.md](io/color-ram.md) | optimization/speedcode.md |
 | `$DBE8` | [io/color-ram.md](io/color-ram.md) | memory/map.md |
 | `$DBFF` | [io/color-ram.md](io/color-ram.md) | memory/map.md |
@@ -329,7 +329,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `DEY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `DIM` | [basic/routines.md](basic/routines.md) | basic/variables.md, basic/keywords.md |
 | `DMC` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `DOS` | [kernal/file-io.md](kernal/file-io.md) |  |
+| `DOS` | [kernal/file-io.md](kernal/file-io.md) | drive/load-picture.md, concepts/good-to-know.md |
 | `DOWN` | [asm/kickassembler.md](asm/kickassembler.md) |  |
 | `DYSP` | [effects/no-bad-lines.md](effects/no-bad-lines.md) |  |
 | `ECI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
@@ -398,6 +398,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `LISTEN` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `LNKPRG` | [basic/routines.md](basic/routines.md) |  |
 | `LOAD` | [kernal/registers.md](kernal/registers.md) | tasks/load-save-file.md, basic/io.md, basic/keywords.md, drive/fast-load.md |
+| `LOADING` | [drive/load-picture.md](drive/load-picture.md) |  |
 | `LOCK` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `LOG` | [math/float.md](math/float.md) | basic/functions.md |
 | `LSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, irq/raster-interrupt.md |
@@ -428,6 +429,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `PEEK` | [basic/functions.md](basic/functions.md) | basic/program-structure.md |
 | `PHA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `PHP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `PICTURE` | [drive/load-picture.md](drive/load-picture.md) |  |
 | `PLA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `PLOT` | [kernal/keyboard-screen.md](kernal/keyboard-screen.md) | kernal/registers.md |
 | `PLP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |

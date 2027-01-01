@@ -50,6 +50,9 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | One address makes every `LOAD` fast, also in BASIC: put your own routine in `$0330`, and hand over to the old address what it cannot do. | [../drive/fast-load.md](../drive/fast-load.md) |
 | With a fast loader the disk is the slow part. Of 94 milliseconds for a sector, only 35 go to the transfer. | [../drive/irq-loader.md](../drive/irq-loader.md) |
 | Sectors closer together do not load faster with every loader. With a distance of 9 instead of 10, ours takes over 50 % longer, because each sector has just gone by. | [../drive/irq-loader.md](../drive/irq-loader.md) |
+| The best distance between the sectors of a file depends on your effect. With the distance the DOS uses, 10, a small effect doubles the loading time; with 13 it does not. | [../drive/load-picture.md](../drive/load-picture.md) |
+| A new picture can take over color RAM between two frames: copy the upper half below the picture, and the lower half before the beam gets there. | [../drive/load-picture.md](../drive/load-picture.md) |
+| `LOAD` of the KERNAL never comes back when eight sprites are on the screen. Turn them off first, or use a loader that does not count cycles. | [../drive/load-picture.md](../drive/load-picture.md) |
 | Let the C64 change ATN for each pair of bits. Then bad lines, sprites and interrupts do no harm while loading. | [../drive/fast-transfer.md](../drive/fast-transfer.md) |
 | A fast loader that works on PAL can fail on NTSC: the C64 is 4 % faster there, the drive is not. | [../drive/fast-transfer.md](../drive/fast-transfer.md) |
 | Kick Assembler gives no warning when it cuts a number that is too big: `lda #256` becomes `lda #0`. Check with `.errorif`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
