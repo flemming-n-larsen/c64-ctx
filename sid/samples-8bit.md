@@ -92,6 +92,23 @@ page:
 
 `play` wants the first page in X and the page after the last one in A, with interrupts off. To play pages `$40` to `$5F` again and again: X = `$40`, A = `$60`.
 
+### use your own sound
+[../examples/sid/wav-to-sample.py](../examples/sid/wav-to-sample.py) turns a WAV file into samples. It needs Python 3 and nothing else:
+
+```
+python wav-to-sample.py in.wav out.bin
+python wav-to-sample.py in.wav out.bin 4 123
+```
+
+The first line makes 8 bits at 126 cycles for this page. The second makes 4 bits at 123 cycles for [digi-samples.md](digi-samples.md).
+
+1. Other sound files must become WAV first. With ffmpeg: `ffmpeg -i in.mp3 -c:a pcm_s16le in.wav`.
+2. Cut the sound to the part you need. From the end of this program to `$CFFF` there is room for 193 pages, which is 6.3 seconds with 8 bits.
+3. Run the script. It mixes stereo to mono, removes the tones that are too high for the new rate, makes the sound as loud as possible and fills the last page with silence.
+4. Put the new file in the `.import binary` line in place of `drums.bin`.
+
+The drums are not a recording. [../examples/sid/make-drums.py](../examples/sid/make-drums.py) calculates them from sine tones and noise, and needs Python 3 with numpy.
+
 ## constraints
 - PAL only. NTSC has lines of 65 cycles, so the period and the places in the line do not fit.
 - YSCROLL MUST be odd, as with the usual `$1B` in `$D011`. Otherwise the bad lines come in the even lines, where the NMI writes.
@@ -99,6 +116,8 @@ page:
 - The NMI delays the raster interrupt too. In one test run, a handler for line 251 reached its seventh instruction in line 253. Effects that need an exact cycle do not fit together with these samples.
 - Keep sprites away, or use at most three in the same lines.
 - The RAM vector `$FFFA` is used, so the KERNAL ROM must be off and the I/O chips on: `$01` = `$35`.
+- `wav-to-sample.py` reads WAV files with whole numbers of 8, 16, 24 or 32 bits. Files with floating point numbers must be converted first, for example with the ffmpeg line above.
+- Tones above 3.9 kHz cannot be played at this rate, so cymbals and the letter S get dull.
 - The sample MUST fill whole pages, and the NMI MUST lie in one page.
 - `play` waits for line 268 in the lower border, so it can take a whole frame.
 - Voice 3 cannot play notes meanwhile, and `$D41B` is no longer a source of random numbers.
@@ -110,6 +129,8 @@ page:
 - Of 35,025 samples in one run, each came exactly 126 cycles after the one before, except where the test itself stops and starts the sound.
 - The sound, the processor time and the sprites were measured once, outside this test. For the sound, the average of each 126 cycles was compared with the sample, without what lies below 60 Hz.
 - `scripts/test-vice.ps1` runs the program. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- `make-drums.py` was run again and made the same `drums.bin`, byte for byte, with numpy 2.4.2.
+- `wav-to-sample.py` was tried with a tone of 1000 Hz and one of 6000 Hz in five WAV files: 8 to 32 bits, 8000 to 48,000 samples per second, mono and stereo. The 1000 Hz came out right, and what was left of the 6000 Hz was more than 75 dB weaker. One file was also played by the SID in VICE, with 8 and with 4 bits.
 - A copy that does not take the jitter away fails the test, as it should.
 
 ## links

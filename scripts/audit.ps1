@@ -295,7 +295,7 @@ foreach ($file in $markdownFiles) {
 
 foreach ($example in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'examples') -Recurse -File | Where-Object Extension -ne '.md') {
     $name = [IO.Path]::GetRelativePath($repoRoot, $example.FullName).Replace('\', '/')
-    if ($example.Extension -eq '.asm') {
+    if ($example.Extension -in @('.asm', '.py')) {
         if (-not $linkedFiles.Contains($example.FullName)) { Add-AuditError "${name}: no page links to this example" }
     }
     elseif (-not (Get-ChildItem -LiteralPath $example.DirectoryName -Filter '*.asm' | Select-String -SimpleMatch $example.Name -List)) {

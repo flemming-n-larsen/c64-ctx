@@ -173,6 +173,7 @@ Long programs are files, so a page stays short and the program can be built as i
 - The first line names the page. The routines stand first; everything after `// ---- test ----` is only the test.
 - The page MUST link to the file, and SHOULD show the lines that a reader needs to understand it, as a `kickass excerpt`. There is no separate folder for excerpts: the lines stand on the page, and the whole program stands once, in `examples/`. Facts, tables and limits stand on the page, not only in the file.
 - Data such as pictures, character sets, sprites, tunes and levels are files beside the program, read with `.import binary`, `LoadPicture` or `LoadSid`. Tables that a formula makes stay in the code. Data MUST be our own work, or have a license that allows it, with credit in `## sources`. The one exception is the small balloon sprite from Commodore's manual, see [ATTRIBUTION.md](ATTRIBUTION.md).
+- A Python script that makes or converts such data MAY stand in the same folder. Its first line names the page, and the page MUST link to it.
 
 ## pictures
 A picture shows what a mode or effect looks like; tables beside it show why.
