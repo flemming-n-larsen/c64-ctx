@@ -30,6 +30,9 @@ Do this when every page is verified.
 |---|---|
 | GitHub topics: `c64`, `commodore-64`, `demoscene`, `6502`, `vic-ii`, `kick-assembler` | The repository has none, so it does not show up in topic lists. |
 | Web site with GitHub Pages, built from the same Markdown files | People can browse and search engines can find it. No second copy of the text. |
+| GitHub Issues with two forms: an error on a page (page, what is wrong, how you know), and a suggestion for a new subject | People can report things without knowing how the repository works. To be ready when the repository moves. |
+| `CONTRIBUTING.md` and a checklist for pull requests: source or test, no lost facts, audit green | Others can send corrections. GitHub runs the audit; the VICE tests are run by a maintainer before the merge, because they only run locally. |
+| Links on the front page and on every page of the web site: "report an error", "suggest a change" | The way from finding an error to reporting it is short. |
 | Say on every page if it is tested | The front matter has it, but people do not see it. |
 | Tell the scene: CSDb, Lemon64 | Last, when the site is up. |
 
