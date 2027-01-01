@@ -30,7 +30,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Big FLI, 400 lines | two FLI pictures, scrolled | RECOIL, `DecodeBfli` |
 | FLI bug area covered with sprites | a full 320 pixel wide multicolor FLI picture | [display-modes/nufli.md](display-modes/nufli.md) does it for hires |
 | Logo formats made for sprites or characters | MLE, ILE and similar | RECOIL |
-| Letters of 2 × 2 characters | a font 16 × 16 pixels from the character ROM, and a scroller two rows high | [effects/scrolltext.md](effects/scrolltext.md) |
 | FPP on every second line | `$D018` and `$D011` changed only on every second line: one whole line is free for calculation or sprites; twisters with a shadow, waving carpets, a bar that turns around the other axis | [effects/twister.md](effects/twister.md), [effects/fpp.md](effects/fpp.md) |
 | FLI logo that bends | bitmap and colors together, each part stored in three versions: up, straight, down | [effects/bent-picture.md](effects/bent-picture.md) |
 | Julia set that moves | c changed a little for each picture, in low resolution, calculated over several frames | [effects/fractals.md](effects/fractals.md) |

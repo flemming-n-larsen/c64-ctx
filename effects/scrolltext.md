@@ -90,6 +90,7 @@ done:
 - A copy that starts one line later fails the test, as it should.
 
 ## links
+- letters two rows high: [big-letters.md](big-letters.md)
 - large letters as sprites on a wave: [sprite-wave.md](sprite-wave.md)
 - text that moves up the screen: [credits.md](credits.md)
 - text as a wave: [dycp.md](dycp.md)

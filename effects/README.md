@@ -16,6 +16,7 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | topic | page | what you get |
 |---|---|---|
 | Scrolling text | [scrolltext.md](scrolltext.md) | `$D016` fine scroll and text move, 38 columns |
+| Large letters, two rows high | [big-letters.md](big-letters.md) | A font of 16 × 16 pixels with round corners, made from the character ROM |
 | Text that scrolls up over the whole screen | [credits.md](credits.md) | One pixel per frame with `$D011`, and only one screen |
 | Scroller where each letter has its own height (DYCP) | [dycp.md](dycp.md) | Wave scroller; glyphs redrawn into a charset every frame |
 | Scroller with large letters on a wave | [sprite-wave.md](sprite-wave.md) | 15 sprites from 8 |

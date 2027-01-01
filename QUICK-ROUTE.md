@@ -60,6 +60,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Open the borders | [effects/open-borders.md](effects/open-borders.md) | [irq/stable-timing.md](irq/stable-timing.md) | Top/bottom and side border removal. |
 | Scroll a whole bitmap: VSP, line crunch, AGSP | [effects/agsp.md](effects/agsp.md) | [effects/dma-delay.md](effects/dma-delay.md) | VSP crashes some C64s; the second page says how to avoid it. |
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |
+| Large letters, 2 × 2 characters | [effects/big-letters.md](effects/big-letters.md) | [effects/sprite-wave.md](effects/sprite-wave.md) | The font is made from the character ROM. |
 | Game loop, tile maps, scrolling, score | [game/README.md](game/README.md) | [tasks/game-loop.md](tasks/game-loop.md) | Routes to game/, effects/, sprites/, tasks/. |
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/README.md](math/README.md) | No native multiply/divide on 6502. |
 | Parallax: layers at different speeds | [effects/parallax.md](effects/parallax.md) | [effects/parallax-chars.md](effects/parallax-chars.md) | Bands, characters or sprites, with the cost of each. |
