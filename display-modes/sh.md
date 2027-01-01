@@ -86,7 +86,6 @@ target:
     lda line,x
     sta $d012
 shown:
-
     asl $d019
     pla
     tax

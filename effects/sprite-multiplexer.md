@@ -33,12 +33,6 @@ The whole program: [../examples/effects/sprite-multiplexer.asm](../examples/effe
 The most important lines:
 
 ```kickass excerpt
-.const COUNT = 24
-.const LAST  = 251              // below the picture
-.const objy  = $c000            // tables in one page per frame: y, x, order
-.const objx  = $c020
-.const order = $c040            // object numbers sorted by y
-// ...
 more:                           // one or more hardware sprites are free: use them again
     asl $d019
 again:
@@ -87,14 +81,6 @@ place:                          // object order[next] goes to hardware sprite ne
     lsr
     tay
     txa
-    and #7
-    clc
-    adc #1
-    sta $d027,y
-    lda #$c0
-    sta $07f8,y
-    inc next
-    rts
 ```
 
 ## constraints

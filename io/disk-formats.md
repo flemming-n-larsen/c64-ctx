@@ -82,17 +82,6 @@ The whole program: [../examples/io/disk-formats.asm](../examples/io/disk-formats
 The most important lines:
 
 ```kickass excerpt
-.const SETLFS = $ffba
-.const SETNAM = $ffbd
-.const OPEN   = $ffc0
-.const CLOSE  = $ffc3
-.const CHKIN  = $ffc6
-.const CHKOUT = $ffc9
-.const CLRCHN = $ffcc
-.const CHRIN  = $ffcf
-.const CHROUT = $ffd2
-.const SAVE   = $ffd8
-// ...
 // Once before: open the command channel, and a buffer in the drive
 opendrive: {
     lda #0
@@ -139,22 +128,7 @@ readsector: {
     sta sector,x
     inx
     bne !-
-    jmp CLRCHN
-// A = number from 0 to 99. Out: X and A = two figures in PETSCII
-figures:
-    ldx #'0'
-!:  cmp #10
-    bcc !+
-    sbc #10
-    inx
-    bne !-
-!:  ora #'0'
-    rts
-}
-.encoding "petscii_upper"
-hash:    .text "#"
-command: .text "U1 2 0 00 00"   // channel 2, drive 0, track, sector
-command_end:
+// ...
 ```
 
 ## constraints

@@ -35,17 +35,14 @@ keywords: [MIDI, Passport, ACIA, 6850, cartridge, play note, synthesizer]
 | `$B1` | both |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/io/midi.asm](../examples/io/midi.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000
-//! midi: passport
+The most important lines:
 
+```kickass excerpt
 .const CONTROL = $de08          // write: control, read: status
 .const DATA    = $de09
-
-* = $0810
+// ...
 // Once at the start
 initmidi: {
     lda #$13                    // reset. This must come first.
@@ -85,30 +82,6 @@ noteon: {
     tya
     jmp send
 }
-
-// ---- test ----
-start:
-    TestInit()
-    jsr initmidi
-    lda CONTROL                 // ready to send, nothing received
-    and #%00000011
-    cmp #%00000010
-    Equal()
-    ldx #60                     // the middle C
-    ldy #100
-    jsr noteon
-    cpx #60
-    Equal()
-    cpy #100
-    Equal()
-    jsr receive                 // no instrument: nothing comes
-    bcc !+
-    Fail()
-!:  jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -130,6 +103,6 @@ passed:                         //! pal: line=100 hits>=100
 - cartridges: [../concepts/cartridge-modes.md](../concepts/cartridge-modes.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - original manual: [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf): registers, control values and the bytes of a note, pages 15–22
 - The code is this repository's own.

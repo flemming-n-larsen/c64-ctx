@@ -39,24 +39,6 @@ The whole program: [../examples/effects/bent-picture.asm](../examples/effects/be
 The most important lines:
 
 ```kickass excerpt
-.const LINE    = 80             // stable raster: irq1 here, irq2 on the next line
-.const ROW     = 4              // the window: rows 4 to 19
-.const COLUMN  = 13             // and columns 13 to 25
-.const COUNT   = 128            // lines in the window
-.const DELAY   = 9
-.const PAD     = 2
-.const SCREEN  = $0400
-.const set0    = $3000          // characters with the picture
-.const set1    = $3800          // the same, 8 pixels to the right
-.const WIDTH   = 12             // the picture, in characters: three letters, 4 times wider
-.const SCALE   = 7              // and 7 times higher
-.const MARGIN  = 2              // empty lines above and below: they remove the old picture
-.const HEIGHT  = 7*SCALE + 2*MARGIN
-.const WAVE    = 16             // the highest wave: 16 lines up and down
-.const from    = $f7
-.const number  = $f9
-.const pair    = $fa
-// ...
 stable:
     ldx #DELAY
 !:  dex

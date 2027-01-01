@@ -38,19 +38,6 @@ The whole program: [../examples/game/scrolling.asm](../examples/game/scrolling.a
 The most important lines:
 
 ```kickass excerpt
-.const TILES_X = 40             // the level: 40 x 24 tiles of 4 x 4 characters = 160 x 96 characters
-.const TILES_Y = 24
-.const WIDTH   = TILES_X * 4
-.const ROWS    = 21             // rows that scroll; the panel is below them
-
-.const SCREENA = $2000
-.const SCREENB = $2400
-.const CHARSET = $2800
-.const LEVEL   = $4000          // up to $7bff
-
-.const from = $fb
-.const to   = $fd
-// ...
 // ---- one round per frame ----
 loop:
     lda last
@@ -65,7 +52,6 @@ loop:
 !:  cmp $d012
     bne !-
 swap:
-
     lda fine011                 // show the place that was calculated last time
     sta $d011
     lda fine016
@@ -100,26 +86,6 @@ nocolors:
     lda nextcolumn
     cmp column
     bne !+
-    lda nextrow
-    cmp row
-    bne !+
-    jmp loop
-!:  lda nextcolumn              // draw the hidden screen now, show it in the next frame
-    sta column
-    lda nextrow
-    sta row
-    lda #1
-    sta moved
-    lda which
-    eor #$10
-    sta which
-    and #$10
-    bne !+
-    jsr drawa
-    jmp loop
-!:  jsr drawb
-drawn:
-    jmp loop
 ```
 
 ## constraints

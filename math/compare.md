@@ -30,12 +30,6 @@ The whole program: [../examples/math/compare.asm](../examples/math/compare.asm)
 The most important lines:
 
 ```kickass excerpt
-.const a16 = $fb                // two bytes, low byte first
-.const b16 = $fd
-.const m8  = $f9
-.const LOW  = 30
-.const HIGH = 100
-// ...
 // A in LOW-HIGH: carry clear. Else carry set. A is changed.
 inrange: {
     sec
@@ -86,7 +80,6 @@ equal16: {
     cmp b16+1
 !:  rts
 }
-equal16_end:
 ```
 
 ## constraints

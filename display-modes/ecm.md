@@ -29,28 +29,11 @@ keywords: [ECM, extended color mode, extended background, 64 characters, D022, h
 - Together with bitmap or multicolor, ECM gives a black picture; see [../graphics/screen-modes.md](../graphics/screen-modes.md).
 
 ## examples
-```kickass
-// Extended color mode: the same words on four backgrounds, chosen by bits 6-7 of the screen code.
-BasicUpstart2(start)
-//! run: cycles=5000000
+The whole program: [../examples/display-modes/ecm.asm](../examples/display-modes/ecm.asm)
 
-* = $0810
-start:
-    sei
-    ldx #0
-!:  lda #$20                        // clear the screen; white letters
-    sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    lda #1
-    sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $dae8,x
-    inx
-    bne !-
-    ldx #15
+The most important lines:
+
+```kickass excerpt
 copy:
     lda text,x
     sta $0400 + 5*40 + 12,x         // codes 0-63: background $d021
@@ -75,24 +58,6 @@ copy:
     lda #$5b                        // ECM on, bitmap off
     sta $d011
     lda #$c8                        // multicolor off
-    sta $d016
-wait:
-    lda $d012                       // one complete picture in the new mode
-    bne wait
-    lda $d011
-    bmi wait
-!:  bit $d011
-    bpl !-
-!:  bit $d011
-    bmi !-
-shown:                          //! pal: line=0 hits>=1
-                                //! image: pal=ce778c2fbadb161e
-                                //! picture: images/ecm.png
-    nop
-    jmp *
-text:
-    .encoding "screencode_upper"
-    .text " COMMODORE  64  "
 ```
 
 ## verification
@@ -108,4 +73,4 @@ text:
 - registers: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.

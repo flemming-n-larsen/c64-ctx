@@ -51,58 +51,14 @@ Offsets include the 2-byte load address.
 Hires pictures can be shown in turn too, without the shift. RECOIL lists that for `.hlf`, 24,578 bytes: bitmap A `$0002`, screen A `$2802`, bitmap B `$4002`, screen B `$2402`.
 
 ## examples
-```kickass
-// MCI: two multicolor pictures, one per frame, the second one hires pixel to the right.
+The whole program: [../examples/display-modes/interlace.asm](../examples/display-modes/interlace.asm)
+
+The most important lines:
+
+```kickass excerpt
 .const SHADES = 7                   // 4 grays in the picture, 3 more between them
-
-BasicUpstart2(start)
-//! run: cycles=9000000
-
-* = $0810
-start:
-    sei
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    lda #<irq
-    sta $0314
-    lda #>irq
-    sta $0315
-    ldx #0                          // pair 11: light gray, the same for both pictures
-    lda #15
-!:  sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $db00,x
-    inx
-    bne !-
-    lda #0
-    sta $d020
-    sta $d021                       // pair 00: black
-    lda #$3b                        // bitmap
-    sta $d011
-    lda #$18                        // multicolor, XSCROLL 0
-    sta $d016
-    lda #$08                        // screen +$0000, bitmap +$2000
-    sta $d018
-    lda #$c6                        // bank $4000
-    sta $dd00
-    lda #251                        // below the picture
-    sta $d012
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-    jmp *
-
-irq:                            //! pal: line=251 hits>=200
-                                //! image: pal=f99019c8f4e3831b,caeab949b13fb82b
-                                //! picture: images/mci-1.png frame=1
-                                //! picture: images/mci-2.png frame=2
-                                //! blend: images/mci-eye.png from=images/mci-1.png,images/mci-2.png
-                                //! zoom: images/mci-zoom-1.png from=images/mci-1.png area=104,35,40,40 scale=8 grid=8x8
-                                //! zoom: images/mci-zoom-2.png from=images/mci-2.png area=104,35,40,40 scale=8 grid=8x8
-                                //! zoom: images/mci-zoom-eye.png from=images/mci-eye.png area=104,35,40,40 scale=8 grid=8x8
+// ...
+irq:
     asl $d019
     lda $dd00
     eor #%00000010                  // bank $4000 <-> $c000
@@ -153,6 +109,6 @@ irq:                            //! pal: line=251 hits>=200
 - the bitmap modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - file layout: [RECOIL source](https://sourceforge.net/p/recoil/code/ci/master/tree/recoil.fu), `DecodeMci`, `DecodeFp`, `DecodeDrl`, `DecodeHlf` — MIT
 - name: c64-wiki.com, [Graphics Modes](https://www.c64-wiki.com/wiki/Graphics_Modes) — GFDL

@@ -52,36 +52,6 @@ The whole program: [../examples/sprites/giant-object.asm](../examples/sprites/gi
 The most important lines:
 
 ```kickass excerpt
-.const ROWS = 7
-.const TOP  = 8                         // line for the work of each frame
-.const PTR  = $80                       // images from $2000
-.const xx   = $20                       // zero page: X of the first sprite
-.const seam = $21                       // next row to start, 0-7
-.const next = $22                       // $D018 for that row
-.const rowy = $28                       // Y of each row; also the last line of the row before
-.const line = $30                       // line where the pointers of each row are switched on
-.const img  = $38                       // first image of each row
-// ...
-// The pointers of row k are due on line rowy(k). When that is a bad line, eight sprites leave no
-// time for it. Then the switch is made s lines earlier, and the last s rows of the new images
-// hold the end of the row above. s never gets smaller further down. After the last row comes
-// one more switch, for the end of that row.
-.function early(y, k) {                 // y = sprite Y of the first row
-    .var s = 0
-    .for (var j = 1; j <= k; j++) {
-        .if (mod(y + 21*j - s, 8) == 3) .eval s++
-    }
-    .return s
-}
-.var need = List()                      // row*4 + s: the image rows that are needed at all
-.for (var y = 0; y < 8; y++) {
-    .for (var k = 0; k <= ROWS; k++) {
-        .var found = k == ROWS && early(y, k) == 0      // nothing left to show
-        .for (var j = 0; j < need.size(); j++) .if (need.get(j) == k*4 + early(y, k)) .eval found = true
-        .if (!found) .eval need.add(k*4 + early(y, k))
-    }
-}
-// ...
 switch:                                 // all eight pointers change with one write
     pha
     lda next

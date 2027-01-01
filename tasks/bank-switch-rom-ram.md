@@ -64,52 +64,6 @@ readchar: {
     cli
     rts
 }
-
-// Leave the KERNAL off for good. Interrupts then use the addresses in $fffa-$ffff in RAM.
-nokernal: {
-    sei
-    lda #$7f                    // no timer interrupts
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #$35                    // RAM at $a000 and $e000, I/O at $d000
-    sta $01
-    lda #<irq
-    sta $fffe
-    lda #>irq
-    sta $ffff
-    lda #<nmi
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    lda #100                    // raster interrupt in line 100
-    sta $d012
-    lda $d011
-    and #$7f
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-    rts
-}
-irq:
-    pha                         // the KERNAL does not save A, X and Y here
-    txa
-    pha
-    tya
-    pha
-    asl $d019
-    inc frames
-    pla
-    tay
-    pla
-    tax
-    pla
-nmi:
-    rti
-frames: .byte 0
 ```
 
 ## constraints

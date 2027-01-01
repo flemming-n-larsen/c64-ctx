@@ -45,13 +45,6 @@ The whole program: [../examples/sprites/behind-text.asm](../examples/sprites/beh
 The most important lines:
 
 ```kickass excerpt
-.const ROWS   = 5
-.const TALL   = 42              // a sprite that is twice as high
-.const FIRST  = 51              // first line of the picture
-.const screen0 = $0400          // two screens with the same text, but with other sprite pointers
-.const screen1 = $2c00
-.const sprites = $2000          // 35 of them
-// ...
 .function Y(row) .return FIRST - 1 + row*TALL
 .macro Heights(row) {
     lda #Y(row)
@@ -92,27 +85,6 @@ change:
     Pointers(hidden, later)
     Heights(row == 3 ? 0 : row + 2)
 }
-
-after_start:                    // line 54: row 0 is on its way
-    pha
-    txa
-    pha
-    Heights(1)
-    Next(Y(1), row0)
-row0:
-    Row(0, screen1, screen0, 2)
-ready0:
-    Next(Y(2), row1)
-row1:
-    Row(1, screen0, screen1, 3)
-    Next(Y(3), row2)
-row2:
-    Row(2, screen1, screen0, 4)
-    Next(Y(4), row3)
-row3:
-    Row(3, screen0, screen1, 1)
-ready3:
-    Next(262, below)
 ```
 
 ## constraints

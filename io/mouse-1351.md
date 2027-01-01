@@ -28,14 +28,11 @@ keywords: [1351 mouse, mouse, paddles, POTX, POTY, pointing device]
 Paddles use the same two registers, one paddle each. Their value is from 0 to 255 and not a counter: use it as it is.
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/io/mouse-1351.asm](../examples/io/mouse-1351.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000
-//! port1: mouse
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Choose the port that the SID measures: A = $40 for port 1, $80 for port 2
 selectport: {
     sta $dc00
@@ -65,63 +62,6 @@ moved: {
     rts
 }
 last:   .byte 0, 0
-
-// ---- test ----
-start:
-    TestInit()
-    ldy #0                      // every start with every movement, and any value in bits 0 and 7
-all:
-    sty from
-    lda #-32
-    sta by
-movements:
-    lda from
-    sta last
-    clc
-    adc by
-    asl
-    and #%01111110
-    sta value
-    jsr test_random
-    and #%10000001
-    ora value
-    ldx #0
-    jsr moved
-    cmp by
-    Equal()
-    inc by
-    lda by
-    cmp #32
-    bne movements
-    ldy from
-    iny
-    cpy #64
-    bne all
-
-    lda #$40                    // the mouse is in port 1
-    jsr selectport
-    lda $d419
-    cmp #$ff
-    bne !+
-    Fail()
-!:  lda $d41a
-    cmp #$ff
-    bne !+
-    Fail()
-!:  lda #$80                    // there is nothing in port 2
-    jsr selectport
-    lda $d419
-    and $d41a
-    cmp #$ff
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-from:   .byte 0
-by:     .byte 0
-value:  .byte 0
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -144,6 +84,6 @@ value:  .byte 0
 - SID registers: [../sid/registers.md](../sid/registers.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - original manual: [Commodore 1351 Mouse User's Manual](https://www.vincenzoscarpa.it/biblioteca/manuali/eng/c64/Commodore64-1351-Mouse-Users-Guide.pdf): counter, bits, buttons, joystick mode
 - The code is this repository's own.

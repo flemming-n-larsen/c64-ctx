@@ -36,23 +36,6 @@ The whole program: [../examples/math/fixed-point.asm](../examples/math/fixed-poi
 The most important lines:
 
 ```kickass excerpt
-.const a88 = $f7                // two bytes, low byte first
-.const b88 = $f9
-.const res = $fb                // three bytes; the 8.8 result is in res+1 and res+2
-// ...
-// a88 = -a88
-negate: {
-    sec
-    lda #0
-    sbc a88
-    sta a88
-    lda #0
-    sbc a88+1
-    sta a88+1
-    rts
-}
-negate_end:
-
 // a88 * b88, both signed: result in res+1 (parts) and res+2 (whole part), rounded down
 mulfixed: {
     lda a88

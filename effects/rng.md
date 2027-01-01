@@ -20,53 +20,11 @@ keywords: [RNG, PRNG, X-ABC, random numbers, fast random]
 The first 1000 numbers, shown as characters.
 
 ## examples
-```kickass
-// Fill the screen with the first 1000 numbers from the generator.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The whole program: [../examples/effects/rng.asm](../examples/effects/rng.asm)
 
-* = $0810
-start:
-    sei
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    ldx #0                      // light blue text everywhere
-    lda #14
-!:  sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $dae8,x
-    inx
-    bne !-
-    lda #<$0400
-    sta $fb
-    lda #>$0400
-    sta $fc
-    ldy #0
-fill:
-    jsr rand8
-    sta ($fb),y
-    iny
-    bne !+
-    inc $fc
-!:  lda $fc
-    cmp #$07
-    bne fill
-    cpy #$e8
-    bne fill
-wait:
-    lda #100
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=100 hits>=100
-                                //! image: pal=309ee52d9e9b0395
-                                //! picture: images/rng.png
-    lda $d012
-!:  cmp $d012
-    beq !-
-    jmp wait
+The most important lines:
 
+```kickass excerpt
 // A = random byte. b1 = high byte if 16 bits are needed. X and Y are kept.
 rand8:
     inc x1
@@ -97,4 +55,4 @@ rand8:
 
 ## sources
 - algorithm by EternityForest, C64 version by Wil: [X ABC Random Number Generator (8/16-bit)](https://codebase64.net/doku.php?id=6502_6510_maths:x_abc_random_number_generator_8_16_bit) — CC BY-NC-SA 4.0
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

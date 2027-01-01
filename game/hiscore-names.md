@@ -42,22 +42,6 @@ The whole program: [../examples/game/hiscore-names.asm](../examples/game/hiscore
 The most important lines:
 
 ```kickass excerpt
-.const SETLFS = $ffba
-.const SETNAM = $ffbd
-.const OPEN   = $ffc0
-.const CLOSE  = $ffc3
-.const CHKIN  = $ffc6
-.const CLRCHN = $ffcc
-.const CHRIN  = $ffcf
-.const LOAD   = $ffd5
-.const SAVE   = $ffd8
-
-.const PLACES = 5
-.const LENGTH = 3               // letters in a name
-.const UP = 1                   // bits of the joystick, 1 = pressed
-.const DOWN = 2
-.const FIRE = 16
-// ...
 // Save the table: the old file goes first. Out: A = number from the drive, 0 = all is well.
 save_table: {
     lda #15                     // command channel: S0:SCORES removes the file
@@ -91,44 +75,6 @@ save_only: {
     jsr SAVE
     bcs !+                      // no drive
 }
-// Ask the drive how it went. SAVE itself does not tell when the disk is full or write protected.
-drive_status: {
-    lda #0
-    jsr SETNAM
-    lda #15
-    ldx #8
-    ldy #15
-    jsr SETLFS
-    jsr OPEN
-    ldx #15
-    jsr CHKIN
-    jsr CHRIN                   // two digits
-    and #15
-    sta tens
-    asl
-    asl
-    adc tens
-    asl
-    sta tens
-    jsr CHRIN
-    and #15
-    clc
-    adc tens
-    sta tens
-!:  jsr CHRIN                   // and the rest of the line
-    cmp #13
-    bne !-
-    jsr CLRCHN
-    lda #15
-    jsr CLOSE
-    lda tens: #0
-    rts
-}
-!:  rts
-.encoding "petscii_upper"
-command: .text "S0:"
-file:    .text "SCORES"
-file_end:
 ```
 
 ## constraints

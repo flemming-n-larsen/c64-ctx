@@ -20,41 +20,12 @@ keywords: [FLD, flexible line distance, vertical movement, bad line delay, bounc
 The gap is 20 lines high. The stripes are the byte `$3F` from `$3FFF`: two background pixels and six black ones.
 
 ## examples
-```kickass
-// FLD: push the screen down by any number of lines.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The whole program: [../examples/effects/fld.asm](../examples/effects/fld.asm)
 
-.const LINE = 45                // 44-47: after row 25, before line 48
-.const GAP  = 20                // extra lines
+The most important lines:
 
-* = $0810
-start:
-    sei
-    lda #$3f                    // pattern the VIC shows between the rows
-    sta $3fff
-    lda #GAP
-    sta gap
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    lda #<irq
-    sta $0314
-    lda #>irq
-    sta $0315
-    lda #LINE
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-    jmp *
-
-gap: .byte 0
-
-irq:                            //! pal: line=45 hits>=100
+```kickass excerpt
+irq:
     asl $d019
     lda #$1b                    // normal position: first bad line on 51
     sta $d011
@@ -72,9 +43,7 @@ wait:
     sta $d011
     dex
     bne wait
-finished:                       //! pal: line=65 hits>=100
-                                //! image: pal=82937103034edd09
-                                //! picture: images/fld.png
+finished:
     jmp $ea81
 ```
 
@@ -96,6 +65,6 @@ finished:                       //! pal: line=65 hits>=100
 - open borders: [open-borders.md](open-borders.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - technique: Marek Klampar, [C= Hacking 7](http://www.ffd2.com/fridge/chacking/c=hacking7.txt), "FLD - Scrolling the screen"
 - Christian Bauer: [The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

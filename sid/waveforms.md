@@ -79,6 +79,9 @@ sample: {
     inx
     cpx #96
     bne !-
+    lda #0                      // voice 3 stops: the noise goes on from here the next time
+    sta $d40e
+    sta $d40f
     rts
 }
 ```

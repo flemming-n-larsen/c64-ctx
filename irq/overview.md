@@ -38,67 +38,17 @@ The KERNAL needs 29 cycles from `$FFFE` to the handler at `$0314`.
 | `JMP $EA31` | clock, cursor, tape motor and keyboard, reads `$DC0D`, then the same as `$EA81` |
 
 ## examples
-```kickass
-// The six ways into a handler: IRQ, BRK and NMI, with the KERNAL switched on and off.
-BasicUpstart2(start)
+The whole program: [../examples/irq/overview.asm](../examples/irq/overview.asm)
 
-* = $0810
-start:
-    sei
-    lda #$7f                    // all CIA interrupts off, waiting ones cleared
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    ldx #5
-!:  lda ramTable,x              // $0314 IRQ, $0316 BRK, $0318 NMI: used by the KERNAL
-    sta $0314,x
-    lda cpuTable,x              // $FFFA NMI, $FFFC reset, $FFFE IRQ and BRK: used by the CPU
-    sta $fffa,x                 // the write goes to the RAM under the ROM
-    dex
-    bpl !-
-    lda #$81                    // timer A of both CIAs may interrupt
-    sta $dc0d
-    sta $dd0d
-    ldx #0
-    stx $dc05
-    stx $dd05
-    ldx #20
-    stx $dc04
-    stx $dd04
+The most important lines:
 
-round:
-    lda #$37                    // KERNAL on
-    sta $01
-    jsr events
-    lda #$35                    // KERNAL off
-    sta $01
-    jsr events
-    jmp round
-
-events:
-    sei
-    lda #$19                    // start both timers, once
-    sta $dd0e                   // CIA 2: NMI, arrives although I is set
-    sta $dc0e                   // CIA 1: IRQ, has to wait
-    ldx #20
-!:  dex
-    bne !-
-waited:
-    cli                         // now the IRQ is taken
-    nop
-    nop
-    brk
-    .byte 0                     // BRK returns to the byte after this one
-    rts
-
-ramIrq:                         // the KERNAL has already saved A, X and Y//! run: cycles=12000000
-                                //! pal: line=0-311 hits>=1000
+```kickass excerpt
+ramIrq:                         // the KERNAL has already saved A, X and Y
     lda $dc0d                   // acknowledge CIA 1
     jmp $ea81
-ramBrk:                         //! pal: line=0-311 hits>=1000
+ramBrk:
     jmp $ea81
-ramNmi:                         // the KERNAL has saved nothing//! pal: line=0-311 hits>=1000
+ramNmi:                         // the KERNAL has saved nothing
     pha
     lda $dd0d                   // acknowledge CIA 2
     pla
@@ -112,16 +62,16 @@ cpuIrq:
     lda $0103,x                 // the saved flags: B is set after BRK
     and #$10
     beq directIrq
-directBrk:                      //! pal: line=0-311 hits>=1000
+directBrk:
     jmp leave
-directIrq:                      //! pal: line=0-311 hits>=1000
+directIrq:
     lda $dc0d
 leave:
     pla
     tax
     pla
     rti
-cpuNmi:                         //! pal: line=0-311 hits>=1000
+cpuNmi:
     pha
     lda $dd0d
     pla
@@ -155,5 +105,5 @@ cpuTable: .word cpuNmi, start, cpuIrq
 - KERNAL clock and stop key: [../kernal/time-irq.md](../kernal/time-irq.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - c64ref: [KERNAL disassembly](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm/c64disasm_cbm.txt), addresses `$FF48`, `$EA31`, `$EA81` and `$FE43`.

@@ -29,9 +29,6 @@ The whole program: [../examples/game/scoring.asm](../examples/game/scoring.asm)
 The most important lines:
 
 ```kickass excerpt
-.const SCREEN = $0400
-.const DIGITS = SCREEN + 40
-// ...
 // Way 1: two digits in each byte (BCD). Add points, two bytes, to score, three bytes. Low byte first.
 addscore: {
     php                         // keep the interrupt flag
@@ -77,21 +74,6 @@ showscore: {
 showscore_end:
 score:  .byte 0, 0, 0
 points: .byte 0, 0
-
-// Way 2: the digits on the screen are the counter. X = the digit to add 1 to, 0 = the first.
-countup: {
-!:  inc DIGITS,x
-    lda DIGITS,x
-    cmp #$3a                    // one more than "9"
-    bne done
-    lda #$30
-    sta DIGITS,x
-    dex
-    bpl !-
-done:
-    rts
-}
-countup_end:
 ```
 
 ## constraints

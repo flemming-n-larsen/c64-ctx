@@ -22,16 +22,14 @@ Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 togeth
 The bytes include a table of 8.
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/math/sqrt.asm](../examples/math/sqrt.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=39000000
+The most important lines:
 
+```kickass excerpt
 .const num = $fb                // 16-bit number, low byte first; is changed
 .const tmp = $fd
-
-* = $0810
+// ...
 // Y = square root of num, rounded down
 sqrt16: {
     ldy #0
@@ -67,55 +65,6 @@ up: iny
 bits: .byte 1, 2, 4, 8, 16, 32, 64, 128
 }
 sqrt16_end:
-
-// ---- test: all 65536 numbers ----
-.const n = $02
-.const root = $04
-.const left = $05               // numbers left with this root: 2 * root + 1
-.errorif sqrt16_end - sqrt16 != 59, "size"
-
-start:
-    TestInit()
-    lda #0
-    sta n
-    sta n+1
-    sta root
-    sta left+1
-    lda #1
-    sta left
-all:
-    lda n
-    sta num
-    lda n+1
-    sta num+1
-    Timed(sqrt16)
-    cpy root
-    Equal()
-    lda left
-    bne !+
-    dec left+1
-!:  dec left
-    lda left
-    ora left+1
-    bne !+
-    inc root
-    lda root
-    sec
-    rol
-    sta left
-    lda #0
-    rol
-    sta left+1
-!:  inc n
-    bne all
-    inc n+1
-    bne all
-    Cycles(268, 348)
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -133,5 +82,5 @@ passed:                         //! pal: line=100 hits>=100
 - distance and direction: [trig.md](trig.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - idea: codebase64.net, [16-bit and 24-bit sqrt](https://codebase64.net/doku.php?id=base:16bit_and_24bit_sqrt) — CC BY-NC-SA 4.0. The code is this repository's own.

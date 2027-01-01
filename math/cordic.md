@@ -34,12 +34,6 @@ The whole program: [../examples/math/cordic.asm](../examples/math/cordic.asm)
 The most important lines:
 
 ```kickass excerpt
-.const dx = $fb                 // 16-bit numbers, low byte first; are changed
-.const dy = $fd
-.const a  = $f7                 // angle, 16 bits
-.const tx = $f5
-.const steps = $f9
-// ...
 // Direction of dx, dy: 0 = right, 64 = down, 128 = left, 192 = up. In A.
 // Only shifts, additions and 18 bytes of table. dx and dy: -8191 to 8191, not both 0.
 cordic: {
@@ -89,18 +83,7 @@ done:
     sec
     lda dy
     sbc tx
-    sta dy
-    lda dy+1
-    sbc tx+1
-    sta dy+1
-    clc
-    lda a
-    adc low,y
-    sta a
-    lda a+1
-    adc high,y
-    sta a+1
-    jmp turned
+// ...
 ```
 
 ## constraints

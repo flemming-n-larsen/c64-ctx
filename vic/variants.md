@@ -29,12 +29,11 @@ keywords: [PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection
 ## examples
 A timer counts the cycles of one frame. The high byte alone tells the four apart: `$4C`, `$42`, `$41` or `$4F`. The name is printed in the top left corner.
 
-```kickass
-// Which VIC-II: a CIA timer counts the cycles of one frame.
-BasicUpstart2(start)
-//! run: cycles=10000000
+The whole program: [../examples/vic/variants.asm](../examples/vic/variants.asm)
 
-* = $0810
+The most important lines:
+
+```kickass excerpt
 start:
     sei
     lda #$7f                    // no interrupts from CIA 1
@@ -68,33 +67,7 @@ found:                          // X = 0 also when no other matches
     asl
     asl
     tax
-    ldy #0
-!:  lda names,x
-    sta $0400,y
-    lda #1
-    sta $d800,y
-    inx
-    iny
-    cpy #8
-    bne !-
-    lda model
-    cmp #1
-    beq isNtsc
-    bcs other
-isPal:                          //! pal: line=4 hits>=50
-    jmp again
-isNtsc:                         //! ntsc: line=4 hits>=50
-    jmp again
-other:
-    jmp again
-
-top:                            // wait for line 0
-!:  bit $d011
-    bpl !-
-!:  bit $d011
-    bmi !-
-    rts
-
+// ...
 model:  .byte 0
 high:   .byte >(312*63), >(263*65), >(262*64), >(312*65)
         .encoding "screencode_upper"
@@ -119,5 +92,5 @@ names:  .text "PAL     NTSC    OLD NTSCPAL-N   "
 - music speed: [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

@@ -39,29 +39,6 @@ The whole program: [../examples/kernal/serial-bus.asm](../examples/kernal/serial
 The most important lines:
 
 ```kickass excerpt
-.const SECOND = $ff93
-.const TKSA   = $ff96
-.const ACPTR  = $ffa5
-.const CIOUT  = $ffa8
-.const UNTLK  = $ffab
-.const UNLSN  = $ffae
-.const LISTEN = $ffb1
-.const TALK   = $ffb4
-.const STATUS = $90
-// ...
-// Is there a drive with number A? Carry clear = yes.
-finddevice: {
-    ldx #0
-    stx STATUS
-    jsr LISTEN
-    lda #$6f                    // channel 15
-    jsr SECOND
-    jsr UNLSN
-    lda STATUS                  // bit 7: no answer
-    asl
-    rts
-}
-
 // Send the command at X/Y with A bytes to drive 8
 command: {
     stx from
@@ -99,10 +76,6 @@ getanswer: {
     jmp UNTLK
 }
 answer: .fill 40, 0
-
-.encoding "petscii_upper"
-mwrite: .text "M-W"             // write to the memory of the drive: address, number, bytes
-        .byte $00, $05, 4, $11, $22, $33, $44
 ```
 
 ## constraints

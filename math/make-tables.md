@@ -38,8 +38,6 @@ The whole program: [../examples/math/make-tables.asm](../examples/math/make-tabl
 The most important lines:
 
 ```kickass excerpt
-.const v = $fb                  // 16 bits
-// ...
 // The four tables of ../math/multiply.md, 2048 bytes: n * n / 4, and the same for n - 255
 make_squares: {
     ldx #0
@@ -88,26 +86,6 @@ no2:
     rts
 }
 make_squares_end:
-
-// A whole sine of 256 steps, -127 to 127, from the first quarter. Byte 257 is 0 again.
-make_sine: {
-    ldx #128
-    ldy #0
-!:  lda quarter,y
-    sta sine,y                  // up
-    sta sine,x                  // and down again
-    eor #$ff
-    clc
-    adc #1
-    sta sine + 128,y            // the same below zero
-    sta sine + 128,x
-    dex
-    iny
-    cpy #65
-    bne !-
-    rts
-}
-make_sine_end:
 ```
 
 ## constraints

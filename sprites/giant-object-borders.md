@@ -55,15 +55,6 @@ The whole program: [../examples/sprites/giant-object-borders.asm](../examples/sp
 The most important lines:
 
 ```kickass excerpt
-.const ROWS  = 7
-.const LINE  = 303                      // irq1; stable point two lines later
-.const DELAY = 365                      // to line 1
-.const FIRST = 3                        // first line of the loop before the balloon
-.const PTR   = $80                      // images from $2000
-.const rowy  = $28                      // Y of each row
-.const count = $30
-.const late  = $32                      // sprite that stays black on its first line
-// ...
 above:                                  // 63 cycles: a line without sprites
     display()
     wait(48)
@@ -113,10 +104,6 @@ balloon0:
     wait(48)
     dex
     bne !-
-done:
-    lda #0
-    sta $d015
-    jsr setirq
 ```
 
 ## verification

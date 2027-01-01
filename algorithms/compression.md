@@ -40,11 +40,6 @@ The whole program: [../examples/algorithms/compression.asm](../examples/algorith
 The most important lines:
 
 ```kickass excerpt
-.const from = $fb               // packed data
-.const to = $fd                 // the byte before the place it goes to
-.const copy = $f9
-.const len = $f8
-// ...
 unlz: {
     ldy #0
     lda (from),y
@@ -94,10 +89,7 @@ forward:
     bcc unlz
     inc to+1
     bcs unlz
-done:
-    rts
-}
-unlz_end:
+// ...
 ```
 
 ## constraints

@@ -64,7 +64,6 @@ row:
     dey
     bpl !-
 moved:
-
     lda from
     clc
     adc #40

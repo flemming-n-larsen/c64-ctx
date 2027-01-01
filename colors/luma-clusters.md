@@ -74,26 +74,11 @@ Each step takes the color with the nearest hue that is darker by at most 12. Eve
 The top row has all 16 colors in order of brightness. Each row below is the row above after one step in the fade table. After the fourth step everything is black.
 
 ## examples
-```kickass
-// All 16 colors in order of brightness, and four fade steps below.
-BasicUpstart2(start)
-//! run: cycles=6000000
+The whole program: [../examples/colors/luma-clusters.asm](../examples/colors/luma-clusters.asm)
 
-* = $0810
-start:
-    sei
-    lda #0
-    sta $d020
-    sta $d021
-    tax
-!:  lda #$20                    // clear the screen
-    sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    inx
-    bne !-
-    ldx #15
+The most important lines:
+
+```kickass excerpt
 column:
     ldy order,x
     .for (var step = 0; step < 5; step++) {
@@ -118,20 +103,7 @@ column:
     }
     dex
     bmi frame
-    jmp column
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=4ef5a5b5898136b0
-                                //! picture: images/luma-fade.png
-    nop
-!:  lda $d012
-    cmp #252
-    beq !-
-    jmp frame
-
+// ...
 order:                          // dark to bright
     .byte 0, 6, 9, 2, 11, 4, 8, 12, 14, 5, 10, 3, 15, 7, 13, 1
 darker:                         // the next color in a fade, for colors 0-15
@@ -156,6 +128,6 @@ darker:                         // the next color in a fade, for colors 0-15
 - color RAM: [../io/color-ram.md](../io/color-ram.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The fade table is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The fade table is this repository's own.
 - c64ref: [colors/script.js](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/colors/script.js) for the levels, [colors/index.html](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/colors/index.html) for 6569R1 and the PAL delay line
 - Philip Timmermann: [Calculating the color palette of the VIC II](https://www.pepto.de/projects/colorvic/), 2017

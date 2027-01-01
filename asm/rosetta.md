@@ -93,11 +93,11 @@ The segment `LOADADDR` holds the two bytes at the start of the file: `.segment "
 ## examples
 Lines from the two manuals, in Kick Assembler.
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=6000000
+The whole program: [../examples/asm/rosetta.asm](../examples/asm/rosetta.asm)
 
-* = $1000
+The most important lines:
+
+```kickass excerpt
 made:
 // ACME: !scr "Test"
     .encoding "screencode_mixed"
@@ -143,48 +143,6 @@ ptext_end:
 // 64tass, a macro in the manual: #copy label, $500
     copy(label, 3, $0500)
 label: .byte 1, 2, 3
-made_end:
-
-.macro copy(from, size, to) {
-    ldx #size
-lp: lda from,x
-    sta to,x
-    dex
-    bpl lp
-}
-
-// The bytes that the manuals of ACME and 64tass show
-want:
-    .byte $54, $05, $13, $14
-    .byte $d4, $45, $53, $54
-    .byte $54, $65, $73, $74
-    .byte $4f, $45, $d5
-    .byte $53, $49, $4e, $47, $4c, $45, $20, $53, $54, $52, $49, $4e, $47, $00
-    .byte $0d, $53, $49, $4e, $47, $4c, $45, $20, $53, $54, $52, $49, $4e, $47
-    .byte $13, $03, $12, $05, $05, $0e, $20, $03, $0f, $04, $05, $13
-    .byte $f0, $f1, $f2, $f3
-    .byte $ff, $00
-    .byte 0, 1, 2
-    .byte $a9, $80, $85, $00, $4c, $00, $03
-    .byte $a2, 3, $bd, <label, >label, $9d, $00, $05, $ca, $10, $f7
-    .byte 1, 2, 3
-want_end:
-.errorif made_end - made != want_end - want, "size"
-
-// ---- test ----
-start:
-    TestInit()
-    ldx #made_end - made - 1
-!:  lda made,x
-    cmp want,x
-    Equal()
-    dex
-    bpl !-
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -207,7 +165,7 @@ passed:                         //! pal: line=100 hits>=100
 - PETSCII and screen codes: [../charset/INDEX.md](../charset/INDEX.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - ACME: [AllPOs.txt](https://github.com/meonwax/acme/blob/99fae48b1fc44a3fc25b84d51857d36c1d6967e1/docs/AllPOs.txt) and [QuickRef.txt](https://github.com/meonwax/acme/blob/99fae48b1fc44a3fc25b84d51857d36c1d6967e1/docs/QuickRef.txt)
 - 64tass: [README](https://github.com/andrzejsliwa/64tass/blob/7af7d0115f827f5bb8ae763f5391ceeb8bc6e265/README)
 - ca65: [ca65 Users Guide](https://cc65.github.io/doc/ca65.html) and [ld65 Users Guide](https://cc65.github.io/doc/ld65.html)

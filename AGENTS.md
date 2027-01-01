@@ -22,7 +22,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 - Agents MUST NOT read [sources/INDEX.md](sources/INDEX.md) to answer a question. It is a provenance and maintenance artifact; consult it only when a user asks where a fact came from, when two local pages conflict, or when exact upstream wording is required.
 - Agents MUST look up how a graphics mode or picture file is built in the RECOIL source before describing it, and MUST NOT guess it from its name; see [tools/graphics-converters.md](tools/graphics-converters.md).
 - Agents MUST NOT invent C64 addresses, symbols, register bits, KERNAL entry points, or opcode behavior without a citation.
-- A page with a long program shows its most important lines and links to the whole program in `examples/`. Agents MUST read that file before they copy or change the program; the lines on the page do not run alone.
+- A page with a long program shows its most important lines (at most 50) and links to the whole program in `examples/`. Agents MUST read that file before they copy or change the program; the lines on the page do not run alone.
 - Agents MAY combine task recipes with domain pages when a user asks for code sequences or practical workflows.
 
 ## normative-language
@@ -42,6 +42,7 @@ Resolve a question in one hop, then read the page. There are two entry paths.
 
 ## maintenance-rules
 - New factual pages MUST include front-matter `summary` and `keywords`, and a `## sources` section.
+- **Short code on pages, programs in files.** Code on a page MUST be a short snippet of 50 lines or less. A longer program MUST be an `.asm` file in `examples/`, with the same path as its page, and the page MUST link to it and show only the lines that explain the subject, as a `kickass excerpt` copied from the file. Pictures, character sets, sprites, tunes, levels and other data MUST be files beside the program, not long lists of bytes on a page. `scripts/audit.ps1` rejects longer code, excerpts that differ from the file, and files no page uses. How to write them: [STYLE.md](STYLE.md) `## example-files`.
 - New pages SHOULD be atomic enough for agent context use.
 - Pages MUST be self-contained: the facts, numbers, tables and code a reader needs are written on the page or on another local page it links to. "See this site" is not content.
 - Public pages, manuals and people a page builds on MUST be credited in `## sources`. Text and code MUST NOT be copied unless the license allows it.

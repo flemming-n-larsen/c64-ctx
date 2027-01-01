@@ -77,39 +77,6 @@ g2: sbc squares2_high,x
     rts
 }
 mul8table_end:
-// ...
-// x16 * y16: 32 bits in res
-mul16: {
-    lda x16
-    ldx y16
-    jsr mul8table
-    sty res
-    sta res+1
-    lda x16+1
-    ldx y16+1
-    jsr mul8table
-    sty res+2
-    sta res+3
-    lda x16+1
-    ldx y16
-    jsr middle
-    lda x16
-    ldx y16+1
-middle:
-    jsr mul8table
-    sta high
-    tya
-    clc
-    adc res+1
-    sta res+1
-    lda res+2
-    adc high: #0
-    sta res+2
-    bcc !+
-    inc res+3
-!:  rts
-}
-mul16_end:
 ```
 
 ## constraints

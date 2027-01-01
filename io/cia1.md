@@ -105,32 +105,6 @@ stopwatch: {
     rts
 }
 time: .dword 0
-
-// Real time. Set the clock to A hours, X minutes, Y seconds. All in BCD: $12 is twelve.
-setclock: {
-    pha
-    lda $dc0e
-    ora #$80                    // 50 Hz mains (Europe). Clear this bit for 60 Hz.
-    sta $dc0e
-    lda $dc0f
-    and #$7f                    // the clock, not the alarm
-    sta $dc0f
-    pla
-    sta $dc0b                   // hours: the clock stops
-    stx $dc0a
-    sty $dc09
-    lda #0
-    sta $dc08                   // tenths: the clock starts
-    rts
-}
-// Read the clock: A hours (bit 7 = PM), X minutes, Y seconds
-readclock: {
-    lda $dc0b                   // hours first: the four values are held
-    ldx $dc0a
-    ldy $dc09
-    bit $dc08                   // tenths last: they go on
-    rts
-}
 ```
 
 ## constraints

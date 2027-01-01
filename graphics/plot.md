@@ -44,11 +44,6 @@ The whole program: [../examples/graphics/plot.asm](../examples/graphics/plot.asm
 The most important lines:
 
 ```kickass excerpt
-.const BITMAP = $2000
-.const SCREEN = $0400
-.const p = $fb
-.const x_high = $fd             // 0, or 1 for x = 256 to 319
-// ...
 // One pixel in a hires bitmap. X = low byte of x, x_high = high byte, Y = y from 0 to 199
 plot: {
     lda row_low,y

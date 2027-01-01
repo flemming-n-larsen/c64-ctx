@@ -40,15 +40,6 @@ The whole program: [../examples/effects/demo.asm](../examples/effects/demo.asm)
 The most important lines:
 
 ```kickass excerpt
-.const SCREEN = $0400
-.const SCROLL_ROW = 24
-.const TITLE_ROW = 8
-.const PLASMA_ROW = 3
-.const PLASMA_ROWS = 16
-.const BOTTOM = 251             // the main interrupt: below the picture
-.const SPLIT = 242              // the last line above the scroller
-.const STEPS = 5                // brightness 0 to 4; 4 is all black
-// ...
 // ---- the script: the whole demo, read from top to bottom ----
 start:
     jsr setup
@@ -76,27 +67,7 @@ part2_start:
 the_end:
     jsr test
     jmp *                       // or from the beginning again, or a reset
-
-// ---- help for the script ----
-wait: {                         // A * 64 frames
-    asl
-    asl
-    sta left
-next:
-    lda #16
-    jsr frames
-    dec left
-    bne next
-    rts
-left: .byte 0
-}
-frames: {                       // A frames
-    clc
-    adc frame
-!:  cmp frame
-    bne !-
-    rts
-}
+// ...
 use_part: {                     // X = part. Both bytes change between two interrupts
     sei
     lda part_low,x
@@ -116,16 +87,6 @@ fade_in: {
     ldx level
     bne !-
     rts
-}
-fade_out: {
-!:  inc level
-    lda #4
-    jsr frames
-    lda level
-    cmp #STEPS - 1
-    bne !-
-    lda #2                      // until the black colors are on the screen
-    jmp frames
 }
 ```
 

@@ -20,13 +20,11 @@ keywords: [color RAM, text color, D800, fill color, upper nibble, four bits]
 | `$DBE8`–`$DBFF` | 24 cells that are never seen: free for small values |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/io/color-ram.asm](../examples/io/color-ram.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Give all 1000 characters the color in A
 fillcolor: {
     ldx #250
@@ -39,73 +37,13 @@ fillcolor: {
     rts
 }
 fillcolor_end:
-
+// ...
 // Read the color of character X in the first 256. Only four bits are real.
 getcolor: {
     lda $d800,x
     and #%00001111
     rts
 }
-
-// ---- test ----
-start:
-    TestInit()
-    lda #$5e                    // the upper half is lost
-    Timed(fillcolor)
-    Cycles(6251, 6251)
-    ldx #0
-!:  jsr getcolor
-    cmp #$0e
-    Equal()
-    lda $d800 + 744,x
-    and #15
-    cmp #$0e
-    Equal()
-    inx
-    bne !-
-    lda #$1b                    // picture on again
-    sta $d011
-
-    // the upper half of a read is the upper half of the byte the VIC-II reads
-    ldy #$90
-    jsr residue
-    cmp #$90
-    Equal()
-    ldy #$30
-    jsr residue
-    cmp #$30
-    Equal()
-
-    lda #$34                    // I/O off: color RAM is gone too, this is normal RAM
-    sta $01
-    lda #$a7
-    sta $d800
-    cmp $d800
-    Equal()
-    lda #$37
-    sta $01
-    ldx #0
-    jsr getcolor                // and the color is as before
-    cmp #$0e
-    Equal()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-residue: {
-    sty $3fff                   // read below the picture
-    lda #$ff
-!:  cmp $d012
-    bne !-
-    ldx #4
-!:  dex
-    bne !-
-    lda $d800
-    and #$f0
-    rts
-}
-
-.errorif fillcolor_end - fillcolor != 18, "size"
-#import "measure.asm"
 ```
 
 ## constraints
@@ -126,5 +64,5 @@ residue: {
 - screen and banks: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

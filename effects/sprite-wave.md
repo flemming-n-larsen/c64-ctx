@@ -39,15 +39,6 @@ The whole program: [../examples/effects/sprite-wave.asm](../examples/effects/spr
 The most important lines:
 
 ```kickass excerpt
-.const COUNT = 15               // letters on the screen: 14 whole ones, and one that comes in
-.const LAST  = 251              // below the picture
-.const TOP   = 70               // y of the highest letter
-.const WAVE  = 64               // the letters move so many lines up and down from the middle
-.const STEP  = 16               // from letter to letter, 256 is a whole wave
-.const LETTERS = $2000          // 64 sprites
-.const from  = $f7
-.const to    = $f9
-// ...
 more:                           // one or more hardware sprites are free: use them again
     asl $d019
 again:
@@ -97,17 +88,6 @@ place:                          // letter order[next] goes to hardware sprite ne
     lda objhigh,x
     beq !+
     lda $d010
-    ora with,y
-    sta $d010
-!:  tya
-    asl
-    tay
-    lda objy,x
-    sta $d001,y
-    lda objx,x
-    sta $d000,y
-    inc next
-    rts
 ```
 
 ## constraints

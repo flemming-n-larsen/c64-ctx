@@ -89,13 +89,11 @@ The whole program: [../examples/concepts/cartridge-modes-16k.asm](../examples/co
 ### Ultimax
 The mode of the console MAX. The cartridge has the vectors of the CPU.
 
-```kickass
-//! cartridge: ultimax
-//! run: cycles=5000000
+The whole program: [../examples/concepts/cartridge-modes-ultimax.asm](../examples/concepts/cartridge-modes-ultimax.asm)
 
-* = $8000
-    .byte $4c                   // the cartridge at $8000
-* = $e000
+The most important lines:
+
+```kickass excerpt
 start:
     sei
     ldx #$ff
@@ -119,38 +117,6 @@ start:
     cmp #$5a
     bne bad
     ldx #0                      // no RAM from $1000 on: no value stays there
-hole:
-    txa
-    sta $1000
-    cmp $1000
-    bne !+
-    iny                         // now and then it is the same by chance
-!:  inx
-    bne hole
-    cpy #20
-    bcs bad
-    lda #$5a                    // the same at $a000 and $c000
-    sta $a000
-    cmp $a000
-    beq bad
-    sta $c000
-    cmp $c000
-    beq bad
-good:
-    lda $d011                   // wait for a new frame
-    bpl good
-!:  lda $d011
-    bmi !-
-passed:                         //! pal: line=0 hits>=100
-    jmp good
-bad:
-    lda #2
-    sta $d020
-    jmp bad
-nmi:
-    rti
-* = $fffa                       // the vectors of the CPU are in the cartridge too
-    .word nmi, start, nmi
 ```
 
 ## constraints

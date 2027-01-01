@@ -51,33 +51,6 @@ copy:                           // GATE first, then the envelope: see hard-resta
         sta $d400 + v + List().add(4, 5, 6, 0, 1, 2, 3).get(i)
     }
     rts
-
-init: {
-    ldx #23
-    lda #0
-!:  sta regs,x
-    sta $d400,x
-    dex
-    bpl !-
-    sta frame
-    lda #15                     // volume, no filter
-    sta $d418
-    ldx #14
-!:  lda tune_low,x
-    sta place_low,x
-    lda tune_high,x
-    sta place_high,x
-    lda #1
-    sta wait,x
-    lda #2
-    sta turn,x
-    txa
-    sec
-    sbc #7
-    tax
-    bcs !-
-    rts
-}
 // ...
 // ---- sounds ----
 //                        bass  minor  major  melody   slide

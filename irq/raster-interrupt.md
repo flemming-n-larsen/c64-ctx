@@ -37,16 +37,16 @@ keywords: [raster interrupt, raster IRQ, acknowledge, screen split, KERNAL coexi
 The color changes in the middle of a line. For a clean edge see [stable-timing.md](stable-timing.md).
 
 ## examples
-With the KERNAL. BASIC is still running, and `TI` counts one per frame, 50 per second on PAL instead of 60:
+With the KERNAL. BASIC is still running, and `TI` counts one per frame, 50 per second on PAL instead of 60.
 
-```kickass
-// Raster interrupts beside BASIC: the KERNAL stays on, and its own work runs once per frame.
-BasicUpstart2(start)
+The whole program: [../examples/irq/raster-interrupt-kernal.asm](../examples/irq/raster-interrupt-kernal.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const TOP    = 100             // first interrupt line
 .const BOTTOM = 200             // second interrupt line
-
-* = $0810
+// ...
 start:
     sei                         // no interrupt while the setup is half done
     lda #$7f                    // CIA 1 timer interrupt off
@@ -67,7 +67,7 @@ start:
     cli
     rts                         // back to BASIC
 
-top:                            //! pal: line=100 hits>=1000
+top:
     lda #2                      // red
     sta $d020
     sta $d021
@@ -80,8 +80,7 @@ top:                            //! pal: line=100 hits>=1000
     asl $d019                   // acknowledge
     jmp $ea81                   // short end: restore A, X, Y and return
 
-bottom:                         //! pal: line=200 hits>=1000
-                                //! picture: images/raster-interrupt.png cycles=8000000
+bottom:
     lda #6                      // blue
     sta $d020
     sta $d021
@@ -95,46 +94,17 @@ bottom:                         //! pal: line=200 hits>=1000
     jmp $ea31                   // long end: clock, cursor and keyboard, once per frame
 ```
 
-Without the KERNAL:
+Without the KERNAL.
 
-```kickass
-// Raster interrupts with BASIC and KERNAL switched off: the program owns the machine.
-BasicUpstart2(start)
+The whole program: [../examples/irq/raster-interrupt.asm](../examples/irq/raster-interrupt.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const TOP    = 100
 .const BOTTOM = 200
-
-* = $0810
-start:
-    sei
-    lda #$35                    // RAM instead of BASIC and KERNAL, I/O stays
-    sta $01
-    lda #$7f                    // all CIA interrupts off
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<top
-    sta $fffe
-    lda #>top
-    sta $ffff
-    lda #<nmi                   // the RESTORE key still makes an NMI
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    lda #TOP
-    sta $d012
-    lda #$1b                    // text screen, line bit 8 = 0
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:
-    inc $c000,x                 // the main program
-    jmp main
-
-top:                            //! pal: line=100 hits>=1000
+// ...
+top:
     pha                         // the CPU saves only the flags and the address
     txa
     pha
@@ -148,7 +118,7 @@ top:                            //! pal: line=100 hits>=1000
     ldy #BOTTOM
     jmp next
 
-bottom:                         //! pal: line=200 hits>=1000
+bottom:
     pha
     txa
     pha
@@ -207,5 +177,5 @@ nmi:
 - music in the interrupt: [../music/irq-music-player.md](../music/irq-music-player.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples of this page.
 - c64ref: [KERNAL disassembly](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm/c64disasm_cbm.txt), addresses `$FF48`, `$EA31`, `$EA81` and `$FE43`.

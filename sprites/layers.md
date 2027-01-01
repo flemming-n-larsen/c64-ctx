@@ -46,14 +46,11 @@ The whole program: [../examples/sprites/layers.asm](../examples/sprites/layers.a
 The most important lines:
 
 ```kickass excerpt
-.const LAST = 251                       // below the picture
-// ...
 frame:
     lda #LAST
 !:  cmp $d012
     bne !-
 finished:
-
     jsr move
     jsr show
     jmp frame

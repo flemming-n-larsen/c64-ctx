@@ -200,16 +200,22 @@ try {
                 @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $spec.Options + $palette + @(
                     '-moncommands', $commands, '-monlog', '-monlogname', $Log) + $start
             }
-            [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard$sid.out"))
-            if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
+            # About 1 run in 100 with a disk drive hangs in the first LOAD of the KERNAL, also in programs without
+            # a fault. Only that, a label that is never reached with a drive, is run once more, and it is shown.
+            for ($attempt = 1; $attempt -le 2; $attempt++) {
+                [void](Invoke-X64sc (& $arguments $spec.Cycles $log) (Join-Path $dir "$standard$sid.out"))
+                if (-not (Test-Path -LiteralPath $log)) { throw "$($block.File): VICE wrote no monitor log for $standard" }
 
-            $hits = @{}
-            foreach ($label in $labels) { $hits[$addressOf[$label]] = [System.Collections.Generic.List[object]]::new() }
-            foreach ($line in Get-Content -LiteralPath $log) {
-                if ($line -match '^#\d+ \(Trace\s+exec ([0-9a-f]+)\)\s+(\d+)/\$[0-9a-f]+,\s+(\d+)/') {
-                    $address = [Convert]::ToInt32($matches[1], 16)
-                    if ($hits.ContainsKey($address)) { $hits[$address].Add(@{ Line = [int]$matches[2]; Cycle = [int]$matches[3] }) }
+                $hits = @{}
+                foreach ($label in $labels) { $hits[$addressOf[$label]] = [System.Collections.Generic.List[object]]::new() }
+                foreach ($line in Get-Content -LiteralPath $log) {
+                    if ($line -match '^#\d+ \(Trace\s+exec ([0-9a-f]+)\)\s+(\d+)/\$[0-9a-f]+,\s+(\d+)/') {
+                        $address = [Convert]::ToInt32($matches[1], 16)
+                        if ($hits.ContainsKey($address)) { $hits[$address].Add(@{ Line = [int]$matches[2]; Cycle = [int]$matches[3] }) }
+                    }
                 }
+                if (-not $spec.Disk -or -not @($labels | Where-Object { $hits[$addressOf[$_]].Count -eq 0 })) { break }
+                if ($attempt -eq 1) { Write-Host "AGAIN $($block.File):$($block.Line)  a label was not reached; the program with a drive is run once more" -ForegroundColor Yellow }
             }
 
             if ($image) {

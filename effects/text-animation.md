@@ -42,7 +42,6 @@ The most important lines:
 .const count = $fb
 // ...
 irq:
-
     asl $d019
     inc count
     lda count

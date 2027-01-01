@@ -114,7 +114,7 @@ A page is verified when a test reproduces its claims, not when someone has read 
 
 | item | rule |
 |---|---|
-| Example file `examples/**/*.asm` | A complete program of 100 lines or more, tested like a block on a page. See `## example-files`. |
+| Example file `examples/**/*.asm` | A complete program of more than 50 lines, tested like a block on a page. See `## example-files`. |
 | Code fence `kickass excerpt` | Lines copied from the example file that the page links to. `// ...` stands for lines left out. `scripts/audit.ps1` rejects an excerpt that differs from the file. |
 | Code fence tag `kickass` | A complete Kick Assembler source. It MAY import `measure.asm`, and nothing else. `scripts/test-code.ps1` assembles it exactly as written. |
 | `//!` directive | A measured claim inside a `kickass` block or an example file. `scripts/test-vice.ps1` runs the program in x64sc and fails unless the measurement equals the claim. |
@@ -143,10 +143,10 @@ A page is verified when a test reproduces its claims, not when someone has read 
 ## example-files
 Long programs are files, so a page stays short and the program can be built as it is.
 
-- A program of 100 lines or more MUST be a file in `examples/`. A shorter one SHOULD stay on its page.
+- Pages hold short code only. Kick Assembler code on a page MUST be 50 lines or less, both a complete program and an excerpt; `scripts/audit.ps1` rejects more. A longer program MUST be a file in `examples/`.
 - The path follows the page: the program of `math/trig.md` is `examples/math/trig.asm`. A second program of the same page gets an ending, such as `cost-bad-line.asm`.
 - The first line names the page. The routines stand first; everything after `// ---- test ----` is only the test.
-- The page MUST link to the file, and SHOULD show the lines that a reader needs to understand it, as a `kickass excerpt`. Excerpts SHOULD be 60 lines or less. Facts, tables and limits stand on the page, not only in the file.
+- The page MUST link to the file, and SHOULD show the lines that a reader needs to understand it, as a `kickass excerpt`. There is no separate folder for excerpts: the lines stand on the page, and the whole program stands once, in `examples/`. Facts, tables and limits stand on the page, not only in the file.
 - Data such as pictures, character sets, sprites, tunes and levels are files beside the program, read with `.import binary`, `LoadPicture` or `LoadSid`. Tables that a formula makes stay in the code. Data MUST be our own work, or have a license that allows it, with credit in `## sources`.
 
 ## pictures

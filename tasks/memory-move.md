@@ -60,41 +60,6 @@ done:
     rts
 }
 copydown_end:
-
-// The same, last byte first. Overlap: right when the data moves to a higher address.
-copyup: {
-    txa                         // start with the last, unfinished page
-    clc
-    adc from+1
-    sta from+1
-    txa
-    clc
-    adc to+1
-    sta to+1
-    tya
-    beq next
-!:  dey
-    lda (from),y
-    sta (to),y
-    tya
-    bne !-
-next:
-    cpx #0
-    beq done
-page:
-    dec from+1
-    dec to+1
-!:  dey
-    lda (from),y
-    sta (to),y
-    tya
-    bne !-
-    dex
-    bne page
-done:
-    rts
-}
-copyup_end:
 ```
 
 ## constraints

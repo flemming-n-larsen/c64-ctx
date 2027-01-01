@@ -24,20 +24,6 @@ The whole program: [../examples/memory/hidden-ram.asm](../examples/memory/hidden
 The most important lines:
 
 ```kickass excerpt
-// Write A into the RAM at $0000 (X = 0) or $0001 (X = 1). The port keeps its value.
-writehidden: {
-    sta $3fff                   // the VIC reads this byte all the time below the picture
-    lda #$ff
-!:  cmp $d012                   // line 255
-    bne !-
-    lda $00,x
-    ldy #4                      // wait for the middle of the line
-!:  dey
-    bne !-
-    sta $00,x                   // the port gets its own value, the RAM gets the VIC's byte
-    rts
-}
-
 // Read the RAM at $0000 (X = 0) or $0001 (X = 1) into A.
 // Sprite 0 shows address 0. Sprite 1 is a single dot that looks at one pixel after the other.
 readhidden: {
@@ -77,10 +63,6 @@ next:
     rts
 bits: .byte 0
 }
-
-* = $0a00
-dot: .byte $80
-     .fill 62, 0
 ```
 
 ## constraints

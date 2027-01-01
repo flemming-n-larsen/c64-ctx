@@ -36,10 +36,6 @@ The whole program: [../examples/math/trig.asm](../examples/math/trig.asm)
 The most important lines:
 
 ```kickass excerpt
-.const dx  = $fb                // signed
-.const dy  = $fc                // signed, down is positive
-.const tmp = $fd
-// ...
 // Direction of dx, dy as an angle in A: 0 = right, 64 = down, 128 = left, 192 = up.
 angle: {
     ldy #0
@@ -85,31 +81,6 @@ mask: .byte $00,   $ff,  $ff, $00,     $ff, $00, $00, $ff
 add:  .byte 0,     129,  1,   128,     65,  64,  192, 193
 }
 angle_end:
-
-// Distance, about: longest side + half of the shortest side. In A.
-distance: {
-    lda dy
-    bpl !+
-    eor #$ff
-    clc
-    adc #1
-!:  sta tmp
-    lda dx
-    bpl !+
-    eor #$ff
-    clc
-    adc #1
-!:  cmp tmp
-    bcs !+
-    ldx tmp                     // change places
-    sta tmp
-    txa
-!:  lsr tmp
-    clc
-    adc tmp
-    rts
-}
-distance_end:
 ```
 
 ## constraints

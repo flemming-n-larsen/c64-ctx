@@ -51,33 +51,16 @@ With one joystick, use port 2, and choose keys from different `$DC01` columns. `
 - Select no keyboard row (`$FF` in `$DC00`) before reading the joysticks.
 
 ## examples
-```kickass
-// Two joysticks and a third player on the keyboard, read once per frame.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The whole program: [../examples/io/keyboard-with-joysticks.asm](../examples/io/keyboard-with-joysticks.asm)
 
-.const joy1 = $c000             // all three: bit 0 up, 1 down, 2 left, 3 right, 4 fire
-.const joy2 = $c001             // a cleared bit means pressed
-.const joy3 = $c002
-.const row5 = $c003
-.const row6 = $c004
-.const row7 = $c005
+The most important lines:
 
-* = $0810
-start:
-    sei                         // the KERNAL keyboard scan must not run in between
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    lda #$ff
-    sta $dc02                   // port A: output
-    lda #0
-    sta $dc03                   // port B: input
+```kickass excerpt
 frame:
     lda #248
 !:  cmp $d012
     bne !-
-read:                           //! pal: line=248 cycle=3-9 hits>=100
+read:
     lda #$ff                    // no keyboard row selected: only the joysticks answer
     sta $dc00
     lda $dc01
@@ -105,7 +88,7 @@ read:                           //! pal: line=248 cycle=3-9 hits>=100
     key(row5, $20)              // :    left
     key(row6, $80)              // /    down
     key(row5, $40)              // @    up
-done:                           //! pal: line=250 cycle=21-27 hits>=100
+done:
 !:  lda $d012                   // the game runs here
     cmp #248
     beq !-
@@ -131,6 +114,6 @@ done:                           //! pal: line=250 cycle=21-27 hits>=100
 - CIA1: [cia1.md](cia1.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - VICE: [c64cia1.c](https://svn.code.sf.net/p/vice-emu/code/trunk/vice/src/c64/c64cia1.c) and the notes on [CIA port tests](https://svn.code.sf.net/p/vice-emu/code/testprogs/CIA/ciaports/readme.txt)
 - key positions: [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md)

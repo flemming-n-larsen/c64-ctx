@@ -40,11 +40,6 @@ The whole program: [../examples/math/power.asm](../examples/math/power.asm)
 The most important lines:
 
 ```kickass excerpt
-.const res = $f7                // 16 bits, low byte first
-.const sq = $f9                 // 16 bits
-.const count = $fb
-.const temp = $fc
-// ...
 // A to the power of X, by squaring: only the low 16 bits, in res. Any X from 0 to 255.
 power_low: {
     sta sq
@@ -95,7 +90,6 @@ times: {
     sta $00,x
     rts
 }
-power_low_end:
 ```
 
 ## constraints

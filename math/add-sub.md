@@ -59,18 +59,7 @@ sub16: {
     rts
 }
 sub16_end:
-
-// a16 = a16 + A, where A is 0-255
-add8: {
-    clc
-    adc a16
-    sta a16
-    bcc !+
-    inc a16+1
-!:  rts
-}
-add8_end:
-
+// ...
 // a16 = a16 + A, where A is -128 to 127
 add8signed: {
     cmp #$80
@@ -84,25 +73,6 @@ add8signed: {
 !:  rts
 }
 add8signed_end:
-
-// A = b16 - A (low bytes)
-subfrom: {
-    eor #$ff
-    sec
-    adc b16
-    rts
-}
-subfrom_end:
-
-// signed A to 16 bits: low byte in A, high byte in X
-extend: {
-    ldx #0
-    cmp #$80
-    bcc !+
-    dex
-!:  rts
-}
-extend_end:
 ```
 
 ## constraints

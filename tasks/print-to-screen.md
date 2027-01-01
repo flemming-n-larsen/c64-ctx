@@ -30,19 +30,14 @@ keywords: [print text, CHROUT, PLOT, cursor position, screen codes]
 ## examples
 ![White, red, reversed and yellow text on a blue screen](../images/print-to-screen.png)
 
+The whole program: [../examples/tasks/print-to-screen.asm](../examples/tasks/print-to-screen.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=9000000
+The most important lines:
 
+```kickass excerpt
 .const CHROUT = $ffd2
 .const PLOT   = $fff0
-
-* = $0810
-start:
-    lda #6                      // blue screen and border
-    sta $d020
-    sta $d021
+// ...
 // Text through the KERNAL: PETSCII, with codes for color, position and reverse
     ldx #0
 !:  lda petscii,x
@@ -67,20 +62,7 @@ start:
     sta $d800 + 20 * 40 + 4,x
     dex
     bpl !-
-    sei                         // the picture is ready
-wait:
-    lda #251
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=251 hits>=100
-                                //! image: pal=5d97b6cd641c135d
-                                //! picture: images/print-to-screen.png
-    lda $d012
-!:  cmp $d012
-    beq !-
-    jmp wait
-
-.encoding "petscii_upper"
+// ...
 petscii:
     .byte 147                   // clear the screen
     .byte 5                     // white
@@ -94,8 +76,6 @@ petscii:
     .byte 158                   // yellow
     .byte 0                     // end
 .encoding "screencode_upper"
-direct: .text "SCREEN CODES, WRITTEN DIRECTLY"
-direct_end:
 ```
 
 ## constraints
@@ -115,5 +95,5 @@ direct_end:
 - numbers: [../algorithms/number-conversion.md](../algorithms/number-conversion.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - The code is this repository's own.

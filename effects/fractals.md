@@ -41,23 +41,6 @@ The whole program: [../examples/effects/fractals.asm](../examples/effects/fracta
 The most important lines:
 
 ```kickass excerpt
-.const BITMAP  = $e000
-.const SCREEN  = $c000
-.const squares = $6000                  // 16 KB: the square of every number from -8 to 8
-.const STEPS   = 24                     // so many steps without leaving: the point belongs to the set
-// ...
-// Is the point at px, py in the set? Out: A = 0, or the color 1 to 3
-point: {
-    lda px
-    sta x
-    lda px+1
-    sta x+1
-    lda py
-    sta y
-    lda py+1
-    sta y+1
-    ldy #1
-    ldx #STEPS
 step:
     lda x                               // xx = x * x
     sta ptr
@@ -107,41 +90,6 @@ step:
     lda (ptr),y
     sbc sum2: #0
     sta y+1
-    lda y
-    clc
-    adc cy
-    sta y
-    lda y+1
-    adc cy+1
-    sta y+1
-    lda xx                              // x = xx - yy + cx
-    sec
-    sbc yy
-    sta x
-    lda xx+1
-    sbc yy+1
-    sta x+1
-    lda x
-    clc
-    adc cx
-    and #$fe
-    sta x
-    lda x+1
-    adc cx+1
-    sta x+1
-    lda y
-    and #$fe
-    sta y
-    dex
-    beq inside
-    jmp step
-inside:
-    txa                                 // in the set
-    rts
-outside:
-    lda colors,x
-    rts
-}
 ```
 
 ## constraints

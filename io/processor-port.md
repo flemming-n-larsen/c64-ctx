@@ -28,13 +28,11 @@ keywords: [processor port, LORAM, HIRAM, CHAREN, direction register, tape record
 The bits work together. For example, `%00` in bits 0 and 1 shows RAM everywhere, whatever bit 2 is.
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/io/processor-port.asm](../examples/io/processor-port.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Borrow the RAM under the I/O chips. $01 is $35 before and after: no register is used.
 underio: {
     dec $01                     // $34: RAM everywhere
@@ -42,79 +40,6 @@ underio: {
     inc $01                     // $35: the chips are back
     rts
 }
-
-// ---- test ----
-start:
-    lda $00                     // the values after power on
-    cmp #$2f
-    Equal()
-    lda $01
-    cmp #$37
-    Equal()
-    sei
-
-    lda #$35
-    sta $01
-    lda #2                      // red border
-    sta $d020
-    lda #$5a
-    jsr underio
-    ldx $01
-    cpx #$35
-    Equal()
-    lda $d020                   // the border is still red
-    and #15
-    cmp #2
-    Equal()
-    lda #$34
-    sta $01
-    lda $d020                   // and the byte is in the RAM
-    cmp #$5a
-    Equal()
-
-    lda #$30                    // all RAM
-    sta $01
-    lda #0                      // all bits input: the three banking lines go high by themselves
-    sta $00
-    lda $a000
-    cmp #$94                    // BASIC ROM
-    Equal()
-    lda $e000
-    cmp #$85                    // KERNAL ROM
-    Equal()
-    lda $01
-    and #%00010111              // no key on the tape recorder is down: bit 4 is 1
-    cmp #%00010111
-    Equal()
-    lda #$37
-    sta $01
-    lda #$2f
-    sta $00
-
-    lda #$ff                    // bits 6 and 7 have no pin. Charge them as outputs,
-    sta $00
-    lda #$f7
-    sta $01
-    lda #$2f                    // then read them as inputs
-    sta $00
-    lda $01
-    and #$c0
-    cmp #$c0                    // they still hold the old value
-    Equal()
-    ldx #30                     // after 30 frames it is gone
-!:  jsr test_line
-    dex
-    bne !-
-    lda $01
-    and #$c0
-    Equal()
-    lda #$37
-    sta $01
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -138,7 +63,7 @@ passed:                         //! pal: line=100 hits>=100
 - memory map: [../memory/map.md](../memory/map.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - c64ref: [c64mem/c64mem_mapc64.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_mapc64.txt): names of the bits
 - c64ref: [c64disasm/c64disasm_en.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm/c64disasm_en.txt): the motor and the key of the tape recorder
 - The code is this repository's own.

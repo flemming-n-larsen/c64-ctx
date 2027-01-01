@@ -67,17 +67,6 @@ The whole program: [../examples/kernal/file-io.asm](../examples/kernal/file-io.a
 The most important lines:
 
 ```kickass excerpt
-.const READST = $ffb7
-.const SETLFS = $ffba
-.const SETNAM = $ffbd
-.const OPEN   = $ffc0
-.const CLOSE  = $ffc3
-.const CHKIN  = $ffc6
-.const CHKOUT = $ffc9
-.const CLRCHN = $ffcc
-.const CHRIN  = $ffcf
-.const CHROUT = $ffd2
-// ...
 // Read the file into copy until it ends. Out: Y = number of bytes. Carry set = error.
 readfile: {
     lda #readname_end - readname
@@ -113,32 +102,6 @@ error:
     plp
     rts
 }
-
-// Ask the drive how it went. Out: text in answer, A = first figure ("0" or "1" = no error)
-drivestatus: {
-    lda #0                      // no name
-    jsr SETNAM
-    lda #15
-    ldx #8
-    ldy #15                     // channel 15
-    jsr SETLFS
-    jsr OPEN
-    ldx #15
-    jsr CHKIN
-    ldx #0
-!:  jsr CHRIN
-    sta answer,x
-    inx
-    jsr READST
-    beq !-
-    jsr CLRCHN
-    lda #15
-    jsr CLOSE
-    lda answer
-    rts
-}
-
-.encoding "petscii_upper"
 ```
 
 ## constraints

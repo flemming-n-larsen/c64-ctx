@@ -35,14 +35,6 @@ The whole program: [../examples/effects/dysp.asm](../examples/effects/dysp.asm)
 The most important lines:
 
 ```kickass excerpt
-.const LINE   = 44              // stable raster: irq1 here, irq2 on the next line
-.const SPRY   = 50              // every sprite starts here; $D017 moves the picture down
-.const HEIGHT = 64              // lines in the open area
-.const DELAY  = 53
-.const PAD    = 0
-.const stretch = $c000          // one byte per line: bit = 1 holds sprite n's current row
-.const heights = $c0f0
-// ...
 stable:
     ldx #DELAY
 !:  dex
@@ -92,14 +84,6 @@ sprite:
     sta stretch,y
     iny
     dec $fc
-    bne !-
-    dex
-    bpl sprite
-    rts
-
-phase:  .byte 0
-mask:   .fill 8, 255 - (1 << i)
-colors: .byte 1, 7, 13, 3, 5, 10, 4, 14
 ```
 
 ## constraints

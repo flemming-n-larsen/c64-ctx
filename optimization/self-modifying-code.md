@@ -49,12 +49,6 @@ The whole program: [../examples/optimization/self-modifying-code.asm](../example
 The most important lines:
 
 ```kickass excerpt
-.const zp  = $fb                // and $fc
-.const INX = $e8                // three opcodes as numbers
-.const DEX = $ca
-.const RTS = $60
-.const STA = $8d
-// ...
 again:
     // 1. a number: add 6 forty times
     lda #6
@@ -84,31 +78,6 @@ sum2:
     lda result
     cmp #40*6
     jne failed
-
-    // 2. an address: copy 40 bytes from a place known only now
-    lda #<$4000
-    sta zp
-    sta source
-    lda #>$4000
-    sta zp+1
-    sta source+1
-    Begin()
-    ldy #39
-copy1:
-    lda (zp),y
-    sta $4100,y
-    dey
-    bpl copy1
-    SamePage(copy1)
-    End(601)
-    Begin()
-    ldy #39
-copy2:
-    lda source: $ffff,y
-    sta $4200,y
-    dey
-    bpl copy2
-    SamePage(copy2)
 ```
 
 ## constraints

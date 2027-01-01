@@ -46,11 +46,6 @@ The whole program: [../examples/sid/filter-sweep.asm](../examples/sid/filter-swe
 The most important lines:
 
 ```kickass excerpt
-.const cutoff = $fb             // 0 to 2047, 16 bits
-.const speed = $fd              // added in every frame, 16 bits, with sign
-.const LOWEST = 200
-.const HIGHEST = 1400
-// ...
 filter_on: {                    // voice 1 through the low-pass filter, some resonance
     lda #%10000001
     sta $d417
@@ -93,24 +88,7 @@ sweep: {
     sbc #>HIGHEST
     bcs turn
     rts
-down:
-    lda cutoff
-    cmp #<LOWEST
-    lda cutoff+1
-    sbc #>LOWEST
-    bcs done
-turn:
-    sec                         // speed = -speed
-    lda #0
-    sbc speed
-    sta speed
-    lda #0
-    sbc speed+1
-    sta speed+1
-done:
-    rts
-}
-sweep_end:
+// ...
 ```
 
 ## constraints

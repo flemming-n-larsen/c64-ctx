@@ -33,13 +33,6 @@ The whole program: [../examples/optimization/speedcode.asm](../examples/optimiza
 The most important lines:
 
 ```kickass excerpt
-.const SCREEN = $0400
-.const CODE   = $4000           // 6001 bytes
-.const PERIOD = 64              // the colors repeat after 64 steps
-.const dst    = $fb             // where the next byte of code goes
-.const row    = $fd
-.const target = $fe
-// ...
 generate:
     lda #<CODE
     sta dst

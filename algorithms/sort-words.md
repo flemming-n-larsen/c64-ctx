@@ -30,14 +30,6 @@ The whole program: [../examples/algorithms/sort-words.asm](../examples/algorithm
 The most important lines:
 
 ```kickass excerpt
-.const count = $f9              // number of words, 1 to 255; 0 is 256
-.const gap = $fa
-.const pass = $fb
-.const place = $fc
-.const item = $fd               // two bytes
-.const low = $8000              // low bytes and high bytes, each on its own page
-.const high = $8100
-// ...
 // Shell sort of 16-bit numbers without sign
 sort_words: {
     lda #gaps_end - gaps - 1
@@ -85,14 +77,7 @@ insert:
     inx
     cpx count
     bne next
-skip:
-    dec pass
-    bpl nextpass
-    rts
-gaps: .byte 1, 4, 10, 23, 57, 132
-gaps_end:
-}
-sort_words_end:
+// ...
 ```
 
 ## constraints

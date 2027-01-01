@@ -28,8 +28,6 @@ The whole program: [../examples/cpu/pitfalls.asm](../examples/cpu/pitfalls.asm)
 The most important lines:
 
 ```kickass excerpt
-// Each pair: the way that looks right, and the way that is right.
-
 // 16 bit: INC does not change the carry, so the high byte is asked with BNE
 step_wrong: {
     inc number
@@ -77,44 +75,6 @@ loop_right: {
     bne !-
     rts
 }
-
-// BPL ends a loop at once when it starts above 128
-clear_wrong: {
-    ldy #0
-    ldx #199
-!:  iny
-    dex
-    bpl !-
-    rts
-}
-clear_right: {
-    ldy #0
-    ldx #200
-!:  iny                         // the address is then base - 1,x
-    dex
-    bne !-
-    rts
-}
-
-// Signed numbers: CMP and BCC or BMI are not enough. Is A smaller than B? N set = yes
-.const B = $7f
-signed_wrong: {
-    cmp #B
-    php
-    pla
-    rts
-}
-signed_right: {
-    sec
-    sbc #B
-    bvc !+
-    eor #$80                    // turn the sign around after an overflow
-!:  php
-    pla
-    rts
-}
-
-number: .word 0
 ```
 
 ## constraints

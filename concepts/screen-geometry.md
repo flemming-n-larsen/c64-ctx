@@ -47,40 +47,11 @@ Cell (column, row) of the text screen starts at X = 24 + 8 × column, Y = 50 + 8
 | ![purple](../images/color-4.png) purple | 200, 249 | one line at the bottom |
 
 ## examples
-```kickass
-// Where the picture starts and ends, shown with sprites.
-BasicUpstart2(start)
-//! run: cycles=15000000
+The whole program: [../examples/concepts/screen-geometry.asm](../examples/concepts/screen-geometry.asm)
 
-.const D011 = $1b               // $13: 24 rows
-.const D016 = $08               // $00: 38 columns
+The most important lines:
 
-* = $0810
-start:
-    sei
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    ldx #0
-!:  lda #$a0                    // screen full of solid characters
-    sta $0400,x
-    sta $0500,x
-    sta $0600,x
-    sta $06e8,x
-    lda #1
-    sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $dae8,x
-    lda #$ff                    // sprite: solid block
-    sta $3000,x
-    inx
-    bne !-
-    lda #D011
-    sta $d011
-    lda #D016
-    sta $d016
-    ldx #15
+```kickass excerpt
 !:  lda pos,x
     sta $d000,x
     dex
@@ -95,18 +66,7 @@ start:
     dex
     bpl !-
     lda #$ff
-    sta $d015
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=500
-                                //! image: pal=1ee4cb1db704dda9
-                                //! picture: images/screen-geometry.png
-    nop
-!:  cmp $d012
-    beq !-
-    jmp frame
+// ...
 // Four sprites in the corners, and four that show one column or one line
 .var xs = List().add(24, 320, 24, 320, 1, 343, 100, 200)
 .var ys = List().add(50, 50, 229, 229, 100, 100, 30, 249)
@@ -134,4 +94,4 @@ cols: .byte 2, 5, 6, 7, 8, 10, 13, 4
 - sprite setup: [../sprites/display.md](../sprites/display.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.

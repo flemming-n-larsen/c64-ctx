@@ -16,7 +16,7 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | BASIC | done |
 | Tools, unofficial modes, scene sites | done: every content page is verified |
 | Merge to `main`, tag `v2.0`, workflow `Documentation audit` on again | done |
-| Large examples as files: 122 programs of 100 lines or more, see [STYLE.md](STYLE.md) `## example-files` | done |
+| Large examples as files: 163 programs of more than 50 lines, see [STYLE.md](STYLE.md) `## example-files` | done |
 | The subjects in [TOPICS.md](TOPICS.md) | next |
 | Disk drive: own code in the drive, loaders; packers compared; parallax | after them |
 

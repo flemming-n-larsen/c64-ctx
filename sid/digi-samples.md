@@ -34,41 +34,6 @@ The whole program: [../examples/sid/digi-samples.asm](../examples/sid/digi-sampl
 The most important lines:
 
 ```kickass excerpt
-.const RATE = 123               // cycles between two samples: 8010 per second on PAL
-// ...
-// Play the sample. It needs no time from the main program but what the NMI takes.
-play: {
-    lda #<sample
-    sta nmi.from
-    lda #>sample
-    sta nmi.from+1
-    lda #0
-    sta nmi.half
-    sta over
-    lda #$ff                    // the voices stand still at full volume: louder steps
-    sta $d406
-    sta $d40d
-    sta $d414
-    lda #%01001001              // pulse, TEST, GATE
-    sta $d404
-    sta $d40b
-    sta $d412
-    lda #<nmi
-    sta $fffa
-    sta $0318
-    lda #>nmi
-    sta $fffb
-    sta $0319
-    lda #<RATE-1
-    sta $dd04
-    lda #>RATE-1
-    sta $dd05
-    lda #%10000001
-    sta $dd0d
-    lda #%00010001
-    sta $dd0e
-    rts
-}
 nmi: {
     pha
     lda value: #0               // written first, always equally late
@@ -103,7 +68,6 @@ high:
     rti
 half: .byte 0
 }
-over: .byte 0
 ```
 
 ## constraints

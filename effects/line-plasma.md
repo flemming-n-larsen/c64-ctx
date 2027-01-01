@@ -39,13 +39,6 @@ The whole program: [../examples/effects/line-plasma.asm](../examples/effects/lin
 The most important lines:
 
 ```kickass excerpt
-.const FIRST = 51
-.const COUNT = 168                      // lines on the screen
-.const DELAY = 27                       // the first STA to $D011 must be done before cycle 14 of line 51
-.const LEVELS = 16                      // 8 color matrices in each of VIC bank 1 and 3
-.const phase_x = $f7
-.const phase_y = $f8
-// ...
 irq:
     pha                                 // 7 possible cycles; the loop works with all of them
     txa

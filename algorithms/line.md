@@ -37,17 +37,6 @@ The whole program: [../examples/algorithms/line.asm](../examples/algorithms/line
 The most important lines:
 
 ```kickass excerpt
-.const ptr = $fb
-.const mask = $fd
-.const error = $fe
-.const dx = $f7
-.const dy = $f8
-.const x1 = $f3                 // all 0 to 127
-.const y1 = $f4
-.const x2 = $f5
-.const y2 = $f6
-.const buffer = $3000           // 2048 bytes: 16 columns of 128 lines
-// ...
 // A line from x1,y1 to x2,y2, both ends drawn. Changes x1, y1, x2, y2.
 line: {
     lda x2
@@ -93,38 +82,6 @@ line: {
     ldy y1
     cmp dx
     bcs steep
-}
-flat: {                         // one step to the right for each dot
-    lda dx
-    tax
-    inx
-    lsr
-    sta error
-dot:
-    lda (ptr),y
-    ora mask
-    sta (ptr),y
-    dex
-    beq done
-    lda error
-    sec
-    sbc dy
-    bcs !+
-    adc dx
-step:
-    iny                         // or DEY
-!:  sta error
-    lsr mask
-    bcc dot
-    ror mask                    // next column
-    lda ptr
-    eor #$80
-    sta ptr
-    bmi dot
-    inc ptr+1
-    bne dot
-done:
-    rts
 }
 ```
 

@@ -88,13 +88,13 @@ Stripes make each bit pair easy to see. Eight rows of the first, second, third a
 `0` and `00` are transparent. `$D025` and `$D026` are shared by all multicolor sprites.
 
 ## examples — sizes
-```kickass
-// The balloon in all four sizes. The top left corner is where X and Y say.
-BasicUpstart2(start)
+The whole program: [../examples/sprites/display-sizes.asm](../examples/sprites/display-sizes.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const SCREEN = $0400
-
-* = $0810
+// ...
 start:
     sei
     ldx #0
@@ -125,73 +125,17 @@ start:
     sta $d017
     lda #%00001111
     sta $d015
-
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=8cba32f78c2d92c0
-                                //! picture: images/sprite-sizes.png
-                                //! zoom: images/balloon-sizes.png from=images/sprite-sizes.png area=48,37,216,58 scale=4
-    nop
-!:  cmp $d012
-    beq !-
-    jmp frame
-
-positions:
-    .byte 48, 60, 88, 60, 152, 60, 192, 60
-
-* = $3000
-BALLOON:
-    .byte %00000000, %01111111, %00000000
-    .byte %00000001, %11111111, %11000000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000111, %11011111, %11110000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000010, %11111111, %10100000
-    .byte %00000001, %01111111, %01000000
-    .byte %00000001, %00111110, %01000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00011100, %00000000
 ```
 
 ## examples — all modes
-```kickass
-// One shape in every sprite mode, and the order of sprites and background.
-BasicUpstart2(start)
+The whole program: [../examples/sprites/display-modes.asm](../examples/sprites/display-modes.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const SCREEN = $0400
 .const SHAPE  = $3000           // 64 bytes, on a 64 byte boundary in the bank
-
-* = $0810
-start:
-    sei
-    ldx #0
-!:  lda #$20                    // empty screen
-    sta SCREEN,x
-    sta SCREEN+$100,x
-    sta SCREEN+$200,x
-    sta SCREEN+$2e8,x
-    lda #15
-    sta $d800,x
-    sta $d900,x
-    sta $da00,x
-    sta $dae8,x
-    inx
-    bne !-
-    ldx #79
+// ...
 !:  lda #$a0                    // two rows of solid characters
     sta SCREEN + 13*40,x
     dex
@@ -223,33 +167,11 @@ start:
     sta $d01b
     lda #$ff                    // on
     sta $d015
-
-frame:
-    lda #252
-!:  cmp $d012
-    bne !-
-finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=25b09d344086cfe9
-                                //! picture: images/sprite-modes.png
-                                //! zoom: images/sprite-modes-0.png from=images/sprite-modes.png area=48,45,24,8 scale=8 grid=8x8
-                                //! zoom: images/sprite-modes-1.png from=images/sprite-modes.png area=88,45,24,8 scale=8 grid=8x8
-                                //! zoom: images/sprite-modes-2.png from=images/sprite-modes.png area=128,45,48,8 scale=8 grid=8x8
-                                //! zoom: images/sprite-modes-4.png from=images/sprite-modes.png area=232,45,48,8 scale=8 grid=8x8
-    nop
-!:  cmp $d012
-    beq !-
-    jmp frame
-
-.var xs = List().add(40, 80, 120, 184, 224, 60, 150, 162)
-.var ys = List().add(60, 60, 60, 60, 60, 150, 150, 156)
+// ...
 positions:
     .for (var i = 0; i < 8; i++) .byte <xs.get(i), ys.get(i)
     .byte 0                     // $D010: no X above 255
 colors: .byte 1, 3, 1, 1, 3, 13, 10, 5
-
-* = SHAPE
-    .fill 21, [%00011011, %00011011, %11110000]
-    .byte 0
 ```
 
 ## constraints
@@ -273,7 +195,7 @@ colors: .byte 1, 3, 1, 1, 3, 13, 10, 5
 - registers: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)
 - the balloon: [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!", lines 200–240
 - the same numbers: [Programmer's Reference Guide, chapter 3](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf), lines 610–640

@@ -60,7 +60,6 @@ last:
     jmp next
 
 bottom:
-
     lda #$3b                            // the picture again, for the next frame
     ldx #$18                            // bitmap at $2000
     ldy #$d8

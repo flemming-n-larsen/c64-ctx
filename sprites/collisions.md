@@ -84,7 +84,6 @@ frame:
     cpx #8
     bne !--
 finished:
-
     nop
     lda #252
 !:  cmp $d012
@@ -102,8 +101,6 @@ The whole program: [../examples/sprites/collisions-situations.asm](../examples/s
 The most important lines:
 
 ```kickass excerpt
-.const CASES = 16
-// ...
 again:
     lda #0
     sta case

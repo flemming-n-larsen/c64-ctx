@@ -29,10 +29,6 @@ The whole program: [../examples/music/tune-integration.asm](../examples/music/tu
 The most important lines:
 
 ```kickass excerpt
-.const ROM_TUNE = $e000         // behind the KERNAL
-.const IO_TUNE = $d000          // behind the I/O chips
-.const regs = $0340             // 25 bytes for a tune that cannot reach the SID
-// ...
 // Jump to X/Y with another memory map. A goes in unchanged: the number of the song.
 .macro Call(map) {
     stx address
@@ -76,17 +72,6 @@ copy: {
     cli
     rts
 }
-
-rom_irq:
-    ldx #<ROM_TUNE+3
-    ldy #>ROM_TUNE+3
-    jsr rom_call
-    jmp $ea31                   // the KERNAL is back here
-io_irq:
-    ldx #<IO_TUNE+3
-    ldy #>IO_TUNE+3
-    jsr io_call
-    jmp $ea31
 ```
 
 ## constraints

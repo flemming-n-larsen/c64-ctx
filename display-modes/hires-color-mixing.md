@@ -64,7 +64,6 @@ irq:    asl $d019
         eor #$10                        // screen $4000 <-> $4400
         sta $d018
 frameend:
-
         jmp $ea81
 ```
 

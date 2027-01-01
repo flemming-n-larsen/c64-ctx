@@ -208,6 +208,11 @@ foreach ($file in $markdownFiles) {
         }
     }
 
+    # Pages show short code only; whole programs are files in examples/.
+    foreach ($long in Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and $_.Body.Count -gt 50 }) {
+        Add-AuditError "${relative}:$($long.Line): code of $($long.Body.Count) lines, limit is 50; see STYLE.md ## example-files"
+    }
+
     # An excerpt is a copy of lines in an example file, so it must be the same. `// ...` stands for
     # lines left out, and the `//!` directives are only in the file.
     $excerpts = @(Get-CodeBlocks $file $repoRoot | Where-Object Info -eq 'excerpt')
@@ -216,6 +221,7 @@ foreach ($file in $markdownFiles) {
         $programs = @(Get-LinkedExamples $file | ForEach-Object { & $plain (Get-Content -LiteralPath $_.FullName) })
         foreach ($excerpt in $excerpts) {
             foreach ($part in (($excerpt.Body -join "`n") -split '(?m)^// \.\.\.$')) {
+                if (-not $part.Trim()) { continue }
                 $wanted = & $plain ($part -split "`n")
                 if (-not @($programs | Where-Object { $_.Contains($wanted) })) {
                     Add-AuditError "${relative}:$($excerpt.Line): excerpt is not in the example file that the page links to"

@@ -47,50 +47,14 @@ Eight sprites and the byte `%00010001`. The background is ![blue](../images/colo
 | heavy calculation behind a sprite part | 1,075 more cycles per frame |
 
 ## examples
-```kickass
-// No bad lines in the whole frame, and sprites are still seen.
-BasicUpstart2(start)
+The whole program: [../examples/effects/no-bad-lines.asm](../examples/effects/no-bad-lines.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const IN48  = $0b              // $D011 in line 48: display off
 .const AFTER = $1b              // $D011 from line 49: display on
-
-* = $0810
-start:
-    sei
-    lda #$7f                    // no interrupts from CIA 1
-    sta $dc0d
-    lda $dc0d
-    lda #0
-    sta $d020
-    lda #6
-    sta $d021
-    lda #%00010001              // shown everywhere when no characters are read
-    sta $3fff
-    ldx #0
-!:  lda #$ff                    // sprite: solid block
-    sta $3000,x
-    inx
-    cpx #63
-    bne !-
-    ldx #7
-!:  lda #$c0
-    sta $07f8,x
-    txa
-    clc
-    adc #1
-    sta $d027,x
-    dex
-    bpl !-
-    ldx #15
-!:  lda positions,x
-    sta $d000,x
-    dex
-    bpl !-
-    lda #%11000000
-    sta $d010
-    lda #$ff
-    sta $d015
-
+// ...
 frame:
 !:  bit $d011                   // wait for the top half: 302 also ends in 46
     bmi !-
@@ -107,16 +71,11 @@ frame:
     lda #252
 !:  cmp $d012
     bne !-
-finished:                       //! pal: line=252 hits>=100
-                                //! image: pal=cf232e44243c7cde
-                                //! picture: images/no-bad-lines.png
+finished:
     nop
 !:  bit $d011                   // wait for the bottom
     bpl !-
     jmp frame
-
-positions:
-    .fill 8, [(40 + i*36) & 255, 70 + i*18]
 ```
 
 ## constraints
@@ -141,5 +100,5 @@ positions:
 - text with only one bad line: [text-without-bad-lines.md](text-without-bad-lines.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

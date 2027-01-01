@@ -72,39 +72,6 @@ done:
     rts
 }
 sort_insert_end:
-// ...
-// Counting sort: count how often each value is there, then write the list again
-sort_count: {
-    lda #0
-    tax
-!:  sta bins,x
-    inx
-    bne !-
-    ldx count
-    clc
-!:  dex
-    ldy list,x
-    lda bins,y
-    adc #1
-    sta bins,y
-    txa
-    bne !-
-    tay                         // Y = place in the list, X = value
-value:
-    lda bins,x
-    beq none
-    sta item
-    txa
-!:  sta list,y
-    iny
-    dec item
-    bne !-
-none:
-    inx
-    bne value
-    rts
-}
-sort_count_end:
 ```
 
 ## constraints

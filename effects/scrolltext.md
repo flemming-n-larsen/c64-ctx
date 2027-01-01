@@ -30,48 +30,17 @@ For vertical scrolling, `$D011` bits 0–2 (YSCROLL) and bit 3 (25 or 24 rows) d
 The light blue blocks at both ends of the row are the wider border of the 38-column mode.
 
 ## examples
-```kickass
-// One-row text scroller, one pixel per frame, rest of the screen stands still.
-BasicUpstart2(start)
-//! run: cycles=8000000
+The whole program: [../examples/effects/scrolltext.asm](../examples/effects/scrolltext.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const ROW  = 12
 .const LINE = 51 + ROW*8 - 2    // two lines above the row
 .const TEXT = $0400 + ROW*40
 .const fine = $07f0
-
-* = $0810
-start:
-    sei
-    ldx #39
-    lda #$20
-!:  sta TEXT,x
-    dex
-    bpl !-
-    lda #7
-    sta fine
-    lda #$7f
-    sta $dc0d
-    lda $dc0d
-    lda #<irq
-    sta $0314
-    lda #>irq
-    sta $0315
-    lda #LINE
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    cli
-main:                           // instructions of different length, so jitter shows
-    inc $fb
-    bne main
-    inc $4000,x
-    jmp main
-
-irq:                            //! pal: line=145 hits>=100
+// ...
+irq:
     asl $d019
     lda $d012                   // write in the border, not inside the last line above
 !:  cmp $d012
@@ -83,9 +52,7 @@ irq:                            //! pal: line=145 hits>=100
     bne !-
     lda #$c8                    // 40 columns, x-scroll 0
     sta $d016
-finished:                       //! pal: line=155 hits>=100
-                                //! picture: images/scrolltext-1.png cycles=8000000
-                                //! picture: images/scrolltext-2.png cycles=8080000
+finished:
     dec fine
     bpl done
     lda #7                      // 8 pixels done: move the text one column
@@ -106,11 +73,6 @@ next:
     inc next+1
 done:
     jmp $ea81
-
-    .encoding "screencode_upper"
-message:
-    .text "A SCROLLER MOVES THE PICTURE WITH $D016 AND THE TEXT WITH THE CPU.   "
-    .byte 0
 ```
 
 ## constraints
@@ -133,5 +95,5 @@ message:
 - registers: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page. The code is this repository's own.
 - Christian Bauer: [The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

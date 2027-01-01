@@ -25,58 +25,18 @@ keywords: [threads, cooperative threads, multitasking, context switch, stack sli
 All programs share the 256 bytes of the stack. Three programs with 64 bytes each leave 64 bytes free.
 
 ## examples
-Switched by a raster interrupt, once per frame:
+Switched by a raster interrupt, once per frame.
 
-```kickass
-// Three endless programs share the CPU. A raster interrupt changes to the next one every frame.
-BasicUpstart2(start)
+The whole program: [../examples/irq/cooperative-threads.asm](../examples/irq/cooperative-threads.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const THREADS = 3
 .const SLICE   = 64             // stack bytes for each thread
 .const LINE    = 251
-
-* = $0810
-start:
-    sei
-    lda #$35
-    sta $01
-    lda #$7f
-    sta $dc0d
-    sta $dd0d
-    lda $dc0d
-    lda $dd0d
-    lda #<switch
-    sta $fffe
-    lda #>switch
-    sta $ffff
-    lda #<nmi
-    sta $fffa
-    lda #>nmi
-    sta $fffb
-    .for (var t = 1; t < THREADS; t++) {
-        .var top = $1ff - t*SLICE
-        lda #>thread(t)         // the frame that an interrupt would have left
-        sta top
-        lda #<thread(t)
-        sta top - 1
-        lda #0                  // flags, A, X, Y
-        .for (var i = 2; i < 6; i++) sta top - i
-        lda #<(top - 6)
-        sta pointer + t
-    }
-    lda #LINE
-    sta $d012
-    lda #$1b
-    sta $d011
-    lda #1
-    sta $d01a
-    asl $d019
-    ldx #$ff                    // thread 0 starts here, with the top slice
-    txs
-    cli
-    jmp thread0
-
-switch:                         //! pal: line=251 cycle=9-15 hits>=1000
+// ...
+switch:
     pha
     txa
     pha
@@ -102,57 +62,18 @@ switched:
     pla
 nmi:
     rti
-
-.function thread(n) { .return List().add(thread0, thread1, thread2).get(n) }
-
-thread0:                        // three counters on the screen
-    inc $0400
-    bne thread0
-round0:                         //! pal: line=0-311 hits>=1000
-    inc $0401
-    jmp thread0
-thread1:
-    inc $0428
-    bne thread1
-round1:                         //! pal: line=0-311 hits>=1000
-    inc $0429
-    jmp thread1
-thread2:
-    inc $0450
-    bne thread2
-round2:                         //! pal: line=0-311 hits>=1000
-    inc $0451
-    jmp thread2
-
-current: .byte 0
-pointer: .fill THREADS, 0
 ```
 
-Switched by the programs:
+Switched by the programs.
 
-```kickass
-// Three endless programs share the CPU. Each one gives it away with JSR YIELD.
-BasicUpstart2(start)
+The whole program: [../examples/irq/cooperative-threads-yield.asm](../examples/irq/cooperative-threads-yield.asm)
 
+The most important lines:
+
+```kickass excerpt
 .const THREADS = 3
 .const SLICE   = 64             // stack bytes for each thread
-
-* = $0810
-start:
-    sei
-    .for (var t = 1; t < THREADS; t++) {
-        .var top = $1ff - t*SLICE
-        lda #>(thread(t) - 1)   // the return address that JSR would have left
-        sta top
-        lda #<(thread(t) - 1)
-        sta top - 1
-        lda #<(top - 2)
-        sta pointer + t
-    }
-    ldx #$ff
-    txs
-    jmp thread0
-
+// ...
 yield:                          // changes A, X and Y
     ldy current
     tsx
@@ -167,19 +88,16 @@ yield:                          // changes A, X and Y
     txs
 back:
     rts                         // returns in the next thread
-
-.function thread(n) { .return List().add(thread0, thread1, thread2).get(n) }
-
-thread0:                        //! run: cycles=10000000
-                                //! pal: line=0-311 hits>=1000
+// ...
+thread0:
     inc $0400
     jsr yield
     jmp thread0
-thread1:                        //! pal: line=0-311 hits>=1000
+thread1:
     inc $0402
     jsr yield
     jmp thread1
-thread2:                        //! pal: line=0-311 hits>=1000
+thread2:
     inc $0404
     jsr yield
     jmp thread2
@@ -206,5 +124,5 @@ pointer: .fill THREADS, 0
 - game loop: [../tasks/game-loop.md](../tasks/game-loop.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples of this page.
 - background: Threads on the 6502, listed on codebase64.net [Interrupts and timing](https://codebase64.net/doku.php?id=base%3Ainterrupts) — CC BY-NC-SA 4.0

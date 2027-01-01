@@ -31,11 +31,6 @@ The whole program: [../examples/music/pal-ntsc-playback.asm](../examples/music/p
 The most important lines:
 
 ```kickass excerpt
-.const PAL = 985248             // cycles per second
-.const NTSC = 1022727
-.const PAL_FRAME = 312 * 63
-.const NTSC_FRAME = 263 * 65
-// ...
 // Cycles between two calls, minus 1: how long a frame of the tune's own system is, on this one
 .function Timer(frame, clock, here) .return round(frame * here / clock) - 1
 timer_low:  .byte <Timer(PAL_FRAME, PAL, PAL), <Timer(PAL_FRAME, PAL, NTSC)

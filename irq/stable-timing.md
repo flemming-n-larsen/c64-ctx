@@ -27,8 +27,6 @@ The whole program: [../examples/irq/stable-timing.asm](../examples/irq/stable-ti
 The most important lines:
 
 ```kickass excerpt
-.const LINE = $64               // irq1 line; LINE and LINE+1 MUST NOT be bad lines
-// ...
 irq1:
     sta savea+1
     stx savex+1
@@ -63,9 +61,7 @@ irq2:
     cmp $d012
     beq stable
 stable:
-
-    inc $d020                   // cycle-exact effect code goes here
-    dec $d020
+// ...
     lda #<irq1
     sta $fffe
     lda #>irq1

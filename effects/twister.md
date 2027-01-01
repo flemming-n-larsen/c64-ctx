@@ -78,7 +78,6 @@ next:
     rts
 }
 phase:  .byte 0
-
     .align $100
 which:  .fill COUNT, 0
     .align $100

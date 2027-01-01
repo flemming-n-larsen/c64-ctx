@@ -22,62 +22,20 @@ keywords: [read keyboard, GETIN, wait for key, keyboard buffer]
 | `$FFE1` | `STOP`: zero flag is set when the STOP key is down |
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/tasks/read-keyboard.asm](../examples/tasks/read-keyboard.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
+```kickass excerpt
 .const GETIN = $ffe4
 .const STOP  = $ffe1
-
-* = $0810
+// ...
 // Wait for a key: PETSCII code in A
 waitkey: {
     jsr GETIN
     beq waitkey                 // 0 = no key
     rts
 }
-
-// ---- test ----
-start:
-    jsr GETIN                   // empty the buffer
-    bne start
-    jsr GETIN
-    cmp #0                      // no key: 0, at once
-    Equal()
-    lda $cb                     // the key that is down now: 64 = none
-    cmp #64
-    Equal()
-    jsr STOP                    // the STOP key is not down
-    bne !+
-    Fail()
-!:  lda #'A'                    // as if A and then RETURN were pressed
-    sta $0277                   // the keyboard buffer, 10 bytes
-    lda #13
-    sta $0278
-    lda #2
-    sta $c6                     // number of keys in it
-    ldx #$12
-    ldy #$34
-    jsr waitkey
-    cmp #$41
-    Equal()
-    lda $c6
-    cmp #1
-    Equal()
-    jsr waitkey
-    cmp #13
-    Equal()
-    jsr GETIN
-    cmp #0
-    Equal()
-    TestInit()
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -96,5 +54,5 @@ passed:                         //! pal: line=100 hits>=100
 - the matrix: [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - The code is this repository's own.

@@ -42,28 +42,6 @@ The whole program: [../examples/algorithms/3d-math.asm](../examples/algorithms/3
 The most important lines:
 
 ```kickass excerpt
-.const ptr = $fb
-.const mask = $fd
-.const error = $fe
-.const dx = $f7
-.const dy = $f8
-.const x1 = $f3
-.const y1 = $f4
-.const x2 = $f5
-.const y2 = $f6
-.const turn_y = $e0             // angles: 256 steps is a full circle
-.const turn_x = $e1
-.const x = $e2
-.const y = $e3
-.const number = $e4
-.const buffer1 = $3000          // two pictures of 16 x 16 characters
-.const buffer2 = $3800
-.const SIZE = 36                // corners at +-36: 62 from the middle, at most 64
-.const FAR = 192                // from the eye to the middle
-.const CORNERS = 8
-.const SIDES = 6
-.const EDGES = 12
-// ...
 // A side is visible when its corners a, b, c still turn right on the screen
 sides: {
     ldx #SIDES-1
@@ -109,18 +87,7 @@ m2: adc quarter,y
     dex
     bpl side
     rts
-half_x:
-    sec
-    sbc x1
-    jmp half
-half_y:
-    sec
-    sbc y1
-half:                           // the sign is the opposite of carry
-    ror
-    eor #$80
-    rts
-}
+// ...
 ```
 
 ## constraints

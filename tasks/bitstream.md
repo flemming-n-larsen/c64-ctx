@@ -22,15 +22,13 @@ Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 togeth
 The fewest cycles are for one bit that is ready; the most for eight bits with a new byte on the way.
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/tasks/bitstream.asm](../examples/tasks/bitstream.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
+```kickass excerpt
 .const bits = $fb               // bits not used yet, then a 1, then zeros
-
-* = $0810
+// ...
 // Set `getbits.next` to the data, and call this first
 openbits: {
     lda #$80
@@ -57,51 +55,6 @@ ready:
     rts
 }
 getbits_end:
-
-// ---- test: 200 fields of 1 to 8 random bits, packed by the assembler ----
-.errorif getbits_end - getbits != 24, "size"
-.var stream = ""
-.var random = 12345
-.const COUNT = 200
-.const widths = List()
-.const values = List()
-.for (var i = 0; i < COUNT; i++) {
-    .eval random = mod(random * 1103 + 12345, 65536)
-    .var width = 1 + mod(floor(random / 256), 8)
-    .eval random = mod(random * 1103 + 12345, 65536)
-    .var value = mod(floor(random / 256), pow(2, width))
-    .eval widths.add(width)
-    .eval values.add(value)
-    .for (var b = width - 1; b >= 0; b--) .eval stream = stream + mod(floor(value / pow(2, b)), 2)
-}
-.while (mod(stream.size(), 8) != 0) .eval stream = stream + "0"
-
-* = $0fe0
-data:   .fill stream.size() / 8, stream.substring(i * 8, i * 8 + 8).asNumber(2)
-masks:  .fill COUNT, pow(2, 8 - widths.get(i))
-wanted: .fill COUNT, values.get(i)
-
-start:
-    TestInit()
-    lda #<data
-    sta getbits.next
-    lda #>data
-    sta getbits.next+1
-    jsr openbits
-    ldy #0
-!:  lda masks,y
-    Timed(getbits)
-    cmp wanted,y
-    Equal()
-    iny
-    cpy #COUNT
-    bne !-
-    Cycles(12, 132)
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -120,5 +73,5 @@ passed:                         //! pal: line=100 hits>=100
 - packing: [../algorithms/compression.md](../algorithms/compression.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - idea: codebase64.net, [Decoding bitstreams](https://codebase64.net/doku.php?id=base:decoding_bitstreams) — CC BY-NC-SA 4.0. The code is this repository's own.

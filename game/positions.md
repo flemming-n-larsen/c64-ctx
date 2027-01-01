@@ -44,37 +44,7 @@ The most important lines:
 .const camera = $02             // the left edge of the screen, in the same form
 .const MAPWIDTH = 40
 .const MAPHEIGHT = 24
-
-* = $0810
-// A = the tile at px, py
-tileat: {
-    ldx py+1
-    lda rowlow,x
-    sta at
-    lda rowhigh,x
-    sta at+1
-    ldy px+1
-    lda (at),y
-    rts
-}
-tileat_end:
-
-// px = px + speed
-move: {
-    ldx #0                      // the high byte of the speed
-    lda speed
-    bpl !+
-    dex
-!:  clc
-    adc px
-    sta px
-    txa
-    adc px+1
-    sta px+1
-    rts
-}
-move_end:
-
+// ...
 // The X of a sprite for an object at px: A = low byte, carry = bit 8.
 // Y = 0 when it is outside the screen and must be switched off.
 spritex: {
@@ -112,7 +82,6 @@ outside:
     ldy #0
     rts
 }
-spritex_end:
 ```
 
 ## constraints

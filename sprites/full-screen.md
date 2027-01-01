@@ -58,14 +58,6 @@ The whole program: [../examples/sprites/full-screen.asm](../examples/sprites/ful
 The most important lines:
 
 ```kickass excerpt
-.const LINE  = 28                       // irq1; stable point two lines later
-.const SPRY  = 35                       // the first sprite line is 36
-.const ROWS  = 11
-.const DELAY = 328
-.const FRAME = 14                       // border color, also above and below the sprites
-.const PTR   = IMAGES/64
-.const colors = List().add(4, 14, 3, 13, 7, 1, 7, 10, 8, 2, 9)
-// ...
 // What to do in the 34 free cycles of picture line v
 .macro work(v) {
     .var row  = floor(v/21)
@@ -115,27 +107,7 @@ The most important lines:
     .if (row > 0 && r == 0) {           // and has not reached these
         .for (var c = 4; c < 8; c++) {
             lda #colors.get(row)
-            sta $d027 + c
-            .eval n -= 6
-        }
-    }
-    wait(n)
-}
-
-* = $4000
 // ...
-stable:
-    lda #SPRY
-    .for (var c = 0; c < 8; c++) sta $d001 + c*2
-    wait(DELAY)
-lines:
-    .for (var v = 0; v < ROWS*21; v++) {
-        dec $d016                       // 38 columns just when the border would start
-        inc $d016
-        work(v)
-    }
-    dec $d016
-    inc $d016
 ```
 
 ## verification

@@ -69,25 +69,6 @@ skip:
     rts
 }
 div16_end:
-// ...
-// A / 10
-div10: {
-    lsr
-    sta tmp
-    lsr
-    adc tmp
-    ror
-    lsr
-    lsr
-    adc tmp
-    ror
-    adc tmp
-    ror
-    lsr
-    lsr
-    rts
-}
-div10_end:
 ```
 
 ## constraints

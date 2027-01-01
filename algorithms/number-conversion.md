@@ -74,26 +74,6 @@ low:  .byte <10000, <1000, <100, <10
 high: .byte >10000, >1000, >100, >10
 }
 dec16_end:
-// ...
-// A as two hexadecimal digits: high in A, low in X
-hex8: {
-    pha
-    and #15
-    tax
-    lda digits,x
-    tax
-    pla
-    lsr
-    lsr
-    lsr
-    lsr
-    tay
-    lda digits,y
-    rts
-.encoding "screencode_mixed"
-digits: .text "0123456789abcdef"
-}
-hex8_end:
 ```
 
 ## constraints

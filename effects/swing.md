@@ -38,18 +38,6 @@ The whole program: [../examples/effects/swing.asm](../examples/effects/swing.asm
 The most important lines:
 
 ```kickass excerpt
-.const LINE  = 80               // stable raster: irq1 here, irq2 on the next line
-.const ROW   = 4                // rows 4-6 hold the picture
-.const FIRST = 51 + ROW*8       // its first raster line, a bad line
-.const COUNT = 24
-.const DELAY = 10
-.const PAD   = 1
-.const BANK  = $4000            // eight character sets, one per 8 pixels
-.const SCREEN = $4400           // in the unused half of the first set
-.const from  = $f7
-.const to    = $f9
-.const offset = $c000
-// ...
 stable:
     ldx #DELAY
 !:  dex
@@ -100,7 +88,6 @@ waves:                          // tables for the next frame
     inx
     cpx #COUNT
     bne !-
-    rts
 ```
 
 ## constraints

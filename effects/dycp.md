@@ -47,16 +47,6 @@ The whole program: [../examples/effects/dycp.asm](../examples/effects/dycp.asm)
 The most important lines:
 
 ```kickass excerpt
-.const COLUMNS = 40
-.const TOP    = 2               // first screen row of the scroll area
-.const ROWS   = 6               // sine range 0-31, 2-row glyph cell, 1 row to clear
-.const SCREEN = $0400 + TOP*40
-.const FONT   = $3000           // copy of the ROM font
-.const GFX    = $3800           // charset shown on screen: 2 chars per column
-.const BLANK  = 80              // empty character code
-.const LINE   = 51 + (TOP+ROWS)*8 // first line below the scroll area
-.const ptr    = $fb
-// ...
 column:
     txa                         // y = sine[phase + 4*column], 0-31
     asl
@@ -106,26 +96,6 @@ column:
     tay
     lda message,y
     asl
-    asl
-    asl
-    sta src+1
-    lda #>FONT
-    adc #0
-    sta src+2
-    lda height                  // target = cell start + (y & 7)
-    and #7
-    ora gfxlo,x
-    sta ptr
-    lda gfxhi,x
-    sta ptr+1
-    ldy #7
-src:
-    lda FONT,y
-    sta (ptr),y
-    dey
-    bpl src
-    dex
-    bpl column
 ```
 
 ## verification

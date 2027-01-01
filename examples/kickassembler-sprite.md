@@ -15,13 +15,11 @@ The balloon eight times larger. The C is a hole: the background is seen through 
 ![A white hot-air balloon with a C on it](../images/balloon.png)
 
 ## examples
-Save as `sprite.asm`:
+The whole program: [../examples/kickassembler-sprite.asm](../examples/kickassembler-sprite.asm)
 
-```kickass
-// The smallest program that shows a sprite: the balloon from the Commodore 64 manual.
-BasicUpstart2(start)
+The most important lines:
 
-* = $0810
+```kickass excerpt
 start:
     lda #BALLOON/64             // which 64 bytes to show
     sta $07f8
@@ -37,46 +35,19 @@ finished:
     lda #200                    // the picture is complete below line 200
 !:  cmp $d012
     bne !-
-shown:                          //! pal: line=200 hits>=20
-                                //! image: pal=b83f65919cfb19cb
-                                //! picture: images/first-sprite.png
-                                //! zoom: images/balloon.png from=images/first-sprite.png area=108,85,24,21 scale=8
+shown:
     jsr $ffe4                   // wait for a key
     beq finished
     lda #0
     sta $d015                   // sprite 0 off
     rts                         // back to BASIC
-
-.align 64
-BALLOON:
-    .byte %00000000, %01111111, %00000000
-    .byte %00000001, %11111111, %11000000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000111, %11011111, %11110000
-    .byte %00000111, %11011001, %11110000
-    .byte %00000011, %11100111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000011, %11111111, %11100000
-    .byte %00000010, %11111111, %10100000
-    .byte %00000001, %01111111, %01000000
-    .byte %00000001, %00111110, %01000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %10011100, %10000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %01001001, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00111110, %00000000
-    .byte %00000000, %00011100, %00000000
 ```
 
 Build and run:
 
 ```
-java -jar KickAss.jar sprite.asm
-x64sc sprite.prg
+java -jar KickAss.jar examples/kickassembler-sprite.asm
+x64sc examples/kickassembler-sprite.prg
 ```
 
 A key ends the program and returns to BASIC.
@@ -102,6 +73,6 @@ A key ends the program and returns to BASIC.
 - example index: [INDEX.md](INDEX.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page.
 - the balloon: [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!", lines 200–240
 - the same numbers: [Programmer's Reference Guide, chapter 3](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf), lines 610–640

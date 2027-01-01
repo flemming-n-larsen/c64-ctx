@@ -62,13 +62,6 @@ The whole program: [../examples/sprites/open-sides-over-text.asm](../examples/sp
 The most important lines:
 
 ```kickass excerpt
-.const ROWS  = 7
-.const SPRY  = 72                       // the balloon is seen on lines 73-219
-.const LINE  = 60                       // irq1; stable point two lines later
-.const DELAY = 630
-.const PTR   = $80                      // images from $2000
-.const late  = $20                      // sprite that stays black on its first line
-// ...
 stable:
     wait(DELAY)
     lda #0                              // 38 columns
@@ -118,14 +111,6 @@ balloon1:
     lda #>bottom
     sta $ffff
     lda #249
-    sta $d012
-    asl $d019
-    pla
-    tay
-    pla
-    tax
-    pla
-    rti
 ```
 
 ## verification

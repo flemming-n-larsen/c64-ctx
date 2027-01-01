@@ -39,6 +39,9 @@ sample: {
     inx
     cpx #96
     bne !-
+    lda #0                      // voice 3 stops: the noise goes on from here the next time
+    sta $d40e
+    sta $d40f
     rts
 }
 
@@ -169,8 +172,8 @@ boxes:
     lda #100
 !:  cmp $d012
     bne !-
-shot:                           //! image: pal=55868da87f664e8c sid=6581
-                                //! image: pal=62c3334ac3a2fcae sid=8580
+shot:                           //! image: pal=3f84311dd48b4b52 sid=6581
+                                //! image: pal=838bce9c7480199a sid=8580
                                 //! picture: images/sid-waves-6581.png sid=6581
                                 //! picture: images/sid-waves-8580.png sid=8580
 passed:                         //! pal: line=100 hits>=1

@@ -114,27 +114,6 @@ rows:                               // line 51 has its normal bad line now
             sta $d011               // bad line, but after cycle 14: the row goes on
         }
     }
-// ...
-    .for (var c = 1; c <= 6; c++) {
-        lda #spritecol(0, c)
-        sta $d027 + c
-    }
-    lda #<irq1
-    sta $fffe
-    lda #>irq1
-    sta $ffff
-    lda #LINE
-    sta $d012
-    asl $d019
-    pla
-    tax
-    pla
-    rti
-
-spritex:
-    .byte 24, 0, 48, 0, 96, 0, 144, 0, 192, 0, 240, 0, <288, 0, 24, 0
-spritecolor:
-    .byte 0, 0, 0, 0, 0, 0, 0, 0
 ```
 
 ## verification

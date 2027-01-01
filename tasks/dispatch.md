@@ -24,13 +24,11 @@ keywords: [dispatch, jump table, RTS trick, indirect jump, state machine]
 The cycles are from the first instruction to the first instruction of the handler. The test measures 2 more, for the `LDY #` in its handlers. Tables are not counted in the bytes.
 
 ## examples
-The routines stand first. Everything after `// ---- test ----` is only the test.
+The whole program: [../examples/tasks/dispatch.asm](../examples/tasks/dispatch.asm)
 
-```kickass
-BasicUpstart2(start)
-//! run: cycles=7000000
+The most important lines:
 
-* = $0810
+```kickass excerpt
 // Each routine jumps to handler number A. The caller uses JSR; the handler ends with RTS.
 
 // 1: the address is put in the JMP
@@ -76,47 +74,6 @@ upper:
 to2: jmp (addresses + 256)
 }
 bytwohalves_end:
-
-.align $100
-addresses: .fillword 256, handlers + i * 3
-minus1:    .fillword 128, handlers + i * 3 - 1
-
-// ---- test: handlers that return their own number ----
-.errorif bypatch_end - bypatch != 17, "size"
-.errorif bystack_end - bystack != 11, "size"
-.errorif byindirect_end - byindirect != 7, "size"
-.errorif bytwohalves_end - bytwohalves != 15, "size"
-handlers:
-    .fill 256, [$a0, i, $60]    // LDY #number, RTS
-
-.macro Every(routine, last) {
-    lda #0
-    sta $02
-next:
-    lda $02
-    Timed(routine)
-    cpy $02
-    Equal()
-    inc $02
-    lda $02
-    cmp #<(last + 1)
-    bne next
-}
-start:
-    TestInit()
-    Every(bypatch, 127)
-    Cycles(25, 25)
-    Every(bystack, 127)
-    Cycles(26, 26)
-    Every(byindirect, 127)
-    Cycles(13, 13)
-    Every(bytwohalves, 255)
-    Cycles(15, 16)
-    jsr test_frame
-passed:                         //! pal: line=100 hits>=100
-    jmp *-3
-
-#import "measure.asm"
 ```
 
 ## constraints
@@ -136,5 +93,5 @@ passed:                         //! pal: line=100 hits>=100
 - a handler for each kind of data: [bitstream.md](bitstream.md)
 
 ## sources
-- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example of this page.
 - idea: codebase64.net, [Dispatch on a byte](https://codebase64.net/doku.php?id=base:dispatch_on_a_byte) — CC BY-NC-SA 4.0. The code is this repository's own.
