@@ -344,6 +344,7 @@ charset: .fill chars.size(), chars.get(i)
 - The test was seen to fail on a copy that writes three of the four rows in each tile.
 
 ## links
+- positions where the high byte is the tile: [positions.md](positions.md)
 - move over the level: [scrolling.md](scrolling.md)
 - own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
 - sprites against the background: [../sprites/collisions.md](../sprites/collisions.md)

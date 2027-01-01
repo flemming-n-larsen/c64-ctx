@@ -19,7 +19,9 @@ source: codebase64.net
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Keep positions as tile and place in the tile: collision lookup in 26 cycles, sprite X in 73. | [positions.md](positions.md) | object position, world coordinates, map collision, subpixel, sprite position |
 <!-- /GENERATED:routes -->
 
 ## related

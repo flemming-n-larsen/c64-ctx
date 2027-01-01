@@ -12,7 +12,8 @@ keywords: [random number, LFSR, xorshift, random seed, random range]
 - `lfsr8` is the smallest and fastest. It gives 255 values, each once, and then the same row again.
 - `lfsr16` gives one new bit per call. Two numbers after one another are nearly the same, moved one bit. Call it 8 times for a new byte, or use only the carry.
 - `xorshift` gives a new byte per call. In 65535 calls every byte comes 256 times, but 0 only 255 times.
-- For a longer row there is a generator with four bytes of state: [../effects/rng.md](../effects/rng.md).
+- `lfsr32` is the same with 32 bits. Its row has 4,294,967,295 steps: called once per frame on PAL, it comes back after more than two years.
+- Another generator with four bytes of state gives a whole byte per call: [../effects/rng.md](../effects/rng.md).
 - `range` throws away numbers that are too large. `AND` alone gives only ranges of 2, 4, 8 and so on; the rest of a division is not fair.
 
 ## lookup
@@ -20,6 +21,7 @@ keywords: [random number, LFSR, xorshift, random seed, random range]
 |---|---|---|---|---:|---:|
 | `lfsr8` | the next of 255 values | A, not 0 | A | 6 | 5–6 |
 | `lfsr16` | the next of 65535 steps | `seed`, not 0 | one bit in C | 13 | 13–20 |
+| `lfsr32` | the next of 4,294,967,295 steps | `long`, not 0 | one bit in C | 17 | 23–30 |
 | `xorshift` | a random byte | `seed`, not 0 | A | 20 | 30 |
 | `range` | 0 to 5 | `seed`, not 0 | A | 10 | 48–489 |
 
@@ -45,9 +47,10 @@ The routines stand first. Everything after `// ---- test ----` is only the test.
 
 ```kickass
 BasicUpstart2(start)
-//! run: cycles=47000000
+//! run: cycles=58000000
 
 .const seed = $fb               // 16 bits, must not be 0
+.const long = $f7               // 32 bits, must not be 0
 
 * = $0810
 // A = the next of 255 values; A must not be 0
@@ -70,6 +73,20 @@ lfsr16: {
 !:  rts
 }
 lfsr16_end:
+
+// One step of 4294967295. A new random bit is in C.
+lfsr32: {
+    lsr long+3
+    ror long+2
+    ror long+1
+    ror long
+    bcc !+
+    lda long+3
+    eor #$a3
+    sta long+3
+!:  rts
+}
+lfsr32_end:
 
 // A = a random byte. The 16 bits in seed go through 65535 values.
 xorshift: {
@@ -107,6 +124,7 @@ range_end:
 .const high = $2100
 .errorif lfsr8_end - lfsr8 != 6, "size"
 .errorif lfsr16_end - lfsr16 != 13, "size"
+.errorif lfsr32_end - lfsr32 != 17, "size"
 .errorif xorshift_end - xorshift != 20, "size"
 .errorif range_end - range != 10, "size"
 
@@ -128,6 +146,25 @@ start:
     bne !-
     jsr period
     Cycles(13, 20)
+
+    ldx #1                      // lfsr32: 65536 steps from 1
+    stx long
+    dex
+    stx long+1
+    stx long+2
+    stx long+3
+    ldy #0
+!:  Timed(lfsr32)
+    inx
+    bne !-
+    iny
+    bne !-
+    .for (var b = 0; b < 4; b++) {
+        lda long + b
+        cmp #mod(floor($d603a18a / pow(256, b)), 256)
+        Equal()
+    }
+    Cycles(23, 30)
 
     jsr begin
 !:  Timed(xorshift)
@@ -226,14 +263,15 @@ mark:
 ```
 
 ## constraints
-- The start value MUST NOT be 0: then all three give only 0.
+- The start value MUST NOT be 0: then all four give only 0.
 - A timer read right after the program starts is no good seed. The computer does the same things each time until a person does something.
 - `range` has no fixed time. It MUST NOT be used where cycles are counted. There, take a row of ready numbers from a table.
 - `RANGE` MUST NOT be more than `MASK` + 1.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- All three rows were followed until they came back: after exactly 255 and 65535 steps.
+- The rows of `lfsr8`, `lfsr16` and `xorshift` were followed until they came back: after exactly 255 and 65535 steps.
+- `lfsr32`: 65536 steps from 1 end at `$D603A18A`, as calculated on a PC. The length of its row was calculated there too: 2³² − 1 steps lead back to the start, and none of the shorter lengths that could divide it does.
 - `xorshift`: how often each byte comes. `range`: 49151 calls gave 0 8191 times, and 1 to 5 8192 times each.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The test was seen to fail on a copy with a wrong number in the 16-bit shift register.

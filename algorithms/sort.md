@@ -331,6 +331,7 @@ check: {
 - The test was seen to fail on a copy where the last pass has steps of 2.
 
 ## links
+- 16-bit numbers: [sort-words.md](sort-words.md)
 - sprites sorted by Y: [../effects/sprite-multiplexer.md](../effects/sprite-multiplexer.md)
 - comparisons: [../math/compare.md](../math/compare.md)
 

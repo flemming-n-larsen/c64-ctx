@@ -84,9 +84,4 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | A demo from start to end | the parts of one screen: start, interrupts, music, effect, the change to the next part | [irq/raster-interrupt.md](irq/raster-interrupt.md) |
 | Whole powers, x^n | by squaring, with cycles | [math/multiply.md](math/multiply.md) |
 | Names in the high score table | the player picks letters with joystick or keyboard; the table kept on disk, and what to do the first time | [game/hiscore.md](game/hiscore.md) |
-| Positions as tile number and place inside the tile | the high byte is the column in the map, so the collision test is one lookup; cycles against pixel positions | [game/tilemaps.md](game/tilemaps.md) |
-| Sorting 16-bit numbers | with cycles for 16 to 255 numbers | [algorithms/sort.md](algorithms/sort.md) |
-| Random numbers with a very long row | a shift register of 32 bits, with cycles | [algorithms/rng.md](algorithms/rng.md) |
-| 32-bit numbers as digits | ten digits, with cycles | [algorithms/number-conversion.md](algorithms/number-conversion.md) |
-| More than 128 handlers | the two halves of a table of 256 addresses, with cycles | [tasks/dispatch.md](tasks/dispatch.md) |
 | Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |

@@ -16,8 +16,10 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [algorithms/3d-math.md](algorithms/3d-math.md) | A turning cube: 8 corners in 2050 cycles, perspective and hidden sides. | 3D, rotation, perspective, hidden sides, cube, wireframe, 3d math |
 | [algorithms/compression.md](algorithms/compression.md) | Pack data in Kick Assembler and unpack it on the C64: RLE and a simple LZ. | compression, RLE, LZ77, unpack, decruncher, packed data |
 | [algorithms/line.md](algorithms/line.md) | Draw a line between two dots: 175 bytes, 36 to 50 cycles per dot. | line, Bresenham, wireframe, vector graphics, draw line |
+| [algorithms/number-32bit.md](algorithms/number-32bit.md) | 32-bit numbers as ten decimal digits: 2262 cycles to BCD, then text without zeros in front. | 32-bit number, decimal digits, BCD, leading zeros, large number, number 32bit |
 | [algorithms/number-conversion.md](algorithms/number-conversion.md) | Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed. | decimal, hexadecimal, BCD, number to text, text to number, bit reversal, number conversion |
 | [algorithms/rng.md](algorithms/rng.md) | Random numbers from shift registers: 5 to 30 cycles, their periods, and a fair range. | random number, LFSR, xorshift, random seed, random range, rng |
+| [algorithms/sort-words.md](algorithms/sort-words.md) | Sort 16-bit numbers with Shell sort: 97 bytes, 4142 cycles for 16, 158634 for 255. | sort, 16-bit sort, shell sort, sorted words, sort keys, sort words |
 | [algorithms/sort.md](algorithms/sort.md) | Sort bytes: insertion, Shell and counting sort compared, 298 to 816750 cycles. | sort, insertion sort, shell sort, counting sort, sorted list |
 | [asm/kickassembler.md](asm/kickassembler.md) | What each Kick Assembler directive makes, byte by byte, and its pitfalls. | Kick Assembler, KickAss, directives, macros, pseudo commands, segments, encoding, labels, kickassembler |
 | [asm/rosetta.md](asm/rosetta.md) | Read source written for ACME, 64tass or ca65, and turn it into Kick Assembler. | ACME, 64tass, ca65, convert source, translate assembler, port source, syntax, rosetta |
@@ -90,6 +92,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [examples/basic-sys-loader.md](examples/basic-sys-loader.md) | Complete BASIC loader that POKEs machine code from DATA and SYSes it. | BASIC example, DATA loader, SYS loader, machine code from BASIC, basic sys loader |
 | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) | The smallest Kick Assembler program that shows a sprite; tested. | KickAssembler example, sprite example, minimal prg, buildable, kickassembler sprite |
 | [game/hiscore.md](game/hiscore.md) | Put a score in the right place in a high score table and move the rest down. | high score, score table, insert, ranking, hiscore |
+| [game/positions.md](game/positions.md) | Keep positions as tile and place in the tile: collision lookup in 26 cycles, sprite X in 73. | object position, world coordinates, map collision, subpixel, sprite position, positions |
 | [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
 | [game/scrolling.md](game/scrolling.md) | Scroll a level of many screens in all directions, with colors and a fixed panel. | scrolling, multidirectional, double buffer, color RAM scroll, status panel |
 | [game/tilemaps.md](game/tilemaps.md) | Build a level from tiles, and ask what is at a place, for collisions. | tile map, tiles, level data, background collision, map, tilemaps |
@@ -165,7 +168,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | What each value of `$01` shows, and how to use the RAM under ROM and I/O. | bank switching, processor port, RAM under ROM, KERNAL off, bank switch rom ram |
 | [tasks/bitstream.md](tasks/bitstream.md) | Read fields of 1 to 8 bits from packed data, with one byte of state. | bitstream, bit reader, getbit, variable length, end mark |
 | [tasks/custom-charset.md](tasks/custom-charset.md) | Copy the character ROM to RAM, change characters, and show them with `$D018`. | custom charset, own characters, character ROM, font |
-| [tasks/dispatch.md](tasks/dispatch.md) | Jump to handler number A, three ways, in 11 to 24 cycles. | dispatch, jump table, RTS trick, indirect jump, state machine |
+| [tasks/dispatch.md](tasks/dispatch.md) | Jump to handler number A, four ways, in 11 to 24 cycles, for up to 256 handlers. | dispatch, jump table, RTS trick, indirect jump, state machine |
 | [tasks/game-loop.md](tasks/game-loop.md) | A game loop with a frame interrupt that keeps its speed when a frame is lost. | game loop, frame sync, frameskip, main loop, joystick |
 | [tasks/load-save-file.md](tasks/load-save-file.md) | Load and save a file with the KERNAL, check errors, and how long it takes. | load file, save file, SETLFS, SETNAM, disk speed, load save file |
 | [tasks/memory-clear.md](tasks/memory-clear.md) | Fill any number of bytes, or a whole screen, with one value; bytes and cycles. | memory clear, fill memory, clear screen, zero fill |

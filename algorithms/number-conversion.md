@@ -390,6 +390,7 @@ reversed: .fill 256, mirror(i)
 - The test was seen to fail on a copy where text to number multiplies wrongly.
 
 ## links
+- 32-bit numbers: [number-32bit.md](number-32bit.md)
 - points: [../game/scoring.md](../game/scoring.md)
 - text on the screen: [../tasks/print-to-screen.md](../tasks/print-to-screen.md)
 - division by 10: [../math/divide.md](../math/divide.md)
