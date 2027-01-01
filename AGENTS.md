@@ -4,6 +4,9 @@ domain: root
 source: c64ref
 ---
 
+# Rules for AI agents
+How to find an answer here, how to use it, and how to change a page.
+
 ## consumption-rules
 Resolve a question in one hop, then read the page. There are two entry paths.
 

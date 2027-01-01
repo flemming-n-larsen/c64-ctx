@@ -208,6 +208,11 @@ foreach ($file in $markdownFiles) {
         }
     }
 
+    # People read the pages too: a title and a few lines under it come before the first section.
+    if ($relative -notin $generatedRoutingFiles -and $scanContent -notmatch '(?ms)\A(---\s.*?^---\s+)?# \S[^\r\n]*\s+(?!#)\S') {
+        Add-AuditError "${relative}: needs a '# Title' and an introduction after the front matter; see STYLE.md ## writing-rules"
+    }
+
     # Pages show short code only; whole programs are files in examples/.
     foreach ($long in Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and $_.Body.Count -gt 50 }) {
         Add-AuditError "${relative}:$($long.Line): code of $($long.Body.Count) lines, limit is 50; see STYLE.md ## example-files"
@@ -237,7 +242,7 @@ foreach ($file in $markdownFiles) {
     # These tables restated their sibling ## routes and ## related rows; the
     # rule stops them growing back.
     if ($scanContent -match '(?m)^## source-coverage\s*$') {
-        Add-AuditError "${relative}: ## source-coverage is retired; routing lives in ## routes and the generated ## pages block"
+        Add-AuditError "${relative}: ## source-coverage is retired; the pages stand in ## pages and ## related"
     }
 
     # Links inside a generated block are produced from front matter, so they
@@ -247,7 +252,9 @@ foreach ($file in $markdownFiles) {
         @{ Start = $block.Index; End = $block.Index + $block.Length }
     }
 
-    foreach ($match in [regex]::Matches($scanContent, '(?<!\!)\[[^\]]+\]\(([^)]+)\)')) {
+    # Pictures are checked like other links. Inline code is blanked: a link in it is an example.
+    $linkContent = [regex]::Replace($scanContent, '(`+)[^\r\n]*?\1', { param($code) ' ' * $code.Length })
+    foreach ($match in [regex]::Matches($linkContent, '\[[^\]]*\]\(([^)]+)\)')) {
         $target = $match.Groups[1].Value.Trim()
         $inGeneratedBlock = $false
         foreach ($span in $generatedSpans) {

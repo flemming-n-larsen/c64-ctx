@@ -103,8 +103,8 @@ formal license; they are referenced as established factual sources.
 
 The `basic/` domain pages (`keywords.md`, `functions.md`, `errors.md`,
 `program-structure.md`, `variables.md`, `io.md`, `graphics-sound.md`,
-`machine-code-bridge.md`, `examples.md`) contain AI-first summaries derived
-from this manual covering BASIC V2 language semantics, syntax, error
+`machine-code-bridge.md`, `examples.md`) contain summaries in our own words,
+derived from this manual, covering BASIC V2 language semantics, syntax, error
 conditions, variable rules, file I/O concepts, and runnable program shapes.
 No verbatim text is reproduced. The manual is out of print and widely
 available as a public reference document in the C64 community.
@@ -130,7 +130,7 @@ Exact archive locations and local consumers are listed in
 
 The `asm/` domain pages cite each assembler's own documentation as their
 upstream source. No code or text is copied from these projects; pages contain
-AI-first syntax summaries. Respective upstream sources:
+syntax summaries in our own words. Respective upstream sources:
 
 - **ACME** — Marco Baye; https://sourceforge.net/projects/acme-crossass/
 - **KickAssembler** — Mads Nielsen; http://theweb.dk/KickAssembler/
@@ -153,7 +153,7 @@ content is distilled into compact tables and bullets per AGENTS.md rules.
 
 The `toolchains/` domain pages cite each tool's own documentation as their
 upstream source. No code or text is copied from these projects; pages contain
-AI-first workflow summaries. Respective upstream sources:
+workflow summaries in our own words. Respective upstream sources:
 
 - **VICE** — VICE team; https://vice-emu.sourceforge.io/ (GPL-2.0).
   Workflow and CLI conventions in `toolchains/vice.md` are derived from the

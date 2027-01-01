@@ -31,20 +31,18 @@ x64sc examples/effects/plasma.prg
 
 Files that start with `//! cartridge:` are cartridges, not programs; see [../concepts/cartridge-modes.md](../concepts/cartridge-modes.md).
 
-## routes
-| need | read | notes |
+## pages
+| topic | page | what you get |
 |---|---|---|
-| a program about a subject | its page, found in [../ROUTE.md](../ROUTE.md) | The page links to the file and holds the facts and limits. |
-| The smallest sprite program | [kickassembler-sprite.md](kickassembler-sprite.md) | Tested. More in [../sprites/display.md](../sprites/display.md). |
-| BASIC programs: keys, menu, machine code loader, game | [../basic/examples.md](../basic/examples.md) | Tested. |
-| A small demo with two parts, music and scroller | [../effects/demo.md](../effects/demo.md) | How parts are put together. |
+| The smallest sprite program | [kickassembler-sprite.md](kickassembler-sprite.md) | A balloon on the screen, in one short file |
+| A small demo with two parts, music and scroller | [../effects/demo.md](../effects/demo.md) | How parts are put together |
+| BASIC programs: keys, menu, machine code loader, game | [../basic/examples.md](../basic/examples.md) | Listings to type in |
+| A program about another subject | [../ROUTE.md](../ROUTE.md) | Find its page; the page links to the program and has the facts and limits |
 
 ## related
-| domain | read | why |
-|---|---|---|
-| Assemblers | [../asm/README.md](../asm/README.md) | Syntax of the programs. |
-| Toolchains | [../toolchains/README.md](../toolchains/README.md) | Build, run and debug. |
-| Tasks | [../tasks/README.md](../tasks/README.md) | Short recipes. |
+- [Assemblers](../asm/README.md): how to read the source code.
+- [Toolchains](../toolchains/README.md): build, run and debug.
+- [Tasks](../tasks/README.md): short recipes that stand on their pages.
 
 ## rules
 - How to write and test an example file: [../STYLE.md](../STYLE.md) `## example-files`.

@@ -4,6 +4,9 @@ domain: root
 source: c64ref
 ---
 
+# How pages are written
+The rules for text, tests, example programs and pictures. `scripts/audit.ps1` checks most of them.
+
 ## writing-rules
 - Every page MUST start with a `# Title` in plain words and one to three lines that say what the page is about and what you can do with it. Agents use the front matter; people read this.
 - Pages MUST NOT have `Introduction`, `Conclusion`, or `Summary` sections. The lines under the title are enough.

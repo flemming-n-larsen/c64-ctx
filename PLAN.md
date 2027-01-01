@@ -1,6 +1,6 @@
 # PLAN — what we do next
 
-Not corpus content. Work is on branch `verified-code`. Topics nobody has started are in [TOPICS.md](TOPICS.md).
+Not corpus content. Topics nobody has started are in [TOPICS.md](TOPICS.md).
 
 Goal: a reference for the original C64 where every fact is tested by a program that runs in VICE, or taken from a primary source. VICE is not a C64: until a program has run on a real one, we say "tested in VICE", never "proven".
 
@@ -19,6 +19,7 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | Large examples as files: 163 programs of more than 50 lines, see [STYLE.md](STYLE.md) `## example-files` | done |
 | Every folder has a `README.md` with an introduction | done |
 | Every page written for people too, with the `humanizer` skill, one domain at a time; see [STYLE.md](STYLE.md) `## plain-text` | now |
+| Front page with pictures, for people who see the repository for the first time | done |
 | The subjects in [TOPICS.md](TOPICS.md) | after that |
 | Disk drive: own code in the drive, loaders; packers compared; parallax | after them |
 
@@ -27,7 +28,6 @@ Do this when every page is verified.
 
 | step | why |
 |---|---|
-| New README: one picture, what is special here, three example pages | It is the first thing people read. |
 | GitHub topics: `c64`, `commodore-64`, `demoscene`, `6502`, `vic-ii`, `kick-assembler` | The repository has none, so it does not show up in topic lists. |
 | Web site with GitHub Pages, built from the same Markdown files | People can browse and search engines can find it. No second copy of the text. |
 | Say on every page if it is tested | The front matter has it, but people do not see it. |

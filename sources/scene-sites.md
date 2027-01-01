@@ -7,6 +7,9 @@ summary: "C64 demoscene and game-making sites: databases, forums, archives, vide
 keywords: [demoscene, game development, forum, CSDb, Demozoo, Pouet, YouTube, streaming radio]
 ---
 
+# C64 scene and game-making sites
+Where people who make things for the C64 meet, show their work and explain it: databases, forums, archives, magazines, video and radio.
+
 ## facts
 - Use these sites to find releases, names, dates, credits, and the word the scene uses for an effect.
 - A technical claim from a comment, forum post or video is only a lead. Test it in VICE or compare it with a primary source first; see [README.md](README.md) `## source-trust`.

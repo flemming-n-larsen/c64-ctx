@@ -7,6 +7,9 @@ summary: "The smallest Kick Assembler program that shows a sprite; tested."
 keywords: [KickAssembler example, sprite example, minimal prg, buildable]
 ---
 
+# A first sprite program
+The shortest complete program here that puts a sprite on the screen. Build it, run it, and then change the numbers to see what each one does.
+
 ## pictures
 ![The BASIC start screen with a small white balloon below RUN](../images/first-sprite.png)
 
