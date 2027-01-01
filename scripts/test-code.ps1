@@ -16,7 +16,9 @@ statements in Kick Assembler, so a "comment" can turn into real instructions.
 
 Assembling is not proof of behaviour. This script does not run anything in VICE.
 #>
+[CmdletBinding()]
 param(
+    [string[]]$Path,                # pages or example files; without it, everything is assembled
     [string]$KickAss = $(if ($env:KICKASS_JAR) { $env:KICKASS_JAR } else { 'C:\Tools\KickAssembler\KickAss.jar' }),
     [string]$MinimumVersion = '5.25',
     [string]$JsonPath,
@@ -82,6 +84,21 @@ $blocks = @(
     foreach ($file in $corpus) { Get-CodeBlocks $file $repoRoot | Where-Object Info -ne 'excerpt' }   # parts of example files
     foreach ($file in Get-ChildItem -LiteralPath (Join-Path $repoRoot 'examples') -Recurse -Filter '*.asm' -File) { Get-ExampleBlock $file $repoRoot }
 )
+if ($Path) {
+    # A page also stands for the example files it links to.
+    $wanted = foreach ($item in $Path) {
+        $full = (Resolve-Path -LiteralPath $item -ErrorAction Stop).Path
+        [IO.Path]::GetRelativePath($repoRoot, $full).Replace('\', '/')
+        if ($full -like '*.md') {
+            foreach ($m in [regex]::Matches((Get-Content -LiteralPath $full -Raw), '\]\(([^)#]+\.asm)\)')) {
+                $file = Join-Path (Split-Path $full) $m.Groups[1].Value
+                [IO.Path]::GetRelativePath($repoRoot, [IO.Path]::GetFullPath($file)).Replace('\', '/')
+            }
+        }
+    }
+    $blocks = @($blocks | Where-Object { $_.File.Replace('\', '/') -in $wanted })
+    if (-not $blocks) { throw "No code blocks in: $($Path -join ', ')" }
+}
 $toAssemble = [System.Collections.Generic.List[object]]::new()
 $skipped = [System.Collections.Generic.List[object]]::new()
 foreach ($block in $blocks) {
