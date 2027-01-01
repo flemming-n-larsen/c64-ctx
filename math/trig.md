@@ -1,100 +1,257 @@
 ---
 type: reference
 domain: math
-granularity: atomic
-summary: "Sine and cosine tables, 8-bit atan2, CORDIC, and distance approximation."
-keywords: [sine table, cosine, atan2, CORDIC, distance approximation]
+granularity: recipe
+verified: vice
+summary: "Sine table, angle from dx and dy (atan2) in 47-89 cycles, and a quick distance."
+keywords: [sine table, cosine, atan2, direction, distance]
 ---
 
 ## facts
-- The 6502 has no floating-point trigonometric instructions; sin/cos are always pre-computed into lookup tables.
-- A 256-byte sine table maps angles 0–255 (full circle) to signed values −128..127 or unsigned 0..255.
-- Quarter-wave symmetry reduces the table to 64 bytes with mirroring for the remaining quadrants.
-- `atan2(y, x)` returns an 8-bit angle (0–255 = full circle) from the two signed deltas; CORDIC is a common algorithm.
-- Distance approximation `≈ max(|dx|, |dy|) + min(|dx|, |dy|)/2` gives ~94% accuracy without a multiply.
+- Use a full circle of 256 steps: angles then fit in one byte and start over by themselves. 64 is a quarter.
+- `lda sine,x` is the fastest sine. Kick Assembler makes the table, one line of `.fill`. Cosine is the same table, 64 further on.
+- One quarter is enough when memory is short: `sine65` gives the same 256 values from 65 bytes.
+- `angle` finds the direction to a point. It takes the logarithm of both sides, so their ratio is a subtraction, and looks up the angle. It is at most 1 step of 256 from the right angle.
+- `distance` adds half of the shortest side to the longest. It is never too short, and at most 11.9 % too long, before rounding.
 
 ## lookup
-| function | table size | input | output | accuracy |
-|---|---|---|---|---|
-| sin (full table) | 256 bytes | 0–255 angle | signed 8-bit (−128..127) | exact for 256 steps |
-| sin (quarter table) | 64 bytes | 0–255 angle (mirrored) | signed 8-bit | same, with 3 branches |
-| cos | reuse sin table | angle + 64 | signed 8-bit | same (90° phase shift) |
-| atan2 (8-bit lookup) | 256+ bytes | signed dx, dy | 0–255 angle | ±1 LSB |
-| atan2 (CORDIC) | none | signed dx, dy | 0–255 angle | iterative, no table |
-| distance approx | none | |dx|, |dy| | unsigned | ~94% of true distance |
+| routine | does | in | out | bytes | cycles |
+|---|---|---|---|---:|---:|
+| `sine65` | sine of A × 127 | A = angle | A, signed | 25 | 25–31 |
+| `angle` | direction of `dx`, `dy` | `dx`, `dy`, signed | A = angle | 80 | 47–89 |
+| `distance` | about √(dx² + dy²) | `dx`, `dy`, signed | A | 35 | 31–48 |
 
-Sine table generation (BASIC, at runtime):
-```basic
-10 FOR I=0 TO 255
-20 POKE SINTAB+I, INT(127*SIN(I*2*π/256)+0.5) AND 255
-30 NEXT I
-```
+Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
 
-## sequence
-Sine table lookup with quarter-wave symmetry (angle 0–255 → signed result):
-```
-; angle in A (0..255, full circle)
-; bit 7 = sign of result, bit 6 = mirror flag
-    PHA
-    AND #$3F         ; low 6 bits = index within quadrant (0..63)
-    TAX
-    PLA
-    AND #$40         ; test bit 6 (mirror flag)
-    BEQ no_mirror
-    TXA
-    EOR #$3F         ; mirror: index = 63 - index
-    TAX
-no_mirror:
-    LDA sintab,X     ; unsigned quarter sine (0..127)
-    PLA              ; restore original angle
-    BPL positive     ; bit 7 = 0 → positive half
-    ; negate: result = -result
-    EOR #$FF
-    CLC
-    ADC #1
-positive:
-    RTS
-```
+| angle | direction on the screen | sine | cosine |
+|---:|---|---:|---:|
+| 0 | right | 0 | 127 |
+| 64 | down | 127 | 0 |
+| 128 | left | 0 | -127 |
+| 192 | up | -127 | 0 |
 
-Distance approximation (|dx| and |dy| in X and Y registers):
-```
-; Returns approx distance in A (≈ 94% accuracy)
-    CPX 0,Y        ; compare |dx| vs |dy|
-    BCS dx_larger
-    ; |dy| >= |dx|: result = |dy| + |dx|/2
-    TYA            ; A = |dy|
-    STX tmp
-    LSR tmp        ; tmp = |dx|/2
-    CLC
-    ADC tmp
-    RTS
-dx_larger:
-    ; |dx| > |dy|: result = |dx| + |dy|/2
-    TXA
-    STY tmp
-    LSR tmp
-    CLC
-    ADC tmp
-    RTS
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
+
+```kickass
+BasicUpstart2(start)
+//! run: cycles=9000000
+
+.const dx  = $fb                // signed
+.const dy  = $fc                // signed, down is positive
+.const tmp = $fd
+
+* = $0810
+// A = angle 0-255: returns sine * 127 in A, signed. Uses X.
+sine65: {
+    cmp #$80                    // carry: second half of the circle, negative
+    php
+    and #$7f
+    cmp #64
+    bcc !+
+    eor #$7f                    // 64-127: the first quarter backwards
+    adc #0                      // + 1, because carry is set
+!:  tax
+    lda quarter,x
+    plp
+    bcc !+
+    eor #$ff
+    adc #0                      // + 1, because carry is set
+!:  rts
+}
+sine65_end:
+
+// Direction of dx, dy as an angle in A: 0 = right, 64 = down, 128 = left, 192 = up.
+angle: {
+    ldy #0
+    lda dx
+    bpl !+
+    eor #$ff
+    clc
+    adc #1
+    iny                         // bit 0: left
+!:  tax
+    lda dy
+    bpl !+
+    eor #$ff
+    clc
+    adc #1
+    iny                         // bit 1: up
+    iny
+!:  sta tmp
+    cpx tmp
+    bcs !+
+    lda tmp                     // steep: change places, so X is the longest
+    stx tmp
+    tax
+    tya
+    ora #4                      // bit 2: steep
+    tay
+!:  lda logs,x
+    ldx tmp
+    beq axis
+    sec
+    sbc logs,x                  // logarithm of longest / shortest
+    tax
+    lda atan,x                  // 0-32
+    tax
+axis:
+    txa
+    eor mask,y
+    clc
+    adc add,y
+    rts
+//          right  left  up  left+up   the same, steep
+mask: .byte $00,   $ff,  $ff, $00,     $ff, $00, $00, $ff
+add:  .byte 0,     129,  1,   128,     65,  64,  192, 193
+}
+angle_end:
+
+// Distance, about: longest side + half of the shortest side. In A.
+distance: {
+    lda dy
+    bpl !+
+    eor #$ff
+    clc
+    adc #1
+!:  sta tmp
+    lda dx
+    bpl !+
+    eor #$ff
+    clc
+    adc #1
+!:  cmp tmp
+    bcs !+
+    ldx tmp                     // change places
+    sta tmp
+    txa
+!:  lsr tmp
+    clc
+    adc tmp
+    rts
+}
+distance_end:
+
+.align $100
+sine:    .fill 256, round(127 * sin(toRadians(i * 360 / 256)))
+logs:    .fill 256, i == 0 ? 0 : min(255, round(36 * log(i) / log(2)))
+atan:    .fill 256, round(atan(pow(2, -i / 36)) * 128 / PI)
+quarter: .fill 65, round(127 * sin(toRadians(i * 360 / 256)))
+
+// ---- test ----
+.const n = $02
+.const m = $03
+.const want = $04
+.errorif sine65_end - sine65 != 25, "size"
+.errorif angle_end - angle != 80, "size"
+.errorif distance_end - distance != 35, "size"
+
+// Without rounding, the distance is never too short, and at most 11.9 % too long.
+.var most = 0
+.var least = 9
+.for (var x = 1; x < 128; x++) {
+    .for (var y = 0; y <= x; y++) {
+        .eval most  = max(most, (x + y / 2) / sqrt(x * x + y * y))
+        .eval least = min(least, (x + y / 2) / sqrt(x * x + y * y))
+    }
+}
+.errorif most > 1.119 || most < 1.118 || least < 1, "distance"
+
+start:
+    TestInit()
+    ldy #0
+sines:
+    tya
+    Timed(sine65)
+    cmp sine,y
+    Equal()
+    iny
+    bne sines
+    Cycles(25, 31)
+
+    sty n
+    sty m
+    lda #<angles
+    sta want
+    lda #>angles
+    sta want+1
+turn:                           // every fourth dx and dy: 4096 directions
+    lda n
+    sta dx
+    lda m
+    sta dy
+    Timed(angle)
+    ldy #0
+    sec
+    sbc (want),y                // -1, 0 or 1 from the right angle
+    clc
+    adc #1
+    cmp #3
+    Less()
+    jsr next
+    bne turn
+    Cycles(47, 89)
+far:
+    lda n
+    sta dx
+    lda m
+    sta dy
+    Timed(distance)
+    ldy #0
+    cmp (want),y
+    Equal()
+    jsr next
+    bne far
+    Cycles(31, 48)
+    jsr test_frame
+passed:                         //! pal: line=100 hits>=100
+    jmp *-3
+next:
+    inc want
+    bne !+
+    inc want+1
+!:  lda n
+    clc
+    adc #4
+    sta n
+    bne !+
+    lda m
+    clc
+    adc #4
+    sta m
+!:  lda n
+    ora m
+    rts
+
+.function signed(i) .return i < 32 ? i * 4 : i * 4 - 256
+.function right(x, y) .return x == 0 && y == 0 ? 0 : mod(round(atan2(y, x) * 128 / PI) + 256, 256)
+.function long(x, y) .return max(abs(x), abs(y)) + floor(min(abs(x), abs(y)) / 2)
+angles:    .fill 4096, right(signed(mod(i, 64)), signed(floor(i / 64)))
+distances: .fill 4096, long(signed(mod(i, 64)), signed(floor(i / 64)))
+
+#import "measure.asm"
 ```
 
 ## constraints
-- Sine table values at exactly 90° (index 64 in a 256-entry table) MUST be clamped to 127, not 128, to avoid signed overflow.
-- CORDIC atan2 converges in ~8–12 iterations; cycle cost is proportional to precision requirements.
-- Distance approximation overshoot is worst at 45°; exact distance requires sqrt of sum of squares.
-- See [../effects/plasma.md](../effects/plasma.md) for a sine-sum color cycling usage example; see [../sid/frequency-table.md](../sid/frequency-table.md) for SID note frequency derivation (also uses sin).
+- `sine` and `logs` SHOULD start on a page; else some reads take one cycle more.
+- `angle` and `distance` need differences from -128 to 127. On a wider screen, halve both first.
+- `angle` returns 0 when `dx` and `dy` are both 0.
+- `angle` needs 512 bytes of tables. [cordic.md](cordic.md) needs 18, but takes over 25 times as long.
+
+## verification
+- Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
+- `sine65`: all 256 angles. `angle` and `distance`: 4096 differences, every fourth `dx` and `dy` from -128 to 124.
+- The limits of the distance error are checked by the assembler, for all differences up to 127.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy with a wrong start angle for one eighth of the circle.
 
 ## links
-
-- math: [sqrt.md](sqrt.md)
-- math: [fixed-point.md](fixed-point.md)
-- effects: [../effects/plasma.md](../effects/plasma.md)
-- algorithms: [../algorithms/3d-math.md](../algorithms/3d-math.md)
+- a sine table from 65 bytes: [make-tables.md](make-tables.md)
+- without tables: [cordic.md](cordic.md)
+- exact distance: [sqrt.md](sqrt.md)
+- sine in effects: [../effects/plasma.md](../effects/plasma.md)
 
 ## sources
-
-- codebase64.net: [Generating sines with BASIC](https://codebase64.net/doku.php?id=base:generating_sines_with_basic) — CC BY-NC-SA 4.0
-- codebase64.net: [Generating approximate sines in assembly](https://codebase64.net/doku.php?id=base:generating_approximate_sines_in_assembly) — CC BY-NC-SA 4.0
-- codebase64.net: [8-bit atan2 8-bit angle](https://codebase64.net/doku.php?id=base:8bit_atan2_8-bit_angle) — CC BY-NC-SA 4.0
-- codebase64.net: [8-bit atan2 using CORDIC](https://codebase64.net/doku.php?id=base:8bit_atan2_using_the_cordic_algorithm) — CC BY-NC-SA 4.0
-- codebase64.net: [Approximation to distance](https://codebase64.net/doku.php?id=base:approximation_to_distance) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- idea: codebase64.net, [8-bit atan2 8-bit angle](https://codebase64.net/doku.php?id=base:8bit_atan2_8-bit_angle) — CC BY-NC-SA 4.0
+- idea: codebase64.net, [Approximation to distance](https://codebase64.net/doku.php?id=base:approximation_to_distance) — CC BY-NC-SA 4.0. The code is this repository's own.

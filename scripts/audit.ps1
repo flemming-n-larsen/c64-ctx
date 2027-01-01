@@ -22,6 +22,12 @@ $orphanAllowList = @('tasks/raster-interrupt.md')
 # has to keep measuring hand-authored and domain-index reachability.
 $generatedRoutingFiles = @('ROUTE.md', 'SYMBOLS.md')
 $errors = [System.Collections.Generic.List[string]]::new()
+# Site -> trust level, from the table in sources/INDEX.md.
+$sourceTrust = @{}
+$sourceIndex = Get-Content -LiteralPath (Join-Path $repoRoot 'sources/INDEX.md') -Raw
+foreach ($m in [regex]::Matches($sourceIndex, '(?m)^\| `([^`]+\.[^`]+)` \| `(primary|check|unreliable)` \|')) {
+    $sourceTrust[$m.Groups[1].Value] = $m.Groups[2].Value
+}
 $warnings = [System.Collections.Generic.List[string]]::new()
 $linkedFiles = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 $externalUrls = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
@@ -39,7 +45,7 @@ foreach ($file in $markdownFiles) {
     if ($null -eq $content) { $content = '' }
     $scanContent = Get-ContentWithoutFences $content
 
-    if ($relative -notin @('README.md', 'ATTRIBUTION.md', 'PLAN.md')) {
+    if ($relative -notin @('README.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md')) {
         $metadata = Get-FrontMatter $content
         if (-not $metadata.ContainsKey('type')) { Add-AuditError "${relative}: missing front-matter type" }
         if (-not $metadata.ContainsKey('domain')) { Add-AuditError "${relative}: missing front-matter domain" }
@@ -83,6 +89,19 @@ foreach ($file in $markdownFiles) {
                 }
             }
 
+            # Each cited site needs a trust level, so weak sources stay visible.
+            if ($content -match '(?ms)^## sources\s*$(.*?)(?=^## |\z)') {
+                $levels = foreach ($m in [regex]::Matches($matches[1], 'https?://([^/\s)>`]+)(/[^/\s)>`]+/[^/\s)>`]+)?')) {
+                    $site = $m.Groups[1].Value
+                    if ($site -eq 'github.com') { $site += $m.Groups[2].Value }
+                    if ($sourceTrust.ContainsKey($site)) { $sourceTrust[$site] }
+                    else { Add-AuditError "${relative}: source '$site' has no trust level in sources/INDEX.md" }
+                }
+                if ($metadata['verified'] -eq 'source' -and $levels -notcontains 'primary') {
+                    Add-AuditError "${relative}: verified: source needs a source rated primary"
+                }
+            }
+
             # A target already cited in ## sources MUST NOT be repeated in
             # ## links; the two sections answer different questions.
             $linksBody = ''
@@ -102,6 +121,58 @@ foreach ($file in $markdownFiles) {
             # boilerplate, not attribution; AGENTS.md says when to consult it.
             if ($content -match '(?m)^-\s*(local route|provenance|Provenance|source route|attribution)?\s*:?\s*\[[^\]]*\]\(\.\./sources/INDEX\.md\)\s*$') {
                 Add-AuditError "${relative}: bare sources/INDEX.md pointer is boilerplate; cite the actual upstream instead"
+            }
+
+            # A reader sees a color, not a number: every color code has its color field.
+            foreach ($m in [regex]::Matches($content, '`#([0-9A-Fa-f]{6})`')) {
+                $field = "](../images/rgb-$($m.Groups[1].Value.ToLowerInvariant()).png)"
+                $after = $content.Substring($m.Index + $m.Length)
+                if ($content.Substring(0, $m.Index).EndsWith("$field ") -or ($after -match '^ !\[[^\]]+(\]\([^)]+\))' -and $matches[1] -eq $field)) { continue }
+                Add-AuditError "${relative}: color code $($m.Value) needs its color field; see STYLE.md ## pictures"
+            }
+
+            # `verified` is a claim about the page, so the audit checks that the
+            # evidence it promises is at least present. Whether the evidence
+            # holds is decided by scripts/test-vice.ps1 and scripts/test-sources.ps1.
+            if ($metadata.ContainsKey('verified')) {
+                if ($metadata['verified'] -notin @('vice', 'source', 'pages', 'links')) {
+                    Add-AuditError "${relative}: verified MUST be 'vice', 'source', 'pages', 'links' or absent"
+                }
+                if ($metadata['verified'] -eq 'links' -and $content -notmatch '(?m)^## verification\s*^- Checked: .*\b20\d\d-\d\d-\d\d') {
+                    Add-AuditError "${relative}: verified: links needs '- Checked:' with a date in ## verification"
+                }
+                # A page that only collects facts from other pages is as good as those pages.
+                if ($metadata['verified'] -eq 'pages') {
+                    foreach ($row in [regex]::Matches($content, '(?m)^\|(?! *:?-).*\|\s*$\n(?!\| *:?-)')) {
+                        $targets = @([regex]::Matches($row.Value, '\]\(([^)#:]+\.md)'))
+                        $bad = @($targets | Where-Object {
+                            $path = Join-Path $file.DirectoryName $_.Groups[1].Value
+                            -not (Test-Path $path) -or (Get-Content -Raw $path) -notmatch '(?m)^verified: (vice|source)'
+                        })
+                        if ($targets.Count -eq 0 -or $bad.Count -gt 0) {
+                            Add-AuditError "${relative}: row without a link to a tested page: $($row.Value.Trim())"
+                        }
+                    }
+                }
+                $measured = @(Get-CodeBlocks $file $repoRoot | Where-Object { $_.Lang -eq 'kickass' -and ($_.Body -join "`n") -match '//!\s*(pal|ntsc):' })
+                # BASIC examples are typed by scripts/test-basic.ps1: a listing with its screen, or a table of them.
+                $typed = $content -match '(?ms)^```basic[^\n]*$.*?^```\s*^```screen\s*$' -or $content -match '(?m)^\|.*\| typed \| shown \|\s*$'
+                if ($metadata['verified'] -eq 'vice' -and $measured.Count -eq 0 -and -not $typed) {
+                    Add-AuditError "${relative}: verified page has no kickass block with //! claims and no BASIC example with its screen"
+                }
+                # These domains are about what is seen on the screen, so a tested page shows it.
+                if ($metadata['verified'] -eq 'vice' -and $metadata['domain'] -in @('effects', 'display-modes', 'sprites', 'graphics') -and $content -notmatch '!\[[^\]]+\]\(\.\./images/') {
+                    Add-AuditError "${relative}: tested visual page has no picture; see STYLE.md ## pictures"
+                }
+                if ($metadata['verified'] -eq 'source' -and $content -notmatch '(?ms)^## sources\s*$.*https?://') {
+                    Add-AuditError "${relative}: verified: source needs the primary source URL in ## sources"
+                }
+                if ($content -notmatch '(?m)^## verification\s*$') {
+                    Add-AuditError "${relative}: verified page is missing ## verification"
+                }
+                if ($content -match '(?m)^## unverified\s*$') {
+                    Add-AuditError "${relative}: verified page MUST NOT have ## unverified"
+                }
             }
 
             if (-not $metadata.ContainsKey('keywords')) {
@@ -181,7 +252,7 @@ foreach ($file in $markdownFiles) {
 
 foreach ($file in $markdownFiles) {
     $relative = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-    if ($file.Name -in @('INDEX.md', 'README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md')) { continue }
+    if ($file.Name -in @('INDEX.md', 'README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md')) { continue }
     if ($relative -in $orphanAllowList) { continue }
     if (-not $linkedFiles.Contains($file.FullName)) {
         Add-AuditError "${relative}: factual page has no inbound local link"
@@ -195,7 +266,7 @@ if (Test-Path -LiteralPath $routePath) {
     $routeContent = Get-Content -LiteralPath $routePath -Raw
     foreach ($file in $markdownFiles) {
         $relative = [IO.Path]::GetRelativePath($repoRoot, $file.FullName).Replace('\', '/')
-        if ($file.Name -eq 'INDEX.md' -or $relative -in @('README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'ROUTE.md', 'SYMBOLS.md')) { continue }
+        if ($file.Name -eq 'INDEX.md' -or $relative -in @('README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'ROUTE.md', 'SYMBOLS.md')) { continue }
         $occurrences = ([regex]::Matches($routeContent, '\(' + [regex]::Escape($relative) + '\)')).Count
         if ($occurrences -ne 1) {
             Add-AuditError "${relative}: appears $occurrences times in ROUTE.md, expected exactly 1"
@@ -215,8 +286,10 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($CheckExternal) {
-    Write-Host "Checking $($externalUrls.Count) external URLs..."
-    $urlResults = $externalUrls | ForEach-Object -Parallel {
+    # The owner wants no automated requests to CSDb: its links are counted, never requested.
+    $checkedUrls = @($externalUrls | Where-Object { $_ -notmatch '^https?://([\w-]+\.)*csdb\.dk(/|$)' })
+    Write-Host "Checking $($checkedUrls.Count) external URLs; $($externalUrls.Count - $checkedUrls.Count) CSDb links are not requested..."
+    $urlResults = $checkedUrls | ForEach-Object -Parallel {
         $url = $_
 
         # Hosts that answer slowly or not at all to HEAD from hosted runners.
@@ -279,6 +352,10 @@ if ($CheckExternal) {
             # A server-side failure is likewise an availability issue.  Keep it
             # visible without treating a temporary upstream outage as a bad link.
             $warnings.Add("external URL returned transient HTTP $($result.Status): $($result.Url)")
+        }
+        elseif ($result.Status -in 401, 403, 429) {
+            # The site is there, but refuses scripts.
+            $warnings.Add("external URL refuses scripts, HTTP $($result.Status): $($result.Url)")
         }
         elseif ($result.Status -ge 400) {
             Add-AuditError "external URL returned HTTP $($result.Status): $($result.Url)"

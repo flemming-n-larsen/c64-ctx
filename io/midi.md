@@ -1,45 +1,135 @@
 ---
 type: reference
 domain: io
-granularity: atomic
-summary: "MIDI on the C64 requires a cartridge; the ACIA register map and interface families."
-keywords: [MIDI, ACIA, Passport, Syntech, cartridge interface]
+granularity: recipe
+verified: vice
+summary: "Send and receive MIDI with a Passport cartridge: registers and three short routines."
+keywords: [MIDI, Passport, ACIA, 6850, cartridge, play note, synthesizer]
 ---
 
 ## facts
-- The C64 has no built-in MIDI controller or KERNAL MIDI API; MIDI requires an external cartridge or user-port interface.
-- Common cartridge interfaces use a Motorola 6850-compatible ACIA in expansion I/O space, but their address decoding is not standardized.
-- The original Passport/Syntech interface maps ACIA control/status at `$DE08` and transmit/receive data at `$DE09`.
-- Passport also maps a 6840 timer at `$DE00-$DE07` and drum-sync set/clear strobes at `$DE30`/`$DE38`; these are product-specific, not generic MIDI registers.
-- VICE exposes separate emulation modes for Passport/Syntech, DATEL/Siel/JMS, Namesoft, and Maplin interfaces because software written for one mapping is not automatically compatible with another.
+- The C64 has no MIDI. A cartridge adds it, and each make has its own addresses. This page is for **Passport**.
+- The chip is a 6850. It sends and receives one byte at a time, and the program waits for its status bits.
+- A note is three bytes: `$90` + channel (0 to 15), the note (60 = middle C), and the force (1 to 127). `$80` + channel with the same note and a force ends it.
 
 ## lookup
-| need | read | notes |
-|---|---|---|
-| Passport/Syntech ACIA control or status | `$DE08` | Write control; read status. |
-| Passport/Syntech ACIA transmit or receive data | `$DE09` | Write transmit byte; read received byte. |
-| Passport 6840 timer | `$DE00-$DE07` | Interface timing hardware; consult the product manual before programming. |
-| Passport drum-sync set / clear | `$DE30` / `$DE38` | Separate from MIDI byte I/O. |
-| Other emulated interface families | [VICE manual](https://vice-emu.sourceforge.io/manual/vice.pdf) | Select the matching interface mode before relying on addresses or IRQ behavior. |
+| address | write | read |
+|---:|---|---|
+| `$DE08` | control | status |
+| `$DE09` | send a byte | the byte that came |
+| `$DE00`–`$DE07` | timer chip 6840 | |
+| `$DE30` | drum clock on | |
+| `$DE38` | drum clock off | |
 
-## sequence
-1. Identify the physical interface family; do not probe by writing arbitrary control values.
-2. Ensure expansion I/O is visible in the current `$0001` banking configuration.
-3. Reset and configure the interface ACIA using that interface's clock and interrupt contract.
-4. Poll its status register or install the documented interrupt path.
-5. Read a receive byte only when receive-data-ready is asserted; write only when transmit-data-empty is asserted.
-6. Parse MIDI status/data bytes in software; running status and variable-length messages are protocol-layer concerns, not ACIA behavior.
+| status bit | 1 means |
+|---:|---|
+| 0 | a byte has come. Reading `$DE09` clears it |
+| 1 | ready to send |
+
+| control | does |
+|---:|---|
+| `$13` | reset |
+| `$11` | no interrupts |
+| `$31` | interrupt when ready to send |
+| `$91` | interrupt when a byte has come |
+| `$B1` | both |
+
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
+
+```kickass
+BasicUpstart2(start)
+//! run: cycles=9000000
+//! midi: passport
+
+.const CONTROL = $de08          // write: control, read: status
+.const DATA    = $de09
+
+* = $0810
+// Once at the start
+initmidi: {
+    lda #$13                    // reset. This must come first.
+    sta CONTROL
+    lda #$11                    // 8 bits, clock divided by 16, no interrupts
+    sta CONTROL
+    rts
+}
+
+// Send the byte in A. X and Y are kept.
+send: {
+    pha
+!:  lda CONTROL                 // bit 1: ready for the next byte
+    and #%00000010
+    beq !-
+    pla
+    sta DATA
+    rts
+}
+
+// Get a byte. Carry set: it is in A. Carry clear: nothing has come.
+receive: {
+    lda CONTROL                 // bit 0: a byte has come
+    lsr
+    bcc !+
+    lda DATA
+    sec
+!:  rts
+}
+
+// Play note X on channel 1 with the force Y
+noteon: {
+    lda #$90
+    jsr send
+    txa
+    jsr send
+    tya
+    jmp send
+}
+
+// ---- test ----
+start:
+    TestInit()
+    jsr initmidi
+    lda CONTROL                 // ready to send, nothing received
+    and #%00000011
+    cmp #%00000010
+    Equal()
+    ldx #60                     // the middle C
+    ldy #100
+    jsr noteon
+    cpx #60
+    Equal()
+    cpy #100
+    Equal()
+    jsr receive                 // no instrument: nothing comes
+    bcc !+
+    Fail()
+!:  jsr test_frame
+passed:                         //! pal: line=100 hits>=100
+    jmp *-3
+
+#import "measure.asm"
+```
 
 ## constraints
-- Code MUST name the interface family whose register map it uses.
-- Passport/Syntech addresses MUST NOT be relabeled as DATEL/Siel/JMS addresses; historical secondary tables disagree about these mappings.
-- ACIA control words depend on the interface clock and wiring; copy them only from the matching hardware manual.
-- MIDI electrical signaling MUST go through a compliant interface; do not connect a MIDI current-loop signal directly to C64 TTL pins.
-- Expansion-register access depends on I/O visibility and may conflict with other cartridges using `$DE00-$DEFF`.
+- I/O MUST be on: see [processor-port.md](processor-port.md).
+- Without the cartridge `send` can wait for ever, since nothing answers at `$DE08`.
+- `send` waits until the byte before has left. Call it where the time of the frame does not matter.
+- `receive` must be called at least as often as bytes come, or bytes are lost. Use the interrupt when much comes in.
+- Other makes, such as DATEL, use other addresses. The program must know which one it runs with.
+
+## verification
+- Covers: the routines with the Passport cartridge of VICE. Real hardware has not been run.
+- Reset, the status after it, a note sent, and that nothing comes when no instrument is connected.
+- Receiving a byte, the interrupts, the timer chip and the drum clock were not run. They come from the manual.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that waits for the wrong status bit.
+
+## links
+- what else can be at `$DE00`: [../memory/map.md](../memory/map.md)
+- cartridges: [../concepts/cartridge-modes.md](../concepts/cartridge-modes.md)
 
 ## sources
-
-- I/O programming hub: [io-programming.md](io-programming.md)
-- I/O banking: [../memory/io-area.md](../memory/io-area.md)
-- original hardware manual: [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf)
-- emulator implementation modes: [VICE manual](https://vice-emu.sourceforge.io/manual/vice.pdf)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- original manual: [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf): registers, control values and the bytes of a note, pages 15–22
+- The code is this repository's own.

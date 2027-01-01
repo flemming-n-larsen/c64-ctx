@@ -2,6 +2,7 @@
 type: reference
 domain: cpu/6502
 granularity: atomic
+verified: source
 summary: "Documented 6502 opcode semantics: operation class, flag effects, cycle counts."
 keywords: [instruction set, mnemonics, opcodes, flag effects, cycle counts]
 ---
@@ -9,15 +10,15 @@ keywords: [instruction set, mnemonics, opcodes, flag effects, cycle counts]
 ## operation-classes
 | class | mnemonics | flags commonly affected | notes |
 |---|---|---|---|
-| Arithmetic | `ADC`, `SBC`, `CMP`, `CPX`, `CPY` | `N`, `V`, `Z`, `C` as applicable | `CMP`/`CPX`/`CPY` subtract for flags without storing result. |
-| Logic | `AND`, `EOR`, `ORA`, `BIT` | `N`, `V`, `Z` as applicable | `BIT` transfers memory bits `7`/`6` to `N`/`V`. |
+| Arithmetic | `ADC`, `SBC`, `CMP`, `CPX`, `CPY` | `N`, `Z`, `C`; `ADC` and `SBC` also `V` | `CMP`/`CPX`/`CPY` subtract for flags without storing result. |
+| Logic | `AND`, `EOR`, `ORA`, `BIT` | `N`, `Z`; `BIT` also `V` | `BIT` transfers memory bits `7`/`6` to `N`/`V`. |
 | Shifts/rotates | `ASL`, `LSR`, `ROL`, `ROR` | `N`, `Z`, `C` | Target is accumulator or memory depending on addressing mode. |
 | Branches | `BCC`, `BCS`, `BEQ`, `BMI`, `BNE`, `BPL`, `BVC`, `BVS` | none | Use relative offsets and current flags. |
 | Loads/stores | `LDA`, `LDX`, `LDY`, `STA`, `STX`, `STY` | loads set `N`, `Z`; stores do not | Store instructions write memory/register target. |
 | Inc/dec | `INC`, `INX`, `INY`, `DEC`, `DEX`, `DEY` | `N`, `Z` | Increment/decrement memory or registers. |
-| Transfers | `TAX`, `TAY`, `TXA`, `TYA`, `TSX`, `TXS` | usually `N`, `Z` except `TXS` | Move values between registers. |
-| Stack | `PHA`, `PHP`, `PLA`, `PLP` | pulls may affect `P` or `N`, `Z` | Use stack page `$0100-$01FF`. |
-| Control | `JMP`, `JSR`, `RTS`, `RTI`, `BRK`, `NOP` | opcode-defined | `BRK` vectors through interrupt vector area. |
+| Transfers | `TAX`, `TAY`, `TXA`, `TYA`, `TSX`, `TXS` | `N`, `Z`; `TXS` none | Move values between registers. |
+| Stack | `PHA`, `PHP`, `PLA`, `PLP` | `PLA`: `N`, `Z`; `PLP`: all; pushes none | Use stack page `$0100-$01FF`. |
+| Control | `JMP`, `JSR`, `RTS`, `RTI`, `BRK`, `NOP` | `RTI`: all; `BRK`: `I`; others none | `BRK` vectors through interrupt vector area. |
 | Flag ops | `CLC`, `SEC`, `CLD`, `SED`, `CLI`, `SEI`, `CLV` | named flag only | Use `SEI`/`CLI` for IRQ mask control. |
 
 ## instruction-set
@@ -182,17 +183,6 @@ Flags notation: `—` = none affected; `all` = all flags restored from stack (RT
 | `TXS` | `imp` | `$9A` | 1 | 2 | | — |
 | `TYA` | `imp` | `$98` | 1 | 2 | | N,Z |
 
-## examples
-```asm
-; branch on zero result from prior operation
-BEQ target
-
-; install-sensitive code usually masks IRQ first
-SEI
-; update vectors/registers
-CLI
-```
-
 ## constraints
 - Agents MUST cite exact mnemonic behavior from the local 6502 CPU pages when explaining flag updates.
 - Agents MUST NOT use 65C02-only opcodes as baseline C64 6502-family instructions.
@@ -200,6 +190,9 @@ CLI
 - `BRK` sets the `I` flag in `P` and pushes `PC+2` and `P` (with the `B` bit forced to 1 in the stack copy) then vectors through `$FFFE/$FFFF`; the byte after the `BRK` opcode is skipped on `RTI` return.
 - `BIT` sets `N` from bit 7 of the memory operand, `V` from bit 6, and `Z` from the result of `A AND operand` — without modifying `A`.
 - `LSR` always clears `N` (shifts 0 into bit 7); `ROR` sets `N` from the old `C` bit rotated in.
+
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: all 151 documented opcodes, each with mnemonic, mode, bytes, cycles, page/branch penalty and flags.
 
 ## links
 
@@ -209,5 +202,8 @@ CLI
 
 ## sources
 
-- local route: [../../sources/INDEX.md](../../sources/INDEX.md)
 - CPU index: [INDEX.md](INDEX.md)
+- c64ref: [6502/cpu_6502.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/6502/cpu_6502.txt)
+- All 151 opcodes were executed in VICE 3.11 x64sc with the screen off. 129 of them ran with six sets of input each: registers, flags, memory and cycles equalled a separate model, with and without a crossed page. The other 22 (jumps, branches, stack, `SEI`, `CLI`) were run for their cycles, except `CLI`.
+- `BRK` was seen to push the address after the byte that follows it, to push `P` with `B` set, and to set `I`.
+- Binary mode only. Bad lines and sprites take extra cycles on top of these numbers.

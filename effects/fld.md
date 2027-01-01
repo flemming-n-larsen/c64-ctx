@@ -1,56 +1,101 @@
 ---
 type: reference
 domain: effects
-granularity: atomic
-summary: "Scroll vertically by inserting blank raster lines through bad-line suppression."
-keywords: [FLD, flexible line distance, vertical scroll, bad line suppression]
+granularity: recipe
+verified: vice
+summary: "Flexible Line Distance: push the screen down by delaying the next bad line."
+keywords: [FLD, flexible line distance, vertical movement, bad line delay, bounce]
 ---
 
 ## facts
-- FLD (Flexible Line Distance) smoothly scrolls the display vertically by inserting extra blank raster lines between character rows using the bad-line suppression trick.
-- A bad line occurs when `raster & 7 == YSCROLL ($D011 bits 0–2)`; suppressing bad lines by changing YSCROLL mid-frame prevents VIC-II from fetching character data, leaving the previous row on screen one line longer.
-- Repeating this each raster line effectively stretches the display downward, shifting all content below by one pixel per suppressed bad line.
+- A text row starts on a bad line: a raster line whose lowest three bits equal YSCROLL (`$D011` bits 0–2).
+- FLD changes YSCROLL on every line, so that no line matches. The next text row waits, and everything below moves down.
+- No memory is moved, so the screen can move any distance, also more than 8 lines.
+- In the gap the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0) in black on the background color. Set it to 0 for an empty gap.
+- The gap has no bad lines, so the CPU has all 63 cycles on each of its lines when no sprites are shown.
 
-## sequence
+## pictures
+![Black stripes in a gap of 20 lines, with the normal text screen below it](../images/fld.png)
 
-1. Set up a raster IRQ at the start of the region to be scrolled.
-2. Each frame, compute target scroll offset (0–7 pixels for sub-char scroll, or more for multi-char scroll).
-3. For each raster line in the scroll region, inside the IRQ:
-   - Write a YSCROLL value to `$D011` that does NOT match `raster & 7` (suppresses the bad line).
-   - This holds the previous character row on-screen for one extra line.
-4. After inserting the desired number of extra lines, restore a YSCROLL that matches the current raster to re-enable normal display fetch.
-5. Combine with `$D011` bits 0–2 for sub-char fine-scroll within the 0–7 range.
+The gap is 20 lines high. The stripes are the byte `$3F` from `$3FFF`: two background pixels and six black ones.
 
-## lookup
-| register | bits | purpose |
-|---|---|---|
-| `$D011` | 0–2 | YSCROLL — bad line occurs when `raster & 7 == YSCROLL` |
-| `$D011` | 3 | 24/25-row mode |
-| `$D011` | 7 | Raster line bit 8 (MSB) |
-| `$D012` | 0–7 | Current raster line (bits 0–7) |
+## examples
+```kickass
+// FLD: push the screen down by any number of lines.
+BasicUpstart2(start)
+//! run: cycles=8000000
 
-| scroll pixels | bad lines suppressed | effect |
-|---|---|---|
-| 0 | 0 | No scroll |
-| 1–7 | 1–7 per frame | Sub-character smooth scroll |
-| 8+ | 8+ per frame | Multi-character scroll (rare; distorts display) |
+.const LINE = 45                // 44-47: after row 25, before line 48
+.const GAP  = 20                // extra lines
+
+* = $0810
+start:
+    sei
+    lda #$3f                    // pattern the VIC shows between the rows
+    sta $3fff
+    lda #GAP
+    sta gap
+    lda #$7f
+    sta $dc0d
+    lda $dc0d
+    lda #<irq
+    sta $0314
+    lda #>irq
+    sta $0315
+    lda #LINE
+    sta $d012
+    lda #$1b
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+    jmp *
+
+gap: .byte 0
+
+irq:                            //! pal: line=45 hits>=100
+    asl $d019
+    lda #$1b                    // normal position: first bad line on 51
+    sta $d011
+    ldx gap
+    beq finished
+wait:
+    lda $d012
+!:  cmp $d012                   // wait for the next line
+    beq !-
+    lda $d011                   // move the next bad line one line down
+    clc
+    adc #1
+    and #7
+    ora #$18
+    sta $d011
+    dex
+    bne wait
+finished:                       //! pal: line=65 hits>=100
+                                //! image: pal=82937103034edd09
+                                //! picture: images/fld.png
+    jmp $ea81
+```
 
 ## constraints
-- Each suppressed bad line removes a 40-cycle VIC bus takeover (and its possible BA lead-in stall), temporarily restoring the cycle budget for that line.
-- FLD MUST be applied at the correct raster position; applying it too late produces a torn line.
-- Combining FLD with [scrolltext.md](scrolltext.md) character coarse-scroll allows pixel-perfect vertical scrolling.
-- FLD below the display area (in the bottom border) requires the open-borders trick; see [open-borders.md](open-borders.md).
-- The effect is CPU-intensive on the IRQ side; plan cycle budget accordingly.
+- `$D011` must be back at its start value before line 48. In a copy that did it on line 48, a gap of 5 lines did not work: YSCROLL was still 0 from the frame before, which made line 48 a bad line.
+- Bad lines exist only on lines 48–247. A row that would start on line 248, 249 or 250 is not shown; the byte from `$3FFF` is shown there instead. Gaps of 5, 6 and 7 lines (and 13, 14, 15) show this at the bottom.
+- To move from the middle of the screen, start after the bad line of the last row that must stand still.
+- Change `gap` once per frame, for example from a sine table, to make the screen bounce.
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` assembles and runs the example. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- Gaps of 0–16, 40, 83 and 150 lines were run. Each picture was compared with the picture without a gap, moved down by the same number of lines: 0 wrong pixels, except the cut row on lines 248–250 described above.
+- The test was seen to fail on a copy with a gap of 21.
 
 ## links
-
-- effects: [stable-raster.md](stable-raster.md)
-- effects: [scrolltext.md](scrolltext.md)
-- effects: [open-borders.md](open-borders.md)
-- tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- concepts: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
-- io: [../io/vic-ii.md](../io/vic-ii.md)
+- bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
+- text scrolling: [scrolltext.md](scrolltext.md)
+- open borders: [open-borders.md](open-borders.md)
 
 ## sources
-
-- codebase64.net: [Demo Programming — FLD](https://codebase64.net/doku.php?id=vic:demo_programming) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.
+- technique: Marek Klampar, [C= Hacking 7](http://www.ffd2.com/fridge/chacking/c=hacking7.txt), "FLD - Scrolling the screen"
+- Christian Bauer: [The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

@@ -21,7 +21,6 @@ source: c64ref
 | `kernal` | [../kernal/INDEX.md](../kernal/INDEX.md) | [mist64/c64ref KERNAL category](https://github.com/mist64/c64ref/tree/master/src/kernal) | Extract KERNAL jump table entries, categories, calling conventions, error returns, and clobbers. |
 | `basic` (token bytes, ROM routes, vectors) | [../basic/INDEX.md](../basic/INDEX.md) | [mist64/c64ref ROM category](https://github.com/mist64/c64ref/tree/master/src/c64disasm) | Route BASIC tokens, vectors, interpreter workspace, and ROM routine locations. |
 | `basic` (language semantics) | [../basic/INDEX.md](../basic/INDEX.md) | C64 Programmer's Reference Guide (Commodore Business Machines, 1982) | AI-summarized keyword syntax, function semantics, error conditions, variable rules, and BASIC I/O behavior. |
-| `rom` | [../rom/INDEX.md](../rom/INDEX.md) | [mist64/c64ref ROM category](https://github.com/mist64/c64ref/tree/master/src/c64disasm) | Create compact routine-location routing, not full disassembly copies. |
 | `charset` | [../charset/INDEX.md](../charset/INDEX.md) | [mist64/c64ref character category](https://github.com/mist64/c64ref/tree/master/src/charset) | Extract keyboard matrix, PETSCII/control-code facts, screen-code distinctions, and character-set variants. |
 | `colors` | [../colors/INDEX.md](../colors/INDEX.md) | [mist64/c64ref colors category](https://github.com/mist64/c64ref/tree/master/src/colors) | Extract compact color number and palette tables. |
 | `tasks` | [../tasks/INDEX.md](../tasks/INDEX.md) | [mist64/c64ref repository](https://github.com/mist64/c64ref) | Link practical recipes to cited memory, I/O, KERNAL, CPU, charset, and color pages. |
@@ -41,13 +40,124 @@ source: c64ref
 | VIC-II display and sprite geometry | [Commodore 64 Programmer's Reference Guide — Programming Graphics](https://www.commodore.ca/manuals/c64_programmers_reference/c64-programmers_reference_guide-03-programming_graphics.pdf) | [../concepts/screen-geometry.md](../concepts/screen-geometry.md) |
 | Commodore 1351 mouse protocol | [Commodore 1351 Mouse User's Manual](https://www.vincenzoscarpa.it/biblioteca/manuali/eng/c64/Commodore64-1351-Mouse-Users-Guide.pdf) | [../io/mouse-1351.md](../io/mouse-1351.md) |
 | Passport/Syntech MIDI interface | [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf) | [../io/midi.md](../io/midi.md) |
-| VIC-1541 drive and serial-bus architecture | [Commodore VIC-1541 Floppy Drive User's Manual](https://www.commodore.ca/wp-content/uploads/2018/11/commodore_vic_1541_floppy_drive_users_manual.pdf) | [../io/fast-loaders.md](../io/fast-loaders.md) |
 | PSID/RSID container | [HVSC `SID_file_format.txt`](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt) | [../music/sid-file-format.md](../music/sid-file-format.md) |
+
+## source-trust
+Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.ps1` rejects unlisted sites. The level says how far a claim from that source can be used before it is tested.
+
+| level | meaning |
+|---|---|
+| `primary` | Original manual, specification, ROM data, or the makers' own documentation. MAY support `verified: source`. |
+| `check` | Wiki, article, or reverse-engineering work. Every fact MUST be tested or compared with a primary source before a page relies on it. |
+| `unreliable` | At least one error in the source itself is listed in `## known-source-errors`. Use only as a lead; never as the sole support for a statement. |
+
+| site | level | why |
+|---|---|---|
+| `github.com/mist64/c64ref` | `primary` | ROM image, source-code symbols and transcribed manuals. `src/c64io` is marked work in progress upstream: treat that part as `check`. |
+| `www.commodore.ca` | `primary` | Scans of Commodore manuals. Other pages on the site are `check`. |
+| `www.vincenzoscarpa.it` | `primary` | Scan of the Commodore 1351 manual only. |
+| `mirrors.apple2.org.za` | `primary` | Scan of the Passport MIDI manual only. |
+| `www.hvsc.c64.org` | `primary` | Owner of the PSID/RSID format specification. |
+| `vice-emu.sourceforge.io` | `primary` | VICE manual: authority on VICE, not on C64 hardware. |
+| `cc65.github.io` | `primary` | ca65/ld65 manual: authority on those tools only. |
+| `theweb.dk` | `primary` | Kick Assembler manual: authority on that tool only. |
+| `github.com/meonwax/acme` | `primary` | Copy of the ACME source with its manual: authority on that tool only. |
+| `github.com/andrzejsliwa/64tass` | `primary` | Copy of the 64tass source with its manual: authority on that tool only. |
+| `github.com/theyamo/CheeseCutter` | `primary` | The tool's own project: authority on that tool only. |
+| `bitbucket.org` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/cobbpg/nuflix-studio` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Hammarberg/pixcen` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Esshahn/spritemate` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/ricardoquesada/vchar64` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/ricardoquesada/regenerator2000` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/wbochar/petmate9` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/nurpax/petmate` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/staD020/png2prg` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/fieserWolF/convertron3000` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/spartaomg/SPOT` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/spartaomg/Sparkle2` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/micheldebree/retropixels` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Chordian/sidfactory2` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/tildearrow/furnace` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/cadaver/siddump` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/tonysavon/TSCrunch` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/bboxy/bitfire` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Zirias/c64_tool_mkd64` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/slajerek/RetroDebugger` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/Sakrac/IceBroLite` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/GeorgRottensteiner/C64Studio` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/drmortalwombat/oscar64` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/cc65/cc65` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/llvm-mos/llvm-mos-sdk` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/irmen/prog8` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/KarolS/millfork` | `primary` | The tool's own project: authority on that tool only. |
+| `docs.hex-rays.com` | `primary` | IDA's own manual: authority on that tool only. |
+| `github.com/rkrajnc/sd2iec` | `primary` | The firmware's own project: authority on that device only. |
+| `github.com/ice00/jc64` | `primary` | The tool's own project: authority on that tool only. |
+| `multipaint.kameli.net` | `primary` | The tool's own page: authority on that tool only. |
+| `blog.chordian.net` | `primary` | SID Factory II's own page: authority on that tool only. |
+| `defmon.vandervecken.com` | `primary` | The tool's own page: authority on that tool only. |
+| `prog8.readthedocs.io` | `primary` | The tool's own page: authority on that tool only. |
+| `www.georg-rottensteiner.de` | `primary` | The tool's own page: authority on that tool only. |
+| `endurion.itch.io` | `primary` | The tool's own page: authority on that tool only. |
+| `www.spritemate.com` | `primary` | The tool's own page: authority on that tool only. |
+| `sourceforge.net` | `primary` | The tool's own page: authority on that tool only. |
+| `martin-piper.itch.io` | `primary` | The tool's own page: authority on that tool only. |
+| `github.com/luigidifraia/ByteBoozer2` | `primary` | The tool's own project: authority on that tool only. |
+| `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. Its source shows the file layouts. |
+| `www.linusakesson.net` | `check` | Tools and articles by one author. |
+| `deepsid.chordian.net` | `check` | Online SID player. |
+| `codebase64.net` | `unreliable` | Wiki with many authors and no common review. Most used source in this repository. |
+| `www.nesdev.org` | `check` | Wiki for another machine with the same instruction set. |
+| `tass64.sourceforge.net` | `primary` | The tool's own manual: authority on that tool only. |
+| `codebase.c64.org` | `check` | Older address of the same wiki. |
+| `commons.wikimedia.org` | `check` | Drawings by volunteers. Used for the shape of the C= sign. |
+| `www.c64-wiki.com` | `check` | Wiki. Often the only description of a rare display mode. |
+| `pc.sux.org` | `check` | Copy of Christian Bauer's VIC-II article: measurements by its author, not a Commodore document. |
+| `www.pepto.de` | `check` | One author's color model and measurements. |
+| `github.com/GideonZ/1541ultimate` | `primary` | Source code of the Ultimate firmware, for what that machine does. |
+| `1541u-documentation.readthedocs.io` | `primary` | Documentation of the Ultimate products. |
+| `www.colodore.com` | `check` | The same author's palette tool. |
+| `nacu.ca` | `check` | Article. |
+| `kodiak64.co.uk` | `check` | Article. |
+| `www.aaronbell.com` | `check` | Article. |
+| `cadaver.github.io` | `check` | Articles and tools by one author. |
+| `ilesj.wordpress.com` | `check` | Articles by one author on VIC-II colors. |
+| `www.pouet.net` | `check` | Release database and comments: good for who, when and names, not for technical facts. |
+| `files.scene.org` | `check` | Archive of the released programs themselves: run and measure them. |
+| `www.youtube.com` | `check` | Captures and comments: a lead only. |
+| `csdb.dk` | `check` | Release database: good for who and when, not for technical facts. |
+| `a1bert.kapsi.fi` | `check` | Tool page and articles by one author. |
+| `hex-rays.com` | `check` | Tool page. |
+| `www.hoxs64.net` | `check` | Emulator page. |
+| `www.ccs64.com` | `check` | Emulator page. |
+| `subchristsoftware.itch.io` | `check` | Tool page. |
+| `hammarberg.github.io` | `check` | Tool page. |
+| `www.sidmusic.org` | `check` | Tool page. |
+| `style64.org` | `check` | Tool page. |
+| `turbo.style64.org` | `check` | Tool page. |
+| `www.oxyron.de` | `check` | Tool page. |
+| `www.ffd2.com` | `check` | Copies of the magazine C= Hacking: technique articles with source code. |
+| `svn.code.sf.net` | `primary` | VICE source code and its test programs: authority on VICE. Test notes describe real machines. |
+| `demozoo.org` | `check` | Release database: good for who, when and names, not for technical facts. |
+| `www.lemon64.com` | `check` | Forum: a lead only. |
+| `www.forum64.de` | `check` | Forum: a lead only. |
+
+- Levels are set by what kind of source it is. A site moves to `unreliable` only on evidence, never on reputation or memory.
+- Before a site is blamed, the original text MUST be read. An error on a local page may come from the summary made here.
+
+## known-source-errors
+| source | wrong claim | evidence |
+|---|---|---|
+| c64ref, `c64mem/c64mem_mapc64.txt` (Mapping the C64) | a `1` in bit 5 of `$0001` turns the tape motor on; `$0000` is `$EF` after power on | The KERNAL turns the motor off with `ORA #$20` at `$FCCC`. Measured in [../io/processor-port.md](../io/processor-port.md): `$00` is `$2F`, and `$01` has bit 5 set while nothing is loaded. |
+| c64ref, `c64io/c64io_mapc64.txt` (Mapping the C64) | `$DC0E` bit 5 and `$DC0F` bit 7 are described the wrong way round | Measured in [../io/cia1.md](../io/cia1.md): bit 7 of `$DC0F` = `1` sets the alarm. `$DC0E` bit 5 = `1` counts the CNT line: `c64io_prg.txt` in the same folder. |
+| codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) | timer `$4550` for an NTSC tune on PAL | The ratio is used the wrong way round. Measured in [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md): `$4054`. |
 
 ## source-authority
 | source type | authority | rules |
 |---|---|---|
-| Local Markdown pages | primary for this repository | Agents MUST cite these pages for facts already represented in this repo. |
+| Local Markdown pages with `verified` | primary for this repository | Agents MUST cite these pages for facts already represented in this repo. |
+| Other local Markdown pages | unverified | Agents MAY cite them, and MUST say they are unverified. |
 | Upstream GitHub category links | fallback provenance | Agents SHOULD use these when local pages intentionally summarize, defer, or expose ambiguity. |
 | Upstream generation scripts | structural | Agents MAY use these to understand categories, source order, and generated cross-link behavior. |
 | Generated HTML output | fallback only | Agents MUST NOT use generated HTML when local Markdown or upstream source material provides the same facts. |
@@ -57,7 +167,7 @@ source: c64ref
 |---|---|---|---|
 | `6502` | `6502 Family CPU Reference` | `cpu/6502` | CPU-family data is not exclusively C64-specific. |
 | `kernal` | `C64 KERNAL API` | `kernal` | API calls are organized by jump address and category. |
-| `c64disasm` | `C64 BASIC & KERNAL ROM Disassembly` | `rom`, `basic`, `kernal` | Large source files SHOULD be summarized as route tables. |
+| `c64disasm` | `C64 BASIC & KERNAL ROM Disassembly` | `basic`, `kernal` | Large source files SHOULD be summarized as route tables. |
 | `c64mem` | `C64 Memory Map` | `memory`, `concepts`, `irq` | Multiple source editions MAY differ; keep provenance visible. |
 | `c64io` | `C64 I/O Map` | `io`, `irq` | Marked WIP in upstream generator; facts SHOULD be cross-checked. |
 | `charset` | `Character Set · PETSCII · Keyboard` | `charset` | Includes keyboard and character-code data. |
@@ -72,6 +182,12 @@ source: c64ref
 - Agents SHOULD report unresolved source differences instead of suppressing them.
 
 ## links
+- demoscene and game-making sites, forums, video and radio: [scene-sites.md](scene-sites.md)
 - root: [../INDEX.md](../INDEX.md)
 - agent contract: [../AGENTS.md](../AGENTS.md)
 - style rules: [../STYLE.md](../STYLE.md)
+
+## pages
+<!-- GENERATED:routes -->
+_Every page in this domain is reached from `## routes` above._
+<!-- /GENERATED:routes -->

@@ -7,18 +7,18 @@ source: c64ref
 ## routes
 | need | read | notes |
 |---|---|---|
-| Write a BASIC V2 program | [program-structure.md](program-structure.md) | Start here; then `examples.md` for runnable shapes. |
-| Tiny runnable BASIC programs | [examples.md](examples.md) | Complete short programs with cross-links. |
-| BASIC keywords, statements, commands | [keywords.md](keywords.md) | All non-function keywords with tokens, syntax, examples. |
-| BASIC built-in functions | [functions.md](functions.md) | Numeric and string functions with return types and constraints. |
-| BASIC variables, types, arrays | [variables.md](variables.md) | Naming rules, `%`/`$` suffixes, `DIM`, pitfalls. |
-| Screen, keyboard, file I/O at BASIC level | [io.md](io.md) | `PRINT`, `INPUT`, `GET`, `OPEN`, `CMD`, `PRINT#`, etc. |
-| Graphics and sound via POKE/PEEK | [graphics-sound.md](graphics-sound.md) | Practical addresses; routes to `io/`, `colors/`, `tasks/`. |
-| Calling machine code from BASIC | [machine-code-bridge.md](machine-code-bridge.md) | `SYS`, `USR`, `DATA`/`READ` loaders. |
-| BASIC error messages | [errors.md](errors.md) | All 29 numbered errors with typical conditions. |
-| BASIC token values and tokenized text | [tokens.md](tokens.md) | Full token table `$80-$CB` plus `$FF`. |
-| BASIC vectors and workspace pointers | [vectors.md](vectors.md) | Interpreter hooks and zero-page pointers. |
-| BASIC ROM routines | [routines.md](routines.md) | Used with ROM disassembly route pages. |
+| What a statement or operator does | [keywords.md](keywords.md) | Syntax, example and screen for each; order of operators. |
+| What a function gives | [functions.md](functions.md) | Examples, limits, rounding, random numbers. |
+| Variables, names, arrays, memory layout | [variables.md](variables.md) | Also why text makes a program stand still. |
+| `PRINT`, `INPUT`, `GET`, files, directory | [io.md](io.md) | With the traps of each. |
+| Colors, sprites and sound with `POKE` | [graphics-sound.md](graphics-sound.md) | Addresses in decimal. |
+| Machine code from BASIC | [machine-code-bridge.md](machine-code-bridge.md) | `SYS`, `USR`, `DATA`; where code is safe. |
+| Complete small programs | [examples.md](examples.md) | Keys, menu, hex dump, sorting, a game. |
+| What an error means | [errors.md](errors.md) | All messages, each with a line that gives it. |
+| Lines in memory, and speed | [program-structure.md](program-structure.md) | Milliseconds per statement. |
+| Token bytes and short forms | [tokens.md](tokens.md) | `$80-$CB` and `$FF`. |
+| BASIC's pointers and vectors | [vectors.md](vectors.md) | For wedges and new commands. |
+| ROM routines | [routines.md](routines.md) | Statements, functions, and parameters for `SYS`. |
 
 ## pages
 <!-- GENERATED:routes -->
@@ -28,11 +28,8 @@ _Every page in this domain is reached from `## routes` above._
 ## related
 | domain | read | why |
 |---|---|---|
-| Memory | [../memory/zero-page.md](../memory/zero-page.md) | Interpreter workspace. |
-| Memory map | [../memory/map.md](../memory/map.md) | Safe ML code areas referenced by `machine-code-bridge.md`. |
-| I/O | [../io/INDEX.md](../io/INDEX.md) | `POKE`/`PEEK` targets for graphics and sound. |
-| Colors | [../colors/INDEX.md](../colors/INDEX.md) | Color values used by `graphics-sound.md` and `examples.md`. |
-| Charset | [../charset/petscii.md](../charset/petscii.md) | PETSCII vs token vs screen-code distinction. |
-| KERNAL | [../kernal/INDEX.md](../kernal/INDEX.md) | BASIC relies on KERNAL services. |
-| ROM | [../rom/basic-disassembly.md](../rom/basic-disassembly.md) | BASIC ROM routine addresses. |
-| Tasks | [../tasks/INDEX.md](../tasks/INDEX.md) | Practical recipes referenced from BASIC pages. |
+| KERNAL | [../kernal/file-io.md](../kernal/file-io.md) | File status and answers of the drive. |
+| Charset | [../charset/petscii.md](../charset/petscii.md) | Codes for `CHR$`, colors and the cursor. |
+| Math | [../math/float.md](../math/float.md) | BASIC's numbers from assembly. |
+| Tasks | [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md) | The line `10 SYS 2061`. |
+| Memory map | [../memory/map.md](../memory/map.md) | Places for machine code. |

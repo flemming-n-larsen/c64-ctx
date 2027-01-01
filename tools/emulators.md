@@ -2,35 +2,34 @@
 type: reference
 domain: tools
 granularity: emulators
-summary: "C64 emulators for PC and which build is cycle-exact."
+verified: links
+summary: "C64 emulators for PC, and which one to test raster code with."
 keywords: [emulators, VICE, x64sc, HOXS64, CCS64]
 ---
 
 ## facts
-- VICE is the most widely used C64 emulator; cycle-exact variant is `x64sc`.
-- HOXS64 targets cycle-exact emulation on Windows.
-- CCS64 is a Windows-native emulator; no longer actively maintained but still used.
-- VICE command-line workflow and monitor usage are documented in [../toolchains/vice.md](../toolchains/vice.md).
+- Use `x64sc` from VICE. Its makers call it the accurate C64 emulator, and everything measured in this repository was measured with it.
+- `x64` was VICE's fast C64 emulator. Since version 3.4 it is not in the normal downloads.
+- How to start, script and measure with VICE is in [../toolchains/vice.md](../toolchains/vice.md).
 
 ## lookup
-| emulator | platform | notes |
+| emulator | runs on | notes |
 |---|---|---|
-| VICE (`x64sc`) | Windows, macOS, Linux | Most widely used; cycle-exact; open source. |
-| HOXS64 | Windows | Aims at cycle-exact emulation. |
-| CCS64 | Windows | Legacy emulator; still functional. |
+| [VICE](https://vice-emu.sourceforge.io/) | Windows, macOS, Linux | `x64sc` for the C64, `xscpu64` with a SuperCPU, `x128`, `vsid` for SID tunes. Open source. |
+| [Hoxs64](https://www.hoxs64.net/) v1.1.2.9 | Windows | David Horrocks, July 2026. A second opinion on timing. |
+| [CCS64](http://www.ccs64.com/) | Windows | Per Håkan Sundell, since 1995. Shareware. |
 
 ## constraints
-- Raster-effect and sprite/badline-sensitive code SHOULD be tested under `x64sc` (cycle-exact), not `x64` (fast).
-- VICE workflow details (autostart, monitor commands, flags) are in [../toolchains/vice.md](../toolchains/vice.md).
+- An emulator is not a C64. Analog things differ most: colors, the filters of the SID, and chips that behave differently from machine to machine.
+
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01. The programs have not been run. VICE 3.11 is used for all tests in this repository.
 
 ## links
-
-- VICE workflow: [../toolchains/vice.md](../toolchains/vice.md)
-- toolchains index: [../toolchains/INDEX.md](../toolchains/INDEX.md)
+- debuggers: [debuggers.md](debuggers.md)
+- real machines: [transfer.md](transfer.md)
 
 ## sources
-
-- VICE: https://vice-emu.sourceforge.io/
-- HOXS64: http://www.hoxs64.net/
-- CCS64: http://www.ccs64.com/
-- codebase64.net tools page: https://codebase64.net/doku.php?id=tools:start (CC BY-NC-SA 4.0)
+- VICE manual: https://vice-emu.sourceforge.io/vice_1.html
+- project page: https://www.hoxs64.net/
+- project page: http://www.ccs64.com/

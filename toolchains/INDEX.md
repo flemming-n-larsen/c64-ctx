@@ -7,12 +7,7 @@ source: tool-docs
 ## routes
 | need | read | notes |
 |---|---|---|
-| Run/debug a `.prg` on a PC | [vice.md](vice.md) | VICE emulator; autostart, monitor, command-line launch. |
-| ACME source → `.prg` → VICE | [acme-workflow.md](acme-workflow.md) | Uses `!to "out.prg", cbm`. |
-| KickAssembler source → `.prg` → VICE | [kickassembler-workflow.md](kickassembler-workflow.md) | JVM required; `java -jar KickAss.jar`. |
-| CA65 (cc65) source → `.prg` → VICE | [ca65-workflow.md](ca65-workflow.md) | Two-stage `ca65` + `ld65`. |
-| 64tass source → `.prg` → VICE | [64tass-workflow.md](64tass-workflow.md) | Single invocation; `--cbm-prg` for header. |
-| CBM Studio project shape | [cbm-studio.md](cbm-studio.md) | Project/workflow assumptions; routes to assembler reference. |
+| Build, run and find errors | [vice.md](vice.md) | Kick Assembler and VICE: options, monitor, stopwatch. |
 
 ## pages
 <!-- GENERATED:routes -->
@@ -22,7 +17,7 @@ _Every page in this domain is reached from `## routes` above._
 ## related
 | domain | read | why |
 |---|---|---|
-| Assemblers | [../asm/INDEX.md](../asm/INDEX.md) | Source-language reference for the four supported assemblers. |
+| Assembler | [../asm/INDEX.md](../asm/INDEX.md) | Kick Assembler, and how to read source for others. |
 | BASIC | [../basic/INDEX.md](../basic/INDEX.md) | BASIC SYS stub and loader patterns invoked by `.prg` files. |
 | Tasks | [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md) | Choosing program shape before building. |
 | Memory | [../memory/map.md](../memory/map.md) | Load addresses and safe code/data zones. |

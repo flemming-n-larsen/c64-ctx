@@ -2,32 +2,46 @@
 type: reference
 domain: tools
 granularity: transfer
-summary: "Moving files between a PC and real C64 hardware."
-keywords: [file transfer, Final Replay, Codenet, RR-net, real hardware]
+verified: links
+summary: "Get a program from the PC onto a real C64: network cartridges, Ultimate, SD card, disk."
+keywords: [file transfer, real hardware, Ultimate, REST API, RR-Net, Codenet, SD2IEC]
 ---
 
 ## facts
-- Final Replay and Codenet transfer files from PC to a real C64 over ethernet; requires a Retro Replay cartridge with RR-net expansion.
-- "Warpcopy" is mentioned alongside Final Replay as an alternative transfer method.
-- TMPView 1.3 converts native Turbo Assembler (TASM) source from a C64 disk image to PC-readable text for migration to a cross-assembler environment.
+- While you program, a network connection is the fastest way: the program is in the C64's memory a moment after it has been assembled.
+- For a last test use a real 1541 disk. Loaders and timing are different on everything else.
 
-## lookup — PC → C64
-| tool | author | requirement | notes |
-|---|---|---|---|
-| Final Replay + Codenet | Graham/Oxyron | Retro Replay cartridge + RR-net | Ethernet-based transfer. |
-
-## lookup — C64 → PC
-| tool | author | notes |
+## lookup
+| way | needs | how |
 |---|---|---|
-| TMPView 1.3 | Style | Converts TASM source to PC text; CSDB/Style64 release. |
+| Ultimate 64, Commodore 64 Ultimate, 1541 Ultimate-II+ | network | Send the program with one web request, below. The machine resets, loads it and runs it. |
+| [The Final Replay](https://www.oxyron.de/html/freplay.html) by Graham / Oxyron | Retro Replay cartridge with RR-Net | A ROM for the cartridge. Its CodeNet server takes programs from the PC; device 6 is a drive on the network. |
+| SD card | SD2IEC or an Ultimate | Copy the PRG or D64 to the card. SD2IEC is not a 1541: only the fast loaders its firmware knows work, all other code for the drive fails. |
+
+| request to an Ultimate | does |
+|---|---|
+| `POST /v1/runners:run_prg` | loads the PRG in the request and runs it |
+| `POST /v1/runners:load_prg` | loads it without running |
+| `POST /v1/runners:run_crt` | starts a cartridge file |
+| `GET /v1/info` | product and firmware version |
+
+With `curl`; the address is that of your own machine:
+
+```text
+curl --data-binary @demo.prg http://192.168.1.64/v1/runners:run_prg
+```
+
+## constraints
+- If the Ultimate has a network password, every request needs the header `X-Password`.
+
+## verification
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01. The programs have not been run. The requests are taken from the maker's documentation and have not been tried on a machine.
 
 ## links
-
-- native assemblers: [native-tools.md](native-tools.md)
-- toolchains: [../toolchains/INDEX.md](../toolchains/INDEX.md)
+- old source code from the C64 to the PC: [native-tools.md](native-tools.md)
+- disk images: [irq-loaders.md](irq-loaders.md)
 
 ## sources
-
-- Final Replay / Codenet: http://www.oxyron.de/html/freplay.html
-- TMPView 1.3: http://style64.org/release/tmpview-v1.3-style
-- codebase64.net tools page: https://codebase64.net/doku.php?id=tools:start (CC BY-NC-SA 4.0)
+- [REST API of the Ultimate](https://1541u-documentation.readthedocs.io/en/latest/api/api_calls.html), Gideon Zweijtzer
+- SD2IEC firmware: https://github.com/rkrajnc/sd2iec (README)
+- project page: https://www.oxyron.de/html/freplay.html

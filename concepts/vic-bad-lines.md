@@ -2,69 +2,166 @@
 type: reference
 domain: concepts
 granularity: atomic
-summary: "Bad-line condition, 40-cycle VIC bus takeover, and possible 40–43-cycle CPU delay."
-keywords: [bad lines, badline, cycle theft, DMA steal, YSCROLL]
+verified: vice
+summary: "When a line is a bad line, what it costs, and how to avoid or force one; tested."
+keywords: [bad lines, badline, cycle theft, DMA steal, YSCROLL, DEN]
 ---
 
 ## facts
-- A **bad line** is any raster line Y in the display window where `(Y AND $07) == YSCROLL` and DEN=1 (`$D011` bit 4).
-- On a bad line, the VIC-II takes the bus for 40 cycles to fetch the 40 character codes for that character row. On PAL, that takeover occupies cycles 15–54.
-- BA goes low three cycles before the takeover. A CPU read that reaches that boundary stalls, so the effective CPU delay is 40–43 cycles depending on instruction phase; the nominal PAL remainder is 23 cycles (63 − 40), not a guaranteed uninterrupted execution budget.
-- Display window: raster lines 48-247 (200 lines). With YSCROLL=3 (default), bad lines fall at 51, 59, 67, … one per character row = 25 bad lines per frame.
-- Sprite DMA steals additional cycles (independent of bad lines) on every raster line a sprite occupies; cycles stolen scale with the number of enabled sprites.
-- Setting DEN=0 (`$D011` bit 4 = 0) suppresses all bad lines; the display window shows border color, but sprites remain visible.
-- PAL border lines (0-47, 248-311) are never bad lines; full ~63 cycles are always available there.
+- On a bad line the VIC-II reads 40 character codes and 40 colors for the next eight lines. The CPU loses up to 43 cycles.
+- A line is a bad line when all of this is true:
+  1. it is one of the lines 48–247,
+  2. the lowest three bits of the line number equal YSCROLL, bits 0–2 of `$D011`,
+  3. the display was on (`$D011` bit 4) at some time in line 48 of this frame.
+- A normal screen has 25 bad lines for every value of YSCROLL. With the usual value 3 they are lines 51, 59, 67 … 243.
+- The comparison goes on all the time. A write to YSCROLL can therefore remove a bad line, move it, or make a new one.
 
-## lookup
+## lookup — one frame, screen part
+| program | bad lines | cycles lost |
+|---|---:|---:|
+| display on, YSCROLL 0, 1, 2 … 7 | 25 | 1,075 |
+| display off | 0 | 0 |
+| display on only in line 48 | 25 | 1,075 |
+| display on, but off in line 48 | 0 | 0 |
 
-| need | read | notes |
+## lookup — use
+| goal | how | page |
 |---|---|---|
-| `$D011` YSCROLL (bits 2-0) and DEN (bit 4) | [../io/vic-ii.md](../io/vic-ii.md) | YSCROLL sets which sub-line within a character row triggers a bad line |
-| Raster line position (`$D011` bit 7 + `$D012`) | [../io/vic-ii.md](../io/vic-ii.md) | Use to time YSCROLL changes between lines |
-| CPU cycle counts per instruction | [../cpu/6502/instruction-set.md](../cpu/6502/instruction-set.md) | Nominally 23 PAL bus-free cycles, with possible BA lead-in stall |
-| Raster interrupt setup | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | Fire IRQ before the bad line to change YSCROLL in time |
+| no bad lines, but sprites and raster bars | display off in line 48, on again from line 49 | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
+| no bad lines, nothing to show | display off all the time; the border then covers sprites too | [../vic/timing.md](../vic/timing.md) |
+| move the screen down | keep YSCROLL different from the line number | [../effects/fld.md](../effects/fld.md) |
+| new colors on every line | make every line a bad line | [../display-modes/fli.md](../display-modes/fli.md) |
+| free time beside the picture | work in lines 248–311 and 0–47 | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) |
+
+## examples
+The program measures the four rows of the table and all eight values of YSCROLL. It reaches `passed` only when every number is right:
+
+```kickass
+// When is a line a bad line? The timer counts what a whole screen costs.
+BasicUpstart2(start)
+//! run: cycles=8000000
+
+.const time = $fb
+
+* = $0810
+start:
+    sei
+    lda #$7f
+    sta $dc0d
+    lda $dc0d
+    lda #$ff
+    sta $dc04
+    sta $dc05
+again:
+    lda #$0b                    // display off in the whole frame
+    sta before
+    sta in48
+    sta after
+    jsr measure
+    lda time
+    sta none
+    lda time+1
+    sta none+1
+
+    ldx #7                      // display on, every value of YSCROLL: 25 bad lines
+yscroll:
+    txa
+    ora #$18
+    sta before
+    sta in48
+    sta after
+    jsr check25
+    dex
+    bpl yscroll
+
+    lda #$0b                    // display on only in line 48: still 25 bad lines
+    sta before
+    sta after
+    lda #$1b
+    sta in48
+    jsr check25
+
+    lda #$0b                    // display on, but not in line 48: no bad lines
+    sta in48
+    lda #$1b
+    sta after
+    jsr measure
+    jsr subtract
+    bne failed
+    lda time+1
+    bne failed
+passed:                         //! pal: line=256 hits>=10
+    jmp again
+failed:
+    inc $d020
+    jmp failed
+
+check25:
+    jsr measure
+    jsr subtract
+    cmp #<(25*43)
+    bne failed
+    lda time+1
+    cmp #>(25*43)
+    bne failed
+    rts
+
+measure:
+    lda #46
+!:  bit $d011
+    bmi !-
+    cmp $d012
+    bne !-
+    lda #$11
+    sta $dc0e
+    lda before: #0
+    sta $d011
+    .fill 62, NOP
+    lda in48: #0                // in line 48
+    sta $d011
+    .fill 26, NOP
+    lda after: #0               // in line 49
+    sta $d011
+    .fill 6000, NOP             // more than the rest of the screen
+    lda #0
+    sta $dc0e
+    lda $dc04
+    sta time
+    lda $dc05
+    sta time+1
+!:  bit $d011
+    bpl !-
+    rts
+
+subtract:
+    sec
+    lda none
+    sbc time
+    sta time
+    lda none+1
+    sbc time+1
+    sta time+1
+    lda time
+    rts
+
+none: .word 0
+```
 
 ## constraints
+- To avoid a bad line, YSCROLL MUST be changed before that line starts.
+- Switching the display off after line 48 does not stop the bad lines of that frame.
 
-- Cycle-exact code running inside the display window MUST account for the 40-cycle bus takeover and the possible 3-cycle pre-stall; budget against the per-cycle VIC schedule, not only a blanket 23-cycle remainder.
-- The bad line condition is evaluated at the START of the raster line; YSCROLL MUST be changed before that line begins — typically in a raster IRQ firing on the previous line.
-- Changing YSCROLL mid-frame to a value that does not match `(Y AND $07)` for the upcoming line suppresses that bad line but vertically shifts the display by 1 pixel; this is the basis of FLD (Flexible Line Distance) effects.
-- YSCROLL changes between bad lines shift character row alignment; unintended changes produce visible glitches.
-- Sprite DMA costs are additive: a line with both a bad line takeover and active sprite fetches has less CPU time again.
-- PAL frame budget (text mode, no sprites): the hardware performs 25 × 40 bad-line bus cycles per frame, leaving a nominal `312 × 63 − 25 × 40 = 18,656` cycles before instruction-boundary stalls and sprite DMA are considered.
-
-## techniques — avoiding or working around bad lines
-
-### 1. YSCROLL suppression (per-line)
-Fire a raster IRQ on line N−1. Write `$D011` with YSCROLL bits 2-0 set to any value ≠ `(N AND $07)`. Line N is no longer a bad line — the CPU gets the full ~63 cycles. Restore YSCROLL afterward to prevent permanent display shift. Requires cycle-exact IRQ placement (see stable raster below).
-
-### 2. FLD — Flexible Line Distance
-Apply YSCROLL suppression to multiple consecutive bad lines via a raster IRQ per line. With each suppressed bad line the character row is not advanced, stretching vertical row spacing. Used in vertical-scroller effects and row-distance manipulation. Restoring YSCROLL on a later line resumes normal character advancement.
-
-### 3. DEN=0 — sprite-only display
-Clear `$D011` bit 4 (DEN=0) for the entire frame or a region. No bad lines occur; the display window shows border color. Sprites are unaffected and remain visible. Gives full ~63 cycles on every line and is the standard strategy for effects that only use sprites, raster bars, or a plain background.
-
-### 4. Border area scheduling
-PAL lines 0-47 (top border) and 248-311 (bottom border): no display window active, no bad lines, full ~63 cycles each. ~64 lines × 63 cycles ≈ 4,000 free cycles per frame. Schedule bulk computation, table updates, or effect setup in these regions to leave display-area cycles for timing-sensitive work.
-
-### 5. Stable raster IRQ (prerequisite for techniques 1-2)
-A standard raster IRQ does not land at a known cycle within the line. The **double-IRQ** technique resolves this:
-1. First IRQ fires on the target line (rough alignment).
-2. Handler immediately re-arms the raster compare for the same or next line and returns.
-3. Second IRQ fires within a predictable narrow window.
-4. NOP padding after the second entry point aligns execution to the exact cycle.
-Without a stable raster, YSCROLL writes may land after VIC-II has already evaluated the bad line condition, making suppression unreliable.
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
+- Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on copies that write in line 47 instead of 48, and that expect 24 bad lines.
 
 ## links
-
-- VIC hub: [../vic/INDEX.md](../vic/INDEX.md)
-- VIC timing: [../vic/timing.md](../vic/timing.md)
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
-- raster interrupt: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- CPU instruction cycles: [../cpu/6502/instruction-set.md](../cpu/6502/instruction-set.md)
-- concepts index: [INDEX.md](INDEX.md)
+- a frame without bad lines: [../effects/no-bad-lines.md](../effects/no-bad-lines.md)
+- cycles per line, with sprites: [../vic/timing.md](../vic/timing.md)
+- registers: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-
-- upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
-- C64 OS: [VIC-II and FLI Timing](https://nacu.ca/post/flitiming2) — PAL bad-line bus cycles and 40–43-cycle CPU delay
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- background: Christian Bauer, [The MOS 6567/6569 video controller (VIC-II)](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

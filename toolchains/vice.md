@@ -1,83 +1,131 @@
 ---
 type: reference
 domain: toolchains
-granularity: emulator
-summary: "Run and debug a prg in VICE: autostart, monitor, command-line flags."
-keywords: [VICE, emulator workflow, autostart, monitor, debugging]
+granularity: recipe
+verified: vice
+summary: "Build with Kick Assembler, run in VICE, and find errors with the monitor; tested commands."
+keywords: [VICE, x64sc, build and run, monitor, breakpoint, trace, stopwatch, screenshot]
 ---
 
 ## facts
-- VICE (Versatile Commodore Emulator) is the reference C64 emulator on Windows, macOS, and Linux.
-- The C64 binary is `x64sc` (cycle-exact, preferred) or `x64` (faster, less accurate).
-- VICE accepts `.prg`, `.d64`, `.t64`, `.tap`, and `.crt` images as positional command-line arguments.
-- A `.prg` argument is autostarted: VICE loads it and issues `RUN` automatically.
-- Built-in monitor is opened with `Alt+M` (Windows/Linux) or `Cmd+H` (macOS), or with `-moncommands <file>` on launch.
-- Target version: VICE 3.7 or later.
-
-## sequence
-### Autostart a `.prg`
-1. Build a `.prg` with a 2-byte load-address header (see [../asm/common-patterns.md](../asm/common-patterns.md)).
-2. Launch: `x64sc out.prg`.
-3. VICE attaches the file as a virtual tape/disk and issues `RUN` once BASIC is ready.
-4. For a BASIC SYS stub at `$0801`, `RUN` enters machine code at the `SYS` target.
-
-### Manual load (no autostart)
-1. Launch `x64sc` with no positional argument.
-2. From the Commodore screen: `LOAD "OUT.PRG",8,1` (absolute-load to embedded address).
-3. Type `SYS <addr>` for `.prg` files whose load address is not `$0801`.
-
-### Debugging with the monitor
-1. Open the monitor (`Alt+M` / `Cmd+H`).
-2. Common commands: `g <addr>` (go), `z` (step), `n` (next), `bk <addr>` (breakpoint), `m <addr>` (memory), `d <addr>` (disassemble), `r` (registers).
-3. Resume with `x` (exit monitor) or `g`.
+- Build and run: `java -jar KickAss.jar -vicesymbols game.asm`, then `x64sc -moncommands game.vs game.prg`.
+- `x64sc` is the C64 that is exact to the cycle. The program starts by itself when its file is given.
+- The monitor stops the machine and shows memory, registers and the place of the raster beam. With `-vicesymbols` it knows your labels: write `.loop` for the label `loop`.
+- `.break` in the source becomes a breakpoint in the monitor, and `.break "if x == $10"` one with a condition.
 
 ## lookup
-| need | flag / command | notes |
-|---|---|---|
-| Autostart a file | positional arg | `x64sc out.prg` |
-| Force PAL/NTSC | `-pal` / `-ntsc` | Default is platform-dependent. |
-| Warp mode (no throttle) | `-warp` | Faster builds-and-test. |
-| Headless / batch testing | `-console` (no GUI), `-limitcycles N` | Useful for CI. |
-| Issue monitor commands at start | `-moncommands <file>` | File holds one command per line. |
-| JAM trap (illegal opcode) | `-monitor` | Drops to monitor on JAM. |
-| Record screen / video | `-recordvideo` | Format depends on FFmpeg support. |
-| Snapshot save/load | `-initbreak`, F10/F11 | Bind keys via settings. |
-| Attach disk image | `-8 image.d64` | Drive 8 default. |
-| Reset machine | monitor `reset` / `Alt+R` | Hard / soft reset. |
+### Options of `x64sc`
+| option | does |
+|---|---|
+| `-pal`, `-ntsc` | the video standard |
+| `-model c64c` | another C64. Also `c64`, `c64old`, `ntsc`, `drean`, `ultimax` |
+| `-sidmodel 8580` | the newer SID. `6581` is the old one |
+| `-default` | as a new installation, without your own settings |
+| `-8 game.d64` | a disk in drive 8 |
+| `-drive8truedrive` | the drive works as a real one. Fast loaders need it |
+| `-autostartprgmode 1` | puts the program straight into memory: quick, and no disk is changed |
+| `-warp` | as fast as the PC can |
+| `-limitcycles 5000000` | ends after so many cycles, with exit code 1 |
+| `-exitscreenshot s.png` | the last picture, when it ends |
+| `-keybuf x`, `-keybuf-after-load` | types after the program has loaded |
+| `-moncommands f.txt` | runs commands of the monitor at the start |
+| `-monlog`, `-monlogname log.txt` | writes what the monitor says to a file |
+| `-jamaction 5` | ends when the CPU hangs |
+| `-cart8`, `-cart16`, `-cartcrt` | starts a cartridge |
 
-## constraints
-- `x64` and `x64sc` differ in cycle accuracy; raster-effect or sprite/badline-sensitive code SHOULD be tested under `x64sc`.
-- Autostart only triggers when the positional argument is a single program/image; multiple files require manual `LOAD`.
-- A `.prg` load address outside `$0801` autostarts to its address only if the program is self-launching; otherwise the user MUST `SYS <addr>` after load.
-- Monitor breakpoints survive across reset but not across emulator restart; use `-moncommands` to script them.
-- VICE's exact behavior (kernel revision, keymaps, drive emulation) is outside the local source corpus and MUST be cited from the VICE manual when contested.
+### Commands of the monitor
+| command | does |
+|---|---|
+| `ll "game.vs"` | loads the labels |
+| `bk .loop` | stops at `loop` |
+| `bk .loop if X == $05` | stops only when X is 5 |
+| `watch store $0400` | stops when something writes to `$0400`. `load` is for reads |
+| `trace exec .loop` | does not stop, but writes a line each time |
+| `command 1 "sw"` | does this each time number 1 is reached |
+| `del 1`, `dis 1`, `en 1` | removes it, switches it off or on |
+| `r` | registers, raster line and cycle |
+| `m $0400 $0427` | memory |
+| `> $0400 01 02` | writes to memory |
+| `d .start` | the instructions there |
+| `io $d000` | the VIC-II in plain words. Also `$d400`, `$dc00`, `$dd00` |
+| `z`, `n` | one instruction. `n` runs a whole subroutine |
+| `sw reset`, `sw` | the stopwatch: sets it to 0, shows the cycles since |
+| `chis` | the last instructions that were run |
+| `scrsh "s.png" 2` | a picture of the screen |
+| `g`, `x` | goes on |
 
-## examples
-Launch a freshly built program in warp mode for fast iteration:
-```
-x64sc -warp -pal out.prg
-```
+### Time a piece of code without changing it
+Put this in a file for `-moncommands`. Each round then writes the number of cycles to the log.
 
-Launch with monitor commands scripted at start:
 ```
-x64sc -moncommands debug.txt out.prg
-```
-where `debug.txt` contains:
-```
-bk $080d
+ll "game.vs"
+trace exec .begin
+command 1 "sw reset"
+trace exec .end
+command 2 "sw"
 g
 ```
 
-## links
+One line of `trace` looks like this: raster line 255 and cycle 7, the instruction, the registers, and the cycles since the start.
 
-- common patterns: [../asm/common-patterns.md](../asm/common-patterns.md)
-- program entrypoints: [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md)
-- ACME workflow: [acme-workflow.md](acme-workflow.md)
-- KickAssembler workflow: [kickassembler-workflow.md](kickassembler-workflow.md)
-- CA65 workflow: [ca65-workflow.md](ca65-workflow.md)
-- 64tass workflow: [64tass-workflow.md](64tass-workflow.md)
+```
+#1 (Trace  exec 081b)  255/$0ff,   7/$07
+.C:081b  A2 32       LDX #$32       - A:FF X:00 Y:00 SP:f6 ..-..IZC    3082408
+```
+
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
+
+```kickass
+BasicUpstart2(start)
+//! run: cycles=6000000
+
+start:
+    TestInit()
+    jsr test_line               // below the picture: no bad lines
+
+begin:                          // measured by hand in the monitor: 251 cycles
+    ldx #50
+!:  dex
+    bne !-
+end:
+
+    Timed(routine)              // the same loop, measured by the program
+    Cycles(251, 251)
+    jsr test_frame
+passed:                         //! pal: line=100 hits>=100
+    jmp *-3
+
+routine: {
+    ldx #50
+!:  dex
+    bne !-
+    rts
+}
+
+#import "measure.asm"
+```
+
+## constraints
+- The monitor waits for you when it stops. In a script, use `trace` and not `bk`, or VICE never ends.
+- A test in a script needs about 3,000,000 cycles before the program starts.
+- On Windows, `x64sc` shows messages only when its output goes to a file.
+- `-autostartprgmode 1` starts with no disk. A program that loads more files needs them on a disk: see `.disk` in [../asm/kickassembler.md](../asm/kickassembler.md).
+- A program that works in VICE should also be tried on a real C64, or on one with the original chips rebuilt.
+
+## verification
+- Covers: the number of cycles in the example, measured in two ways.
+- The loop from `begin` to `end` was timed with the stopwatch as shown, and gave 251 each time. The program measures the same with its own code.
+- Tried once with VICE 3.11 on Windows: `ll`, `bk` with and without a condition, `watch`, `trace`, `command`, `sw`, `chis`, `del`, `dis`, `en`, `m`, `>`, `scrsh`, `d`, `io`, `r`, `g`, `.break`, `-keybuf`, `-limitcycles` and `-exitscreenshot`. The other commands are in the list that `help` gives, and the other options in `x64sc -help`.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that expects 250 cycles.
+
+## links
+- what the directives make: [../asm/kickassembler.md](../asm/kickassembler.md)
+- colors in screenshots: [../colors/palettes.md](../colors/palettes.md)
+- timing of interrupts: [../irq/stable-timing.md](../irq/stable-timing.md)
 
 ## sources
-
-- attribution: [../ATTRIBUTION.md](../ATTRIBUTION.md)
-- upstream: VICE manual (https://vice-emu.sourceforge.io/), `vice.pdf` distributed with each release.
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- manual: [VICE manual](https://vice-emu.sourceforge.io/vice_toc.html)
+- The code is this repository's own.

@@ -7,17 +7,15 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| SID register reference (all 29 registers) | [registers.md](registers.md) | Addresses, bit fields, CR breakdown, ATDCY rates |
-| Waveform behavior and caveats | [waveforms.md](waveforms.md) | Triangle/noise behavior, pulse-width limits, combined-waveform cautions |
-| Play a SID note (sequence) | [play-note.md](play-note.md) | Volume, freq, PW, ATDCY, SUREL, GATE on/off |
-| Calculate your own SID frequency values | [frequency-calculation.md](frequency-calculation.md) | Equal-temperament formula plus machine clock constants |
-| Note frequency register values (PAL A440) | [frequency-table.md](frequency-table.md) | 16-bit hex values across the octave range |
-| Note frequency register values (NTSC A440) | [ntsc-frequency-table.md](ntsc-frequency-table.md) | Common 6567R8 NTSC table with R56A caveat |
-| Detect SID chip revision at runtime | [model-detect.md](model-detect.md) | OSC3 readback distinguishes 6581 from 8580 |
-| Play digitized samples (digi) | [digi-samples.md](digi-samples.md) | $D418 volume-register 4-bit PCM; 6581 only |
-| Filter sweep | [filter-sweep.md](filter-sweep.md) | 11-bit cutoff sweep; LP/BP/HP mode selection |
-| Reduce external-input noise | [noise-reduction.md](noise-reduction.md) | Hardware and software mitigation routes for `AIN` noise |
-| Player-level music workflows | [../music/INDEX.md](../music/INDEX.md) | IRQ playback, music patterns, hard restart, and tune integration |
+| SID registers and bits | [registers.md](registers.md) | All 29, and what can be read back |
+| Waveforms, ring modulation, sync, mixed waveforms | [waveforms.md](waveforms.md) | Pictures from both SID models |
+| Attack, decay, sustain, release | [envelope.md](envelope.md) | All times in cycles and ms |
+| Play a note | [play-note.md](play-note.md) | Any voice, sounds from a table |
+| Note frequencies, PAL and NTSC | [frequency-table.md](frequency-table.md) | Tables, formula, choose by system |
+| 6581 or 8580? | [model-detect.md](model-detect.md) | 34 bytes |
+| Samples | [digi-samples.md](digi-samples.md) | 4 bits, 8000 per second, on both models |
+| Filter | [filter-sweep.md](filter-sweep.md) | Cutoff in Hz on both models, sweep |
+| Players and tunes | [../music/INDEX.md](../music/INDEX.md) | |
 
 ## pages
 <!-- GENERATED:routes -->
@@ -28,9 +26,8 @@ _Every page in this domain is reached from `## routes` above._
 | domain | read | why |
 |---|---|---|
 | I/O | [../io/INDEX.md](../io/INDEX.md) | SID lives at `$D400-$D7FF`; banking at `$D000` applies |
-| Memory | [../memory/io-area.md](../memory/io-area.md) | `$D000-$DFFF` window and banking context |
+| Memory | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | `$D000-$DFFF` window and banking context |
 | Music | [../music/INDEX.md](../music/INDEX.md) | Player/update-loop topics built on top of SID |
-| Colors | [../colors/INDEX.md](../colors/INDEX.md) | Screen blanking/dark display choices affect noise-mitigation recipes |
 | Tasks | [../tasks/INDEX.md](../tasks/INDEX.md) | Prerequisite recipes: raster interrupt setup |
 | Effects | [../effects/INDEX.md](../effects/INDEX.md) | Other demo/game effects (border, sprites, plasma, etc.) |
 | IRQ | [../irq/INDEX.md](../irq/INDEX.md) | IRQ/NMI timing and raster/timer setup for music players |

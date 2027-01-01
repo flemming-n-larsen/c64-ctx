@@ -2,70 +2,112 @@
 type: reference
 domain: basic
 granularity: concept
-summary: "How tokenized BASIC lines are stored as a linked list, and where the program starts."
-keywords: [program structure, line links, TXTTAB, tokenized storage]
+verified: vice
+summary: "How a BASIC program lies in memory, how lines are typed, and what makes BASIC faster."
+keywords: [program structure, line links, tokenized storage, BASIC speed, line numbers]
 ---
 
 ## facts
-- BASIC V2 stores tokenized program lines as a singly-linked list in RAM starting at `$0801` (default; pointer held in `TXTTAB` at `$002B`).
-- Each tokenized line on disk/RAM is `<2-byte next-line pointer> <2-byte line number, little-endian> <tokenized text bytes> $00`.
-- Line numbers MUST lie in the range `0`-`63999`.
-- Maximum input line length is 80 PETSCII characters (two 40-column screen lines).
-- Multiple statements on one line MUST be separated by `:`.
-- Direct (immediate) mode executes a statement the moment RETURN is pressed without a leading line number; program mode requires a line number and stores the line instead of running it.
+- A line with a number in front is stored; without one it runs at once.
+- Line numbers go from 0 to 63999. Blanks in the number are skipped: `10 1A=5` becomes line 101.
+- The screen editor takes 80 characters per line, two rows of the screen. The rest is lost without a message.
+- A number alone removes the line. Changing any line clears all variables.
+- `RUN` and `CLR` clear the variables, `NEW` also the program. See [keywords.md](keywords.md).
 
 ## lookup
-| element | shape | notes |
-|---|---|---|
-| line | `<num> <stmt> [: <stmt>]*` | `num` in `1..63999`, 80-char input limit |
-| statement separator | `:` | Chains statements on one line |
-| comment | `REM <text>` | Rest of line is plain text, not tokenized further |
-| direct-mode entry | `<stmt>` + RETURN | No line number; executes immediately |
-| program entry | `<num> <stmt>` + RETURN | Stored in linked list, not run |
-| run | `RUN` or `RUN <line>` | Starts at `<line>` if given, else first line |
-| list | `LIST`, `LIST <a>-<b>`, `LIST <a>-`, `LIST -<b>` | Display program text |
-| clear | `NEW` vs `CLR` | `NEW` wipes program + variables; `CLR` wipes variables only |
-| continue | `CONT` | Resume after `STOP`/error if no edits have occurred |
-| end program | `END` vs `STOP` | `END` exits silently; `STOP` prints `BREAK IN <line>` |
+| bytes | a line in memory |
+|---|---|
+| 2 | address of the next line, low byte first |
+| 2 | line number, low byte first |
+| 1 or more | the statements, with [tokens](tokens.md) |
+| 1 | 0, the end of the line |
 
-## constraints
-- Line numbers referenced by `GOTO`, `GOSUB`, `THEN`, and `ON` MUST match an existing stored line; a missing target raises `?UNDEF'D STATEMENT ERROR`.
-- Editing or typing any line invalidates `CONT`; resuming after a change is NOT supported.
-- Entering a line number with no text deletes that line from the linked list.
-- `REM` consumes the rest of the input line; a subsequent `:` does NOT terminate the comment, so statements after `REM` are unreachable.
-- Program text begins at `$0801` after a leading 2-byte `$00` linkage and MAY grow toward `$9FFF` minus string space and variable area.
-- Lines are stored in line-number order; the linked list is rebuilt on every change.
-- `NEW` resets `TXTTAB`, `VARTAB`, `ARYTAB`, `STREND`, and `FRETOP`; `CLR` resets only the variable pointers (`VARTAB`, `ARYTAB`, `STREND`, `FRETOP`).
+- The byte before the program, `$0800`, must be 0, or `RUN` gives a syntax error. The first line starts at `$0801`.
+- After the last line stand two zeros in place of an address.
 
-## examples
-Direct mode, single statement:
-```
-PRINT "HELLO"
+```basic
+10 REM A
+20 FOR I=2048 TO 2062:PRINT PEEK(I);:NEXT
 ```
 
-Program with multiple statements per line:
-```
-10 FOR I=1 TO 5 : PRINT I : NEXT
-20 END
+```screen
+ 0  9  8  10  0  143  32  65  0  39  8
+20  0  129  32
 ```
 
-Two-statement input loop using `IF`/`THEN`:
+If `$0800` is not 0:
+
+```basic
+10 PRINT 1
+POKE 2048,1
+RUN
 ```
-10 GET A$ : IF A$="" THEN 10
-20 PRINT "GOT ";A$
+
+```screen
+?SYNTAX  ERROR
 ```
+
+Blanks in a line number:
+
+```basic
+10 1A=5
+LIST
+```
+
+```screen
+101 A=5
+```
+
+## speed
+Measured in VICE on a PAL C64 with the display on. The loop itself, `FOR I=1 TO 1000:NEXT`, takes 1.0 ms per round and is taken off. The times vary by about 0.1 ms with the place of the variables.
+
+| statement | ms |
+|---|---:|
+| `A=.` (a point alone is 0) | 1.2 |
+| `A=K` | 1.5 |
+| `A=0` | 1.8 |
+| `A%=K%` | 1.8 |
+| `A=1234` | 5.3 |
+| `A=K*K` | 3.8 |
+| `A=K/K` | 4.1 |
+| `POKE P,0` | 2.6 |
+| `POKE 1024,0` | 6.7 |
+| `A=PEEK(1024)` | 6.7 |
+| `A=SIN(1)` | 29 |
+| `GOSUB` and `RETURN` | 1.9 |
+
+- Numbers in the program are read digit by digit every time. Put them in variables before the loop: `POKE P,0` is more than twice as fast as `POKE 1024,0`.
+- `NEXT` without a name is faster: `NEXT I` costs 0.35 ms more.
+- `GOTO` and `GOSUB` to an earlier line look from the first line. Put subroutines that are used often at the beginning.
+- Filling the screen with `POKE` takes 9 seconds; `PRINT CHR$(147)` clears it in 0.05. Anything per frame needs [machine code](machine-code-bridge.md).
+
+The same four loops as one program, in 60ths of a second per 1000:
+
+```basic cycles=18000000
+10 P=1024:K=1234
+20 T=TI:FOR I=1 TO 1000:NEXT:PRINT TI-T
+30 T=TI:FOR I=1 TO 1000:A=1234:NEXT:PRINT TI-T
+40 T=TI:FOR I=1 TO 1000:A=K:NEXT:PRINT TI-T
+50 T=TI:FOR I=1 TO 1000:POKE 1024,0:NEXT:PRINT TI-T
+60 T=TI:FOR I=1 TO 1000:POKE P,0:NEXT:PRINT TI-T
+```
+
+```screen
+ 62
+ 384
+ 148
+ 461
+ 218
+```
+
+## verification
+- Covers: every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. The other times in the table were measured the same way, with `TI` around 1000 rounds.
+- The test was seen to fail on a copy with line number 102.
 
 ## links
-
-- variables: [variables.md](variables.md)
-- keywords: [keywords.md](keywords.md)
-- I/O statements: [io.md](io.md)
-- example programs: [examples.md](examples.md)
-- zero page: [../memory/zero-page.md](../memory/zero-page.md)
+- where the program, variables and text end: [vectors.md](vectors.md)
+- variables in memory: [variables.md](variables.md)
+- the line `10 SYS 2061` in front of machine code: [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md)
 
 ## sources
-
-- local route: [../sources/INDEX.md](../sources/INDEX.md) (PRG 1982 — program structure)
-- BASIC workspace vectors: [vectors.md](vectors.md)
-- memory map: [../memory/map.md](../memory/map.md)
-- BASIC index: [INDEX.md](INDEX.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)

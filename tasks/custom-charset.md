@@ -2,77 +2,122 @@
 type: reference
 domain: tasks
 granularity: recipe
-summary: "Install a custom character set: copy from ROM, edit, and repoint the VIC-II."
-keywords: [custom charset, character set, charset base, 2KB alignment]
+verified: vice
+summary: "Copy the character ROM to RAM, change characters, and show them with `$D018`."
+keywords: [custom charset, own characters, character ROM, font]
 ---
 
-## sequence
-
-1. **Choose a destination address** — a 2 KB-aligned base within the active VIC bank. Default bank 0 has free RAM at `$2000`, `$2800`, `$3000`, `$3800`. The new base MUST be encoded in `$D018` bits 3-1 as `(base ÷ $0800)`.
-2. **Bank in character ROM at `$D000-$DFFF`** — clear bit 2 (`CHAREN`) of `$0001` so the CPU sees the char ROM instead of I/O. Disable interrupts with `SEI` first because the I/O area (CIA1/2, VIC-II, SID) is hidden during the copy.
-3. **Copy 2 KB from `$D000` to the chosen RAM base** — 8 bytes per character × 256 characters = 2048 bytes. Use an indirect-Y or self-modifying copy loop. The uppercase/graphics set lives at `$D000-$D7FF`; the lower/upper set lives at `$D800-$DFFF`.
-4. **Re-bank I/O** — set bit 2 of `$0001` (CHAREN=1) to restore I/O visibility at `$D000-$DFFF`. Then `CLI` (if it was set).
-5. **Modify glyph bytes in RAM** — each character is 8 bytes, one byte per scanline, MSB = leftmost pixel. The byte address for screen code `sc` line `n` is `base + sc*8 + n`. Multicolor character mode uses pixel pairs instead — see VIC-II MCM rules.
-6. **Point VIC-II at the new charset** — write `$D018` with the screen-RAM nybble preserved (bits 7-4) and the new character base in bits 3-1: `new = (existing & $F0) \| ((char_base / $0800) << 1)`.
+## facts
+- A character set is 256 characters of 8 bytes, 2048 bytes. Each byte is a line, bit 7 to the left.
+- Character number `n` starts at the address of the set + 8 × `n`. The number is the screen code.
+- The original characters are in ROM at `$D000`, seen with `$01` = `$33`. The set with lower case starts at `$D800`.
+- Bold letters need no drawing: every line OR the same line moved one dot to the right.
 
 ## lookup
-
-| need | read | notes |
-|---|---|---|
-| `$D018` memory pointer bit layout | [../io/vic-ii.md](../io/vic-ii.md) | VM=bits 7-4 (screen), CB=bits 3-1 (char/bitmap base) |
-| `$0001` processor-port bits, CHAREN behavior | [../io/processor-port.md](../io/processor-port.md) | Bit 2 = CHAREN; 0 = char ROM visible at `$D000-$DFFF` to CPU |
-| VIC bank select, ROM holes | [../io/cia2.md](../io/cia2.md) | Char ROM visible to VIC at `$1000-$1FFF` (bank 0) / `$9000-$9FFF` (bank 2) — use those addresses to keep stock charset for free |
-| Screen-code byte values | [../charset/screen-codes.md](../charset/screen-codes.md) | Glyph `sc` lives at `base + sc*8` |
-| Lowercase/uppercase mode switching at runtime | [../charset/petscii.md](../charset/petscii.md) | PETSCII `$0E`/`$8E` only flip the CB bits if `$D018` is set accordingly |
-| Memory-banking concept | [../concepts/memory-banking.md](../concepts/memory-banking.md) | Distinguish CPU view (via `$0001`) from VIC view (via `$DD00`) |
-
-## constraints
-
-- Code MUST place the charset base on a 2 KB boundary inside the active VIC bank; misaligned bases are silently masked by `$D018` bits 3-1.
-- Code MUST NOT place the new charset at `$1000-$1FFF` of bank 0 or `$9000-$9FFF` of bank 2 — the VIC reads char ROM there regardless of RAM content.
-- The `$D000-$DFFF` CPU window MUST have CHAREN cleared during the copy; this hides CIA1/2, VIC-II, and SID. Interrupts SHOULD be disabled (`SEI`) for the duration so the IRQ handler does not touch hidden I/O.
-- Code MUST restore CHAREN (bit 2 of `$0001`) and re-enable interrupts (`CLI`) immediately after the copy.
-- `$D018` writes MUST preserve the screen-RAM nybble (bits 7-4) unless the screen RAM is also being relocated; clobbering bits 7-4 moves the screen and the sprite pointer block with it.
-- Sprite pointers (`$07F8-$07FF` by default) MUST be re-pointed if the screen RAM moves with `$D018` bits 7-4.
-- Multicolor character mode (`$D016` bit 4 = 1) re-interprets each glyph byte as 4 pixel-pairs; cells with color-RAM bit 3 set use the multicolor palette, cells without it use single-color mode.
+| need | value |
+|---|---|
+| place of the set | `$D018` bits 1–3 = address in the VIC bank / `$0800` |
+| set at `$3000` | bits 1–3 = 6: `$D018` = `$1C` with the screen at `$0400` |
 
 ## examples
+![A line of bold text with a small balloon at each end](../images/custom-charset.png)
 
-Sequence in assembler pseudo-code, copying the lower/uppercase set from `$D800` to RAM at `$3000` and pointing VIC at it (assumes default VIC bank 0, screen at `$0400`):
+![The first letters enlarged](../images/custom-charset-zoom.png)
 
+
+```kickass
+BasicUpstart2(start)
+//! run: cycles=9000000
+
+.const CHARSET = $3000          // must be a multiple of $0800, not $1000-$1fff
+
+* = $0810
+start:
+    lda #147                    // clear the screen
+    jsr $ffd2
+// Copy the character ROM, 2048 bytes, and make every character bold on the way
+    sei                         // the I/O chips are gone while the ROM is seen
+    lda #$33
+    sta $01
+    ldx #0
+copy:
+    .for (var page = 0; page < 8; page++) {
+        lda $d000 + page * $100,x
+        lsr
+        ora $d000 + page * $100,x
+        sta CHARSET + page * $100,x
+    }
+    inx
+    bne copy
+    lda #$37
+    sta $01
+    cli
+
+// Draw an own character: screen code 0, "@"
+    ldx #7
+!:  lda balloon,x
+    sta CHARSET + 0 * 8,x
+    dex
+    bpl !-
+
+// Use it: bits 1-3 of $d018 are the character set address / $0800
+    lda $d018
+    and #%11110001
+    ora #(CHARSET / $0800) << 1
+    sta $d018
+
+// Show the text
+    ldx #0
+!:  lda text,x
+    sta $0400 + 12 * 40 + 4,x
+    inx
+    cpx #text_end - text
+    bne !-
+    sei                         // the picture is ready
+wait:
+    lda #251
+!:  cmp $d012
+    bne !-
+finished:                       //! pal: line=251 hits>=100
+                                //! image: pal=0b43d0bd3a07d3a8
+                                //! picture: images/custom-charset.png
+                                //! zoom: images/custom-charset-zoom.png from=images/custom-charset.png area=60,128,136,16 scale=4
+    lda $d012
+!:  cmp $d012
+    beq !-
+    jmp wait
+
+balloon:
+    .byte %00111100
+    .byte %01111110
+    .byte %01111110
+    .byte %01111110
+    .byte %00111100
+    .byte %00100100
+    .byte %00011000
+    .byte %00011000
+.encoding "screencode_upper"
+text: .text "@ OWN CHARACTERS, BOLD LETTERS @"
+text_end:
 ```
-SEI
-LDA $01 : PHA            ; save processor port
-AND #$FB : STA $01       ; CHAREN=0 → char ROM visible
 
-LDY #$00
-LDX #$08                 ; 8 pages
-LDA #$D8 : STA $FC       ; src hi
-LDA #$30 : STA $FE       ; dst hi
-LDA #$00 : STA $FB : STA $FD
+## constraints
+- The set MUST start at a multiple of `$0800` in the VIC's bank.
+- It MUST NOT be at `$1000` to `$1FFF` or `$9000` to `$9FFF`. The VIC sees the ROM there.
+- While the ROM is seen, the chips are gone: use `SEI`, and write `$37` back before `CLI`.
+- In multicolor text mode, two bits make one wide dot; see [../graphics/screen-modes.md](../graphics/screen-modes.md).
 
-@copy:
-  LDA ($FB),Y : STA ($FD),Y
-  INY : BNE @copy
-  INC $FC : INC $FE
-  DEX : BNE @copy
-
-PLA : STA $01            ; restore CHAREN (I/O visible again)
-LDA $D018 : AND #$F0
-ORA #$0C : STA $D018     ; CB = $3000 / $0800 = 6 → bits 3-1 = %110 → $0C
-CLI
-RTS
-```
+## verification
+- Covers: the picture, on PAL in VICE. Real hardware has not been run.
+- The picture was compared with a separate model that makes the bold letters from the character ROM: 0 wrong pixels.
+- `scripts/test-vice.ps1` runs the program. `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy without the shift that makes the letters bold.
 
 ## links
-
-- CIA2 / VIC bank: [../io/cia2.md](../io/cia2.md)
-- memory banking: [../concepts/memory-banking.md](../concepts/memory-banking.md)
-- bank switch task: [bank-switch-rom-ram.md](bank-switch-rom-ram.md)
+- `$01`: [bank-switch-rom-ram.md](bank-switch-rom-ram.md)
+- screen codes: [../charset/screen-codes.md](../charset/screen-codes.md)
+- characters as graphics: [../display-modes/char-matrix.md](../display-modes/char-matrix.md)
 
 ## sources
-
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
-- processor port: [../io/processor-port.md](../io/processor-port.md)
-- screen codes: [../charset/screen-codes.md](../charset/screen-codes.md)
-- task index: [INDEX.md](INDEX.md)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- The code is this repository's own.

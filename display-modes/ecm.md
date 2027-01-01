@@ -1,73 +1,111 @@
 ---
 type: reference
 domain: display-modes
-granularity: atomic
-summary: "Extended Color Mode: four background registers, 64 usable glyphs, and its game uses."
-keywords: [ECM, extended color mode, extended background, 64 glyphs]
+granularity: recipe
+verified: vice
+summary: "Extended Color Mode: a choice of four backgrounds for every character, with tested code."
+keywords: [ECM, extended color mode, extended background, 64 characters, D022, highlight, text window]
 ---
 
 ## facts
-- ECM (Extended Color Mode, also called Extended Background Color Mode) is the official VIC-II character-mode combination `ECM=1`, `BMM=0`, `MCM=0`.
-- In ECM, screen-code bits `7-6` select one of the four background registers `$D021`-`$D024`, while bits `5-0` select glyph `0-63` from the active character set.
-- Foreground color still comes from color RAM at `$D800+cell`, so ECM changes background selection rules without turning character mode into bitmap mode.
-- The practical trade-off is a hard `64`-glyph limit per charset, but the mode keeps a hires-style character look that modern game authors sometimes prefer over multicolor blockiness.
-- The linked Kodiak article is useful as modern-game context and examples of ECM-heavy presentation, not as a register-level hardware contract.
+- ECM is a text mode. Bits 6–7 of the screen code choose one of four background colors, and bits 0–5 the character.
+- It is on when bit 6 of `$D011` is 1, and bit 5 of `$D011` and bit 4 of `$D016` are 0. The example writes `$5B` and `$C8`.
+- Letter colors still come from color RAM, one per character. Pixels are as narrow as in normal text.
+- Only the first 64 characters can be shown, because two bits are used for the background. A character set needs 512 bytes.
+- A menu line can be highlighted by changing screen codes only, for example with `ORA #$40`.
 
-## sequence
+## pictures
+![The same words on blue, red, green and dark gray](../images/ecm.png)
 
-1. Preserve non-mode bits in `$D011` and `$D016`, especially scroll and display-enable state.
-2. Enable ECM by setting `$D011` bit `6`, clearing `$D011` bit `5`, and clearing `$D016` bit `4`.
-3. Select the VIC bank with CIA2 `$DD00` and point `$D018` at the intended screen RAM and character-set base.
-4. Fill screen RAM so bits `7-6` choose the background register and bits `5-0` choose the glyph number.
-5. Write foreground colors to color RAM and the four shared background colors to `$D021`-`$D024`.
-
-## lookup
-
-### Register and memory roles
-
-| item | role in ECM | notes |
-|---|---|---|
-| `$D011` bit `6` | `ECM` enable | MUST be `1` for ECM |
-| `$D011` bit `5` | `BMM` | MUST stay `0` for visible ECM |
-| `$D016` bit `4` | `MCM` | MUST stay `0` for visible ECM |
-| `$D021-$D024` | shared background colors | selected by screen-code bits `7-6` |
-| color RAM `$D800+cell` | foreground color | one nibble per character cell |
-| `$D018` | screen/charset base | same character-mode addressing rules as standard text mode |
-
-### Screen-code layout
-
-| bits `7-6` | bits `5-0` | result |
-|---|---|---|
-| `00` | `0-63` | use `$D021` and glyph `0-63` |
-| `01` | `0-63` | use `$D022` and glyph `0-63` |
-| `10` | `0-63` | use `$D023` and glyph `0-63` |
-| `11` | `0-63` | use `$D024` and glyph `0-63` |
-
-### Route map
-
-| need | read | notes |
-|---|---|---|
-| Official mode matrix and color-source table | [../graphics/screen-modes.md](../graphics/screen-modes.md) | Canonical local table for all `ECM/BMM/MCM` combinations. |
-| Raw VIC-II register ownership | [../io/vic-ii.md](../io/vic-ii.md) | `$D011`, `$D016`, `$D018`, and `$D021-$D024`. |
-| VIC-first mode routing | [../vic/screen-modes.md](../vic/screen-modes.md) | Places ECM beside the other official hardware modes. |
-| Charset preparation workflow | [../tasks/custom-charset.md](../tasks/custom-charset.md) | Useful when the `64`-glyph ECM limit is intentional. |
-| Interlaced ECM variant | [eci.md](eci.md) | ECI builds on ECM by alternating `$D021-$D024` between frames. |
+| screen codes | bits 7–6 | background | in the example | `A` is |
+|---|---|---|---|---|
+| 0–63 | `00` | `$D021` | ![blue](../images/color-6.png) blue | `$01` |
+| 64–127 | `01` | `$D022` | ![red](../images/color-2.png) red | `$41` |
+| 128–191 | `10` | `$D023` | ![green](../images/color-5.png) green | `$81` |
+| 192–255 | `11` | `$D024` | ![dark gray](../images/color-b.png) dark gray | `$C1` |
 
 ## constraints
-- ECM reduces the usable character set to `64` glyphs; screen codes `64-255` do not add new glyph shapes, they only change the selected background register.
-- Visible ECM requires `ECM=1`, `BMM=0`, `MCM=0`; the other `ECM=1` combinations are listed locally as illegal modes.
-- `$D018` addressing and CIA2 bank selection still apply exactly as in other character modes; ECM does not remove banking constraints.
-- Keep `PETSCII`, screen codes, and charset glyph indices separate when building content pipelines for ECM screens.
-- Treat modern-game examples as design inspiration only; exact hardware behavior should come from the cited local graphics and I/O pages.
+- Reversed characters (screen codes 128–255 in normal text) are not available. The codes give other backgrounds instead.
+- Together with bitmap or multicolor, ECM gives a black picture; see [../graphics/screen-modes.md](../graphics/screen-modes.md).
+
+## examples
+```kickass
+// Extended color mode: the same words on four backgrounds, chosen by bits 6-7 of the screen code.
+BasicUpstart2(start)
+//! run: cycles=5000000
+
+* = $0810
+start:
+    sei
+    ldx #0
+!:  lda #$20                        // clear the screen; white letters
+    sta $0400,x
+    sta $0500,x
+    sta $0600,x
+    sta $06e8,x
+    lda #1
+    sta $d800,x
+    sta $d900,x
+    sta $da00,x
+    sta $dae8,x
+    inx
+    bne !-
+    ldx #15
+copy:
+    lda text,x
+    sta $0400 + 5*40 + 12,x         // codes 0-63: background $d021
+    ora #%01000000
+    sta $0400 + 9*40 + 12,x         // codes 64-127: $d022
+    eor #%11000000
+    sta $0400 + 13*40 + 12,x        // codes 128-191: $d023
+    ora #%11000000
+    sta $0400 + 17*40 + 12,x        // codes 192-255: $d024
+    dex
+    bpl copy
+    lda #6
+    sta $d021
+    lda #2
+    sta $d022
+    lda #5
+    sta $d023
+    lda #11
+    sta $d024
+    lda #0
+    sta $d020
+    lda #$5b                        // ECM on, bitmap off
+    sta $d011
+    lda #$c8                        // multicolor off
+    sta $d016
+wait:
+    lda $d012                       // one complete picture in the new mode
+    bne wait
+    lda $d011
+    bmi wait
+!:  bit $d011
+    bpl !-
+!:  bit $d011
+    bmi !-
+shown:                          //! pal: line=0 hits>=1
+                                //! image: pal=ce778c2fbadb161e
+                                //! picture: images/ecm.png
+    nop
+    jmp *
+text:
+    .encoding "screencode_upper"
+    .text " COMMODORE  64  "
+```
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The picture was compared with a separate model that uses the character ROM: 0 wrong pixels.
+- The test was seen to fail on a copy with `$1B` in `$D011`, which is normal text.
 
 ## links
-
-- display-modes index: [INDEX.md](INDEX.md)
+- a pulsing menu line and moving water: [../effects/text-animation.md](../effects/text-animation.md)
+- all eight modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
+- own characters: [../tasks/custom-charset.md](../tasks/custom-charset.md)
+- registers: [../io/vic-ii.md](../io/vic-ii.md)
 
 ## sources
-
-- official mode table: [../graphics/screen-modes.md](../graphics/screen-modes.md)
-- VIC mode route: [../vic/screen-modes.md](../vic/screen-modes.md)
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
-- custom charset task: [../tasks/custom-charset.md](../tasks/custom-charset.md)
-- ECI: [eci.md](eci.md)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page. The code is this repository's own.

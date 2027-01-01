@@ -24,7 +24,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path $PSScriptRoot -Parent
 . (Join-Path $PSScriptRoot 'lib/markdown.ps1')
 
-$rootDocs = @('INDEX.md', 'README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'ROUTE.md', 'SYMBOLS.md')
+$rootDocs = @('INDEX.md', 'README.md', 'AGENTS.md', 'STYLE.md', 'ATTRIBUTION.md', 'PLAN.md', 'TOPICS.md', 'ROUTE.md', 'SYMBOLS.md')
 
 # A page listing this many distinct addresses is bulk data, not the place an
 # agent should be sent for one register. Without the cap, $D018 alone resolves

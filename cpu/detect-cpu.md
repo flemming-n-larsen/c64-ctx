@@ -1,62 +1,82 @@
 ---
 type: reference
 domain: cpu
-source: codebase64.net
-granularity: atomic
-summary: "Identify NMOS 6502, 65C02, or 65816 at runtime from opcode behavior differences."
-keywords: [CPU detection, 65C02, 65816, NMOS, runtime probe]
+granularity: recipe
+verified: vice
+summary: "Which CPU runs the program: a 6510, a 65C02 or a 65816, in 13 bytes."
+keywords: [detect CPU, 65C02, 65816, SuperCPU, 6510, 8500, 8502]
 ---
 
 ## facts
-- Opcode `$1A` is `INA` (increment accumulator) on 65C02 and 65816; treated as `NOP` on NMOS 6502/6510.
-- Opcode `$3A` is `DEC A` on 65C02/65816; also NOP on NMOS.
-- Instruction `XBA` (`$EB`) swaps the 65816 A register halves; acts as NOP on 65C02.
-- C64 and C128 ship with NMOS 6510/8502 (result 0).
-- Detection is useful for code that must run across multiple 6502-family platforms.
+- All original C64s have a 6510 or the later 8500, and they act the same. Only an accelerator such as the SuperCPU has another CPU: a 65816.
+- It matters for illegal opcodes: they do not exist on the 65816 and the 65C02. A program that uses them can say so instead of crashing.
+- The trick: opcode `$1A` adds 1 to A on the newer CPUs and does nothing on a 6510.
+- Opcode `$EB` then tells the two newer ones apart. On a 65816 it swaps A with a hidden second byte.
 
 ## lookup
+| routine | does | in | out | bytes | cycles |
+|---|---|---|---|---:|---:|
+| `detect` | which CPU |  | A = 0 and carry clear: 6510, 8500. Carry set: A = 1 is a 65C02, A = 2 a 65816 | 13 | 9 |
 
-### Detection routine return values
-| CPU | Carry | A | Notes |
-|---|---|---|---|
-| NMOS 6502 / 6510 / 8502 | Clear | 0 | Standard C64/C128 CPU |
-| CMOS 65C02 | Set | 1 | Enhanced instruction set |
-| WDC 65816 | Set | 2 | 16-bit capable; used in SNES, Apple IIGS |
+Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
 
-## sequence
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
 
-### Detection routine
-```asm
-detect_cpu
+```kickass
+BasicUpstart2(start)
+//! run: cycles=7000000
+
+* = $0810
+// Which CPU? Out: A = 0 and carry clear: 6510 or 8500. A = 1: 65C02. A = 2: 65816. Carry set for both.
+detect: {
     lda #0
-    !byte $1A            ; INA on 65C02/816; NOP on NMOS
+    .byte $1a                   // INC A on the newer ones, nothing on a 6510
     cmp #1
-    bcc nmos             ; A still 0 → NMOS
-
-    ; Distinguish 65C02 from 65816 via XBA
-    !byte $EB            ; XBA on 65816 (preserves A in B); NOP on 65C02
-    !byte $3A            ; DEC A on both C02 and 816
-    !byte $EB            ; XBA on 65816 restores saved A (=1)
-    !byte $1A            ; INA: 65C02 → A was 0 → A=1; 65816 → A was 1 → A=2
+    bcc old
+    .byte $eb                   // XBA on a 65816: A and B change places. Nothing on a 65C02
+    .byte $3a                   // DEC A
+    .byte $eb
+    .byte $1a                   // INC A
     sec
+old:
     rts
+}
+detect_end:
 
-nmos
-    clc
-    rts
+// ---- test ----
+.errorif detect_end - detect != 13, "size"
+start:
+    TestInit()
+    ldx #5
+    Timed(detect)
+    bcc !+
+    jmp test_failed
+!:  cmp #0
+    Equal()
+    cpx #5
+    Equal()
+    Cycles(9, 9)
+    jsr test_frame
+passed:                         //! pal: line=100 hits>=100
+    jmp *-3
+#import "measure.asm"
 ```
-Use `!byte` (ACME) or `.byte` (other assemblers) to emit opcodes the assembler doesn't know by mnemonic.
 
 ## constraints
-- The C64 always contains an NMOS 6510 (or 8500 in later revisions); this routine returns carry clear, A=0 on real hardware.
-- 65C02 extended opcodes (`INA`, `DEC A`, branch-always) are not available on the 6510; do not use in C64-only code.
-- `XBA` is a 65816-only instruction; on 65C02 it executes as a two-cycle NOP (`$EB`).
+- On a 6510, the three opcodes after the first test MUST NOT run: `$EB` is an `SBC #` there and takes the next byte with it.
+- A is changed, X and Y are not.
+
+## verification
+- Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
+- On a 6510 the test checks result, flags, X and cycles. The same routine was run once by hand in `xscpu64`, the SuperCPU of VICE: A = 2, carry set. The result for the 65C02 is from the source, because VICE has no C64 with that CPU.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy with the branch turned round.
 
 ## links
-
-- CPU identity and 6510 specifics: [6510.md](6510.md)
-- illegal opcodes (NMOS-only): [6502/illegal-opcodes.md](6502/illegal-opcodes.md)
+- opcodes that only the 6510 has: [6502/illegal-opcodes.md](6502/illegal-opcodes.md)
+- model of the SID: [../sid/model-detect.md](../sid/model-detect.md)
 
 ## sources
-
-- https://codebase64.net/doku.php?id=base:detect_cpu_type — CC BY-NC-SA 4.0 (author: Ullrich von Bassewitz)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- routine: Ullrich von Bassewitz, codebase64.net, [Detect CPU type](https://codebase64.net/doku.php?id=base:detect_cpu_type) — CC BY-NC-SA 4.0. Here in Kick Assembler.

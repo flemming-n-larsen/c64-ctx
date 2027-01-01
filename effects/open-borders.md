@@ -1,90 +1,263 @@
 ---
 type: reference
 domain: effects
-granularity: atomic
-summary: "Remove the top, bottom, or side borders, with timing and sprite-placement constraints."
-keywords: [open borders, border removal, side border, sprites in border]
+granularity: recipe
+verified: vice
+summary: "Open the top, bottom and side borders and show sprites there, with tested code."
+keywords: [open borders, border removal, side border, sprites in border, 24 rows, 38 columns]
 ---
 
 ## facts
-- The C64 border is drawn by the VIC-II whenever the display enable bit or column/row mode forces it.
-- Top and bottom borders are removed by switching between 25-line and 24-line mode at precise raster positions using `$D011`.
-- Side borders are removed by switching between 40-column and 38-column mode at precise horizontal positions using `$D016`.
-- Both tricks require raster interrupt precision; see [../irq/raster-interrupt.md](../irq/raster-interrupt.md) for IRQ setup.
+- The VIC-II closes the bottom border on raster line 251 with 25 rows (`$D011` bit 3 = 1) and on line 247 with 24 rows (bit 3 = 0).
+- Switch from 25 to 24 rows after line 247 and before line 251, and neither comparison closes the border. The bottom border stays open, and so does the top border of the next frame.
+- The side borders work the same way with 40 and 38 columns (`$D016` bit 3), but the switch must be made on every line, at an exact cycle.
+- An open border shows sprites. Text and bitmaps do not continue there: the VIC-II shows the byte at the last address of its bank (`$3FFF` in bank 0) in black. Set it to 0 for an empty border.
 
-## sequence — top/bottom border removal
+## lookup — which lines work for the top and bottom borders
+Raster interrupt line where `$D011` is changed, measured with the first example:
 
-1. Set up raster IRQ at line `$00` (before top border ends); see `raster-interrupt.md`.
-2. In the first IRQ handler: write `$D011 = $00` (24-line mode, display off for one line). This causes VIC-II to skip setting the bottom border flag.
-3. Immediately chain a second IRQ at raster `$FA` (last text line).
-4. In the second IRQ handler: write `$D011 = $1B` (25-line mode, display on). This restores normal display and closes the bottom border.
-5. Chain back to the first handler for the next frame.
+| change to 24 rows on line | result |
+|---|---|
+| 246, 247 | closed |
+| 248, 249, 250 | open |
+| 251, 252 | closed |
 
-## sequence — side border removal
+| change back to 25 rows on line | result |
+|---|---|
+| 252, and 0 or 246 in the next frame | open |
+| 247 or 251 | closed |
 
-1. Inside a cycle-exact raster IRQ (use stable raster; see [stable-raster.md](stable-raster.md)):
-2. Switch `$D016` from `$C8` (40-col) to `$C0` (38-col) at the right horizontal cycle to suppress the side border trigger.
-3. Switch `$D016` back to `$C8` within the same line before the display area begins.
-4. Repeat every raster line where side borders should be open.
+## facts — sprites
+- A sprite with Y = `n` is shown on raster lines `n+1` to `n+21`: Y = 20 gives lines 21–41, and Y = 253 gives lines 254–274.
+- Sprite Y has 8 bits, and a PAL frame has 312 lines. A sprite with a low Y in the top border therefore comes again at the bottom: Y = 20 also starts on line 277. Switch it off or move it before line 256.
 
-## lookup
-| register | value | effect |
-|---|---|---|
-| `$D011` | `$1B` | 25-line mode, display on (normal) |
-| `$D011` | `$00` | 24-line mode, display off (opens top/bottom border) |
-| `$D016` | `$C8` | 40-column mode (normal) |
-| `$D016` | `$C0` | 38-column mode (opens side borders when switched at right cycle) |
-| `$D012` | `$00` | Raster line trigger for first IRQ |
-| `$D012` | `$FA` | Raster line trigger for second IRQ (restore display) |
+## pictures
+| top and bottom open | side borders open too, on the sprite lines |
+|---|---|
+| ![A white sprite in the top border and a yellow one in the bottom border](../images/open-borders-top-bottom.png) | ![Eight colored sprites form a band across the full width, below the screen](../images/open-borders-sides.png) |
 
-## sprites in border regions
+In the left picture the white sprite can be seen again at the bottom edge. That is the second match of its Y value.
 
-The active screen border has priority over sprites, and `$D01B` does not change that. Sprite pixels in a border region are masked while that border is closed. Opening the relevant border reveals those pixels only where the VIC-II is still producing visible video rather than horizontal or vertical blanking.
+## examples
+Top and bottom border:
 
-The following ranges assume the standard 40-column, 25-row display window: X=`$18-$157` and raster lines `$33-$FA`. For a normal-height sprite at X≤`$164`, the first sprite row is displayed on the raster line after the value in its Y register. A sprite positioned to the right of `$164` can start on the matching raster because its X position has not yet passed when sprite display is enabled; such far-right placement needs separate cycle-level treatment.
+```kickass
+// Open the top and bottom borders and show a sprite in each.
+BasicUpstart2(start)
+//! run: cycles=8000000
 
-| border region | normal-height sprite placement | relation to the standard display window |
-|---|---|---|
-| Top border | Y=`$1E-$31` | The sprite overlaps the top border and the display window; Y=`$00-$1D` is fully above the display window. |
-| Bottom border | Y=`$E6-$F9` | The sprite overlaps the display window and bottom border; Y=`$FA` is the first position fully below the display window. |
-| Left border | X=`$01-$17` | The sprite overlaps the left border and display window; X=`$00` is fully left of the display window. |
-| Right border | X=`$141-$157` | The sprite overlaps the display window and right border; X=`$158` is the first position fully right of the display window. Set the corresponding `$D010` bit. |
+.const OPEN  = 249              // select 24 rows on this line
+.const CLOSE = 252              // back to 25 rows on this line
 
-For side border sprite placement: `$D010` bit n = 1 when sprite n X coordinate ≥ 256; combine low byte in `$D000+n×2`. See [../tasks/sprite-display.md](../tasks/sprite-display.md) for full sprite X setup.
+* = $0810
+start:
+    sei
+    lda #0
+    sta $3fff                   // the VIC shows this byte in the open border
+    ldx #62
+    lda #$ff
+!:  sta $3000,x                 // solid sprite
+    dex
+    bpl !-
+    lda #$c0
+    sta $07f8
+    sta $07f9
+    lda #100
+    sta $d000
+    sta $d002
+    lda #20                     // sprite 0: top border
+    sta $d001
+    lda #253                    // sprite 1: bottom border
+    sta $d003
+    lda #0
+    sta $d010
+    sta $d017
+    sta $d01d
+    lda #1
+    sta $d027
+    lda #7
+    sta $d028
+    lda #3
+    sta $d015
+    lda #$7f                    // CIA interrupt off, raster interrupt on
+    sta $dc0d
+    lda $dc0d
+    lda #<irq
+    sta $0314
+    lda #>irq
+    sta $0315
+    lda #OPEN
+    sta $d012
+    lda #$1b
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+    jmp *
 
-### PAL and NTSC differences
+irq:                            //! pal: line=249 hits>=100
+    asl $d019
+    lda #$13                    // 24 rows: line 251 no longer closes the border
+    sta $d011
+!:  lda $d012
+    cmp #CLOSE
+    bne !-
+    lda #$1b                    // 25 rows again, before line 247 of the next frame
+    sta $d011
+finished:                       //! pal: line=252 hits>=100
+                                //! image: pal=13eeeb364371b54e
+                                //! picture: images/open-borders-top-bottom.png
+    jmp $ea81
+```
 
-- The standard display-window coordinates above are common VIC-II coordinates; they do not by themselves describe how much opened border is visible in the output signal.
-- Codebase64's PAL monitor measurements call raster `$08` the earliest line known to be displayed by any monitor, which maps to sprite Y=`$07`. This is a best-case PAL extent, not a line guaranteed visible on every monitor or capture device.
-- PAL 6569/8565 has 312 raster lines. Because sprite Y is only 8 bits, Y=`$00-$37` can match once at the top of the frame and again on raster lines 256–311. A low-Y top-border sprite can therefore reappear near the bottom unless it is disabled or repositioned before the second match.
-- Common NTSC variants have only 262 or 263 raster lines, so only Y=`$00-$05` or `$00-$06` can match a second time. Conversely, a sprite beginning near Y=`$FA` reaches the end of an NTSC frame before all 21 rows can be generated; PAL has enough raster lines for the full normal-height sprite.
-- Horizontal and vertical blanking, and therefore the amount of an opened border that a monitor or capture device can show, differs by VIC-II variant. Border-opening code and claimed visible extents MUST be verified for the target chip; PAL timing is the normal baseline for scene demos in this repository.
+Side borders, inside the open bottom border. Eight sprites cover the full width:
+
+```kickass
+// Eight sprites across all of the opened bottom and side borders.
+BasicUpstart2(start)
+//! run: cycles=8000000
+
+.const LINE  = 247              // stable raster: irq1 here, irq2 on the next line
+.const SPRY  = 253              // sprite rows are shown on lines SPRY+1 to SPRY+21
+.const DELAY = 58
+
+* = $0810
+start:
+    sei
+    lda #$35
+    sta $01
+    lda #0
+    sta $3fff
+    sta $d017
+    sta $d020
+    ldx #62
+    lda #$ff
+!:  sta $3000,x
+    dex
+    bpl !-
+    ldx #7
+!:  lda #$c0
+    sta $07f8,x
+    txa
+    clc
+    adc #1
+    sta $d027,x
+    dex
+    bpl !-
+    ldx #15
+!:  lda positions,x
+    sta $d000,x
+    dex
+    bpl !-
+    lda #%11000001              // sprites 0, 6 and 7 have x above 255
+    sta $d010
+    lda #$ff
+    sta $d01d
+    sta $d015
+    lda #$7f
+    sta $dc0d
+    sta $dd0d
+    lda $dc0d
+    lda $dd0d
+    lda #<irq1
+    sta $fffe
+    lda #>irq1
+    sta $ffff
+    lda #LINE
+    sta $d012
+    lda #$1b
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    cli
+main:                           // instructions of different length, so jitter shows
+    inc $fb
+    bne main
+    inc $4000,x
+    jmp main
+
+positions:
+    .for (var i = 0; i < 8; i++) .byte <(i == 0 ? 480 : i*48-24), SPRY
+
+    .align $100
+irq1:
+    pha
+    txa
+    pha
+    lda #<irq2
+    sta $fffe
+    lda #>irq2
+    sta $ffff
+    inc $d012
+    asl $d019
+    tsx
+    cli
+    .fill 14, NOP
+irq2:
+    txs
+    ldx #8
+!:  dex
+    bne !-
+    bit $00
+    lda $d012
+    cmp $d012
+    beq stable
+stable:                         //! pal: line=249 cycle=3 hits>=100
+    lda #$13                    // line 249: 24 rows, opens the bottom border
+    sta $d011
+    ldx #DELAY
+!:  dex
+    bne !-
+    ldx #22
+open:
+    dec $d016                   // 6 cycles: 38 columns when the border would start
+    inc $d016                   // 6: 40 columns again
+    .fill 13, NOP               // 26
+    bit $00                     // 3
+    dex                         // 2
+    bne open                    // 3, total 46: eight sprites take the other 17
+    lda #$1b
+    sta $d011
+    lda #<irq1
+    sta $fffe
+    lda #>irq1
+    sta $ffff
+    lda #LINE
+    sta $d012
+    asl $d019
+finished:                       //! pal: line=275 hits>=100
+                                //! image: pal=5c32873d13957157
+                                //! picture: images/open-borders-sides.png
+    pla
+    tax
+    pla
+    rti
+```
 
 ## constraints
-- Timing MUST be cycle-exact for side border removal; imprecise timing produces artifacts.
-- Top/bottom trick requires two chained raster IRQs per frame.
-- Side border removal requires switching `$D016` back within the same raster line — any delay opens only part of the border.
-- `$D011` bit 7 is raster line 8 (MSB); writes to `$D011` affect raster comparison — account for this when chaining IRQs.
-- NTSC timing differs (65 cycles/line vs PAL 63); side border cycle positions must be adjusted.
-- These are PAL-measured values; verify on NTSC hardware or emulator with correct chip model.
+- The side border loop must take exactly one raster line. Eight sprites use 17 of the 63 cycles, so the loop above has 46. Another number of sprites needs another loop.
+- The first `DEC $D016` must also start at the right cycle. With `DELAY` 57 or 59 the side borders are not open on all lines.
+- Beside text, at most four sprites can be used: [../sprites/open-sides-over-text.md](../sprites/open-sides-over-text.md).
+- There are no bad lines below line 247, so the bottom border is the easiest place. In the text area, bad lines must be moved away first; see [fld.md](fld.md).
+- The timing is for PAL.
+
+## verification
+- Covers: PAL in VICE. NTSC and real hardware have not been run.
+- `scripts/test-vice.ps1` assembles and runs the examples. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The pictures were checked pixel by pixel before they were locked: background and sprites in the open areas, and sprites in both side borders on lines 254–274.
+- The tables come from runs of changed copies. The test does not repeat them.
+- The tests were seen to fail on copies with `OPEN` = 251 and `DELAY` = 59.
 
 ## links
-
-- sprites: [../sprites/INDEX.md](../sprites/INDEX.md)
-- sprite display: [../sprites/display.md](../sprites/display.md)
-- sprite techniques: [../sprites/advanced.md](../sprites/advanced.md)
-- tasks: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- effects: [stable-raster.md](stable-raster.md)
-- effects: [rasterbars.md](rasterbars.md)
-- io: [../io/vic-ii.md](../io/vic-ii.md)
-- concepts: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
-- concepts: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
-- VIC-II variants: [../vic/variants.md](../vic/variants.md)
+- stable raster: [../irq/stable-timing.md](../irq/stable-timing.md)
+- sprites at different heights in the side border: [dysp.md](dysp.md)
+- a large object from many sprites: [../sprites/big-objects.md](../sprites/big-objects.md)
+- sprite setup: [../sprites/display.md](../sprites/display.md)
+- screen geometry: [../concepts/screen-geometry.md](../concepts/screen-geometry.md)
 
 ## sources
-
-- codebase64.net: [Opening the Top and Bottom Borders](https://codebase64.net/doku.php?id=vic:opening_the_top_bottom_borders) — CC BY-NC-SA 4.0
-- codebase64.net: [Opening Up the Borders — A Further Explanation](https://codebase64.net/doku.php?id=vic:opening_up_the_borders_-_a_further_explanation) — CC BY-NC-SA 4.0
-- codebase64.net: [Visible Area](https://codebase64.net/doku.php?id=vic:visible_area) — PAL monitor-visible extent and sprite Y=`$07`
-- Codebase64: [Sprite Introduction](https://codebase.c64.org/doku.php?id=base:spriteintro) — priority and border layering
-- Christian Bauer: [The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf) — display-window coordinates, border priority, sprite Y timing, and VIC-II variant geometry
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples on this page. The code is this repository's own.
+- technique: Pasi Ojala, [C= Hacking 6](http://www.ffd2.com/fridge/chacking/c=hacking6.txt), "Opening the borders"
+- Christian Bauer: [The MOS 6567/6569 video controller (VIC-II) and its application in the Commodore 64](https://pc.sux.org/files/vic-article_html_engl_vic_article_1.pdf)

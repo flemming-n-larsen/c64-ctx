@@ -2,6 +2,7 @@
 type: reference
 domain: memory
 granularity: address-range
+verified: source
 summary: "Who owns which zero-page bytes and which are safe for user code."
 keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 ---
@@ -16,9 +17,12 @@ keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 | range | use | examples |
 |---|---|---|
 | `$0000-$0001` | 6510 port (DDR, data) | `D6510`, `R6510` — banking + cassette. |
-| `$0002-$008F` | BASIC interpreter workspace | `TXTTAB`, `VARTAB`, `ARYTAB`, `STREND`, `FRETOP`, `MEMSIZ`, `CHRGET`, `TXTPTR`. |
+| `$0002` | Unused | — |
+| `$0003-$008F` | BASIC interpreter workspace | `TXTTAB`, `VARTAB`, `ARYTAB`, `STREND`, `FRETOP`, `MEMSIZ`, `CHRGET`, `TXTPTR`. |
 | `$0090-$00BF` | KERNAL I/O / file / tape / serial workspace | `STATUS`, `FNLEN`, `LA`, `SA`, `FA`, `FNADR`. |
-| `$00C0-$00FF` | KERNAL editor, keyboard, RS-232, screen workspace | `LSTX`, `NDX`, `PNT`, `PNTR`, `TBLX`, `RIBUF`, `ROBUF`. |
+| `$00C0-$00FA` | KERNAL editor, keyboard, RS-232, screen workspace | `LSTX`, `NDX`, `PNT`, `PNTR`, `TBLX`, `RIBUF`, `ROBUF`. |
+| `$00FB-$00FE` | Free for user programs | — |
+| `$00FF` | BASIC, first byte of the number-to-text work area | Continues to `$010A`. |
 | `$0100-$01FF` | 6502 stack page | Pushed by `JSR`, `PHA`, `PHP`, IRQ/BRK/NMI. |
 
 ## lookup — KERNAL workspace `$0090-$00FF`
@@ -26,8 +30,8 @@ keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 |---:|---|---|
 | `$0090` | `STATUS` | I/O status word from KERNAL routines. |
 | `$0091` | `STKEY` | RUN/STOP column flag. |
-| `$0094` | `DFLTN` | Default input device (0 = keyboard). |
-| `$0095` | `DFLTO` | Default output device (3 = screen). |
+| `$0099` | `DFLTN` | Default input device (0 = keyboard). |
+| `$009A` | `DFLTO` | Default output device (3 = screen). |
 | `$00A0-$00A2` | `TIME` | Jiffy clock (60 Hz, 3-byte counter, high byte first). |
 | `$00B7` | `FNLEN` | Filename length. |
 | `$00B8` | `LA` | Current logical file number. |
@@ -45,10 +49,14 @@ keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 | `$00FB-$00FE` | (free) | Conventionally free for user ML code. |
 
 ## constraints
-- Code MUST avoid clobbering BASIC `$0002-$008F` while the BASIC interpreter is active.
+- Code MUST avoid clobbering BASIC `$0003-$008F` while the BASIC interpreter is active.
 - Code SHOULD prefer `$00FB-$00FE` and `$0002` for short-lived ML scratch when BASIC/KERNAL remain in use.
 - Code that calls KERNAL routines SHOULD assume any KERNAL workspace zero-page field may be read or modified during the call.
 - Code that disables the KERNAL IRQ scan or takes over `CINV` (`$0314`) MAY reuse keyboard/screen workspace at the cost of losing those services.
+
+## verification
+- `scripts/test-sources.ps1` compares with mist64/c64ref at commit `d9e288a9`: start address of every named symbol in the KERNAL workspace table.
+- `$0002` unused and `$00FB-$00FE` free for user programs were read in `c64mem_prg.txt`.
 
 ## links
 
@@ -59,4 +67,6 @@ keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 ## sources
 
 - memory symbols: [symbols.md](symbols.md)
-- concept: [../concepts/zero-page.md](../concepts/zero-page.md)
+- c64ref: [c64mem/symbols.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/symbols.txt)
+- c64ref: [c64mem/c64mem_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_prg.txt)
+- The allocation table and the `use` column were read against `c64mem_prg.txt`.

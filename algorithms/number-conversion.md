@@ -1,105 +1,401 @@
 ---
 type: reference
 domain: algorithms
-granularity: atomic
-summary: "Convert between hex, decimal and strings, plus sign extension and bit reversal."
-keywords: [number conversion, hex to decimal, int to string, bit reversal]
+granularity: recipe
+verified: vice
+summary: "Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed."
+keywords: [decimal, hexadecimal, BCD, number to text, text to number, bit reversal]
 ---
 
 ## facts
-- Hex→decimal conversion is non-trivial on 6502 because the CPU has no native decimal-to-ASCII path; BCD mode (`SED`) helps for binary→BCD.
-- The most common need is converting a value in A/X to a printable decimal or hex string.
-- Hexadecimal characters 0–9 map to PETSCII $30–$39; A–F map to $41–$46 (uppercase) or $61–$66 (lowercase).
-- Bit reversal (LSB↔MSB) is done with a 256-byte reverse table or via 8 `ROL`/`ROR` shift pairs.
-- Sign extension widening (8-bit signed → 16-bit) uses `BPL`/`DEX` — see [../math/add-sub.md](../math/add-sub.md).
+- The digits 0 to 9 are `$30`–`$39` both in PETSCII and as screen codes. So `ORA #$30` or `ADC #'0'` makes a digit for `CHROUT` and for the screen.
+- The letters are not the same: A is `$41` in PETSCII and `$01` as a screen code. The `.encoding` line decides which ones `hex8` returns.
+- Subtraction is the simplest way to decimal digits: count how often 100 fits, then 10. It needs no division.
+- The decimal mode of the 6502 doubles BCD numbers. `bcd16` shifts the number in from the top, one bit at a time. It always takes the same time.
+- Points that only are added and shown are best kept in decimal all the time: see [../game/scoring.md](../game/scoring.md).
 
 ## lookup
-| conversion | direction | method | notes |
-|---|---|---|---|
-| 8-bit → 2-char hex string | binary → ASCII | mask + table or `AND`+`ORA`+adjust | 2 characters |
-| 16-bit → 4-char hex string | binary → ASCII | 4 × nibble conversions | high byte first |
-| 8-bit → 3-char decimal | binary → BCD | `SED` + double-dabble or subtract-tens | BCD mode |
-| 16-bit → 5-char decimal | binary → BCD | extended subtract-tens | 0–65535 |
-| 32-bit → 10-char decimal | binary → BCD | extended algorithm | 0–4294967295 |
-| Hex string → 8-bit | ASCII → binary | subtract $30, adjust for A–F | |
-| int16/uint16 → decimal string | binary → PETSCII | repeated subtraction + ASCII offset | |
-| Bit reversal 8-bit | bitwise | 8 `ROL`/`ROR` pairs or 256-byte table | |
-| Sign extension 8→16 | binary | see [../math/add-sub.md](../math/add-sub.md) | |
+| routine | does | in | out | bytes | cycles |
+|---|---|---|---|---:|---:|
+| `dec8` | A as three digits | A | X, Y, A: hundreds, tens, ones | 21 | 24–94 |
+| `dec16` | 16 bits as five digits | `num` | `text` | 53 | 162–1282 |
+| `bcd16` | 16 bits as BCD | `num` | `bcd`, 3 bytes | 44 | 739 |
+| `number` | digits as a number | `text`, X = first place | `num`, X = place after the digits | 53 | 401–409 |
+| `hex8` | A as two hexadecimal digits | A | A high, X low | 34 | 31 |
+| `reverse` | bit 7 becomes bit 0 and so on | A | A | 10 | 84 |
 
-PETSCII digit offsets:
-| char | PETSCII | screen code |
-|---|---|---|
-| `'0'` | $30 | $00 |
-| `'9'` | $39 | $09 |
-| `'A'` | $41 | $01 |
-| `'F'` | $46 | $06 |
+Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
 
-## sequence
-8-bit value in A → 2 hex PETSCII characters (hi nibble then lo nibble):
-```
-    PHA
-    LSR
-    LSR
-    LSR
-    LSR           ; hi nibble in bits 3..0
-    JSR nibble_to_hex
-    STA hex_hi
-    PLA
-    AND #$0F      ; lo nibble
-    JSR nibble_to_hex
-    STA hex_lo
-    RTS
+`number` was measured with five digits.
 
-nibble_to_hex:
-    CMP #10
-    BCC digit     ; 0–9: add $30
-    ADC #6        ; A–F: skip $3A–$40 ($39+7=$40, but need $41, so add 6 more)
+| character | PETSCII | screen code |
+|---|---:|---:|
+| 0–9 | `$30`–`$39` | `$30`–`$39` |
+| A–F, unshifted keys | `$41`–`$46` | `$01`–`$06` |
+
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
+
+```kickass
+BasicUpstart2(start)
+//! run: cycles=191000000
+
+.const num = $fb                // 16-bit number, low byte first
+.const tmp = $fd
+
+* = $0810
+// A as decimal digits: hundreds in X, tens in Y, ones in A
+dec8: {
+    ldx #'0'-1
+    sec
+!:  inx
+    sbc #100
+    bcs !-
+    adc #100
+    ldy #'0'-1
+    sec
+!:  iny
+    sbc #10
+    bcs !-
+    adc #10+'0'
+    rts
+}
+dec8_end:
+
+// num as five decimal digits in text. Changes num.
+dec16: {
+    ldx #0
 digit:
-    ADC #$30
-    RTS
-```
+    ldy #'0'
+subtract:
+    lda num
+    sec
+    sbc low,x
+    sta tmp
+    lda num+1
+    sbc high,x
+    bcc done
+    sta num+1
+    lda tmp
+    sta num
+    iny
+    bne subtract
+done:
+    tya
+    sta text,x
+    inx
+    cpx #4
+    bne digit
+    lda num
+    ora #'0'
+    sta text+4
+    rts
+low:  .byte <10000, <1000, <100, <10
+high: .byte >10000, >1000, >100, >10
+}
+dec16_end:
 
-8-bit binary → 3-digit decimal string (BCD mode):
-```
-    SED           ; decimal mode
-    LDX #0        ; result BCD low
-    LDY #0        ; result BCD high
-    CLC
-    ADC #0        ; re-add in BCD (trick: convert via double-dabble)
-    CLD           ; exit decimal mode
-    ; unpack BCD nibbles to ASCII
-```
+// num as BCD: 5 digits in bcd, lowest byte first. Changes num.
+bcd16: {
+    lda #0
+    sta bcd
+    sta bcd+1
+    sta bcd+2
+    ldx #16
+    sed
+next:
+    asl num
+    rol num+1
+    lda bcd                     // bcd = 2 * bcd + the next bit
+    adc bcd
+    sta bcd
+    lda bcd+1
+    adc bcd+1
+    sta bcd+1
+    rol bcd+2                   // the highest digit is at most 6
+    dex
+    bne next
+    cld
+    rts
+}
+bcd16_end:
 
-Bit reversal 8-bit (A → bit-reversed A), no table:
-```
-    LDX #8
-    LDY #0
-rev_loop:
-    LSR          ; shift A right into carry
-    ROL Y        ; rotate carry into Y from left
-    DEX
-    BNE rev_loop
-    TYA          ; Y = reversed byte
+// Decimal digits at text,x as a number in num. Stops at the first character that is not a digit.
+number: {
+    lda #0
+    sta num
+    sta num+1
+next:
+    lda text,x
+    sec
+    sbc #'0'
+    cmp #10
+    bcs done
+    pha
+    lda num                     // num = 10 * num
+    ldy num+1
+    asl
+    rol num+1
+    asl
+    rol num+1
+    adc num
+    sta num
+    tya
+    adc num+1
+    asl num
+    rol
+    sta num+1
+    pla
+    clc                         // + the digit
+    adc num
+    sta num
+    bcc !+
+    inc num+1
+!:  inx
+    bne next
+done:
+    rts
+}
+number_end:
+
+// A as two hexadecimal digits: high in A, low in X
+hex8: {
+    pha
+    and #15
+    tax
+    lda digits,x
+    tax
+    pla
+    lsr
+    lsr
+    lsr
+    lsr
+    tay
+    lda digits,y
+    rts
+.encoding "screencode_mixed"
+digits: .text "0123456789abcdef"
+}
+hex8_end:
+
+// The bits of A in opposite order
+reverse: {
+    sta tmp
+    lda #1                      // the 1 falls out after 8 bits
+!:  lsr tmp
+    rol
+    bcc !-
+    rts
+}
+reverse_end:
+
+text: .fill 6, 0                // the last one ends the number
+bcd:  .fill 3, 0
+
+// ---- test ----
+.const n = $02
+.const count = $04              // five decimal digits, counted by hand
+.errorif dec8_end - dec8 != 21, "size"
+.errorif dec16_end - dec16 != 53, "size"
+.errorif bcd16_end - bcd16 != 44, "size"
+.errorif number_end - number != 53, "size"
+.errorif hex8_end - hex8 != 34, "size"
+.errorif reverse_end - reverse != 10, "size"
+
+start:
+    TestInit()
+    jsr zero
+all8:
+    lda n
+    Timed(dec8)
+    cmp count+4
+    Equal()
+    cpx count+2
+    Equal()
+    cpy count+3
+    Equal()
+    jsr one_more
+    lda n
+    bne all8
+    Cycles(24, 94)
+
+    jsr zero
+all16:
+    jsr load
+    Timed(dec16)
+    ldx #4
+!:  lda text,x
+    cmp count,x
+    Equal()
+    dex
+    bpl !-
+    jsr one_more
+    bne all16
+    Cycles(162, 1282)
+
+    jsr zero
+allbcd:
+    jsr load
+    Timed(bcd16)
+    lda count+4
+    ldx count+3
+    ldy #0
+    jsr pair
+    lda count+2
+    ldx count+1
+    iny
+    jsr pair
+    lda count
+    ldx #'0'
+    iny
+    jsr pair
+    jsr one_more
+    bne allbcd
+    Cycles(739, 739)
+
+    jsr zero
+alltext:
+    ldx #4
+!:  lda count,x
+    sta text,x
+    dex
+    bpl !-
+    ldx #0
+    Timed(number)
+    cpx #5
+    Equal()
+    lda num
+    cmp n
+    Equal()
+    lda num+1
+    cmp n+1
+    Equal()
+    jsr one_more
+    bne alltext
+    Cycles(401, 409)
+
+    ldy #0
+allhex:
+    sty n
+    tya
+    Timed(hex8)
+    cmp high_digit,y            // Y is the high digit now
+    Equal()
+    sty n+1
+    stx count
+    lda n
+    and #15
+    tax
+    lda high_digit,x
+    cmp count
+    Equal()
+    tya
+    asl
+    asl
+    asl
+    asl
+    sta count
+    txa
+    ora count
+    cmp n
+    Equal()
+    ldy n
+    iny
+    bne allhex
+    Cycles(31, 31)
+
+    ldx #0
+allbits:
+    txa
+    Timed(reverse)
+    cmp reversed,x
+    Equal()
+    inx
+    bne allbits
+    Cycles(84, 84)
+    jsr test_frame
+passed:                         //! pal: line=100 hits>=100
+    jmp *-3
+
+zero:
+    lda #0
+    sta n
+    sta n+1
+    lda #'0'
+    ldx #4
+!:  sta count,x
+    dex
+    bpl !-
+    rts
+load:
+    lda n
+    sta num
+    lda n+1
+    sta num+1
+    rts
+one_more: {                     // Z = 1 after 65535
+    ldx #4
+next:
+    inc count,x
+    lda count,x
+    cmp #'9'+1
+    bne done
+    lda #'0'
+    sta count,x
+    dex
+    bpl next
+done:
+    inc n
+    bne !+
+    inc n+1
+!:  lda n
+    ora n+1
+    rts
+}
+pair: {                         // digits X and A must be the BCD byte Y
+    and #15
+    sta low
+    txa
+    asl
+    asl
+    asl
+    asl
+    ora low: #0
+    cmp bcd,y
+    Equal()
+    rts
+}
+high_digit: .text "0123456789abcdef"
+.function mirror(b) {
+    .var r = 0
+    .for (var i = 0; i < 8; i++) .if ((b & (1 << i)) != 0) .eval r = r | (128 >> i)
+    .return r
+}
+reversed: .fill 256, mirror(i)
+
+#import "measure.asm"
 ```
 
 ## constraints
-- `SED` (BCD mode) affects only `ADC`/`SBC`; `INC`/`DEC`/`ROL`/`ROR` are not BCD-aware. MUST `CLD` before returning to binary arithmetic.
-- The nibble-to-hex routine relies on the `ADC` carrying correctly; do NOT use the version above in BCD mode.
-- Hex-string-to-binary MUST handle both uppercase (A–F = $41–$46) and lowercase (a–f = $61–$66) input if parsing user strings.
-- 32-bit decimal conversion requires 10 result bytes and may take 200–500 cycles; not suitable for per-frame conversion.
+- Decimal mode: the KERNAL interrupt starts with the flag as it is on a 6510, so an own interrupt routine that adds MUST begin with `CLD`, or `bcd16` must run with `SEI`.
+- `number` does not check that the number fits: more than 65535 starts over from 0.
+- `number` MUST find a character that is not a digit after the last one.
+- `dec16` and `bcd16` leave 0 or a rest in `num`. Keep a copy when the number is needed again.
+- To reverse many bytes, a table of 256 bytes is faster: `LDA table,X` takes 4 cycles.
+
+## verification
+- Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
+- `dec8`, `hex8` and `reverse`: all 256 values. `dec16`, `bcd16` and `number`: all 65536 values, against five digits that count along.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy where text to number multiplies wrongly.
 
 ## links
-
-- math: [../math/fixed-point.md](../math/fixed-point.md)
-- math: [../math/add-sub.md](../math/add-sub.md)
-- charset: [../charset/INDEX.md](../charset/INDEX.md)
+- 32-bit numbers: [number-32bit.md](number-32bit.md)
+- points: [../game/scoring.md](../game/scoring.md)
+- text on the screen: [../tasks/print-to-screen.md](../tasks/print-to-screen.md)
+- division by 10: [../math/divide.md](../math/divide.md)
+- signed numbers with more bits: [../math/add-sub.md](../math/add-sub.md)
 
 ## sources
-
-- codebase64.net: [Hexadecimal to decimal conversion](https://codebase64.net/doku.php?id=base:hexadecimal_to_decimal_conversion) — CC BY-NC-SA 4.0
-- codebase64.net: [Decimal to hexadecimal conversion](https://codebase64.net/doku.php?id=base:decimal_to_hexadecimal_conversion) — CC BY-NC-SA 4.0
-- codebase64.net: [8-bit to hexadecimal conversion](https://codebase64.net/doku.php?id=base:8_bit_to_hexadecimal_conversion) — CC BY-NC-SA 4.0
-- codebase64.net: [32-bit hexadecimal to decimal conversion](https://codebase64.net/doku.php?id=base:32_bit_hexadecimal_to_decimal_conversion) — CC BY-NC-SA 4.0
-- codebase64.net: [int16 and uint16 conversion to string](https://codebase64.net/doku.php?id=base:int16_and_uint16_conversion_to_string) — CC BY-NC-SA 4.0
-- codebase64.net: [Sign extension](https://codebase64.net/doku.php?id=base:sign_extension) — CC BY-NC-SA 4.0
-- codebase64.net: [Reversing bits in a byte](https://codebase64.net/doku.php?id=base:reversing_bits_in_a_byte) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) and [../scripts/lib/measure.asm](../scripts/lib/measure.asm), run against the example on this page.
+- The code is this repository's own.

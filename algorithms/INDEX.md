@@ -7,15 +7,20 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| Sort an array of values | [sort.md](sort.md) | Bubble, shell, quicksort — 8-bit and 16-bit elements |
-| Pseudo-random number generator | [rng.md](rng.md) | LFSR, xorshift, tinyrand; X-ABC detail → [../effects/rng.md](../effects/rng.md) |
-| Convert between hex and decimal | [number-conversion.md](number-conversion.md) | Hex↔decimal, int→string, sign extension, bit reversal |
-| Compress or decompress data | [compression.md](compression.md) | RLE, LZW, LZ77/LZMPI, dictionary; benchmark summary |
-| 3D rotation, perspective, backface culling | [3d-math.md](3d-math.md) | Matrix math; cross-reference [../effects/vectors.md](../effects/vectors.md) for rendering |
+| Sort bytes | [sort.md](sort.md) | Insertion, Shell and counting sort with cycles for 16, 64 and 255 bytes |
+| Random numbers | [rng.md](rng.md) | 8 and 16 bit shift registers, xorshift, a fair range, a start value; longer row → [../effects/rng.md](../effects/rng.md) |
+| Numbers as text and back | [number-conversion.md](number-conversion.md) | Decimal, BCD, hexadecimal, text to number, bits reversed |
+| Pack and unpack data | [compression.md](compression.md) | RLE and LZ, with packers in Kick Assembler script |
+| Draw a line | [line.md](line.md) | Bresenham in a picture of characters |
+| Turn and show an object in 3D | [3d-math.md](3d-math.md) | Turning cube, perspective, hidden sides |
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| 32-bit numbers as ten decimal digits: 2262 cycles to BCD, then text without zeros in front. | [number-32bit.md](number-32bit.md) | 32-bit number, decimal digits, BCD, leading zeros, large number |
+| Mix a list in random order: every number is there once, and all orders are equally likely. | [shuffle.md](shuffle.md) | shuffle, random order, permutation, cards, unique random, dissolve |
+| Sort 16-bit numbers with Shell sort: 97 bytes, 4142 cycles for 16, 158634 for 255. | [sort-words.md](sort-words.md) | sort, 16-bit sort, shell sort, sorted words, sort keys |
 <!-- /GENERATED:routes -->
 
 ## related

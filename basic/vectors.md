@@ -2,38 +2,85 @@
 type: reference
 domain: basic
 granularity: lookup
-summary: "BASIC interpreter vectors and zero-page workspace pointers."
-keywords: [BASIC vectors, interpreter hooks, workspace pointers, wedge]
+verified: source
+summary: "BASIC's pointers in zero page and the six vectors that let machine code extend it."
+keywords: [BASIC vectors, interpreter hooks, workspace pointers, wedge, new commands]
 ---
 
-## lookup
-| address | symbol | BASIC role |
-|---:|---|---|
-| `$002B` | `TXTTAB` | Start of BASIC text. |
-| `$002D` | `VARTAB` | Start of BASIC variables. |
-| `$002F` | `ARYTAB` | Start of BASIC arrays. |
-| `$0031` | `STREND` | End of BASIC arrays/string descriptor area. |
-| `$0033` | `FRETOP` | String storage top pointer. |
-| `$0037` | `MEMSIZ` | Top of BASIC memory. |
-| `$0039` | `CURLIN` | Current BASIC line. |
-| `$003B` | `OLDLIN` | Previous/current line context. |
-| `$003D` | `OLDTXT` | BASIC text pointer context. |
-| `$0041` | `DATPTR` | DATA statement pointer. |
-| `$0073` | `CHRGET` | Get next BASIC character routine. |
-| `$0079` | `CHRGOT` | Get current BASIC character routine. |
-| `$007A` | `TXTPTR` | BASIC text pointer. |
+## facts
+- Six vectors at `$0300` are jumped through at important points. Machine code can put its own address there, do its work, and go on to the old address.
+- New commands are made with `IGONE` (run a statement), and with `ICRNCH` and `IQPLOP` if they shall have tokens.
+
+## lookup — vectors
+| address | symbol | goes to | used for |
+|---:|---|---:|---|
+| `$0300` | `IERROR` | `$E38B` | error message; X = number, see [errors.md](errors.md); bit 7 set means only `READY.` |
+| `$0302` | `IMAIN` | `$A483` | wait for a line and do it |
+| `$0304` | `ICRNCH` | `$A57C` | turn the line into tokens |
+| `$0306` | `IQPLOP` | `$A71A` | print a token in `LIST` |
+| `$0308` | `IGONE` | `$A7E4` | run the next statement |
+| `$030A` | `IEVAL` | `$AE86` | get one value of an expression |
+
+## lookup — pointers
+Low byte first. The start values are those after power on.
+
+| address | decimal | symbol | points to | start |
+|---:|---:|---|---|---:|
+| `$002B` | 43 | `TXTTAB` | start of the program | `$0801` |
+| `$002D` | 45 | `VARTAB` | start of the variables, behind the program | `$0803` |
+| `$002F` | 47 | `ARYTAB` | start of the arrays | `$0803` |
+| `$0031` | 49 | `STREND` | end of the arrays | `$0803` |
+| `$0033` | 51 | `FRETOP` | the lowest text at the top of memory | `$A000` |
+| `$0037` | 55 | `MEMSIZ` | end of BASIC's memory | `$A000` |
+| `$0039` | 57 | `CURLIN` | number of the line that runs; high byte `$FF` = none | |
+| `$003B` | 59 | `OLDLIN` | line number for `CONT` | |
+| `$003D` | 61 | `OLDTXT` | place in the program for `CONT`; high byte 0 = not possible | |
+| `$003F` | 63 | `DATLIN` | line number of the `DATA` being read | |
+| `$0041` | 65 | `DATPTR` | next `DATA` item | |
+| `$007A` | 122 | `TXTPTR` | next byte of the program, used by `CHRGET` | |
+
+`CHRGET` at `$0073` is a small routine in RAM. It moves `TXTPTR` on and gives the next byte that is not a blank; carry is clear for a digit, and the zero flag is set at the end of a statement. `CHRGOT` at `$0079` gives the same byte again.
 
 ## constraints
-- BASIC workspace answers MUST cite both symbol and address.
-- Agents SHOULD verify aliases in the local symbol pages before claiming a symbol is unique.
-- Machine-language programs MUST NOT overwrite BASIC vectors/workspace unless intentionally controlling BASIC state.
+- After a machine code program has loaded more data behind itself, set `VARTAB` to its end and call `CLR`; otherwise variables overwrite it.
+- A wedge in `$0300`–`$030B` is removed by RUN/STOP + RESTORE, which sets the vectors again.
+- `PRINT FRE(0)` is `FRETOP` - `STREND`, after the text has been cleared up.
+
+## examples
+The pointers after power on. The program itself has moved the variables:
+
+```basic
+FOR I=43 TO 55 STEP 2:PRINT PEEK(I)+256*PEEK(I+1);:NEXT
+```
+
+```screen
+ 2049  2051  2058  2058  40960  0  40960
+```
+
+A routine that keeps the number of the last error in address 2. It is `STX $02`, `JMP $E38B`:
+
+```basic
+10 FOR I=828 TO 832:READ A:POKE I,A:NEXT
+20 POKE 768,60:POKE 769,3:PRINT 1/0
+30 DATA 134,2,76,139,227
+RUN
+PRINT PEEK(2)
+```
+
+```screen
+?DIVISION BY ZERO  ERROR IN 20
+READY.
+PRINT PEEK(2)
+ 20
+```
+
+## verification
+- Covers: addresses and names, compared with c64ref, and the start addresses of the vectors, compared with the ROM's own table at `$E447`, by `scripts/test-sources.ps1`. The start values of the pointers and the examples were read from a C64 in VICE 3.11 by `scripts/test-basic.ps1`.
+- The test was seen to fail on a copy where `$0308` goes to `$A7AE`.
 
 ## links
-
-- zero page: [../memory/zero-page.md](../memory/zero-page.md)
-- BASIC ROM route: [../rom/basic-disassembly.md](../rom/basic-disassembly.md)
+- the routines behind the vectors: [routines.md](routines.md)
+- KERNAL vectors and other names: [../memory/symbols.md](../memory/symbols.md)
 
 ## sources
-
-- BASIC index: [INDEX.md](INDEX.md)
-- memory symbols: [../memory/symbols.md](../memory/symbols.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm) and [c64mem](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem)

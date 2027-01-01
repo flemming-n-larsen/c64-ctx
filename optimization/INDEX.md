@@ -7,11 +7,14 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| Reduce rastertime, avoid KERNAL in loops | [speed.md](speed.md) | Opcode cycle table, loop unrolling, JSR/RTS cost, KERNAL avoidance. |
-| Loop vs. unrolled code tradeoffs | [loop-unrolling.md](loop-unrolling.md) | Cycle math, self-modifying loops, when unrolling doesn't help. |
-| Advanced cycle-saving tricks | [advanced.md](advanced.md) | Branch optimization, illegal opcodes, carry reuse, register conservation, page alignment. |
-| Runtime code generation | [speedcode.md](speedcode.md) | Generate speedcode at runtime; generator vs. pre-generated tradeoffs. |
-| Reduce binary size (sizecoding) | [sizecoding.md](sizecoding.md) | KERNAL routines for byte-saving: clears, copies, scrolls, 16-bit ops. |
+| Fill or copy fast, unroll a loop, keep a loop inside a page | [speed.md](speed.md) | Eleven methods measured, 37,547 to 4,014 cycles. Tested code. |
+| Save a few cycles in a small piece of code | [advanced.md](advanced.md) | Each trick next to the plain way. Tested code. |
+| Let code change itself (self-modifying code) | [self-modifying-code.md](self-modifying-code.md) | Number, address, opcode, jump, register. Tested code. |
+| Creative use of undocumented opcodes, flags and the stack pointer | [secret-opcodes.md](secret-opcodes.md) | Bytes and cycles against the plain way. Tested code. |
+| Let a program write fast code | [speedcode.md](speedcode.md) | 91 bytes write 6,001. Tested code. |
+| Make a program small | [sizecoding.md](sizecoding.md) | ROM routines and what they change. Tested code. |
+| Get the cycles of the bad lines back | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) | 1,075 cycles per PAL frame. Tested code. |
+| Choose sprites that cost less | [../sprites/cost.md](../sprites/cost.md) | Neighboring numbers. Tested code. |
 
 ## links
 - root: [../INDEX.md](../INDEX.md)

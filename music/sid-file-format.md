@@ -2,54 +2,92 @@
 type: reference
 domain: music
 granularity: atomic
-source: hvsc
-summary: "The PSID and RSID container format: header fields, byte order, payload loading."
-keywords: [SID file, PSID, RSID, HVSC, container header]
+verified: source
+summary: "The PSID and RSID file format, versions 1 to 5: header, flags, speed and memory map."
+keywords: [SID file, PSID, RSID, HVSC, SID header]
 ---
 
 ## facts
-- `.sid` files used by HVSC are containers with a PSID or RSID header followed by C64 program data; they are not raw SID-register dumps.
-- Header words and double words are stored big-endian, while an embedded C64 load address in the data payload is stored little-endian.
-- PSID is the general replay container; RSID marks tunes that require a real C64-compatible execution environment and stricter header values.
-- Header versions 2–4 add flags for data/player type, PAL/NTSC clock, SID model, relocation, and optional second/third SID addresses.
+- A `.sid` file is a header followed by C64 data: the tune with its own player.
+- Numbers in the header have the high byte first. The load address at the start of the data has the low byte first, as in a `.prg`.
+- **PSID** tunes are played by calling init once and play again and again. **RSID** tunes need a real C64: they set up their own interrupts, so there is no play address.
+- Version 1 has a header of `$76` bytes, versions 2 to 5 of `$7C` bytes.
+- Version 3 adds a second SID, version 4 a third, and version 5 up to 15, longer texts, and song lengths after the data.
 
 ## lookup
-| offset | size | field | notes |
-|---:|---:|---|---|
-| `$00` | 4 | magic ID | ASCII `PSID` or `RSID`. |
-| `$04` | 2 | version | Big-endian version number. |
-| `$06` | 2 | data offset | Byte offset from file start to C64 data. |
-| `$08` | 2 | load address | If zero, first two data bytes carry the little-endian load address. |
-| `$0A` | 2 | init address | Entry called to initialize a subtune. |
-| `$0C` | 2 | play address | Replay entry; special rules apply when zero. |
-| `$0E` | 2 | songs | Number of subtunes. |
-| `$10` | 2 | start song | Default subtune, numbered from 1. |
-| `$12` | 4 | speed | One bit per first 32 subtunes; interpretation is defined by the format version. |
-| `$16` | 32 | name | Metadata string. |
-| `$36` | 32 | author | Metadata string. |
-| `$56` | 32 | released | Release/copyright metadata string. |
-| `$76` | 2 | flags | Version 2+ player/data, clock, and SID-model fields. |
-| `$78` | 1 | start page | Relocation start page. |
-| `$79` | 1 | page length | Number of free relocation pages. |
-| `$7A` | 1 | second SID | Encoded second-SID base for supported versions. |
-| `$7B` | 1 | third SID | Encoded third-SID base for supported versions. |
+### header
+
+| offset | type | field | content |
+|---:|---|---|---|
+| `+00` | STRING | magicID | `PSID` or `RSID` |
+| `+04` | WORD | version | 1 to 5; RSID 2 to 5 |
+| `+06` | WORD | dataOffset | where the data starts: `$0076` or `$007C` |
+| `+08` | WORD | loadAddress | 0: the first two bytes of the data are the address |
+| `+0A` | WORD | initAddress | called with the song number − 1 in A; 0: the load address |
+| `+0C` | WORD | playAddress | 0: init sets up an interrupt |
+| `+0E` | WORD | songs | 1 to 256 |
+| `+10` | WORD | startSong | 1 to `songs` |
+| `+12` | LONGWORD | speed | one bit per song: 0 once per frame, 1 CIA 1 timer A |
+| `+16` | STRING | name | 32 bytes |
+| `+36` | STRING | author | 32 bytes |
+| `+56` | STRING | released | 32 bytes |
+| `+76` | WORD | flags | from version 2, see below |
+| `+78` | BYTE | startPage | first free page; 0: nothing else is used; `$FF`: no page is free |
+| `+79` | BYTE | pageLength | number of free pages |
+| `+7A` | BYTE | secondSIDAddress | versions 3 and 4: `$42` is `$D420` |
+| `+7B` | BYTE | thirdSIDAddress | version 4 |
+| `+7A` | BYTE | multiSidConfig | version 5: number of SIDs and distance |
+| `+7B` | BYTE | sidAddressConfigStart | version 5: address of the second SID |
+
+### flags
+
+| bits | field | values |
+|---|---|---|
+| 0 | SID/MUS player | 1: data for Compute!'s Sidplayer, without a player |
+| 1 | PlaySID-specific / C64 BASIC | RSID: 1 is a BASIC program |
+| 2-3 | Video standard | 0 unknown, 1 PAL, 2 NTSC, 3 both |
+| 4-5 | SID model | 0 unknown, 1 6581, 2 8580, 3 both |
+| 6-9 | Multi-SID fields | versions 3 and 4: models of the second and third SID; version 5: left and right |
+| 10 | Embedded song lengths | version 5 |
+| 11 | FM OPL | version 5 |
+| 12-15 | Reserved | 0 |
+
+### memory map for a PSID call
+
+| address of init or play | `$01` |
+|---|---|
+| below `$A000` | `$37` |
+| below `$D000` | `$36` |
+| `$E000` and above | `$35` |
+| else, `$D000`–`$DFFF` | `$34` |
+
+### CIA 1 timer A, when `speed` says so
+
+| system | value |
+|---|---|
+| PAL | `$4025` |
+| NTSC | `$4295` |
+
+## examples
+Kick Assembler reads the file with `LoadSid`: see [irq-music-player.md](irq-music-player.md).
 
 ## constraints
-- A parser MUST use `data offset`; it MUST NOT assume every header ends at `$76` or `$7C`.
-- When `load address` is zero, the two little-endian address bytes belong to the payload prefix and are not loaded into C64 memory.
-- Metadata fields are fixed-width and MAY lack a terminating zero when all 32 bytes are used.
-- RSID requires `load address = 0`, `play address = 0`, and `speed = 0`; players MUST provide the required C64 environment rather than calling it like a simple PSID tune.
-- Clock and SID-model flags SHOULD guide playback but MAY be unknown or unspecified.
-- The complete version-specific bit encoding MUST be taken from the HVSC specification when implementing a writer or validator.
+- A reader MUST use `dataOffset` and MUST NOT expect a fixed header size.
+- When `loadAddress` is 0, the two address bytes MUST NOT be loaded into memory.
+- A text of 32 bytes has no 0 at the end. In version 5 the three texts MAY have other lengths in the same 96 bytes.
+- RSID MUST have `loadAddress`, `playAddress` and `speed` 0. Its tune MUST NOT start below `$07E8`.
+- In version 5, song lengths at the end of the file MUST NOT be loaded into memory.
+- The bytes at `+7A` and `+7B` and the flag bits 6 to 9 mean other things in version 5 than in 3 and 4. Look at the version first.
+
+## verification
+- Covers: offsets, types and names of the header, the flag bits, the memory map and the timer values, against the specification of 2026-10-09.
+- `scripts/test-sources.ps1` compares the tables with the file from HVSC. The file is locked by its SHA-256. When HVSC changes it, the test says so, and this page has to be read again.
 
 ## links
-
-- tracker/player layout notes: [player-file-formats.md](player-file-formats.md)
-- SID model detection: [../sid/model-detect.md](../sid/model-detect.md)
-- music index: [INDEX.md](INDEX.md)
+- play a tune: [irq-music-player.md](irq-music-player.md)
+- tune behind the ROM: [tune-integration.md](tune-integration.md)
+- PAL and NTSC: [pal-ntsc-playback.md](pal-ntsc-playback.md)
+- SID models: [../sid/model-detect.md](../sid/model-detect.md)
 
 ## sources
-
-- tune integration: [tune-integration.md](tune-integration.md)
-- PAL/NTSC playback: [pal-ntsc-playback.md](pal-ntsc-playback.md)
-- authoritative format specification: [HVSC `SID_file_format.txt`](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt)
+- specification: [HVSC `SID_file_format.txt`](https://www.hvsc.c64.org/download/C64Music/DOCUMENTS/SID_file_format.txt), last updated 2026-10-09, SHA-256 `153e14fef37b4e54189425b3c35b035140532a97a554a536238fd4cf0a1a46e7`.

@@ -2,63 +2,80 @@
 type: reference
 domain: basic
 granularity: lookup
-summary: "All 29 numbered BASIC V2 errors and the conditions that raise each."
-keywords: [BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY]
+verified: vice
+summary: "All BASIC V2 error messages with their numbers, causes and a line that gives each one."
+keywords: [BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY, on error]
 ---
 
 ## facts
-- BASIC V2 defines 29 numbered error messages; the message table lives in BASIC ROM at `$A328`.
-- The interpreter MUST report errors as `?<MESSAGE> ERROR` in direct mode and `?<MESSAGE> ERROR IN <LINE>` in program mode.
-- The BASIC error vector `IERROR` at `$0300-$0301` lets ML routines intercept error printing before it reaches the screen.
+- An error prints `?`, the message, two blanks and `ERROR`; in a program also `IN` and the line number. It stops the program, but the variables stay.
+- Numbers 1 to 9 come from the KERNAL and have the same numbers there. The rest are BASIC's own.
+- BASIC V2 cannot catch an error. Machine code can see it first, see [vectors.md](vectors.md).
+- The message does not say what is wrong in a line with several statements. Look for the cause in the whole line.
 
 ## lookup
-| code | message | typical conditions |
-|---:|---|---|
-| 1 | `TOO MANY FILES` | More than 10 logical files open simultaneously. |
-| 2 | `FILE OPEN` | `OPEN` reuses a logical file number already in the file table. |
-| 3 | `FILE NOT OPEN` | `CLOSE`, `PRINT#`, `INPUT#`, `GET#`, or `CMD` references an unopened logical file. |
-| 4 | `FILE NOT FOUND` | Disk or tape lookup did not find the named file. |
-| 5 | `DEVICE NOT PRESENT` | Addressed IEC/IEEE device did not respond on the serial bus. |
-| 6 | `NOT INPUT FILE` | `INPUT#` or `GET#` issued on a file opened for output. |
-| 7 | `NOT OUTPUT FILE` | `PRINT#` issued on a file opened for input. |
-| 8 | `MISSING FILE NAME` | `LOAD`, `SAVE`, or `OPEN` requires a filename and none was supplied. |
-| 9 | `ILLEGAL DEVICE NUMBER` | Device number is outside the accepted range for the requested operation. |
-| 10 | `NEXT WITHOUT FOR` | `NEXT` executed with no matching `FOR` on the stack. |
-| 11 | `SYNTAX` | Statement could not be parsed; most common runtime error. |
-| 12 | `RETURN WITHOUT GOSUB` | `RETURN` executed with no matching `GOSUB` on the stack. |
-| 13 | `OUT OF DATA` | `READ` advanced past the last item in all `DATA` statements. |
-| 14 | `ILLEGAL QUANTITY` | Argument is out of range for the function (e.g., `CHR$(-1)`, `SQR(-1)`). |
-| 15 | `OVERFLOW` | Floating-point result exceeds the BASIC magnitude limit (~`1.7E+38`). |
-| 16 | `OUT OF MEMORY` | Variable, array, string, or stack allocation failed. |
-| 17 | `UNDEF'D STATEMENT` | `GOTO`, `GOSUB`, `THEN <line>`, or `RUN <line>` targets a line that does not exist. |
-| 18 | `BAD SUBSCRIPT` | Array index exceeds the bounds declared by `DIM`. |
-| 19 | `REDIM'D ARRAY` | `DIM` issued for an array that is already dimensioned. |
-| 20 | `DIVISION BY ZERO` | `/` evaluated with a zero denominator. |
-| 21 | `ILLEGAL DIRECT` | Statement is valid only inside a program (e.g., `INPUT`, `GET`, `DEF FN`) but was issued in direct mode. |
-| 22 | `TYPE MISMATCH` | Numeric value used where a string is required, or vice versa. |
-| 23 | `STRING TOO LONG` | String concatenation or assignment produced more than 255 bytes. |
-| 24 | `FILE DATA` | `INPUT#`/`GET#` read non-numeric data into a numeric variable. |
-| 25 | `FORMULA TOO COMPLEX` | Expression nesting exceeded the interpreter limits (more than 10 pending string operations or excessive parenthesis depth). |
-| 26 | `CAN'T CONTINUE` | `CONT` issued after a program edit, after another error, or with no halted program. |
-| 27 | `UNDEF'D FUNCTION` | `FN <name>` invoked without a prior `DEF FN <name>`. |
-| 28 | `VERIFY` | `VERIFY` detected a mismatch between memory and the device image. |
-| 29 | `LOAD` | An I/O error occurred during `LOAD` or `VERIFY`. |
+| code | message | comes when | typed | shown |
+|---:|---|---|---|---|
+| 1 | `TOO MANY FILES` | 10 files are open | `10 FOR I=1 TO 11:OPEN I,3:NEXT` | `?TOO MANY FILES  ERROR IN 10` |
+| 2 | `FILE OPEN` | the number is used by an open file | `OPEN 1,3:OPEN 1,3` | `?FILE OPEN  ERROR` |
+| 3 | `FILE NOT OPEN` | no file has this number. `CLOSE` does not mind | `PRINT#5` | `?FILE NOT OPEN  ERROR` |
+| 4 | `FILE NOT FOUND` | `LOAD` or `VERIFY` of a file that is not there. `OPEN` says nothing, see [io.md](io.md) | `LOAD "X",8` | `SEARCHING FOR X`<br>`?FILE NOT FOUND  ERROR` |
+| 5 | `DEVICE NOT PRESENT` | nobody answers | `LOAD "X",9` | `SEARCHING FOR X`<br>`?DEVICE NOT PRESENT  ERROR` |
+| 6 | `NOT INPUT FILE` | `OPEN` with file number 0, or reading from a tape file opened for writing | `OPEN 0,3` | `?NOT INPUT FILE  ERROR` |
+| 7 | `NOT OUTPUT FILE` | writing to the keyboard or to a tape file opened for reading. A disk file gives no error, only `ST` | `OPEN 1,0:PRINT#1` | `?NOT OUTPUT FILE  ERROR` |
+| 8 | `MISSING FILE NAME` | `LOAD` or `SAVE` on disk without a name | `LOAD "",8` | `?MISSING FILE NAME  ERROR` |
+| 9 | `ILLEGAL DEVICE NUMBER` | `LOAD` or `SAVE` with keyboard, RS-232 or screen | `LOAD "X",3` | `?ILLEGAL DEVICE NUMBER  ERROR` |
+| 10 | `NEXT WITHOUT FOR` | no open loop, or the loops are crossed | `10 FOR I=1 TO 2:FOR J=1 TO 2:NEXT I:NEXT J` | `?NEXT WITHOUT FOR  ERROR IN 10` |
+| 11 | `SYNTAX` | the line cannot be read; also a letter for `GET A` | `PRINT STOP` | `?SYNTAX  ERROR` |
+| | | wrong `DATA` is reported in the line of the `DATA` | `10 READ A`<br>`20 DATA X` | `?SYNTAX  ERROR IN 20` |
+| 12 | `RETURN WITHOUT GOSUB` | often because the program ran on into the subroutine | `RETURN` | `?RETURN WITHOUT GOSUB  ERROR` |
+| 13 | `OUT OF DATA` | `READ` after the last item | `READ A` | `?OUT OF DATA  ERROR` |
+| 14 | `ILLEGAL QUANTITY` | a number outside the limits | `POKE 53280,256` | `?ILLEGAL QUANTITY  ERROR` |
+| 15 | `OVERFLOW` | more than 1.70141183E+38 | `PRINT 1E39` | `?OVERFLOW  ERROR` |
+| 16 | `OUT OF MEMORY` | no room for an array | `DIM A(200,200)` | `?OUT OF MEMORY  ERROR` |
+| | | the stack is full: too many `GOSUB`, `FOR` or brackets | `10 GOSUB 10` | `?OUT OF MEMORY  ERROR IN 10` |
+| 17 | `UNDEF'D STATEMENT` | the line is not there | `GOTO 10` | `?UNDEF'D STATEMENT  ERROR` |
+| 18 | `BAD SUBSCRIPT` | the index is above the `DIM`, above 10 without one, or there is a wrong number of them | `A(11)=1` | `?BAD SUBSCRIPT  ERROR` |
+| 19 | `REDIM'D ARRAY` | the array is there already, perhaps because it was used before the `DIM` | `A(1)=1:DIM A(20)` | `?REDIM'D ARRAY  ERROR` |
+| 20 | `DIVISION BY ZERO` | | `PRINT 1/0` | `?DIVISION BY ZERO  ERROR` |
+| 21 | `ILLEGAL DIRECT` | `INPUT`, `INPUT#`, `GET`, `GET#` or `DEF` without a line number | `INPUT A` | `?ILLEGAL DIRECT  ERROR` |
+| 22 | `TYPE MISMATCH` | text where a number belongs, or the other way round | `A$=5` | `?TYPE MISMATCH  ERROR` |
+| 23 | `STRING TOO LONG` | more than 255 characters | `10 A$="A":FOR I=1 TO 8:A$=A$+A$:NEXT` | `?STRING TOO LONG  ERROR IN 10` |
+| 24 | `FILE DATA` | `INPUT#` reads text into a number | `10 OPEN 1,8,2,"T,S,W":PRINT#1,"X":CLOSE 1`<br>`20 OPEN 1,8,2,"T,S,R":INPUT#1,A` | `?FILE DATA  ERROR IN 20` |
+| 25 | `FORMULA TOO COMPLEX` | more than three pieces of text wait in brackets | `PRINT "A"+("B"+("C"+"D"))` | `?FORMULA TOO COMPLEX  ERROR` |
+| 26 | `CAN'T CONTINUE` | `CONT` after an error or a changed line | `CONT` | `?CAN'T CONTINUE  ERROR` |
+| 27 | `UNDEF'D FUNCTION` | `FN` before its `DEF` has run | `PRINT FNA(1)` | `?UNDEF'D FUNCTION  ERROR` |
+| 28 | `VERIFY` | the file is not the same as memory | `10 REM A`<br>`SAVE "X",8`<br>`10 REM B`<br>`VERIFY "X",8` | `SAVING X`<br>`READY.`<br>`10 REM B`<br>`VERIFY "X",8`<br>` `<br>`SEARCHING FOR X`<br>`VERIFYING`<br>`?VERIFY  ERROR` |
+| 29 | `LOAD` | reading failed, or the program is too large for the memory | | |
+| 30 | `BREAK` | the STOP key or `STOP`; not an error | `STOP` | `BREAK` |
 
 ## constraints
-- Error message strings MUST match the ROM table exactly (uppercase, no leading `?`, no trailing ` ERROR`) when compared against `$A328`.
-- Direct-mode errors MUST be printed without `IN <LINE>`; program-mode errors MUST append ` IN <LINE>`.
-- ML routines MAY redirect `IERROR` at `$0300-$0301` to capture or replace the error handler before BASIC prints the message.
-- An error MUST halt program execution; `CONT` MAY resume execution only when no program text was edited between the halt and the resume.
-- `SYNTAX ERROR` (code 11) MAY surface during tokenization in direct mode and during execution when an expression is malformed.
+| limit of the stack | typed | shown |
+|---|---|---|
+| 23 `GOSUB`s inside each other | `10 GOSUB 20`<br>`20 N=N+1:POKE 2,N:GOSUB 20`<br>`RUN`<br>`PRINT PEEK(2)` | `?OUT OF MEMORY  ERROR IN 20`<br>`READY.`<br>`PRINT PEEK(2)`<br>` 23` |
+| 9 brackets with something to add in front of each; brackets alone do not count | `PRINT 1+(2+(3+(4+(5+(6+(7+(8+(9+(10+11)))))))))` | ` 66` |
+| | `PRINT 1+(2+(3+(4+(5+(6+(7+(8+(9+(10+(11+12))))))))))` | `?OUT OF MEMORY  ERROR` |
+
+9 `FOR` loops inside each other are the limit. With a tenth one open, nothing can be calculated:
+
+```basic
+10 FOR A=1 TO 2:FOR B=1 TO 2:FOR C=1 TO 2:FOR D=1 TO 2:FOR E=1 TO 2
+20 FOR F=1 TO 2:FOR G=1 TO 2:FOR H=1 TO 2:FOR I=1 TO 2:PRINT "9"
+30 FOR J=1 TO 2:PRINT "10"
+```
+
+```screen
+9
+
+?OUT OF MEMORY  ERROR IN 30
+```
+
+## verification
+- Covers: every row with a `typed` cell, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. `scripts/test-sources.ps1` compares every number and message with the table in the ROM at `$A328`.
+- The test was seen to fail on a copy where `A(11)=1` gives `REDIM'D ARRAY`.
 
 ## links
-
-- BASIC keywords: [keywords.md](keywords.md)
-- BASIC functions: [functions.md](functions.md)
-- BASIC I/O: [io.md](io.md)
-- memory symbols: [../memory/symbols.md](../memory/symbols.md)
+- KERNAL error numbers: [../kernal/file-io.md](../kernal/file-io.md)
 
 ## sources
-
-- BASIC vectors: [vectors.md](vectors.md)
-- BASIC index: [INDEX.md](INDEX.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)

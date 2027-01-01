@@ -22,12 +22,11 @@ CPU instruction timing (cycle counts), opcode bytes, and addressing-mode data in
 
 I/O register data for VIC-II (`io/vic-ii.md`), SID (`sid/registers.md`), CIA1 (`io/cia1.md`),
 and CIA2 (`io/cia2.md`) — including register addresses, bit fields, and timing notes —
-is derived from `src/c64io` in this repository. The curated `vic/` pages and the
-sprite hardware summaries in `sprites/registers.md` and `sprites/display.md` route
-these same local facts without replacing the underlying register references.
+is derived from `src/c64io` in this repository. The curated `vic/` and
+`sprites/` pages use the same register names.
 
-BASIC token byte values in `basic/tokens.md`, `basic/keywords.md`, and `basic/functions.md`,
-along with BASIC ROM routine routing in `basic/routines.md` and `rom/basic-disassembly.md`,
+BASIC token byte values in `basic/tokens.md`, error messages in `basic/errors.md`, vectors in
+`basic/vectors.md` and BASIC ROM addresses in `basic/routines.md`
 are derived from `src/c64disasm` in this repository.
 
 Charset facts in `charset/petscii.md`, `charset/screen-codes.md`,
@@ -120,9 +119,6 @@ reproduced:
   1986; used by `io/mouse-1351.md`.
 - **Passport MIDI Interface User's Manual** — Passport Designs, Inc.; used by
   `io/midi.md` for the Passport/Syntech hardware map.
-- **Commodore VIC-1541 Floppy Drive User's Manual** — Commodore Business
-  Machines, Inc.; used by `io/fast-loaders.md` for drive and serial-bus
-  architecture.
 - **SID File Format Description** — HVSC format documentation by Michael
   Schwendt, Simon White, Dag Lem, Wilfred Bos, and LaLa; used by
   `music/sid-file-format.md`.
@@ -153,11 +149,6 @@ carry the same CC BY-NC-SA 4.0 license as the source. Each such page notes
 the origin in its `## sources` section. No verbatim text is reproduced;
 content is distilled into compact tables and bullets per AGENTS.md rules.
 
-The `sprites/advanced.md` hub and linked effect/display-mode pages surface
-Codebase64-derived sprite techniques such as DYSP, sprite multiplexers,
-open-border interactions, starfields, and sprite-underlay display modes via
-their cited local summaries.
-
 ## Toolchain documentation
 
 The `toolchains/` domain pages cite each tool's own documentation as their
@@ -167,16 +158,3 @@ AI-first workflow summaries. Respective upstream sources:
 - **VICE** — VICE team; https://vice-emu.sourceforge.io/ (GPL-2.0).
   Workflow and CLI conventions in `toolchains/vice.md` are derived from the
   VICE manual (`vice.pdf`) distributed with each release.
-- **ACME workflow** — see ACME entry above; CLI behavior in
-  `toolchains/acme-workflow.md` is derived from the ACME user manual.
-- **KickAssembler workflow** — see KickAssembler entry above; CLI behavior
-  in `toolchains/kickassembler-workflow.md` is derived from the
-  KickAssembler reference manual.
-- **CA65 workflow** — see CA65 / cc65 entry above; `ca65`/`ld65` CLI behavior
-  in `toolchains/ca65-workflow.md` is derived from `ca65.html` and `ld65.html`
-  in the cc65 documentation.
-- **64tass workflow** — see 64tass entry above; CLI behavior in
-  `toolchains/64tass-workflow.md` is derived from the 64tass manual.
-- **CBM prg Studio** — Arthur Jordison; https://www.ajordison.co.uk/.
-  Project / IDE conventions in `toolchains/cbm-studio.md` are derived from
-  the CBM prg Studio documentation distributed with the installer.

@@ -2,106 +2,135 @@
 type: reference
 domain: basic
 granularity: examples
-summary: "Complete short runnable BASIC V2 listings, as typed."
-keywords: [BASIC examples, runnable listings, sample programs]
+verified: vice
+summary: "Complete small BASIC V2 programs: keys, a menu, DATA loaders, a guessing game, hex dump."
+keywords: [BASIC examples, runnable listings, sample programs, GET keypress]
 ---
 
 ## facts
-- Each program below is a complete, runnable BASIC V2 listing as typed.
-- Programs assume default power-on state: BASIC + KERNAL + I/O visible (`$0001` = `$37`), screen RAM at `$0400`, screen pointer register `$D018` = `21`.
-- Hardware register addresses cited (`53272`/`$D018`, `53280`/`$D020`, `53281`/`$D021`, `54272`/`$D400`) match the local I/O pages; do not re-derive them here.
-- Each example carries a `route:` line pointing to the local reference pages that ground its facts.
-
-## lookup
-| topic | section anchor | route |
-|---|---|---|
-| print text | [#print-text](#print-text) | [program-structure.md](program-structure.md), [io.md](io.md) |
-| border/background colors | [#border-background-colors](#border-background-colors) | [graphics-sound.md](graphics-sound.md), [../io/vic-ii.md](../io/vic-ii.md), [../colors/palette.md](../colors/palette.md) |
-| read key | [#read-key](#read-key) | [io.md](io.md), [../charset/petscii.md](../charset/petscii.md), [../tasks/read-keyboard.md](../tasks/read-keyboard.md) |
-| simple tone | [#simple-tone](#simple-tone) | [graphics-sound.md](graphics-sound.md), [../sid/registers.md](../sid/registers.md) |
-| DATA + SYS loader | [#data-sys-loader](#data-sys-loader) | [machine-code-bridge.md](machine-code-bridge.md), [../memory/map.md](../memory/map.md) |
+- Every program can be typed as it stands, in the normal character set after power on.
+- More examples are on the page of each subject: files and directory in [io.md](io.md), colors, sprites and sound in [graphics-sound.md](graphics-sound.md), machine code in [machine-code-bridge.md](machine-code-bridge.md).
 
 ## examples
+Shows the code of every key, until Q. Typed here: A, 1, Q.
 
-### print-text
+```basic
+10 GET A$:IF A$="" THEN 10
+20 IF A$="Q" THEN PRINT "BYE":END
+30 PRINT "KEY "A$" CODE"ASC(A$)
+40 GOTO 10
+RUN
+A1Q
 ```
-10 PRINT "HELLO WORLD"
-20 PRINT "LINE 2"
-```
-route: [program-structure.md](program-structure.md), [io.md](io.md)
 
-### border-background-colors
+```screen
+KEY A CODE 65
+KEY 1 CODE 49
+BYE
 ```
-10 POKE 53280,0
-20 POKE 53281,6
-30 PRINT CHR$(147);"BLACK BORDER / BLUE BACKGROUND"
+
+A menu. Keys other than 1 to 3 are not taken. Typed here: 7, 2.
+
+```basic
+10 PRINT "1 PLAY":PRINT "2 SCORES":PRINT "3 END"
+20 GET A$:A=VAL(A$):IF A<1 OR A>3 THEN 20
+30 ON A GOSUB 100,200,300
+40 END
+100 PRINT "PLAYING":RETURN
+200 PRINT "THE SCORES":RETURN
+300 PRINT "GOOD BYE":RETURN
+RUN
+72
 ```
-route: [graphics-sound.md](graphics-sound.md), [../io/vic-ii.md](../io/vic-ii.md), [../colors/palette.md](../colors/palette.md)
 
-Notes: `53280`/`$D020` is the border color register; `53281`/`$D021` is the background color register; `CHR$(147)` is the PETSCII clear-screen control code. Values `0` and `6` are palette indices `COL_BLACK` and `COL_BLUE`.
-
-### read-key
+```screen
+1 PLAY
+2 SCORES
+3 END
+THE SCORES
 ```
-10 PRINT "PRESS ANY KEY"
-20 GET A$ : IF A$="" THEN 20
-30 PRINT "KEY=";A$;" ASC=";ASC(A$)
+
+Border and background from a number. It writes the color into a small machine code routine. Typed here: 5.
+
+```basic
+10 FOR I=49152 TO 49160:READ A:POKE I,A:NEXT
+20 DATA 169,0,141,32,208,141,33,208,96
+30 INPUT "COLOR (0-15)";C
+40 IF C<0 OR C>15 THEN 30
+50 POKE 49153,C:SYS 49152
+60 PRINT PEEK(53280) AND 15;PEEK(53281) AND 15
+RUN
+5
 ```
-route: [io.md](io.md), [../charset/petscii.md](../charset/petscii.md), [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
 
-Notes: `GET` reads the keyboard buffer non-blockingly and returns an empty string when no key is pending; line 20 polls until a key arrives. `ASC` returns the PETSCII code of the first character.
-
-### simple-tone
+```screen
+COLOR (0-15)? 5
+ 5  5
 ```
-10 S = 54272
-20 POKE S+24,15
-30 POKE S+5,9 : POKE S+6,0
-40 POKE S+1,30 : POKE S,0
-50 POKE S+4,17
-60 FOR T=1 TO 600 : NEXT
-70 POKE S+4,16
+
+Guess a number. `RND(-7)` makes the same number every time, for the test; use `X=RND(-RND(0))` in a game. Typed here: 50, 10, 46.
+
+```basic
+10 X=RND(-7):N=INT(RND(1)*100)+1
+20 INPUT "YOUR GUESS";G:T=T+1
+30 IF G<N THEN PRINT "MORE":GOTO 20
+40 IF G>N THEN PRINT "LESS":GOTO 20
+50 PRINT "RIGHT AFTER"T"GUESSES"
+RUN
+50
+10
+46
 ```
-route: [graphics-sound.md](graphics-sound.md), [../sid/registers.md](../sid/registers.md)
 
-Notes: `S = 54272` is `$D400`, the SID base. `S+24` (`$D418`) sets master volume to `15`. `S+5`/`S+6` are voice 1 ATDCY/SUREL; values `9,0` give a short attack/decay with zero sustain/release. `S`/`S+1` are voice 1 frequency lo/hi; `30,0` sets a mid-range pitch. `S+4` is voice 1 control: `17` = `%00010001` (triangle waveform `bit 4` + gate `bit 0` on); `16` clears the gate to start the release phase.
-
-### data-sys-loader
+```screen
+YOUR GUESS? 50
+LESS
+YOUR GUESS? 10
+MORE
+YOUR GUESS? 46
+RIGHT AFTER 3 GUESSES
 ```
-10 FOR I=0 TO 8 : READ B : POKE 49152+I,B : NEXT
-20 SYS 49152
-30 DATA 169,0,141,32,208,141,33,208,96
+
+Memory in hexadecimal. The first 16 bytes of the program itself:
+
+```basic
+10 H$="0123456789ABCDEF":FOR A=2049 TO 2064
+20 X=PEEK(A):GOSUB 100:NEXT:END
+100 PRINT MID$(H$,X/16+1,1)MID$(H$,(X AND 15)+1,1)" ";
+110 IF (A AND 7)=0 THEN PRINT
+120 RETURN
 ```
-route: [machine-code-bridge.md](machine-code-bridge.md), [../memory/map.md](../memory/map.md), [../io/vic-ii.md](../io/vic-ii.md)
 
-Notes: `49152` = `$C000`, a 4 KiB RAM block outside BASIC's working area, safe across `NEW`. The 9 `DATA` bytes assemble to `LDA #$00 / STA $D020 / STA $D021 / RTS` — set border and background to black, then return to BASIC. `SYS` calls the machine-code routine at the given address.
+```screen
+2B 08 0A 00 48 24 B2 22
+30 31 32 33 34 35 36 37
+```
 
-## constraints
-- Examples assume default `$0001` banking (`$37`) with BASIC + KERNAL + I/O visible; programs that bank out I/O before these `POKE`s will not affect VIC-II or SID.
-- Examples assume default screen RAM at `$0400` (`POKE 53272,21`); if screen RAM has been relocated, restore with `POKE 53272,21` before running.
-- Programs SHOULD be re-typed via direct-mode `NEW` before each test to clear prior variables and program state.
-- The SID example uses voice 1; allow the tone to terminate via the final gate-off write (`POKE S+4,16`) before chaining other audio so the envelope releases cleanly.
-- The `DATA` loader writes to `$C000` — outside BASIC's working RAM — so the machine code survives `NEW` and BASIC variable growth, but is overwritten by any later cartridge or program that uses `$C000-$CFFF`.
-- Programs MUST be entered as BASIC V2 only; no extended (BASIC 3.5/7.0) commands are used or assumed.
+Sorting names:
+
+```basic
+10 N=4:DIM A$(N):FOR I=1 TO N:READ A$(I):NEXT
+20 FOR I=1 TO N-1:FOR J=I+1 TO N
+30 IF A$(J)<A$(I) THEN T$=A$(I):A$(I)=A$(J):A$(J)=T$
+40 NEXT J,I
+50 FOR I=1 TO N:PRINT A$(I):NEXT
+60 DATA VIC,SID,CIA,CPU
+```
+
+```screen
+CIA
+CPU
+SID
+VIC
+```
+
+## verification
+- Covers: every program, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`, with the answers after `RUN`.
+- The test was seen to fail on a copy where the names come in another order.
 
 ## links
-
-- [io.md](io.md)
-- [graphics-sound.md](graphics-sound.md)
-- [keywords.md](keywords.md)
-- [functions.md](functions.md)
-- [variables.md](variables.md)
-- [errors.md](errors.md)
-- [../colors/palette.md](../colors/palette.md)
-- [../charset/petscii.md](../charset/petscii.md)
-- [../charset/screen-codes.md](../charset/screen-codes.md)
-- [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
-- [../tasks/sprite-display.md](../tasks/sprite-display.md)
-- [../memory/map.md](../memory/map.md)
+- the keyboard: [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
 
 ## sources
-
-- BASIC index: [INDEX.md](INDEX.md)
-- program structure: [program-structure.md](program-structure.md)
-- machine-code bridge: [machine-code-bridge.md](machine-code-bridge.md)
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
-- SID registers: [../sid/registers.md](../sid/registers.md)
-- Upstream: C64 Programmer's Reference Guide (Commodore Business Machines, 1982) — adapted, not copied; register addresses cross-checked against mist64/c64ref `src/c64io`. AI-summarized; each example is an original short program.
+- the statements used: [keywords.md](keywords.md), [functions.md](functions.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)

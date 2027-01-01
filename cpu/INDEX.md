@@ -7,18 +7,19 @@ source: c64ref
 ## routes
 | need | read | notes |
 |---|---|---|
-| C64 CPU chip identity, 6510 vs 6502 differences, I/O port, clock speed | [6510.md](6510.md) | Read first when the question is C64-specific CPU behavior. |
+| The CPU of the C64 is a 6510: a 6502 with a port at `$00` and `$01` | [../io/processor-port.md](../io/processor-port.md) | The instructions are those of the 6502. Clock speeds: [../vic/variants.md](../vic/variants.md). |
 | 6502-family instruction set, registers, opcodes | [6502/INDEX.md](6502/INDEX.md) | Instruction set is family-scoped; applies to all 6502 derivatives including the 6510. |
-| Registers and status flags | [6502/registers-flags.md](6502/registers-flags.md) | Use before reasoning about clobbers or branch conditions. |
-| Addressing syntax and modes | [6502/addressing-modes.md](6502/addressing-modes.md) | Use for opcode forms and operand interpretation. |
+| Registers, flags, decimal mode, stack | [6502/registers-flags.md](6502/registers-flags.md) | Tested table of `ADC` and `SBC`. |
+| Addressing modes, page crossing, wraparound | [6502/addressing-modes.md](6502/addressing-modes.md) | With cycles. |
 | Instruction behavior | [6502/instruction-set.md](6502/instruction-set.md) | Compact documented opcode semantics. |
 | Undocumented opcodes | [6502/illegal-opcodes.md](6502/illegal-opcodes.md) | Agents SHOULD treat illegal opcodes as compatibility-sensitive. |
-| Common coding mistakes (DOKE, self-mod labels, addressing mode confusion) | [pitfalls.md](pitfalls.md) | Silent assembler bugs and self-modifying code offset errors. |
-| Detect CPU variant at runtime (NMOS 6502, 65C02, 65816) | [detect-cpu.md](detect-cpu.md) | Use `$1A` / `XBA` / `$3A` opcode behavior differences. |
+| Mistakes that the assembler does not find | [pitfalls.md](pitfalls.md) | Wrong and right code side by side, tested. |
 
 ## pages
 <!-- GENERATED:routes -->
-_Every page in this domain is reached from `## routes` above._
+| answers | read | terms |
+|---|---|---|
+| Which CPU runs the program: a 6510, a 65C02 or a 65816, in 13 bytes. | [detect-cpu.md](detect-cpu.md) | detect CPU, 65C02, 65816, SuperCPU, 6510, 8500, 8502 |
 <!-- /GENERATED:routes -->
 
 ## related

@@ -2,75 +2,114 @@
 type: reference
 domain: basic
 granularity: family
-summary: "BASIC V2 built-in functions with return types and argument constraints."
-keywords: [BASIC functions, string functions, numeric functions, return types]
+verified: vice
+summary: "Every BASIC V2 function with an example, its limits and the rounding traps."
+keywords: [BASIC functions, string functions, random numbers, rounding, hex conversion]
 ---
 
 ## facts
-- BASIC V2 built-in functions return either a numeric value (`float`) or a string; string-returning function names MUST end in `$`.
-- Function tokens occupy the range `$B4-$CA`; `TAB(` is token `$A3` and `SPC(` is token `$A6` (statement-context tokens used as print-position functions).
-- All function arguments are parenthesized; the opening `(` is part of the token for `TAB(` and `SPC(` but is a separate character for `$B4-$CA` functions.
-- `INT(X)` truncates toward negative infinity (`INT(-1.5) = -2`), not toward zero.
-- `RND(0)` draws a seed derived from the CIA timer; `RND(X<0)` reseeds the generator; `RND(X>0)` advances the current sequence.
-- `PEEK(A)` reads one memory byte under the current `$0001` banking and returns an integer in `0-255`.
-- `USR(X)` calls a user-supplied machine-code routine through the vector at `$0311-$0312` (low/high); the argument `X` is passed in the floating-point accumulator (`FAC1`) at `$61-$66`.
-- `FRE(0)` returns the number of BASIC bytes free; the result is interpreted as a signed float, so values `≥ 32768` appear negative — add `65536` to recover the unsigned count.
+- Functions that end in `$` give text, the others a number.
+- Numbers are floats with about nine digits. Print shows nine digits, a blank or `-` in front and a blank after.
+- `INT` rounds down, so `INT(-1.5)` is -2.
+- `SIN`, `COS`, `TAN` and `ATN` use radians: degrees × `{pi}` / 180. They take 30 milliseconds each, see [Speed](program-structure.md#speed).
 
 ## lookup
-| function | token | syntax | return | arg type | notes |
-|---|---:|---|---|---|---|
-| `SGN` | `$B4` | `SGN(X)` | float | numeric | `-1`, `0`, or `+1` per sign of `X`. |
-| `INT` | `$B5` | `INT(X)` | float | numeric | Floor: largest integer `≤ X`. |
-| `ABS` | `$B6` | `ABS(X)` | float | numeric | Absolute value `|X|`. |
-| `USR` | `$B7` | `USR(X)` | float | numeric | Calls ML routine via `($0311)`; arg in `FAC1` (`$61-$66`). |
-| `FRE` | `$B8` | `FRE(X)` | float | numeric | Free BASIC bytes; argument value ignored. Signed-wrap above 32 K. |
-| `POS` | `$B9` | `POS(X)` | float | numeric | Current cursor column `0-39`; argument ignored. |
-| `SQR` | `$BA` | `SQR(X)` | float | numeric `≥ 0` | Square root. |
-| `RND` | `$BB` | `RND(X)` | float | numeric | Returns value in `[0,1)`. See seeding rules. |
-| `LOG` | `$BC` | `LOG(X)` | float | numeric `> 0` | Natural logarithm (base `e`). |
-| `EXP` | `$BD` | `EXP(X)` | float | numeric | `e^X`. |
-| `COS` | `$BE` | `COS(X)` | float | numeric (radians) | Cosine. |
-| `SIN` | `$BF` | `SIN(X)` | float | numeric (radians) | Sine. |
-| `TAN` | `$C0` | `TAN(X)` | float | numeric (radians) | Tangent. |
-| `ATN` | `$C1` | `ATN(X)` | float | numeric | Arctangent (result in radians). |
-| `PEEK` | `$C2` | `PEEK(A)` | int (`0-255`) | numeric `0-65535` | Byte at address `A` under current banking. |
-| `LEN` | `$C3` | `LEN(S$)` | float | string | Length in bytes `0-255`. |
-| `STR$` | `$C4` | `STR$(X)` | string | numeric | Numeric-to-string; non-negative results have a leading space. |
-| `VAL` | `$C5` | `VAL(S$)` | float | string | Parses leading numeric literal; returns `0` if no digits. |
-| `ASC` | `$C6` | `ASC(S$)` | float | non-empty string | PETSCII code of first character. |
-| `CHR$` | `$C7` | `CHR$(X)` | string | numeric `0-255` | One-character string with PETSCII code `X`. |
-| `LEFT$` | `$C8` | `LEFT$(S$,N)` | string | string, numeric `0-255` | Leftmost `N` characters. |
-| `RIGHT$` | `$C9` | `RIGHT$(S$,N)` | string | string, numeric `0-255` | Rightmost `N` characters. |
-| `MID$` | `$CA` | `MID$(S$,P[,N])` | string | string, numeric, numeric | Substring starting at position `P` (1-based) for `N` characters; `N` optional. |
-| `TAB(` | `$A3` | `TAB(X)` | — | numeric | Print-position only: advances to column `X`. |
-| `SPC(` | `$A6` | `SPC(X)` | — | numeric | Print-position only: emits `X` spaces. |
+| function | gives | typed | shown |
+|---|---|---|---|
+| `ABS(x)` | x without sign | `PRINT ABS(-4)` | ` 4` |
+| `SGN(x)` | -1, 0 or 1 | `PRINT SGN(-3);SGN(0);SGN(9)` | `-1  0  1` |
+| `INT(x)` | the whole number at or below x | `PRINT INT(3.9);INT(-1.5)` | ` 3 -2` |
+| `SQR(x)` | square root, x ≥ 0 | `PRINT SQR(16)` | ` 4` |
+| `EXP(x)` | e to the power of x, up to 88 | `PRINT EXP(1)` | ` 2.71828183` |
+| `LOG(x)` | natural logarithm, x > 0 | `PRINT LOG(EXP(1))` | ` 1` |
+| `SIN(x)`, `COS(x)` | sine, cosine | `PRINT SIN({pi}/2);COS(0)` | ` 1  1` |
+| `TAN(x)` | tangent | `PRINT TAN({pi}/4)` | ` .999999999` |
+| `ATN(x)` | the angle with this tangent | `PRINT ATN(1)*180/{pi}` | ` 45` |
+| `{pi}` | the constant | `PRINT {pi}` | ` 3.14159265` |
+| `RND(x)` | a number from 0 up to, but not, 1; see below | `PRINT INT(RND(-1)*6)+1` | ` 1` |
+| `PEEK(addr)` | the byte at 0 to 65535 | `PRINT PEEK(43)` | ` 1` |
+| `FRE(0)` | free memory; the number in the brackets does not matter | `PRINT FRE(0)-65536*(FRE(0)<0)` | ` 38909` |
+| `POS(0)` | the column of the cursor, 0 to 79, because a long line counts as one | `PRINT "ABC";POS(0)` | `ABC 3` |
+| `USR(x)` | calls machine code, see [machine-code-bridge.md](machine-code-bridge.md) | `PRINT USR(1)` | `?ILLEGAL QUANTITY  ERROR` |
+| `LEN(a$)` | number of characters | `PRINT LEN("ABC")` | ` 3` |
+| `LEFT$(a$,n)` | the first n | `PRINT LEFT$("ABC",2)` | `AB` |
+| `RIGHT$(a$,n)` | the last n; all if there are not so many | `PRINT RIGHT$("ABC",2);RIGHT$("ABC",9)` | `BCABC` |
+| `MID$(a$,p[,n])` | n characters from number p, the first is 1; without n the rest | `PRINT MID$("ABCDEF",3,2);MID$("ABC",2)` | `CDBC` |
+| `CHR$(n)` | the character with PETSCII code n | `PRINT CHR$(65)` | `A` |
+| `ASC(a$)` | the code of the first character | `PRINT ASC("A")` | ` 65` |
+| `STR$(x)` | the number as `PRINT` writes it, without the blank after it | `PRINT STR$(1.50);LEN(STR$(12))` | ` 1.5 3` |
+| `VAL(a$)` | the number at the start of a text, or 0; blanks are skipped | `PRINT VAL("12AB");VAL("X");VAL("7 8")` | ` 12  0  78` |
+| `TAB(n)` | in `PRINT`: on to column n, or nothing if it is passed | `PRINT TAB(3)"A"TAB(1)"B"` | `   AB` |
+| `SPC(n)` | in `PRINT`: n steps to the right | `PRINT "A"SPC(2)"B"` | `A  B` |
+
+| variable | holds | typed | shown |
+|---|---|---|---|
+| `TI` | 60ths of a second since the start; cannot be set | `10 PRINT TI<9999` | `-1` |
+| `TI$` | the same as `HHMMSS`; can be set | `TI$="120000":PRINT TI$` | `120000` |
+| `ST` | status of the last file operation, see [io.md](io.md) | `10 PRINT ST` | ` 0` |
+
+### random numbers
+| call | does |
+|---|---|
+| `RND(1)`, any number above 0 | the next number of a fixed series. The series is the same after every start of the C64 |
+| `RND(-x)` | starts the series that belongs to x, and gives its first number |
+| `RND(0)` | makes the number from CIA 1: timer A and the clock. Use it to start with: `X=RND(-RND(0))` |
 
 ## constraints
-- `STR$(X)` MUST prepend a leading space character for non-negative `X`; negative `X` produces a leading `-`.
-- `CHR$(X)` MUST receive `0 ≤ X ≤ 255`; out-of-range values raise `?ILLEGAL QUANTITY ERROR`.
-- `ASC(S$)` MUST receive a non-empty string; empty strings raise `?ILLEGAL QUANTITY ERROR`.
-- `LOG(X)` MUST receive `X > 0`; zero or negative values raise `?ILLEGAL QUANTITY ERROR`.
-- `SQR(X)` MUST receive `X ≥ 0`; negative values raise `?ILLEGAL QUANTITY ERROR`.
-- `RND(0)` returns a time-based pseudo-random draw using the CIA timer; `RND(X<0)` reseeds the generator from `X`; `RND(X>0)` advances the current sequence.
-- `PEEK(A)` MUST receive `0 ≤ A ≤ 65535`; the read reflects the current `$0001` memory configuration (RAM, I/O, KERNAL, or character ROM as banked).
-- `POS(X)` returns the current physical cursor column in `0-39`; the argument is ignored but MUST be present.
-- `LEN(S$)` returns `0-255`; string concatenation results MUST NOT exceed 255 bytes or `?STRING TOO LONG ERROR` is raised.
-- `LEFT$`, `RIGHT$`, and `MID$` size arguments MUST be in `0-255`; values outside this range raise `?ILLEGAL QUANTITY ERROR`.
-- `MID$(S$,P,N)` uses 1-based position `P`; `P > LEN(S$)` returns the empty string; if `N` is omitted, the result runs to the end of `S$`.
-- `VAL(S$)` parses the leading numeric literal of `S$`; if no digits lead the string, the result is `0`.
-- `USR(X)` MUST first have the vector at `$0311-$0312` (low/high) pointing to a valid machine-code entry; the argument arrives in `FAC1` at `$61-$66`, and the routine SHOULD leave the return value in `FAC1` before `RTS`.
-- `TAB(X)` and `SPC(X)` MUST appear only inside `PRINT` or `PRINT#` argument lists; use outside these statements raises `?SYNTAX ERROR`.
+| limit | typed | shown |
+|---|---|---|
+| numbers for text functions: 0 to 255, the place in `MID$` from 1 | `PRINT MID$("AB",0)` | `?ILLEGAL QUANTITY  ERROR` |
+| `ASC` needs a character | `PRINT ASC("")` | `?ILLEGAL QUANTITY  ERROR` |
+| `TAB` and `SPC` up to 255, and only in `PRINT` | `A=TAB(3)` | `?SYNTAX  ERROR` |
+| `FRE` above 32767 comes out negative: add 65536 | `PRINT FRE(0)<0` | `-1` |
+| powers are not exact: round before you compare | `PRINT 5{up}2=25;INT(5{up}2+.5)=25` | ` 0 -1` |
+| ten digits or more, and less than .01, print with an exponent | `PRINT 999999999;1000000000;.01;.001` | ` 999999999  1E+09  .01  1E-03` |
+
+- `VAL` does not read hexadecimal numbers; `VAL("$10")` is 0.
+- `GET A$` can give empty text, and `ASC` then stops the program. Write `ASC(A$+CHR$(0))`.
+
+## examples
+A byte as hexadecimal:
+
+```basic
+10 H$="0123456789ABCDEF":X=53280-53248
+20 PRINT MID$(H$,X/16+1,1)MID$(H$,(X AND 15)+1,1)
+```
+
+```screen
+20
+```
+
+High and low byte of an address:
+
+```basic
+10 A=49153:H=INT(A/256):PRINT H;A-256*H
+```
+
+```screen
+ 192  1
+```
+
+The same series of random numbers twice:
+
+```basic
+10 X=RND(-5):PRINT RND(1)
+20 X=RND(-5):PRINT RND(1)
+```
+
+```screen
+ .898884767
+ .898884767
+```
+
+## verification
+- Covers: every row with a `typed` cell and every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. What `RND(0)` reads is taken from the ROM listing at `$E09E`.
+- The test was seen to fail on a copy where `INT(-1.5)` is -1.
 
 ## links
-
-- keywords: [keywords.md](keywords.md)
-- variables and types: [variables.md](variables.md)
-- machine-code bridge: [machine-code-bridge.md](machine-code-bridge.md)
-- BASIC errors: [errors.md](errors.md)
-- zero page (FAC and USR vector): [../memory/zero-page.md](../memory/zero-page.md)
-- PETSCII code space (`CHR$` / `ASC`): [../charset/petscii.md](../charset/petscii.md)
+- text and number variables: [variables.md](variables.md)
+- character codes: [../charset/petscii.md](../charset/petscii.md)
+- the same functions from assembly: [../math/float.md](../math/float.md)
 
 ## sources
-
-- BASIC index: [INDEX.md](INDEX.md)
-- token bytes: [tokens.md](tokens.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)

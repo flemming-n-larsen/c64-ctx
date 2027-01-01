@@ -2,83 +2,114 @@
 type: reference
 domain: basic
 granularity: bridge
-summary: "Call machine code from BASIC with SYS, USR, and DATA/READ loaders."
-keywords: [SYS, USR, DATA loader, BASIC to ML, register passing]
+verified: vice
+summary: "Run machine code from BASIC with SYS and USR: registers, parameters, and where code is safe."
+keywords: [SYS, USR, DATA loader, BASIC to ML, register passing, hybrid program]
 ---
 
 ## facts
-- `SYS <addr>` calls machine code at `<addr>` via `JSR`; CPU registers A/X/Y are loaded from `$030C-$030E` on entry and stored back to `$030C-$030E` on return.
-- `USR(X)` calls the user-defined ML routine via the vector at `$0311-$0312` (low/high); the argument `X` is passed in the floating-point accumulator (FAC) at `$61-$66`; the ML routine MUST return a float in the FAC.
-- `PEEK(A)` reads one byte from address `A` through the current CPU memory configuration (governed by `$0001`).
-- `POKE A, V` writes byte `V` (`0-255`) to address `A` (`0-65535`).
-- `DATA <list>` stores literal numeric or quoted-string values inside tokenized BASIC text; `READ <var-list>` walks them via `DATPTR` (`$0041`); `RESTORE` resets `DATPTR` to the start of program text.
-- The BASIC SYS stub at `$0801-$080C` is a one-line tokenized program of the form `10 SYS <addr>` used to autostart ML when a `.prg` loads at the default BASIC text start.
+- `SYS addr` runs machine code until its `RTS`. The code may change A, X, Y and the flags.
+- Before the call, A, X, Y and the flags are taken from 780 to 783, and afterwards put back there.
+- `USR(x)` runs the code whose address is in 785 and 786, with x in the float register `FAC`. What is in `FAC` at the `RTS` is the answer.
+- `USR` is only useful for calculations. For everything else `SYS` is easier.
 
 ## lookup
-| mechanism | shape | inputs | outputs | typical use |
-|---|---|---|---|---|
-| `SYS <addr>` | Call ML via `JSR <addr>` | A/X/Y from `$030C-$030E` | A/X/Y back to `$030C-$030E` | Launch routine, KERNAL call wrapper |
-| `USR(X)` | Call ML through vector `$0311-$0312` | FAC at `$61-$66` (argument `X`) | FAC return value | Math accelerator, scalar transform |
-| `PEEK(A)` | Read byte | `A` in `0-65535` | Byte `0-255` | Read hardware register / RAM |
-| `POKE A, V` | Write byte | `A` in `0-65535`, `V` in `0-255` | None | Write hardware register / RAM |
-| `DATA …` / `READ var` | Embed and consume constants | `READ` pulls next item via `DATPTR` | Variable populated | Embed ML bytes / tables in BASIC |
+| decimal | hex | holds |
+|---:|---:|---|
+| 780 | `$030C` | A for `SYS` |
+| 781 | `$030D` | X |
+| 782 | `$030E` | Y |
+| 783 | `$030F` | flags; bit 0 is carry |
+| 785, 786 | `$0311` | address for `USR`, low byte first |
+| 55, 56 | `$37` | end of BASIC's memory, low byte first |
 
-## sequence
-1. **Allocate code area** — choose a safe address:
-   - Cassette buffer `$033C-$03FB` (192 bytes; loses tape I/O support).
-   - Unused `$C000-$CFFF` (4 KB RAM, never paged by ROM/I/O; preferred default).
-   - Reserve top-of-BASIC RAM by lowering `MEMSIZ` (`$0037`) and following with `CLR`.
-2. **Load bytes** — either `DATA` + `READ` + `POKE` loop, or `LOAD "name",8,1` to use the absolute load address embedded in a `.prg`.
-3. **Set call registers** if needed — `POKE 780,A` / `POKE 781,X` / `POKE 782,Y` (these mirror `$030C-$030E`).
-4. **Call** — `SYS <addr>` as a statement, or `X = USR(arg)` inside an expression.
+| place for code | bytes | good until |
+|---|---:|---|
+| 828–1019, `$033C` | 192 | the tape is used |
+| 49152–53247, `$C000` | 4096 | nothing in BASIC touches it |
+| 40960–49151, `$A000`, under BASIC | | cannot be run from BASIC: the ROM is there. `POKE` writes to the RAM, `PEEK` reads the ROM |
+| the end of BASIC's memory, after lowering 55 and 56 | as many as you take | |
 
 ## constraints
-- ML loaded into the BASIC text area (`$0801-`) MUST account for `TXTTAB`/`VARTAB`; using `$033C-$03FB` or `$C000-$CFFF` avoids BASIC-pointer collisions.
-- Reserving top-of-BASIC RAM REQUIRES `POKE 56,<page>` and `POKE 55,<lo>` followed by `CLR` so `MEMSIZ` (`$0037`) takes effect.
-- `SYS` targets MUST return via `RTS` and MUST preserve the 6502 stack discipline expected by the BASIC interpreter.
-- `USR(X)` REQUIRES the vector at `$0311-$0312` to be initialized BEFORE the first call.
-- `POKE` and `PEEK` honor `$0001` banking; writes into `$D000-$DFFF` may land in I/O registers or underlying RAM depending on banking state.
-- `DATA` items MUST be numeric literals or quoted strings; expressions are NOT evaluated.
-- `READ` past the last `DATA` item raises `OUT OF DATA` (error 13).
-- BASIC's interpreter overwrites `$61-$66` between `USR` calls; callers MUST read the returned FAC value immediately.
+- After `POKE 56` comes `CLR`, before any variable is set.
+- `DATA` takes numbers in decimal only.
+- Add the `DATA` bytes up and compare the sum. One wrong number can stop the C64.
+- Code that changes `$01`, or the zero page below `$90`, must put it back before `RTS`. Free for your own use are `$02` and `$FB`–`$FE`.
+- `LOAD` of code in a program starts the program again: see [io.md](io.md).
 
 ## examples
-DATA loader plus `SYS` (loads 12 bytes at `$C000`, then calls; the ML clears the border and background colors to black):
+`LDA #0`, `STA $D020`, `STA $D021`, `RTS`: black screen, with a sum to check the numbers:
 
-```
-10 FOR I=0 TO 11 : READ B : POKE 49152+I, B : NEXT
-20 SYS 49152
-30 DATA 169,0,141,32,208,141,33,208,96,0,0,0
-```
-
-`USR` with argument (sets vector `$0311-$0312` to `$C000` = `49152`, then calls with `3.14` in the FAC):
-
-```
-10 POKE 785,0 : POKE 786,192
-20 PRINT USR(3.14)
+```basic
+10 FOR I=49152 TO 49160:READ A:POKE I,A:S=S+A:NEXT
+20 IF S<>1028 THEN PRINT "ERROR IN DATA":END
+30 SYS 49152:PRINT PEEK(53280) AND 15
+40 DATA 169,0,141,32,208,141,33,208,96
 ```
 
-Auto-start BASIC stub (the canonical `SYS 2061` one-liner stored in tokenized form at `$0801`; ML body lands at `$080D`):
+```screen
+ 0
+```
 
+Registers in and out. The code is `INX`, `INY`, `LDA #7`, `RTS`:
+
+```basic
+10 FOR I=828 TO 832:READ A:POKE I,A:NEXT
+20 POKE 781,2:POKE 782,3:SYS 828
+30 PRINT PEEK(780);PEEK(781);PEEK(782)
+40 DATA 232,200,169,7,96
 ```
-10 SYS 2061
+
+```screen
+ 7  3  4
 ```
+
+The KERNAL's `PLOT`, `$FFF0`, puts the cursor in row 10, column 5. Carry must be clear:
+
+```basic
+5 PRINT CHR$(147)
+10 POKE 783,0:POKE 781,10:POKE 782,5
+15 SYS 65520
+20 PRINT "HERE"
+30 PRINT PEEK(211);PEEK(214)
+```
+
+```screen
+     HERE
+ 0  11
+```
+
+`USR` that changes the sign: `JMP $BFB4`, a routine in the BASIC ROM, see [../math/float.md](../math/float.md):
+
+```basic
+10 POKE 828,76:POKE 829,180:POKE 830,191
+20 POKE 785,60:POKE 786,3
+30 PRINT USR(3.5)
+```
+
+```screen
+-3.5
+```
+
+8 KB taken from the end of BASIC's memory. The code can then start at 32768:
+
+```basic
+10 POKE 55,0:POKE 56,128:CLR
+20 PRINT PEEK(55)+256*PEEK(56)
+```
+
+```screen
+ 32768
+```
+
+## verification
+- Covers: every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`.
+- The test was seen to fail on a copy where the sum is 1027.
 
 ## links
-
-- BASIC keywords: [keywords.md](keywords.md)
-- BASIC functions: [functions.md](functions.md)
-- BASIC variables: [variables.md](variables.md)
-- BASIC examples: [examples.md](examples.md)
-- Zero page: [../memory/zero-page.md](../memory/zero-page.md)
-- Memory symbols: [../memory/symbols.md](../memory/symbols.md)
-- 6502 CPU index: [../cpu/6502/INDEX.md](../cpu/6502/INDEX.md)
-- Program entrypoints task (planned): `../tasks/program-entrypoints.md`
-- Bank switch task: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
+- `10 SYS 2061` in front of a machine code program: [../tasks/program-entrypoints.md](../tasks/program-entrypoints.md)
+- KERNAL routines and their registers: [../kernal/registers.md](../kernal/registers.md)
+- the memory map: [../memory/map.md](../memory/map.md)
 
 ## sources
-
-- local route: [../sources/INDEX.md](../sources/INDEX.md) — C64 Programmer's Reference Guide (Commodore Business Machines, 1982) for `SYS`/`USR`/`PEEK`/`POKE`/`DATA` semantics; mist64/c64ref `src/c64disasm` for BASIC ROM routine routing.
-- BASIC vectors: [vectors.md](vectors.md)
-- memory map: [../memory/map.md](../memory/map.md)
-- BASIC index: [INDEX.md](INDEX.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)

@@ -2,74 +2,190 @@
 type: reference
 domain: tasks
 granularity: recipe
-summary: "Game loop skeleton: init, input, update, draw, frame sync."
-keywords: [game loop, main loop, frame sync, update draw]
+verified: vice
+summary: "A game loop with a frame interrupt that keeps its speed when a frame is lost."
+keywords: [game loop, frame sync, frameskip, main loop, joystick]
 ---
 
-## sequence
-
-1. **Init** — set up VIC-II mode (`$D011`, `$D016`, `$D018`), background/border colors (`$D020`/`$D021`), screen RAM contents, sprite pointers and data, color RAM, CIA1 timers (if used for input timing), and SID master volume (`$D418`). One-shot work that MUST NOT live inside the frame loop.
-2. **Read input** — keyboard via KERNAL `GETIN` (`$FFE4`) or direct CIA1 matrix scan at `$DC00`/`$DC01`; joystick port 2 via `$DC00`, port 1 via `$DC01` (low bits = direction, bit 4 = fire, active low).
-3. **Update game state** — move actors, advance timers, run collision logic. State SHOULD live in a fixed RAM block (e.g. `$C000-$CFFF`) so banking choices do not break it.
-4. **Draw** — write screen codes to screen RAM, color indices to the 1000 screen-cell Color RAM entries at `$D800-$DBE7`, sprite X/Y to `$D000-$D00F` (+ MSB in `$D010`), and SID writes for sound effects. Drawing SHOULD complete within one frame's budget.
-5. **Sync to frame** — either poll the raster line at `$D012` until a chosen line (e.g. wait for `$D012 = $FF` then for next non-`$FF`), or install a raster interrupt at a stable line and let the IRQ handler set a frame-tick flag the main loop waits on.
-6. **Loop** — `JMP` back to step 2. State and screen are now consistent; the next frame begins.
+## facts
+- An interrupt counts frames. The main loop waits until the number changes, so it runs once per frame and starts just below the picture.
+- Draw first: move sprites and change the screen right after the wait, before the beam comes back to the top. Then calculate the next step.
+- When a frame takes too long, frames are lost. A loop that calculates one step per picture then runs in slow motion. This one calculates one step for every frame that has gone, and only shows fewer pictures.
+- Keep the interrupt short. Music and splits belong there; the game does not.
 
 ## lookup
+| order | what | when |
+|---:|---|---|
+| 1 | wait for a new frame number | |
+| 2 | draw what was calculated before | line 252 and on |
+| 3 | one step of the game for every frame since last time | |
+| 4 | back to 1 | |
 
-| need | read | notes |
-|---|---|---|
-| Raster line `$D012`, raster IRQ `$D019`/`$D01A` | [../io/vic-ii.md](../io/vic-ii.md) | Polling is simplest; raster IRQ gives jitter-free sync |
-| Keyboard via KERNAL | [../kernal/keyboard-screen.md](../kernal/keyboard-screen.md) | `GETIN` returns 0 if no key |
-| Joystick / direct keyboard matrix | [../io/cia1.md](../io/cia1.md) | Active-low; port 2 = `$DC00`, port 1 = `$DC01` |
-| Sprite setup | [sprite-display.md](sprite-display.md) | Pointer, X/Y, MSB, color, enable |
-| Screen codes for tiles/text | [../charset/screen-codes.md](../charset/screen-codes.md) | Screen RAM stores screen codes, not PETSCII |
-| Raster interrupt setup | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) | Required for jitter-sensitive timing or multi-split frames |
-| BASIC equivalent for prototyping | [../basic/examples.md](../basic/examples.md) | BASIC `WAIT 53266,128` waits for raster ≥ 256; useful sync primitive |
-
-## constraints
-
-- The loop body MUST fit within one PAL/NTSC frame (≈ 20 ms PAL, ≈ 17 ms NTSC) to stay at 50/60 Hz; longer frames produce visible stutter and break input cadence.
-- Raster-poll sync MUST account for the raster wrapping past 256; check `$D011` bit 7 (RST8) when waiting for lines ≥ 256.
-- Direct screen RAM writes during the visible portion of the frame MAY cause flicker; bulk drawing SHOULD happen during the upper border (raster ≈ `$0`-`$30` PAL) or via raster IRQ.
-- Sprite enable (`$D015`) SHOULD be the last sprite-related write each frame; flipping it mid-fetch may show garbage for one line.
-- Input polling MUST happen at most once per frame for stable timing; polling inside both an IRQ and the main loop causes double-reads and lost edges.
-- KERNAL `GETIN` and direct matrix scan MUST NOT be mixed without disabling the KERNAL keyboard IRQ — both touch `$DC00`/`$DC01`.
-- Banking choices made for screen/character data (CIA2 `$DD00`) MUST be re-asserted if any code in the loop touches CIA2 for serial bus or NMI work.
+| | frames per second | cycles per frame |
+|---|---:|---:|
+| PAL | 50 | 19656 |
+| NTSC | 60 | 17095 |
 
 ## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
 
-Skeleton in 6502 pseudo-code using simple raster polling (no IRQ):
+```kickass
+BasicUpstart2(start)
+//! run: cycles=20000000
 
+.const LINE = 251               // first line below the screen
+
+* = $0810
+start:
+    sei
+    lda #$7f                    // only the raster interrupt
+    sta $dc0d
+    lda $dc0d
+    lda #<irq
+    sta $0314
+    lda #>irq
+    sta $0315
+    lda #LINE
+    sta $d012
+    lda $d011
+    and #$7f
+    sta $d011
+    lda #1
+    sta $d01a
+    asl $d019
+    ldx #62                     // a square sprite, in the middle
+    lda #$ff
+!:  sta $0340,x
+    dex
+    bpl !-
+    lda #$0340 / 64
+    sta $07f8
+    lda #1
+    sta $d015
+    sta $d027
+    lda #172
+    sta x
+    lda #140
+    sta y
+    lda frames
+    sta done
+    cli
+
+// The game loop
+loop:
+    lda frames                  // wait for the next frame
+!:  cmp frames
+    beq !-
+draw:                           //! pal: line=252 hits>=100
+    lda x                       // first the picture, while the beam is below the screen
+    sta $d000
+    lda y
+    sta $d001
+    inc draws
+catchup:                        // then one step of the game for every frame that has gone
+    jsr step
+    inc done
+    lda done
+    cmp frames
+    bne catchup
+    jsr test
+    jmp loop
+
+// One step: 1/50 second of the game on PAL
+step: {
+    lda $dc00                   // joystick in port 2; 0 = pressed
+    lsr
+    bcs !+
+    dec y
+!:  lsr
+    bcs !+
+    inc y
+!:  lsr
+    bcs !+
+    dec x
+!:  lsr
+    bcs !+
+    inc x
+!:  inc steps
+    rts
+}
+
+irq:                            // once per frame
+    asl $d019
+    inc frames
+    jmp $ea81                   // the KERNAL's way back
+
+x: .byte 0
+y: .byte 0
+frames: .byte 0                 // counted by the interrupt
+done:   .byte 0                 // frames the game has calculated
+steps:  .byte 0
+draws:  .byte 0
+
+// ---- test: 100 frames with time enough, then 100 where every fourth picture takes two frames ----
+test: {
+    lda heavy
+    bne late
+    lda steps                   // time enough: one step for each picture
+    cmp draws
+    bne bad
+    cmp #100
+    bcc ok
+    inc heavy
+    lda #0
+    sta steps
+    sta draws
+    rts
+late:
+    lda draws
+    and #3
+    bne !+
+    lda #2                      // lose one frame
+    clc
+    adc done
+wait:
+    cmp frames
+    bne wait
+!:  lda steps
+    cmp #100
+    bcc ok
+    lda draws                   // fewer pictures, but still a step for each frame
+    cmp #90
+    bcs bad
+    lda #0
+    sta steps
+    sta draws
+passed:                         //! pal: line=252-254 hits>=3
+    lda #5                      // green border
+    sta $d020
+ok: rts
+bad:
+    lda #2
+    sta $d020
+    jmp bad
+heavy: .byte 0
+}
 ```
-init:
-  JSR setup_vic
-  JSR setup_sprites
-  JSR setup_sid
 
-frame:
-  JSR read_input        ; result in zero-page state bytes
-  JSR update_state
-  JSR draw
+## constraints
+- A step MUST take less than a frame on average, or the game never catches up.
+- A step that is calculated twice for one picture moves an object twice as far. Check collisions in every step, not only when drawing.
+- The game runs 20 % faster on NTSC, because there are more frames. Count steps, or skip every sixth one there.
+- `$D011` bit 7 is bit 8 of the interrupt line, and MUST be 0 for line 251.
 
-  ; sync: wait for raster to leave the visible area, then for it to come back
-wait_vbl_in:
-  LDA $D012 : CMP #$F8 : BCC wait_vbl_in   ; wait for raster ≥ $F8
-wait_vbl_out:
-  LDA $D012 : CMP #$F8 : BCS wait_vbl_out  ; wait for it to wrap below $F8
-  JMP frame
-```
+## verification
+- Covers: the order and the count of steps and pictures, on PAL in VICE. Real hardware has not been run.
+- 100 frames with time enough: the number of steps equals the number of pictures. Then a frame or two are lost after every fourth picture: still 100 steps for 100 frames, but fewer than 90 pictures. The drawing starts in line 252 every time.
+- No joystick was moved in the test. Reading it: [../io/keyboard-with-joysticks.md](../io/keyboard-with-joysticks.md).
+- `scripts/test-vice.ps1` runs the program. `draw:` must come in line 252, and `passed:` is only reached when the counts are right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that calculates one step per picture.
 
 ## links
-
-- KERNAL keyboard/screen: [../kernal/keyboard-screen.md](../kernal/keyboard-screen.md)
-- sprite display: [sprite-display.md](sprite-display.md)
-- read keyboard: [read-keyboard.md](read-keyboard.md)
-- play SID: [../sid/play-note.md](../sid/play-note.md)
+- logic in every second frame only: [../game/half-rate.md](../game/half-rate.md)
+- interrupts: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
+- sprites: [../sprites/display.md](../sprites/display.md)
+- score: [../game/scoring.md](../game/scoring.md)
 
 ## sources
-
-- VIC-II registers: [../io/vic-ii.md](../io/vic-ii.md)
-- CIA1: [../io/cia1.md](../io/cia1.md)
-- raster interrupt task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
-- task index: [INDEX.md](INDEX.md)
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- The code is this repository's own.

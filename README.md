@@ -24,11 +24,10 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `vic` | [vic/INDEX.md](vic/INDEX.md) | VIC-II hardware, timing, banking, screen modes, chip variants |
 | `sprites` | [sprites/INDEX.md](sprites/INDEX.md) | Sprite registers, display, collisions, multiplexers, border effects |
 | `irq` | [irq/INDEX.md](irq/INDEX.md) | IRQ/NMI setup, raster timing, stable sync, cooperative flow |
-| `sid` | [sid/INDEX.md](sid/INDEX.md) | SID registers, waveforms, frequency tables, filter, digi, chip detection |
-| `music` | [music/INDEX.md](music/INDEX.md) | IRQ players, tune integration, banking, PAL/NTSC playback, tracker formats |
+| `sid` | [sid/INDEX.md](sid/INDEX.md) | SID registers, waveforms, envelope, note tables, filter, samples, chip detection |
+| `music` | [music/INDEX.md](music/INDEX.md) | Play tunes, write a player, hard restart, PAL/NTSC speed, `.sid` files |
 | `kernal` | [kernal/INDEX.md](kernal/INDEX.md) | Jump table, API families, calling conventions, error returns |
 | `basic` | [basic/INDEX.md](basic/INDEX.md) | Tokens, keywords, functions, errors, variables, I/O, machine-code bridge |
-| `rom` | [rom/INDEX.md](rom/INDEX.md) | BASIC/KERNAL ROM routine routing (not full disassemblies) |
 | `charset` | [charset/INDEX.md](charset/INDEX.md) | PETSCII, screen codes, control codes, keyboard matrix, chargen bitmaps |
 | `colors` | [colors/INDEX.md](colors/INDEX.md) | Color numbers, palette, luma clusters |
 | `graphics` | [graphics/INDEX.md](graphics/INDEX.md) | All 8 ECM/BMM/MCM VIC-II mode combinations; memory layout; color sources |
@@ -37,10 +36,10 @@ A structured Markdown knowledge base for Commodore 64 development, organized for
 | `effects` | [effects/INDEX.md](effects/INDEX.md) | Rasterbars, scrollers, FLD, DYCP, fire, plasma, starfield, vectors |
 | `game` | [game/INDEX.md](game/INDEX.md) | Tile maps, scrolling, frameskip, high scores, scoring |
 | `math` | [math/INDEX.md](math/INDEX.md) | 6502 arithmetic: multiply, divide, trig, fixed-point, float, log, exp |
-| `algorithms` | [algorithms/INDEX.md](algorithms/INDEX.md) | Sort, PRNG, number conversion, compression, 3D math |
+| `algorithms` | [algorithms/INDEX.md](algorithms/INDEX.md) | Sort, PRNG, number conversion, compression, lines, 3D |
 | `optimization` | [optimization/INDEX.md](optimization/INDEX.md) | Cycle reduction, loop unrolling, speedcode, sizecoding, KERNAL avoidance |
-| `asm` | [asm/INDEX.md](asm/INDEX.md) | ACME, KickAssembler, CA65, 64tass, Buddy, MADS syntax and directives |
-| `toolchains` | [toolchains/INDEX.md](toolchains/INDEX.md) | VICE and per-assembler source-to-`.prg` build workflows |
+| `asm` | [asm/INDEX.md](asm/INDEX.md) | Kick Assembler, and reading source for ACME, 64tass and ca65 |
+| `toolchains` | [toolchains/INDEX.md](toolchains/INDEX.md) | Build with Kick Assembler, run and debug in VICE |
 | `tasks` | [tasks/INDEX.md](tasks/INDEX.md) | Practical recipes: print, keyboard, load/save, sprites, custom charset |
 | `examples` | [examples/INDEX.md](examples/INDEX.md) | Runnable BASIC listings and per-assembler `.prg` programs |
 | `tools` | [tools/INDEX.md](tools/INDEX.md) | Crunchers, graphics editors, music editors, emulators, transfer tools |
@@ -56,7 +55,7 @@ Content is derived from:
 - **C64 Programmer's Reference Guide** (Commodore, 1982) — BASIC V2 language semantics
 - **Original Commodore/peripheral manuals** — VIC-II geometry, 1351 mouse, Passport MIDI, and 1541 architecture
 - **HVSC SID File Format Description** — PSID/RSID container structure and constraints
-- Assembler manuals (ACME, KickAssembler, CA65/cc65, 64tass) — `asm/` and `toolchains/` pages
+- Assembler manuals (Kick Assembler, ACME, 64tass, ca65) — `asm/` pages
 
 See [ATTRIBUTION.md](ATTRIBUTION.md) for full attribution details.
 

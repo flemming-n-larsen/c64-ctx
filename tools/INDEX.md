@@ -7,15 +7,19 @@ source: codebase64.net
 ## routes
 | need | read | notes |
 |---|---|---|
-| Compress/crunch a `.prg` for distribution | [crunchers.md](crunchers.md) | Exomizer, Pucrunch, ByteBoozer (cross + native). |
-| Pixel/sprite/charset graphics editor | [graphics-editors.md](graphics-editors.md) | CharPad, SpritePad Pro, Pixcen, and others. |
-| SID music composition and export | [music-editors.md](music-editors.md) | GoatTracker, CheeseCutter, JCH, DMC, NinjaTracker. |
-| Disassemble or analyze a C64 binary | [disassemblers.md](disassemblers.md) | IDA Pro, Regenerator. |
-| Transfer files to/from real C64 hardware | [transfer.md](transfer.md) | Final Replay, Codenet, TMPView. |
-| Emulate a C64 on PC | [emulators.md](emulators.md) | VICE, HOXS64, CCS64; VICE workflow in toolchains. |
+| Compress/crunch a `.prg` or demo data | [crunchers.md](crunchers.md) | Exomizer, TSCrunch, Dali, ByteBoozer, Pucrunch; PC and native. |
+| Load from disk while effects run (trackmo) | [irq-loaders.md](irq-loaders.md) | Sparkle, Spindle, Bitfire, Krill; disk image tools. |
+| Pixel/sprite/charset graphics editor | [graphics-editors.md](graphics-editors.md) | PC editors, and native editors with file format and display mode. |
+| Turn an image into C64 data | [graphics-converters.md](graphics-converters.md) | png2prg, Convertron3000, SPOT, NUFLIX Studio. |
+| SID music composition and export | [music-editors.md](music-editors.md) | SID Factory II, GoatTracker, SID-Wizard, defMON, JCH, DMC, and more. |
+| Disassemble or analyze a C64 binary | [disassemblers.md](disassemblers.md) | Regenerator 2000, JC64dis, IDA Pro. |
+| Debug running code | [debuggers.md](debuggers.md) | VICE monitor, Retro Debugger, IceBro Lite. |
+| Write in C or another high-level language | [compilers.md](compilers.md) | oscar64, cc65, llvm-mos, Prog8, Millfork. |
+| Transfer files to/from real C64 hardware | [transfer.md](transfer.md) | Ultimate over the network, Final Replay, SD card. |
+| Emulate a C64 on PC | [emulators.md](emulators.md) | VICE, Hoxs64, CCS64. |
 | Native assemblers (run on the C64 itself) | [native-tools.md](native-tools.md) | Turbo Assembler, Ass Blaster, TMPx; native packers/linkers. |
-| Cross-assembler syntax and features | [../asm/INDEX.md](../asm/INDEX.md) | ACME, KickAssembler, CA65, 64tass. |
-| Cross-assembler build workflows | [../toolchains/INDEX.md](../toolchains/INDEX.md) | Source → `.prg` → VICE per assembler. |
+| Cross-assembler syntax and features | [../asm/INDEX.md](../asm/INDEX.md) | Kick Assembler, ACME, 64tass, ca65. |
+| Build and run | [../toolchains/INDEX.md](../toolchains/INDEX.md) | Kick Assembler and VICE. |
 | Run/debug on VICE emulator | [../toolchains/vice.md](../toolchains/vice.md) | Autostart, monitor, command-line flags. |
 
 ## pages

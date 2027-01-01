@@ -2,62 +2,133 @@
 type: reference
 domain: sid
 granularity: recipe
-summary: "Tell a 6581 from an 8580 at runtime using oscillator 3 readback."
-keywords: [SID detection, 6581, 8580, chip revision, OSC3 readback]
+verified: vice
+summary: "Find out in 34 bytes if the SID is a 6581 or an 8580."
+keywords: [SID detection, 6581, 8580, SID model, OSC3]
 ---
 
 ## facts
-- Two SID revisions exist: 6581 (original C64, ~1982-1986) and 8580 (C64C, ~1987-1992).
-- They differ in filter response, combined-waveform output, and analog audio path behavior.
-- Detection exploits a one-cycle oscillator start-up delay present on 8580 but not 6581: reading OSC3 (`$D41B`) immediately after enabling the oscillator yields 3 on 6581 and 2 on 8580.
-- Credit: SounDemon and Dag Lem.
-
-## sequence
-
-1. **Disable interrupts** — `SEI`
-2. **Avoid bad lines** — poll `$D012` until raster > `$F8` to ensure stable timing
-3. **Set voice 3 frequency to maximum**
-   ```
-   LDA #$FF : STA $D40E   ; voice 3 FREQLO = $FF
-   LDA #$FF : STA $D40F   ; voice 3 FREQHI = $FF
-   ```
-4. **Assert TEST bit** — freezes oscillator
-   ```
-   LDA #$FF : STA $D412   ; CR: TEST + all waveform bits + GATE
-   ```
-5. **Release TEST, select sawtooth** — restarts oscillator
-   ```
-   LDA #$20 : STA $D412   ; CR: SAW=1, all others 0
-   ```
-6. **Read OSC3**
-   ```
-   LDA $D41B              ; result: $03 on 6581, $02 on 8580
-   ```
-7. **Determine chip**
-   ```
-   LSR A                  ; shift bit 0 into carry
-   BCS is_6581            ; carry set  → 6581
-   ; fall through         ; carry clear → 8580
-   ```
+- After TEST is switched off, the oscillator of an 8580 starts one cycle later than that of a 6581. With the highest frequency, OSC3 shows 3 on a 6581 and 2 on an 8580 at the first read.
+- Use it to choose the filter values, which differ a lot (see [filter-sweep.md](filter-sweep.md)), or the sounds with mixed waveforms.
+- The test makes no sound. GATE stays as it is after a reset, and voice 3 is only used for a few cycles.
 
 ## lookup
+| first read of `$D41B` | bit 0 | SID |
+|---:|---:|---|
+| 3 | 1 | 6581 |
+| 2 | 0 | 8580 |
 
-| OSC3 value | after LSR | chip |
-|:---:|:---:|---|
-| `$03` | carry set | 6581 |
-| `$02` | carry clear | 8580 |
+## examples
+The routines stand first. Everything after `// ---- test ----` is only the test.
+
+```kickass
+BasicUpstart2(start)
+//! run: cycles=12000000 sid=6581,8580
+
+* = $0810
+// Carry set: 6581. Carry clear: 8580. Uses voice 3, without a sound.
+detect: {
+    sei
+!:  lda $d011                   // lines 256-311 have no bad lines
+    bpl !-
+    lda #$ff
+    sta $d412                   // TEST: the oscillator stands at 0
+    sta $d40e                   // highest frequency
+    sta $d40f
+    ldx #%00100000              // sawtooth
+    stx $d412                   // it runs
+    lda $d41b                   // 3 on a 6581. An 8580 is one cycle later: 2
+    ldx #0
+    stx $d412
+    cli
+    lsr
+    rts
+}
+detect_end:
+.errorif detect_end - detect != 33, "size"
+
+// ---- test: 256 times the same answer, then show it ----
+start:
+    ldx #0
+    stx different
+    jsr detect
+    ror first                   // bit 7 = answer
+again:
+    txa
+    pha
+    tay                         // start at another place in the frame
+!:  dey
+    bne !-
+    jsr detect
+    ror
+    eor first
+    and #$80
+    ora different
+    sta different
+    pla
+    tax
+    inx
+    bne again
+    lda different
+    bne wrong
+    lda #$93
+    jsr $ffd2
+    ldy #0
+    bit first
+    bmi !+
+    ldy #5
+!:  lda names,y
+    beq !+
+    jsr $ffd2
+    iny
+    bne !-
+!:  lda #$1b
+    sta $d011
+    sei
+    lda #100
+!:  cmp $d012
+    bne !-
+!:  cmp $d012
+    beq !-
+    jsr line
+    jsr line
+passed:                         //! image: pal=f4d10950c393d79b sid=6581
+                                //! image: pal=f8d56db23a02182d sid=8580
+                                //! pal: line=100 hits>=1
+    jsr line
+    jmp passed
+wrong:
+    inc $d020
+    jmp wrong
+line:
+    lda #100
+!:  cmp $d012
+    beq !-
+!:  cmp $d012
+    bne !-
+    rts
+first: .byte 0
+different: .byte 0
+names: .text "6581" ; .byte 0 ; .text "8580" ; .byte 0
+```
 
 ## constraints
-- `SEI` is required; any IRQ between steps 5 and 6 invalidates the timing.
-- Voice 3 frequency MUST be set to `$FFFF` before the test; lower values produce different oscillator timing.
-- After detection, restore `$D412` to `$00` (TEST cleared, GATE off) before using voice 3.
-- Voice 3 should be routed off the output during detection (`$D418` bit 7 set, or `$D417` bit 2 clear) to avoid an audible click.
+- There MUST NOT be a bad line or an interrupt between the write to `$D412` and the read. The routine waits for line 256, where there are no bad lines, and switches interrupts off.
+- Sprites below line 256 take cycles too. Run the test before sprites are switched on.
+- Do not run it while music plays: it uses voice 3.
+- A computer with a copy of the SID can give another answer. That was not tested.
+
+## verification
+- Covers: the answer with both SID models in VICE. Real hardware has not been run.
+- 257 tests in a row give the same answer. The picture shows `6581` or `8580`, and it is another one for each model.
+- `scripts/test-vice.ps1` runs the program. It takes the picture once with each model. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that reads the envelope instead.
 
 ## links
-
-- SID registers: [registers.md](registers.md)
-- SID index: [INDEX.md](INDEX.md)
+- differences you can see: [waveforms.md](waveforms.md)
+- differences you can hear: [filter-sweep.md](filter-sweep.md)
+- registers: [registers.md](registers.md)
 
 ## sources
-
-- codebase64.net: [Detecting SID Type — Safe Method](https://codebase64.net/doku.php?id=base:detecting_sid_type_-_safe_method) — SounDemon / Dag Lem — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- idea: codebase64.net, [Detecting SID Type — Safe Method](https://codebase64.net/doku.php?id=base:detecting_sid_type_-_safe_method), by SounDemon and Dag Lem — CC BY-NC-SA 4.0

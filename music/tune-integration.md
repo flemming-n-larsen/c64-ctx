@@ -1,55 +1,214 @@
 ---
 type: reference
 domain: music
-granularity: atomic
-summary: "Wire a compiled tune into your program: init and play entry points, banking, payload."
-keywords: [tune integration, init routine, embedded tune, player entry points]
+granularity: recipe
+verified: vice
+summary: "Keep a tune behind the BASIC or KERNAL ROM, or behind the I/O chips."
+keywords: [music under ROM, music under I/O, ghost registers, memory map, bank switching]
 ---
 
 ## facts
-- A compiled C64 tune usually exposes two entry points: an init routine you call once, and a play routine you call once per frame or timer tick.
-- If the player lives in ROM-shadowed space such as `$A000-$FFFF`, bank BASIC/KERNAL ROM out with `$01` before calling the routine, then restore normal banking afterwards.
-- Codebase64's `$A000-$FFFF` example uses `$01 = $35` around both the init call and the per-frame play call, then restores `$01 = $37`.
-- When embedding a raw `.prg` tune blob directly in assembler source, you normally strip the two-byte load address before placing the payload at its runtime address.
+- There is RAM behind the ROMs and behind the I/O chips. A tune can lie there and leave the visible memory free.
+- **Behind a ROM** (`$A000`–`$BFFF`, `$E000`–`$FFFF`): set `$01` to `$35` before the call and back after it. The SID is still there.
+- **Behind the I/O chips** (`$D000`–`$DFFF`): set `$01` to `$34`. Now the SID is gone too. The tune must write to 25 bytes in normal memory, and they are copied to the SID after the call. Some music editors can make such a tune; they often call the bytes ghost registers.
+- `LOAD` cannot put a file behind the I/O chips. Load it to another place and copy it with `$01` = `$34`.
 
-## sequence
-1. Install the IRQ or timer wrapper that will call the music play routine.
-2. Bank ROM out if the music code sits under BASIC/KERNAL.
-3. Call the init routine with the desired sub-tune number in `A`.
-4. Restore normal banking.
-5. On every frame/tick: bank ROM out again, call the play routine, restore banking, then exit the IRQ normally.
+## lookup
+| `$01` | `$A000`–`$BFFF` | `$D000`–`$DFFF` | `$E000`–`$FFFF` | a tune can be read at |
+|---:|---|---|---|---|
+| `$37` | BASIC | I/O | KERNAL | `$0200`–`$9FFF`, `$C000`–`$CFFF` |
+| `$36` | RAM | I/O | KERNAL | also `$A000`–`$BFFF` |
+| `$35` | RAM | I/O | RAM | also `$E000`–`$FFFF` |
+| `$34` | RAM | RAM | RAM | everywhere |
 
-## example
-```asm
-LDA #$35
-STA $01
-LDA #$00
-JSR $A000   ; init subtune 0
-LDA #$37
-STA $01
+## examples
+The two small tunes at the end stand in the place of real ones.
 
-; later, once per frame
-LDA #$35
-STA $01
-JSR $A003   ; play
-LDA #$37
-STA $01
+```kickass
+BasicUpstart2(start)
+//! run: cycles=9000000 sid=6581,8580
+
+.const ROM_TUNE = $e000         // behind the KERNAL
+.const IO_TUNE = $d000          // behind the I/O chips
+.const regs = $0340             // 25 bytes for a tune that cannot reach the SID
+
+* = $0810
+// Jump to X/Y with another memory map. A goes in unchanged: the number of the song.
+.macro Call(map) {
+    stx address
+    sty address+1
+    ldy $01
+    sty old
+    ldy #map
+    sty $01
+    jsr address: $ffff
+    ldy old: #0
+    sty $01
+}
+rom_call:                       // tune behind the ROM: the SID is still there
+    Call($35)
+    rts
+io_call: {                      // tune behind the I/O chips: it writes to "regs"
+    Call($34)
+    ldx #24
+!:  lda regs,x
+    sta $d400,x
+    dex
+    bpl !-
+    rts
+}
+// Copy 256 bytes from Y * 256 to X * 256, also behind the ROM and the I/O chips
+copy: {
+    sty from+1
+    stx to+1
+    sei
+    lda $01
+    pha
+    lda #$34
+    sta $01
+    ldx #0
+!:  lda from: $ff00,x
+    sta to: $ff00,x
+    inx
+    bne !-
+    pla
+    sta $01
+    cli
+    rts
+}
+
+rom_irq:
+    ldx #<ROM_TUNE+3
+    ldy #>ROM_TUNE+3
+    jsr rom_call
+    jmp $ea31                   // the KERNAL is back here
+io_irq:
+    ldx #<IO_TUNE+3
+    ldy #>IO_TUNE+3
+    jsr io_call
+    jmp $ea31
+
+start:
+    ldy #>rom_data
+    ldx #>ROM_TUNE
+    jsr copy
+    ldy #>io_data
+    ldx #>IO_TUNE
+    jsr copy
+
+    sei
+    lda #0
+    ldx #<ROM_TUNE
+    ldy #>ROM_TUNE
+    jsr rom_call
+    lda #<rom_irq
+    sta $0314
+    lda #>rom_irq
+    sta $0315
+    cli
+    jsr listen
+
+    sei
+    lda #0
+    ldx #<IO_TUNE
+    ldy #>IO_TUNE
+    jsr io_call
+    lda #<io_irq
+    sta $0314
+    lda #>io_irq
+    sta $0315
+    cli
+    jsr listen
+    lda #GREEN
+    sta $d020
+    sei
+!:  lda #100
+!:  cmp $d012
+    beq !-
+!:  cmp $d012
+    bne !-
+passed:                         //! pal: line=100 hits>=100
+    jmp !---
+
+// ---- test: voice 3 must be silent first, and come up to full level when the tune plays ----
+listen: {
+    lda #0
+    sta $d412
+    sta $d413
+    sta $d414
+    ldx #0
+    ldy #0
+!:  lda $d41c
+    beq silent
+    inx
+    bne !-
+    iny
+    bne !-
+wrong:
+    lda #RED
+    sta $d020
+    jmp *-3
+silent:
+    lda $a2
+    clc
+    adc #20                     // after 20 interrupts
+!:  cmp $a2
+    bne !-
+    lda $d41c
+    cmp #255
+    bne wrong
+    lda #'.'                    // the KERNAL works as before
+    jmp $ffd2
+}
+
+// ---- two small tunes: play counts to 5 and then starts a note on voice 3 ----
+.macro Tune(sid) {
+    jmp init
+    dec wait                    // play
+    bne !+
+    lda #$f0
+    sta sid+20
+    lda #34
+    sta sid+15
+    lda #%00100001
+    sta sid+18
+!:  rts
+init:
+    ldx #24
+    lda #0
+!:  sta sid,x
+    dex
+    bpl !-
+    lda #15
+    sta sid+24
+    lda #5
+    sta wait
+    rts
+wait: .byte 0
+}
+.align $100
+rom_data: .pseudopc ROM_TUNE { Tune($d400) }
+.align $100
+io_data:  .pseudopc IO_TUNE { Tune(regs) }
 ```
 
 ## constraints
-- `$01 = $35` removes BASIC/KERNAL ROM but keeps I/O visible; this is enough for tunes placed behind ROM, but not for RAM hidden beneath `$D000-$DFFF`.
-- Restore `$01` before normal KERNAL IRQ exit paths such as `JMP $EA31`, or ROM calls and vectors will misbehave.
-- The actual init/play addresses depend on the tune/player; `$A000/$A003` is only the example layout from Codebase64.
+- `$01` MUST be back at its old value before `JMP $EA31`, because the KERNAL is in the ROM.
+- While the KERNAL ROM is off, an NMI goes through `$FFFA` in RAM. RESTORE is an NMI: put the address of an `RTI` there, or the program can stop.
+- A tune that writes to `$D400` itself MUST NOT run with `$01` = `$34`. It would write into the RAM behind the SID, perhaps into itself.
+- The copy to the SID takes 25 writes after each call.
+
+## verification
+- Covers: both ways with both SID models, in VICE. Real hardware has not been run.
+- Two tunes play from the KERNAL interrupt, one at `$E000` and one at `$D000`. The envelope of voice 3 shows that both reach the SID, and the KERNAL prints after each of them.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when both tunes were heard. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- The test was seen to fail on a copy that keeps the I/O chips on.
 
 ## links
-
-- IRQ music player: [irq-music-player.md](irq-music-player.md)
-- memory banking for music: [music-memory-banking.md](music-memory-banking.md)
-- PAL/NTSC playback: [pal-ntsc-playback.md](pal-ntsc-playback.md)
-- processor port / `$01`: [../io/processor-port.md](../io/processor-port.md)
-- bank-switch task: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
-- music index: [INDEX.md](INDEX.md)
+- play a tune: [irq-music-player.md](irq-music-player.md)
+- `$01`: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
+- processor port: [../io/processor-port.md](../io/processor-port.md)
 
 ## sources
-
-- codebase64.net: [Playing music `$A000-$FFFF`](https://codebase64.net/doku.php?id=base:playing_music_a000-_ffff) — CC BY-NC-SA 4.0
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
+- idea: codebase64.net, [Avoiding the $D000-$DFFF issue for playing music](https://codebase64.net/doku.php?id=base:avoiding_the_d000-_dfff_issue_for_playing_music) — CC BY-NC-SA 4.0. The code is this repository's own.

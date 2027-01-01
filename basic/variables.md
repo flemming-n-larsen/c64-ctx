@@ -2,65 +2,97 @@
 type: reference
 domain: basic
 granularity: concept
-summary: "BASIC V2 variable types, naming rules, arrays, and the usual pitfalls."
-keywords: [BASIC variables, arrays, DIM, type suffix, naming rules]
+verified: vice
+summary: "BASIC V2 variables: types, names, memory layout, arrays, and why text can stop a program."
+keywords: [BASIC variables, arrays, DIM, naming rules, garbage collection]
 ---
 
 ## facts
-- BASIC V2 provides three scalar variable types: floating point (default), integer (`%` suffix), and string (`$` suffix).
-- Variable names MAY be any length but only the first 2 characters are significant; trailing characters are accepted by the tokenizer and discarded for identity.
-- The first character of a name MUST be a letter `A-Z`; the second character MAY be a letter `A-Z` or digit `0-9`.
-- Names MUST NOT contain a BASIC reserved keyword as a substring (e.g., `TO`, `IF`, `FN`, `OR`, `ON`); the tokenizer rewrites the embedded keyword and breaks the identifier.
-- Scalar variables are stored from `VARTAB` (`$002D`) up to `ARYTAB` (`$002F`); each scalar entry occupies 7 bytes (2-byte name + 5-byte value).
-- Array variables are stored from `ARYTAB` (`$002F`) up to `STREND` (`$0031`).
-- Floats use a 5-byte exponent/mantissa format; integers use 2-byte big-endian storage; strings use a 3-byte descriptor (1-byte length + 2-byte text pointer).
-- A name suffixed with `FN` (e.g., `FNA`) is treated as a user-defined function reference, not a scalar variable.
+- There are three types: float, integer with `%`, and text with `$`. `A`, `A%`, `A$` and the array `A(0)` are four different variables.
+- Only the first two characters of a name count: `ABC` and `ABD` are the same variable.
+- A name starts with a letter and goes on with letters and digits. It must not contain a keyword: `TOTAL` holds `TO`, `LENGTH` holds `LEN`, and `SCORE` holds `OR`.
+- A variable that has never been set is 0 or empty. There is no error.
+- `TI`, `TI$` and `ST` belong to the system, see [functions.md](functions.md).
 
 ## lookup
-| type | suffix | example names | storage | range |
-|---|---|---|---|---|
-| float | (none) | `X`, `AB`, `T1` | 5 bytes | approx. `±1.7E-38` to `±1.7E+38`, ~9 significant digits |
-| integer | `%` | `I%`, `N1%`, `CT%` | 2 bytes | `-32768` to `+32767` |
-| string | `$` | `A$`, `S2$`, `NM$` | 3-byte descriptor + variable text | 0 to 255 characters |
+| type | example | memory | holds |
+|---|---|---|---|
+| float | `A` | 7 bytes; 5 in an array | 0, and 2.93873588E-39 to 1.70141183E+38 with either sign; about 9 digits |
+| integer | `A%` | 7 bytes; 2 in an array | -32768 to 32767 |
+| text | `A$` | 7 bytes; 3 in an array; plus the text itself | 0 to 255 characters |
+
+| | typed | shown |
+|---|---|---|
+| four variables | `10 A=5:A%=6:A$="S":A(0)=7`<br>`20 PRINT A;A%;A$;A(0)` | ` 5  6 S 7` |
+| two characters count | `10 ABC=1:ABD=2:PRINT ABC` | ` 2` |
+| keyword in a name | `10 SCORE=5` | `?SYNTAX  ERROR IN 10` |
+| integers round down | `10 A%=1.9:B%=-1.9:PRINT A%;B%` | ` 1 -2` |
+| too large for an integer | `A%=32768` | `?ILLEGAL QUANTITY  ERROR` |
+| an array without `DIM` has the numbers 0 to 10 | `10 A(10)=1:PRINT A(10);A(0)` | ` 1  0` |
+| `DIM A(2,3)` has 3 × 4 elements | `10 DIM A(2,3):A(2,3)=7:PRINT A(2,3)` | ` 7` |
+| 100 integers against 100 floats, in bytes | `10 A=FRE(0):DIM X%(99):B=FRE(0):DIM X(99)`<br>`20 PRINT A-B;B-FRE(0)` | ` 214  507` |
+
+### in memory
+Variables stand after the program, arrays after the variables, and the text at the top of memory, growing down. The pointers are in [vectors.md](vectors.md).
+
+| bytes | float | integer | text | function (`DEF FN`) |
+|---:|---|---|---|---|
+| 0, 1 | name | name, bit 7 set in both | name, bit 7 set in the second | name, bit 7 set in the first |
+| 2–6 | exponent and mantissa, see [../math/float.md](../math/float.md) | value, **high byte first**, then three zeros | length, address low, address high, two zeros | address of the expression, address of its variable, one byte more |
+
+An array starts with the name, its length in bytes (low, high), the number of dimensions, and for each dimension, the last one first, the number of elements (high, low). Then come the elements.
+
+`A=-2.5`, `B%=-2` and `C$="HI"`. The text of `C$` is not copied; its address, $0816, points into the program:
+
+```basic
+10 A=-2.5:B%=-2:C$="HI"
+20 FOR I=0 TO 20:PRINT PEEK(PEEK(45)+256*PEEK(46)+I);:NEXT
+```
+
+```screen
+ 65  0  130  160  0  0  0  194  128  255
+  254  0  0  0  67  128  2  22  8  0  0
+```
+
+An array of integers, `A%(1)` is 258 = 1 × 256 + 2:
+
+```basic
+10 DIM A%(2):A%(1)=258
+20 FOR I=0 TO 12:PRINT PEEK(PEEK(47)+256*PEEK(48)+I);:NEXT
+```
+
+```screen
+ 193  128  13  0  1  0  3  0  0  1  2  0
+  0
+```
 
 ## constraints
-- The same base name MAY be used for a float, an integer, and a string simultaneously; `A`, `A%`, and `A$` are three distinct variables.
-- Integer scalars in BASIC V2 are SLOWER than floats and produce LARGER tokenized code; PRG SHOULD-uses them mainly inside arrays where the storage saving (2 vs 5 bytes per element) matters.
-- Arrays MUST be `DIM`med before first reference OR are implicitly dimensioned `0..10` per dimension on first use.
-- `DIM A(N)` allocates `N+1` elements indexed `A(0)..A(N)`.
-- `DIM A(M,N)` allocates `(M+1)*(N+1)` elements.
-- Re-dimensioning an already-dimensioned array raises `REDIM'D ARRAY` (error 19).
-- String concatenation MUST produce a result of 255 bytes or fewer, otherwise `STRING TOO LONG` (error 23) is raised.
-- Numeric values that exceed the float range raise `OVERFLOW` (error 15).
-- Assigning a string value to a numeric variable, or vice versa, raises `TYPE MISMATCH` (error 22).
-- Reserved-keyword pitfall: a name like `SCORE` contains `OR` and is tokenized as `SC` + `OR` + `E`, breaking the identifier; common workaround is to shorten to `SC`. (Some references treat this as urban legend; verify per-case against the PRG and tokenizer behavior.)
-- Names beginning with `FN` are parsed as user-defined function references (e.g., `FNA(X)`), not ordinary scalars.
+- Integers save memory only in arrays, and they are slower: BASIC turns them into floats to calculate. See [Speed](program-structure.md#speed).
+- Make the variables that are used most first: BASIC looks through them from the beginning.
+- Set all simple variables before the arrays. A new variable moves every array up 7 bytes, which takes time.
+- `DIM` comes before the first use; after that it is `?REDIM'D ARRAY`.
+- Text that is joined or cut out leaves the old text behind. When memory is full, BASIC clears it up, and the program stands still meanwhile. `FRE(0)` starts it too.
 
-## examples
-- Scalar assignment of all three types:
-  ```
-  10 A = 5 : B$ = "HI" : C% = 100
-  ```
-- Array declaration and population:
-  ```
-  10 DIM A(9), N$(5,5)
-  20 FOR I=0 TO 9 : A(I) = I*I : NEXT
-  ```
-- Distinct variables sharing a base name:
-  ```
-  10 A = 1.5 : A% = 1 : A$ = "ONE"
-  ```
+Clearing up takes four times as long for twice as many strings. Here 251 strings of one character take 355 / 60 = 6 seconds; 501 take 22 seconds:
+
+```basic cycles=14000000
+10 DIM A$(250):FOR I=0 TO 250:A$(I)=CHR$(65):NEXT
+20 T=TI:X=FRE(0):PRINT TI-T
+```
+
+```screen
+ 355
+```
+
+- So call `FRE(0)` at a time when a pause does no harm, and keep text in few strings.
+
+## verification
+- Covers: every row with a `typed` cell and every listing, typed into a C64 in VICE 3.11 by `scripts/test-basic.ps1`. The 22 seconds were measured the same way with 500 in place of 250.
+- The test was seen to fail on a copy where `ABC` is 1.
 
 ## links
-
-- BASIC tokens and keyword set: [keywords.md](keywords.md)
-- BASIC built-in functions: [functions.md](functions.md)
-- BASIC error codes: [errors.md](errors.md)
-- Memory layout context: [../memory/map.md](../memory/map.md)
+- keywords that names must not contain: [tokens.md](tokens.md)
+- errors: [errors.md](errors.md)
 
 ## sources
-
-- local route: [../sources/INDEX.md](../sources/INDEX.md) (C64 Programmer's Reference Guide, Commodore Business Machines, 1982 — AI-summarized, no verbatim copy)
-- BASIC workspace pointers: [vectors.md](vectors.md)
-- zero page pointers: [../memory/zero-page.md](../memory/zero-page.md)
-- BASIC index: [INDEX.md](INDEX.md)
+- ROM listings: [mist64/c64ref, c64disasm](https://github.com/mist64/c64ref/tree/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64disasm)
