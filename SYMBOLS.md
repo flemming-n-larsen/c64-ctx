@@ -261,7 +261,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFFA` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/nmi.md, music/tune-integration.md, tasks/bank-switch-rom-ram.md |
 | `$FFFB` | [irq/nmi.md](irq/nmi.md) |  |
 | `$FFFC` | [memory/map.md](memory/map.md) | memory/symbols.md |
-| `$FFFE` | [memory/map.md](memory/map.md) | memory/symbols.md, cpu/6502/instruction-set.md, tasks/bank-switch-rom-ram.md, irq/screen-split.md |
+| `$FFFE` | [memory/map.md](memory/map.md) | memory/symbols.md, effects/fpp.md, effects/twister.md, cpu/6502/instruction-set.md |
 | `$FFFF` | [io/cia2.md](io/cia2.md) | memory/map.md, optimization/self-modifying-code.md, concepts/cartridge-modes.md, cpu/6502/instruction-set.md |
 | `ABS` | [basic/functions.md](basic/functions.md) | math/float.md, cpu/6502/addressing-modes.md |
 | `ACPTR` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md, concepts/good-to-know.md |
@@ -479,6 +479,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `STEP` | [basic/keywords.md](basic/keywords.md) |  |
 | `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/registers.md, basic/keywords.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md |
 | `STR` | [basic/functions.md](basic/functions.md) |  |
+| `STRETCH` | [effects/fpp.md](effects/fpp.md) |  |
 | `STX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/self-modifying-code.md |
 | `STY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
 | `SYS` | [basic/keywords.md](basic/keywords.md) | basic/machine-code-bridge.md, examples/basic-sys-loader.md, basic/examples.md |

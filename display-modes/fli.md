@@ -204,6 +204,7 @@ d011:   .fill 200, $38 | mod(FIRST + i, 8)
 - The test was seen to fail on a copy with `DELAY` = 40.
 
 ## links
+- bad lines that start earlier, without the FLI bug: [../effects/fpp.md](../effects/fpp.md)
 - two frames of FLI: [ifli.md](ifli.md)
 - hires version: [afli.md](afli.md)
 - FLI with sprites under it: [ufli.md](ufli.md), [nufli.md](nufli.md)
