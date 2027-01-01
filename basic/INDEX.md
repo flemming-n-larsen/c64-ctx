@@ -34,5 +34,5 @@ _Every page in this domain is reached from `## routes` above._
 | Colors | [../colors/INDEX.md](../colors/INDEX.md) | Color values used by `graphics-sound.md` and `examples.md`. |
 | Charset | [../charset/petscii.md](../charset/petscii.md) | PETSCII vs token vs screen-code distinction. |
 | KERNAL | [../kernal/INDEX.md](../kernal/INDEX.md) | BASIC relies on KERNAL services. |
-| ROM | [../rom/basic-disassembly.md](../rom/basic-disassembly.md) | BASIC ROM routine addresses. |
+| ROM | [routines.md](routines.md) | BASIC ROM routine addresses. |
 | Tasks | [../tasks/INDEX.md](../tasks/INDEX.md) | Practical recipes referenced from BASIC pages. |

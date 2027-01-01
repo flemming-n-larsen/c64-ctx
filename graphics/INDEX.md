@@ -24,7 +24,7 @@ _Every page in this domain is reached from `## routes` above._
 | I/O | [../io/vic-ii.md](../io/vic-ii.md) | VIC-II registers `$D011`, `$D016`, `$D018` controlling mode bits |
 | VIC | [../vic/INDEX.md](../vic/INDEX.md) | Curated VIC-II discovery hub tying graphics back to timing and banking. |
 | sprites | [../sprites/INDEX.md](../sprites/INDEX.md) | Sprite underlay and sprite-color expansion routes. |
-| concepts | [../concepts/screen-memory.md](../concepts/screen-memory.md) | Screen RAM and VIC bank layout |
+| concepts | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) | Screen RAM and VIC bank layout |
 | concepts | [../concepts/screen-geometry.md](../concepts/screen-geometry.md) | Display dimensions and raster lines |
 | concepts | [../concepts/color-mixing.md](../concepts/color-mixing.md) | Color expansion techniques: FLI, interlacing, sprite underlay, dithering |
 | tasks | [../tasks/custom-charset.md](../tasks/custom-charset.md) | Charset relocation and `$D018` pointer setup |

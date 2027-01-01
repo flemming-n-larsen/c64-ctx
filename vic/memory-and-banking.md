@@ -149,7 +149,7 @@ stripes: .fill 256, (i & 4) == 0 ? $f0 : $0f
 
 ## links
 - screen modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
-- what the CPU sees: [../concepts/memory-banking.md](../concepts/memory-banking.md)
+- what the CPU sees: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
 - CIA 2: [../io/cia2.md](../io/cia2.md)
 
 ## sources

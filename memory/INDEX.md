@@ -7,13 +7,11 @@ source: c64ref
 ## routes
 | need | read | notes |
 |---|---|---|
-| Whole-machine address overview | [map.md](map.md) | Agents SHOULD start here for unknown addresses. |
+| Unknown address, free memory, mirrors, start values | [map.md](map.md) | Start here. |
 | Symbol lookup and aliases | [symbols.md](symbols.md) | Use for zero-page, vectors, and OS workspace names. |
 | Zero-page workspace | [zero-page.md](zero-page.md) | Use before relying on BASIC/KERNAL zero-page storage. |
-| BASIC ROM range | [basic-rom.md](basic-rom.md) | `$A000-$BFFF`; banking-dependent. |
-| KERNAL ROM range | [kernal-rom.md](kernal-rom.md) | `$E000-$FFFF`; includes vectors near top of memory. |
-| I/O and character ROM window | [io-area.md](io-area.md) | `$D000-$DFFF`; depends on `CHAREN` and ROM/RAM banking. |
-| Hidden RAM beneath `$00`/`$01` processor port registers | [hidden-ram.md](hidden-ram.md) | Read via VIC sprite collision; write via bus residue timing technique. |
+| What each value of `$01` shows at `$A000`, `$D000`, `$E000` | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | Tested table and routines. |
+| The two RAM bytes below the port at `$00` and `$01` | [hidden-ram.md](hidden-ram.md) | Tested routines to write and read them. |
 
 ## pages
 <!-- GENERATED:routes -->
@@ -23,7 +21,6 @@ _Every page in this domain is reached from `## routes` above._
 ## related
 | domain | read | why |
 |---|---|---|
-| Concepts | [../concepts/memory-banking.md](../concepts/memory-banking.md) | Banking constraints. |
+| Concepts | [../concepts/good-to-know.md](../concepts/good-to-know.md) | Short tips with links. |
 | I/O | [../io/INDEX.md](../io/INDEX.md) | Hardware registers in memory space. |
-| ROM | [../rom/INDEX.md](../rom/INDEX.md) | ROM routine locations. |
 | BASIC | [../basic/INDEX.md](../basic/INDEX.md) | Interpreter workspace and vectors. |

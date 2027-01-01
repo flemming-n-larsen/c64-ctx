@@ -40,6 +40,6 @@ keywords: [MIDI, ACIA, Passport, Syntech, cartridge interface]
 ## sources
 
 - I/O programming hub: [io-programming.md](io-programming.md)
-- I/O banking: [../memory/io-area.md](../memory/io-area.md)
+- I/O banking: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
 - original hardware manual: [Passport MIDI Interface User's Manual](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/hardware/misc/passport_midi.pdf)
 - emulator implementation modes: [VICE manual](https://vice-emu.sourceforge.io/manual/vice.pdf)

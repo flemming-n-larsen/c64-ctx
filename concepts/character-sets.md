@@ -27,7 +27,7 @@ keywords: [code spaces, PETSCII vs screen code, character sets, conflation]
 
 ## links
 
-- screen memory: [screen-memory.md](screen-memory.md)
+- screen memory: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - CIA1: [../io/cia1.md](../io/cia1.md)
 
 ## sources

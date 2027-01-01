@@ -146,6 +146,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 ## known-source-errors
 | source | wrong claim | evidence |
 |---|---|---|
+| c64ref, `c64mem/c64mem_mapc64.txt` (Mapping the C64) | a `1` in bit 5 of `$0001` turns the tape motor on; `$0000` is `$EF` after power on | The KERNAL turns the motor off with `ORA #$20` at `$FCCC`. Measured in [../io/processor-port.md](../io/processor-port.md): `$00` is `$2F`, and `$01` has bit 5 set while nothing is loaded. |
 | codebase64.net, [Playing music on PAL and NTSC](https://codebase64.net/doku.php?id=base:playing_music_on_pal_and_ntsc) | timer `$4550` for an NTSC tune on PAL | The ratio is used the wrong way round. Measured in [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md): `$4054`. |
 
 ## source-authority

@@ -32,7 +32,7 @@ keywords: [addressing modes, indirect indexed, zero page, operand syntax]
 ## links
 
 - registers and flags: [registers-flags.md](registers-flags.md)
-- zero page concept: [../../concepts/zero-page.md](../../concepts/zero-page.md)
+- zero page concept: [../../memory/zero-page.md](../../memory/zero-page.md)
 - memory map: [../../memory/map.md](../../memory/map.md)
 
 ## sources

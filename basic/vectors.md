@@ -31,7 +31,7 @@ keywords: [BASIC vectors, interpreter hooks, workspace pointers, wedge]
 ## links
 
 - zero page: [../memory/zero-page.md](../memory/zero-page.md)
-- BASIC ROM route: [../rom/basic-disassembly.md](../rom/basic-disassembly.md)
+- BASIC ROM route: [routines.md](routines.md)
 
 ## sources
 

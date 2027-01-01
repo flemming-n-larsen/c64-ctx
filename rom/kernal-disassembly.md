@@ -9,7 +9,7 @@ keywords: [KERNAL ROM, disassembly, ROM listing, implementation detail]
 ## lookup
 | range / topic | local route | local companion |
 |---|---|---|
-| `$E000-$FFFF` | [../memory/kernal-rom.md](../memory/kernal-rom.md) | [../memory/kernal-rom.md](../memory/kernal-rom.md) |
+| `$E000-$FFFF` | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) |
 | `$FF81-$FFF3` jump table | [../kernal/jump-table.md](../kernal/jump-table.md) | [../kernal/jump-table.md](../kernal/jump-table.md) |
 | IRQ/time routines | [../kernal/time-irq.md](../kernal/time-irq.md) | [../kernal/time-irq.md](../kernal/time-irq.md) |
 | Serial and file routines | [../kernal/file-io.md](../kernal/file-io.md) | [../kernal/file-io.md](../kernal/file-io.md) |
@@ -22,7 +22,7 @@ keywords: [KERNAL ROM, disassembly, ROM listing, implementation detail]
 ## links
 
 - KERNAL domain: [../kernal/INDEX.md](../kernal/INDEX.md)
-- KERNAL ROM memory: [../memory/kernal-rom.md](../memory/kernal-rom.md)
+- KERNAL ROM memory: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
 - interrupts: [../irq/overview.md](../irq/overview.md)
 
 ## sources

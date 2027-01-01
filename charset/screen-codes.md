@@ -48,7 +48,7 @@ keywords: [screen codes, screen matrix, reverse range, glyph index]
 
 ## links
 
-- screen memory concept: [../concepts/screen-memory.md](../concepts/screen-memory.md)
+- screen memory concept: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - PETSCII: [petscii.md](petscii.md)
 - alternate charset bytes: [chargen-alternate.md](chargen-alternate.md)
 - VIC-II: [../io/vic-ii.md](../io/vic-ii.md)

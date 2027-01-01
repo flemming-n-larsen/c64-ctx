@@ -104,4 +104,4 @@ Joystick port 2 shares `$DC00` bits 0-4 with keyboard column outputs; DDRA bits 
 
 - upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
 - I/O index: [INDEX.md](INDEX.md)
-- memory I/O area: [../memory/io-area.md](../memory/io-area.md)
+- memory I/O area: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)

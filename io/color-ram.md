@@ -24,7 +24,7 @@ keywords: [color RAM, nibble, cell color, upper nibble garbage]
 
 ## links
 
-- screen memory: [../concepts/screen-memory.md](../concepts/screen-memory.md)
+- screen memory: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - VIC-II: [vic-ii.md](vic-ii.md)
 
 ## sources

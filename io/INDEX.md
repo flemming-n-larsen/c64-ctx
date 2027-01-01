@@ -36,7 +36,7 @@ source: c64ref
 ## related
 | domain | read | why |
 |---|---|---|
-| Memory | [../memory/io-area.md](../memory/io-area.md) | `$D000-$DFFF` memory window. |
+| Memory | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | `$D000-$DFFF` memory window. |
 | VIC | [../vic/INDEX.md](../vic/INDEX.md) | Curated VIC-II routes over the raw register pages. |
 | sprites | [../sprites/INDEX.md](../sprites/INDEX.md) | Sprite-specific route for the VIC-II sprite subset and related effects. |
 | IRQ | [../irq/overview.md](../irq/overview.md) | IRQ/NMI constraints and vector overview. |

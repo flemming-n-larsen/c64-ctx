@@ -30,9 +30,9 @@ keywords: [cartridge, EXROM, GAME, PLA, expansion port, memory config]
 
 ## links
 
-- memory banking ($0001): [memory-banking.md](memory-banking.md)
+- memory banking ($0001): [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
 - memory map: [../memory/map.md](../memory/map.md)
-- KERNAL ROM: [../memory/kernal-rom.md](../memory/kernal-rom.md)
+- KERNAL ROM: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)
 
 ## sources
 

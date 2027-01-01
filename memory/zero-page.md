@@ -67,7 +67,6 @@ keywords: [zero page, free bytes, KERNAL workspace, BASIC workspace]
 ## sources
 
 - memory symbols: [symbols.md](symbols.md)
-- concept: [../concepts/zero-page.md](../concepts/zero-page.md)
 - c64ref: [c64mem/symbols.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/symbols.txt)
 - c64ref: [c64mem/c64mem_prg.txt](https://github.com/mist64/c64ref/blob/d9e288a9024d756e3216adc8ad6cba972fcb164e/src/c64mem/c64mem_prg.txt)
 - The allocation table and the `use` column were read against `c64mem_prg.txt`.

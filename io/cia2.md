@@ -90,11 +90,11 @@ Same bit layout as CIA1 ICR (`$DC0D`); CIA2 generates **NMI**, not IRQ.
 - VIC-II: [vic-ii.md](vic-ii.md)
 - CIA1: [cia1.md](cia1.md)
 - serial KERNAL: [../kernal/serial-bus.md](../kernal/serial-bus.md)
-- screen memory: [../concepts/screen-memory.md](../concepts/screen-memory.md)
+- screen memory: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - interrupts: [../irq/overview.md](../irq/overview.md)
 
 ## sources
 
 - upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
 - I/O index: [INDEX.md](INDEX.md)
-- memory I/O area: [../memory/io-area.md](../memory/io-area.md)
+- memory I/O area: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)

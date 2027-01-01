@@ -124,7 +124,7 @@ $NN $NN    $14 00 $CB $20    $A4  $20  $31 $30 $00
 
 - Keyword semantics and dispatch: [keywords.md](keywords.md)
 - Built-in functions: [functions.md](functions.md)
-- BASIC ROM tokenizer and `CHRGET`: [../rom/basic-disassembly.md](../rom/basic-disassembly.md)
+- BASIC ROM tokenizer and `CHRGET`: [routines.md](routines.md)
 
 ## sources
 

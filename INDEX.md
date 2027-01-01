@@ -11,9 +11,9 @@ source: c64ref
 ## quick-route
 | need | read first | then read | notes |
 |---|---|---|---|
-| C64 address map, ROM/RAM areas | [memory/map.md](memory/map.md) | [concepts/memory-banking.md](concepts/memory-banking.md) | Prefer focused memory pages over broad source files. |
-| Zero page usage and free bytes | [memory/zero-page.md](memory/zero-page.md) | [concepts/zero-page.md](concepts/zero-page.md) | KERNAL/BASIC ownership decides what is safe to use. |
-| Hidden RAM beneath `$00`/`$01` | [memory/hidden-ram.md](memory/hidden-ram.md) | [io/processor-port.md](io/processor-port.md) | Read via VIC sprite; write via bus residue timing. |
+| C64 address map, ROM/RAM areas | [memory/map.md](memory/map.md) | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | Mirrors, free places and start values too. |
+| Zero page usage and free bytes | [memory/zero-page.md](memory/zero-page.md) | [memory/map.md](memory/map.md) | KERNAL/BASIC ownership decides what is safe to use. |
+| Hidden RAM beneath `$00`/`$01` | [memory/hidden-ram.md](memory/hidden-ram.md) | [io/processor-port.md](io/processor-port.md) | A sprite reads it; the byte the VIC reads is written. |
 | KERNAL calls, jump table, file I/O | [kernal/jump-table.md](kernal/jump-table.md) | [kernal/file-io.md](kernal/file-io.md) | Call contracts include inputs, outputs, errors, clobbers. |
 | Load or save a file from machine code | [tasks/load-save-file.md](tasks/load-save-file.md) | [kernal/file-io.md](kernal/file-io.md) | `SETLFS`/`SETNAM`/`LOAD`/`SAVE` sequence. |
 | CPU registers, flags, opcodes | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | [cpu/6502/registers-flags.md](cpu/6502/registers-flags.md) | `6502` data is CPU-family scoped, not C64-only. |
@@ -40,7 +40,7 @@ source: c64ref
 | SID registers, waveforms, envelope | [sid/registers.md](sid/registers.md) | [sid/envelope.md](sid/envelope.md) | Waveforms: [sid/waveforms.md](sid/waveforms.md). |
 | Play a note / build a frequency table | [sid/play-note.md](sid/play-note.md) | [sid/frequency-table.md](sid/frequency-table.md) | PAL and NTSC tables differ. |
 | Music player integration, hard restart | [music/irq-music-player.md](music/irq-music-player.md) | [music/hard-restart.md](music/hard-restart.md) | IRQ players, banking and load-address concerns. |
-| BASIC or KERNAL ROM routine locations | [rom/basic-disassembly.md](rom/basic-disassembly.md) | [rom/kernal-disassembly.md](rom/kernal-disassembly.md) | Compact routing aids, not full disassemblies. |
+| BASIC or KERNAL ROM routine locations | [basic/routines.md](basic/routines.md) | [rom/kernal-disassembly.md](rom/kernal-disassembly.md) | Compact routing aids, not full disassemblies. |
 | BASIC V2 keywords, functions, tokens | [basic/keywords.md](basic/keywords.md) | [basic/tokens.md](basic/tokens.md) | Distinguish token bytes from PETSCII. |
 | Call machine code from BASIC (`SYS`) | [basic/machine-code-bridge.md](basic/machine-code-bridge.md) | [tasks/program-entrypoints.md](tasks/program-entrypoints.md) | Load address, `SYS` stub, parameter passing. |
 | PETSCII, screen codes, control codes | [charset/petscii.md](charset/petscii.md) | [charset/screen-codes.md](charset/screen-codes.md) | PETSCII and screen codes are different code spaces. |

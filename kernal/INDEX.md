@@ -22,7 +22,7 @@ _Every page in this domain is reached from `## routes` above._
 ## related
 | domain | read | why |
 |---|---|---|
-| Memory | [../memory/kernal-rom.md](../memory/kernal-rom.md) | KERNAL ROM and vectors. |
+| Memory | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | KERNAL ROM and vectors. |
 | ROM | [../rom/kernal-disassembly.md](../rom/kernal-disassembly.md) | Implementation routing. |
 | Tasks | [../tasks/INDEX.md](../tasks/INDEX.md) | Practical KERNAL call sequences. |
 | CPU | [../cpu/6502/registers-flags.md](../cpu/6502/registers-flags.md) | Register and flag effects. |

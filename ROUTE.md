@@ -52,11 +52,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [concepts/character-sets.md](concepts/character-sets.md) | The four distinct character code spaces and why they must never be conflated. | code spaces, PETSCII vs screen code, character sets, conflation |
 | [concepts/color-mixing.md](concepts/color-mixing.md) | Ways to show more than the 16 colors, or more of them close together; each with tested code. | color mixing, color expansion, more than 16 colors, interlacing, dithering, sprite underlay |
 | [concepts/good-to-know.md](concepts/good-to-know.md) | Short facts for demos and games that save cycles or hours, each with its tested page. | good to know, tips, tricks, pitfalls, demo coding, game coding |
-| [concepts/memory-banking.md](concepts/memory-banking.md) | How $0001 processor-port bits decide which ROM, RAM, I/O or character ROM the CPU sees. | banking, LORAM, HIRAM, CHAREN, memory configuration, memory banking |
 | [concepts/screen-geometry.md](concepts/screen-geometry.md) | Where the picture and the borders are, in raster lines and sprite coordinates; tested. | screen geometry, border, raster lines, visible area, display window, sprite position |
-| [concepts/screen-memory.md](concepts/screen-memory.md) | How the screen matrix and color RAM relate, and where each lives. | screen memory, screen matrix, color RAM, cell layout |
 | [concepts/vic-bad-lines.md](concepts/vic-bad-lines.md) | When a line is a bad line, what it costs, and how to avoid or force one; tested. | bad lines, badline, cycle theft, DMA steal, YSCROLL, DEN, vic bad lines |
-| [concepts/zero-page.md](concepts/zero-page.md) | Why zero page matters: shorter, faster addressing and who already owns it. | zero page, fast addressing, byte savings, ownership |
 | [cpu/6502/addressing-modes.md](cpu/6502/addressing-modes.md) | Every 6502 addressing mode with its operand syntax and effective-address rule. | addressing modes, indirect indexed, zero page, operand syntax |
 | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) | The 105 undocumented NMOS opcodes: bytes, flags, and the documented code they equal. | illegal opcodes, undocumented, LAX, SAX, NOP variants, unstable |
 | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | Documented 6502 opcode semantics: operation class, flag effects, cycle counts. | instruction set, mnemonics, opcodes, flag effects, cycle counts |
@@ -124,7 +121,7 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [io/midi.md](io/midi.md) | MIDI on the C64 requires a cartridge; the ACIA register map and interface families. | MIDI, ACIA, Passport, Syntech, cartridge interface |
 | [io/mouse-1351.md](io/mouse-1351.md) | The 1351 proportional mouse: POT register decoding, buttons, sampling constraints. | 1351 mouse, proportional mode, POT registers, mouse buttons, mouse 1351 |
 | [io/pointing-devices.md](io/pointing-devices.md) | Mice, paddles, light pens and trackballs, and which hardware path each uses. | pointing devices, paddles, light pen, trackball, POT lines |
-| [io/processor-port.md](io/processor-port.md) | The 6510 port at $0000/$0001: banking bits, direction register, cassette lines. | processor port, banking bits, direction register, cassette lines |
+| [io/processor-port.md](io/processor-port.md) | The port of the 6510 at $00 and $01: memory banking, tape recorder and unused bits. | processor port, LORAM, HIRAM, CHAREN, direction register, tape recorder, fast bank switch |
 | [io/vic-ii.md](io/vic-ii.md) | Every VIC-II register with its bit fields: raster, screen, sprites, interrupts, color. | VIC-II registers, bit fields, raster register, memory pointers, 6569, vic ii |
 | [irq/cooperative-threads.md](irq/cooperative-threads.md) | Several endless programs at once: each has a part of the stack; switched by interrupt or by JSR. | threads, cooperative threads, multitasking, context switch, stack slice, yield |
 | [irq/nmi.md](irq/nmi.md) | Switch the RESTORE key off by holding the NMI line with CIA 2; tested code. | NMI, RESTORE key, NMI lock, disable RESTORE, CIA2 timer |
@@ -147,11 +144,8 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [math/multiply.md](math/multiply.md) | Multiply 8- and 16-bit numbers: 38-42 cycles with tables, 128-160 without. | multiplication, square table, shift and add, signed multiply, multiply |
 | [math/sqrt.md](math/sqrt.md) | Square root of a 16-bit number, rounded down, in 268-348 cycles without big tables. | square root, integer root, distance, sqrt |
 | [math/trig.md](math/trig.md) | Sine table, angle from dx and dy (atan2) in 47-89 cycles, and a quick distance. | sine table, cosine, atan2, direction, distance, trig |
-| [memory/basic-rom.md](memory/basic-rom.md) | The BASIC ROM window and what it hides when banked in. | BASIC ROM, banking, LORAM, RAM under ROM |
-| [memory/hidden-ram.md](memory/hidden-ram.md) | Reach the RAM cells beneath the processor port: read via VIC sprite, write via bus residue. | hidden RAM, RAM under I/O, bus residue, sprite read trick |
-| [memory/io-area.md](memory/io-area.md) | The I/O and character ROM window, and how CHAREN/HIRAM/LORAM decide what appears there. | I/O area, CHAREN, character ROM, banking window, io area |
-| [memory/kernal-rom.md](memory/kernal-rom.md) | The KERNAL ROM window and the hardware vectors near the top of memory. | KERNAL ROM, hardware vectors, HIRAM, RAM under ROM |
-| [memory/map.md](memory/map.md) | Whole-machine address map; start here when an address is unknown. | memory map, address ranges, ROM RAM overlay, unknown address, map |
+| [memory/hidden-ram.md](memory/hidden-ram.md) | Write and read the two RAM bytes behind the processor port at $00 and $01. | hidden RAM, processor port, RAM under port, sprite collision, copy protection |
+| [memory/map.md](memory/map.md) | The whole address space: what is where after power on, mirrors, and the start values. | memory map, address ranges, mirrors, free memory, unknown address, start values, map |
 | [memory/symbols.md](memory/symbols.md) | Named addresses and their aliases: processor port, BASIC and KERNAL workspace, vectors. | symbols, aliases, labels, workspace, vector table |
 | [memory/zero-page.md](memory/zero-page.md) | Who owns which zero-page bytes and which are safe for user code. | zero page, free bytes, KERNAL workspace, BASIC workspace |
 | [music/hard-restart.md](music/hard-restart.md) | Make every note start in time: two frames of rest, and GATE before the envelope. | hard restart, ADSR bug, envelope delay, GATE, note start |
@@ -166,7 +160,6 @@ whole-file entry point use [INDEX.md](INDEX.md); for a `$`-address or KERNAL sym
 | [optimization/sizecoding.md](optimization/sizecoding.md) | ROM routines that clear, add, copy and set pointers in 3 bytes, with their effects checked; tested. | sizecoding, small code, byte saving, KERNAL routines, BASIC ROM routines, BIT trick, $2C |
 | [optimization/speed.md](optimization/speed.md) | The same job in several ways, from 37,547 cycles to 4,014, with a guard against slow loops; tested. | speed optimization, rastertime, loop unrolling, unrolled loop, screen clear, KERNAL, page crossing, errorif, speed |
 | [optimization/speedcode.md](optimization/speedcode.md) | A 91-byte generator writes 6,001 bytes of fast code that moves 1000 colors per frame; tested. | speedcode, code generator, runtime code generation, unrolled code, color plasma, page crossing |
-| [rom/basic-disassembly.md](rom/basic-disassembly.md) | Where BASIC ROM routines live, as a route to the upstream disassemblies. | BASIC ROM, interpreter routines, disassembly, ROM listing, basic disassembly |
 | [rom/kernal-disassembly.md](rom/kernal-disassembly.md) | Where KERNAL ROM routines live, as a route to the upstream disassemblies. | KERNAL ROM, disassembly, ROM listing, implementation detail, kernal disassembly |
 | [sid/digi-samples.md](sid/digi-samples.md) | Play samples with the volume register: 4 bits, 8000 per second, on both SID models. | digi, samples, PCM, volume register, NMI, sample player, digi samples |
 | [sid/envelope.md](sid/envelope.md) | Attack, decay, sustain and release: all 16 times in cycles, and the shape of the curve. | ADSR, envelope, attack, decay, sustain, release, ENV3 |

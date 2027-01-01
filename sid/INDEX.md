@@ -26,7 +26,7 @@ _Every page in this domain is reached from `## routes` above._
 | domain | read | why |
 |---|---|---|
 | I/O | [../io/INDEX.md](../io/INDEX.md) | SID lives at `$D400-$D7FF`; banking at `$D000` applies |
-| Memory | [../memory/io-area.md](../memory/io-area.md) | `$D000-$DFFF` window and banking context |
+| Memory | [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | `$D000-$DFFF` window and banking context |
 | Music | [../music/INDEX.md](../music/INDEX.md) | Player/update-loop topics built on top of SID |
 | Tasks | [../tasks/INDEX.md](../tasks/INDEX.md) | Prerequisite recipes: raster interrupt setup |
 | Effects | [../effects/INDEX.md](../effects/INDEX.md) | Other demo/game effects (border, sprites, plasma, etc.) |

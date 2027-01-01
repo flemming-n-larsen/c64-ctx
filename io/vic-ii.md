@@ -221,7 +221,7 @@ ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
 - screen modes: [../graphics/screen-modes.md](../graphics/screen-modes.md)
 - VIC bank select: [cia2.md](cia2.md)
 - interrupts: [../irq/overview.md](../irq/overview.md)
-- screen memory: [../concepts/screen-memory.md](../concepts/screen-memory.md)
+- screen memory: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 - colors: [../colors/palette.md](../colors/palette.md)
 - raster IRQ task: [../irq/raster-interrupt.md](../irq/raster-interrupt.md)
 
@@ -230,4 +230,4 @@ ones:  .fill $40, i == $1e || i == $1f ? $00 : $ff
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example on this page.
 - upstream: [mist64/c64ref src/c64io](https://github.com/mist64/c64ref/tree/master/src/c64io)
 - I/O index: [INDEX.md](INDEX.md)
-- memory I/O area: [../memory/io-area.md](../memory/io-area.md)
+- memory I/O area: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)

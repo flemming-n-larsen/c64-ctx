@@ -28,7 +28,7 @@ keywords: [GETIN, CHRIN, CHROUT, screen editor, character I/O]
 - charset: [../charset/INDEX.md](../charset/INDEX.md)
 - print task: [../tasks/print-to-screen.md](../tasks/print-to-screen.md)
 - read keyboard task: [../tasks/read-keyboard.md](../tasks/read-keyboard.md)
-- screen memory: [../concepts/screen-memory.md](../concepts/screen-memory.md)
+- screen memory: [../vic/memory-and-banking.md](../vic/memory-and-banking.md)
 
 ## sources
 

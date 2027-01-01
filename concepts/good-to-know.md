@@ -34,6 +34,9 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
+| `DEC $01` switches from `$35` to `$34`, and `INC $01` back: 5 cycles, and no register is used. Good for writing to the RAM under the I/O chips. | [../io/processor-port.md](../io/processor-port.md) |
+| `$02A7`–`$02FF` and, without a tape recorder, `$033C`–`$03FB` are free. Each can hold one or more sprites in the first VIC bank. | [../memory/map.md](../memory/map.md) |
+| Without a cartridge, a read of `$DE00` gives the byte the VIC-II reads in the same cycle. | [../memory/map.md](../memory/map.md) |
 | Hard restart needs two frames, and GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
 | Filter cutoff 0 is nearly silent on an 8580, but lets 360 Hz through on a 6581. The same value is another frequency on each. | [../sid/filter-sweep.md](../sid/filter-sweep.md) |
 | Samples on an 8580 are 5 times louder when the three voices stand still with control `$49` and sustain 15. | [../sid/digi-samples.md](../sid/digi-samples.md) |
