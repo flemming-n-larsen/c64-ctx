@@ -1,4 +1,4 @@
-// Explained in algorithms/line.md: Draw a line between two dots: 175 bytes, 36 to 50 cycles per dot.
+// Explained in algorithms/line.md: Draw a line between two dots: 175 bytes, 35 to 50 cycles per dot in long lines.
 BasicUpstart2(start)
 //! run: cycles=7000000
 

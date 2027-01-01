@@ -17,12 +17,12 @@ The plain arithmetic behind them, such as multiplication and sine, is in [math](
 |---|---|---|
 | Sort bytes | [sort.md](sort.md) | Insertion, Shell and counting sort with cycles for 16, 64 and 255 bytes |
 | Sort 16-bit numbers | [sort-words.md](sort-words.md) | Shell sort in 97 bytes: 4,142 cycles for 16 numbers, 158,634 for 255 |
-| Mix a list in random order | [shuffle.md](shuffle.md) | Every number is there once, and all orders are equally likely |
+| Mix a list in random order | [shuffle.md](shuffle.md) | Every number stays in the list once, and all orders are equally likely |
 
 ### Numbers
 | topic | page | what you get |
 |---|---|---|
-| Random numbers | [rng.md](rng.md) | 8 and 16 bit shift registers, xorshift, a fair range, a start value; longer row → [../effects/rng.md](../effects/rng.md) |
+| Random numbers | [rng.md](rng.md) | 8 and 16 bit shift registers, xorshift, a fair range, a start value; for a longer sequence: [../effects/rng.md](../effects/rng.md) |
 | Numbers as text and back | [number-conversion.md](number-conversion.md) | Decimal, BCD, hexadecimal, text to number, bits reversed |
 | Show a 32-bit number as ten digits | [number-32bit.md](number-32bit.md) | 2,262 cycles to BCD, then text without zeros in front |
 

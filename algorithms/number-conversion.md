@@ -7,12 +7,15 @@ summary: "Numbers as decimal or hex digits, BCD, digits back to a number, and bi
 keywords: [decimal, hexadecimal, BCD, number to text, text to number, bit reversal]
 ---
 
+# Numbers as text and back
+Short routines that turn 8- and 16-bit numbers into decimal, BCD or hexadecimal digits, and digits back into a number. One more routine reverses the bits of a byte.
+
 ## facts
-- The digits 0 to 9 are `$30`–`$39` both in PETSCII and as screen codes. So `ORA #$30` or `ADC #'0'` makes a digit for `CHROUT` and for the screen.
-- The letters are not the same: A is `$41` in PETSCII and `$01` as a screen code. The `.encoding` line decides which ones `hex8` returns.
-- Subtraction is the simplest way to decimal digits: count how often 100 fits, then 10. It needs no division.
-- The decimal mode of the 6502 doubles BCD numbers. `bcd16` shifts the number in from the top, one bit at a time. It always takes the same time.
-- Points that only are added and shown are best kept in decimal all the time: see [../game/scoring.md](../game/scoring.md).
+- The digits 0 to 9 are `$30`–`$39` both in PETSCII and as screen codes. `ORA #$30` or `ADC #'0'` therefore makes a digit that works for `CHROUT` and for the screen.
+- The letters differ: A is `$41` in PETSCII and `$01` as a screen code. The `.encoding` line decides which of them `hex8` returns.
+- Subtraction is the simplest way to get decimal digits: count how many times you can subtract 100, then 10. It needs no division.
+- BCD holds one decimal digit in each half byte. In decimal mode, the 6502 can double BCD numbers. `bcd16` shifts the number in from the top, one bit at a time, and always takes the same time.
+- If you only add points and show them, keep them in decimal all the time: see [../game/scoring.md](../game/scoring.md).
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -24,7 +27,7 @@ keywords: [decimal, hexadecimal, BCD, number to text, text to number, bit revers
 | `hex8` | A as two hexadecimal digits | A | A high, X low | 34 | 31 |
 | `reverse` | bit 7 becomes bit 0 and so on | A | A | 10 | 84 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 `number` was measured with five digits.
 
@@ -77,17 +80,17 @@ dec16_end:
 ```
 
 ## constraints
-- Decimal mode: the KERNAL interrupt starts with the flag as it is on a 6510, so an own interrupt routine that adds MUST begin with `CLD`, or `bcd16` must run with `SEI`.
-- `number` does not check that the number fits: more than 65535 starts over from 0.
-- `number` MUST find a character that is not a digit after the last one.
-- `dec16` and `bcd16` leave 0 or a rest in `num`. Keep a copy when the number is needed again.
-- To reverse many bytes, a table of 256 bytes is faster: `LDA table,X` takes 4 cycles.
+- On a 6510, the KERNAL interrupt starts with the decimal flag as it is. If your own interrupt routine adds, it MUST begin with `CLD`, or `bcd16` must run with interrupts off (`SEI`).
+- `number` does not check that the number fits: above 65535 it starts over from 0.
+- After the last digit, `number` MUST find a character that is not a digit.
+- `dec16` and `bcd16` leave 0 or a remainder in `num`. Keep a copy if you need the number again.
+- To reverse many bytes, use a table of 256 bytes. It is faster: `LDA table,X` takes 4 cycles.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- `dec8`, `hex8` and `reverse`: all 256 values. `dec16`, `bcd16` and `number`: all 65536 values, against five digits that count along.
+- `dec8`, `hex8` and `reverse` were run with all 256 values. `dec16`, `bcd16` and `number` were run with all 65536 values and compared with five digits that count along.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy where text to number multiplies wrongly.
+- A copy where text to number multiplies wrongly fails the test, as it should.
 
 ## links
 - 32-bit numbers: [number-32bit.md](number-32bit.md)

@@ -7,12 +7,15 @@ summary: "Multiply 8- and 16-bit numbers: 38-42 cycles with tables, 128-160 with
 keywords: [multiplication, square table, shift and add, signed multiply]
 ---
 
+# Multiply numbers
+Routines that multiply 8- and 16-bit numbers, signed and unsigned. Choose between short code and fast code that needs 2048 bytes of tables.
+
 ## facts
-- The 6502 has no multiplication. Short code shifts and adds. Fast code looks up squares.
-- The table method uses `x * y = (x + y)² / 4 - (x - y)² / 4`. The index register makes the addition `x + y`.
-- To multiply many numbers by the same number, call `mul8table` once and then `mul8same`: 20 to 24 cycles each. A rotation of points needs just that.
-- A signed product is the unsigned one, with X taken from the high byte if A is negative, and A if X is negative.
-- For a fixed number, use shifts and additions: 10 = 8 + 2.
+- The 6502 has no instruction for multiplication. Short code shifts and adds. Fast code looks up squares in tables.
+- The table method uses `x * y = (x + y)² / 4 - (x - y)² / 4`. The index register does the addition `x + y`.
+- To multiply many numbers by the same number, call `mul8table` once and then `mul8same`, which takes 20 to 24 cycles each time. This is just what you need to rotate points.
+- To get a signed product, start with the unsigned one. If A is negative, subtract X from the high byte. If X is negative, subtract A from it.
+- To multiply by a fixed number, use shifts and additions: 10 = 8 + 2.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -24,7 +27,7 @@ keywords: [multiplication, square table, shift and add, signed multiply]
 | `mul10` | A × 10 | A = 0 to 25 | A | 8 | 12 |
 | `mul16` | 16 × 16 = 32 bits | `x16`, `y16` | `res`, four bytes | 56 | 298–322 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 The 29 bytes of `mul8table` include `mul8same`.
 
@@ -81,14 +84,14 @@ mul8table_end:
 
 ## constraints
 - The tables take 2048 bytes, and each of the four MUST start on a page.
-- `mul8table` changes its own code, so it MUST be in RAM, and an interrupt MUST NOT use the same copy.
+- `mul8table` changes its own code, so it MUST be in RAM. An interrupt MUST NOT use the same copy.
 - Decimal mode MUST be off.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- The 8-bit routines: all 65536 pairs. `mul10`: 0 to 25. `mul16`: 16384 random pairs against shifts and adds.
+- The 8-bit routines were run with all 65536 pairs, and `mul10` with 0 to 25. `mul16` was run with 16384 random pairs and compared with shifts and adds.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with one table moved by one.
+- A copy with one table moved by one fails the test, as it should.
 
 ## links
 - make the tables when the program starts: [make-tables.md](make-tables.md)

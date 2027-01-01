@@ -7,13 +7,16 @@ summary: "What each waveform looks like, on both SID models, and what mixing the
 keywords: [waveforms, triangle, sawtooth, pulse, noise, ring modulation, sync]
 ---
 
+# SID waveforms
+What the four waveforms of the SID look like, alone, mixed, and when one voice changes another. The pictures show both SID models, so you can see where they differ.
+
 ## facts
 - OSC3 at `$D41B` shows the waveform of voice 3. The pictures are drawn by the example program, from the values it reads there.
-- The old and the new SID are the same for one waveform at a time. They differ much when waveforms are mixed: three of the four mixtures here are silent on the 6581.
-- **The pulse is low first and then high.** The output is 0 until the oscillator reaches the pulse width. A width of 12 % gives 12 % low and 88 % high. It sounds the same as 88 %.
-- Pulse width 0 is always high: no sound. Width 4095 is high for one step of 4096.
-- Ring modulation turns the triangle over while the oscillator of the voice before is in the first half of its wave. It works with the triangle.
-- Sync starts the oscillator again when the voice before comes to the middle of its wave. It works with all waveforms.
+- With one waveform at a time, the old and the new SID are the same. When waveforms are mixed they differ a lot: three of the four mixtures here are silent on the 6581.
+- **The pulse is low first and then high.** The output is 0 until the oscillator reaches the pulse width. A width of 12 % therefore gives 12 % low and 88 % high. It sounds the same as 88 %.
+- With pulse width 0 the output is always high, so there is no sound. With width 4095 it is high for one step of 4096.
+- Ring modulation turns the triangle upside down while the oscillator of the voice before is in the first half of its wave. It works with the triangle. [registers.md](registers.md) says which voice is "the voice before".
+- Sync starts the oscillator again when the voice before reaches the middle of its wave. It works with all waveforms.
 
 ![SID 6581: twelve waveforms; three of the mixtures are flat lines](../images/sid-waves-6581.png)
 
@@ -87,10 +90,10 @@ sample: {
 ```
 
 ## constraints
-- A tune that uses mixed waveforms sounds different on the other SID. Test with both: `-sidenginemodel 256` and `257` in VICE.
-- Ring modulation and sync need a frequency in the voice before. It MAY be silent.
-- Noise MUST NOT be mixed with another waveform: the manual advises against it.
-- `$D41B` is only for voice 3. The other two voices cannot be read.
+- A tune that uses mixed waveforms sounds different on the other SID. Test it with both: `-sidenginemodel 256` and `257` in VICE.
+- Ring modulation and sync need a frequency in the voice before. That voice MAY be silent.
+- Noise MUST NOT be mixed with another waveform. The manual advises against it.
+- `$D41B` only shows voice 3. The other two voices cannot be read.
 - Both pictures show one kind of chip as VICE simulates it. Mixed waveforms on your own SID can look different.
 
 ## verification
@@ -99,11 +102,11 @@ sample: {
 - Noise and the mixtures have no model here. The pictures show what VICE gives.
 - `image:` locks both pictures.
 - `scripts/test-vice.ps1` runs the program. It takes the picture once with each model. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with another frequency in the voice before.
+- A copy with another frequency in the voice before fails the test, as it should.
 
 ## links
 - control register: [registers.md](registers.md)
-- which SID is it: [model-detect.md](model-detect.md)
+- find out which SID it is: [model-detect.md](model-detect.md)
 - random numbers: [../algorithms/rng.md](../algorithms/rng.md)
 
 ## sources

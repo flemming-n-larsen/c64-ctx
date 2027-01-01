@@ -7,11 +7,14 @@ summary: "Start and end a note on any voice, with sounds from a table."
 keywords: [play note, GATE, chord, sound table, instrument]
 ---
 
+# Play a note
+How to start and end a note on any of the three voices. The example takes its sounds from a table.
+
 ## facts
 - A note needs a frequency, an envelope, a waveform with GATE on, and the volume in `$D418`.
-- The voices are 7 bytes apart. With 0, 7 or 14 in X, the same code plays on all three.
-- To end the note, write the same waveform with GATE off. Writing 0 instead cuts the sound at once, because the waveform is gone.
-- A new note on a voice that still sounds needs GATE off first, and a hard restart to start in time: see [../music/hard-restart.md](../music/hard-restart.md).
+- The registers of the voices are 7 bytes apart. With 0, 7 or 14 in X, the same code plays on all three.
+- To end the note, write the same waveform with GATE off. If you write 0 instead, the sound is cut at once, because the waveform is gone.
+- If a voice still sounds, it needs GATE off before a new note. To start the new note in time, it also needs a hard restart: see [../music/hard-restart.md](../music/hard-restart.md).
 
 ## lookup
 | write | to | note |
@@ -82,7 +85,7 @@ silence: {                      // all registers to 0
 ```
 
 ## constraints
-- `note_on` changes A and Y. X is kept.
+- `note_on` changes A and Y, and keeps X.
 - The highest note in the table is A#-7, number 94. B-7 does not fit in 16 bits on PAL.
 - The frequencies are for PAL. For NTSC see [frequency-table.md](frequency-table.md).
 
@@ -91,7 +94,7 @@ silence: {                      // all registers to 0
 - The envelope of voice 3 is at full level while the chord is held, and at 0 after `note_off`.
 - The sound was recorded from VICE once. Its strongest tones were 262, 329 and 393 Hz: C, E and G are 261.6, 329.6 and 392.0 Hz, and the recording could tell tones 2.2 Hz apart.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the envelope is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that never sets GATE.
+- A copy that never sets GATE fails the test, as it should.
 
 ## links
 - all registers: [registers.md](registers.md)

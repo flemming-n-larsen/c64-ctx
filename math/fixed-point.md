@@ -7,11 +7,14 @@ summary: "Numbers with a fraction in two bytes (8.8), for speeds, positions and 
 keywords: [fixed point, 8.8, fraction, subpixel, negative numbers]
 ---
 
+# Numbers with a fraction
+How to keep a number such as 1.5 or -0.25 in two bytes, and how to negate and multiply such numbers. Use them for speeds, positions and rotation.
+
 ## facts
-- An 8.8 number has a whole part in the high byte and 1/256 parts in the low byte.
-- Addition and subtraction are the usual 16-bit ones. An object that moves 0.3 pixels per frame adds `$004D` (77/256) to its position, and the high byte is the pixel.
-- A negative number is 65536 minus its size: -1.5 is `$FE80`. The high byte is then rounded down: -2.
-- The product of two 8.8 numbers has 16 fraction bits. `mulfixed` drops the lowest 8, so it rounds down.
+- An 8.8 number takes two bytes. The high byte is the whole part, and the low byte counts 1/256 parts.
+- Add and subtract them as usual 16-bit numbers. An object that moves 0.3 pixels per frame adds `$004D` (77/256) to its position, and the high byte is the pixel.
+- A negative number is stored as 65536 minus its size: -1.5 is `$FE80`. Its high byte alone is the number rounded down: -2.
+- When you multiply two 8.8 numbers, the product has 16 fraction bits. `mulfixed` drops the lowest 8, so it rounds down.
 
 ## lookup
 | number | bytes, high and low | |
@@ -28,7 +31,7 @@ keywords: [fixed point, 8.8, fraction, subpixel, negative numbers]
 | `negate` | `-a88` | `a88` | `a88` | 14 | 18 |
 | `mulfixed` | `a88 * b88`, signed | `a88`, `b88` | `res+1`, `res+2` | 76 | 313–349 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 ## examples
 The whole program: [../examples/math/fixed-point.asm](../examples/math/fixed-point.asm)
@@ -83,14 +86,14 @@ mulfixed_end:
 
 ## constraints
 - The result MUST fit in -128 to 127.996. The routines do not check it.
-- When both numbers are between -1 and 1, one byte each is enough, and `mul8signed` in [multiply.md](multiply.md) is much faster.
+- When both numbers are between -1 and 1, one byte each is enough. Then `mul8signed` in [multiply.md](multiply.md) is much faster.
 - `mulfixed` needs `mul8table` with its 2048 bytes of tables.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- `mulfixed`: 16384 random pairs against 24 shifts and adds, and 1.5 × -2.25 = -3.375. `negate`: all 65536 numbers.
+- `mulfixed` was run with 16384 random pairs and compared with 24 shifts and adds, and also with 1.5 × -2.25 = -3.375. `negate` was run with all 65536 numbers.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without the correction for a negative number.
+- A copy without the correction for a negative number fails the test, as it should.
 
 ## links
 - 16-bit addition: [add-sub.md](add-sub.md)

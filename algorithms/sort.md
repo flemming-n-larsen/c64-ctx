@@ -7,14 +7,17 @@ summary: "Sort bytes: insertion, Shell and counting sort compared, 298 to 816750
 keywords: [sort, insertion sort, shell sort, counting sort, sorted list]
 ---
 
+# Sort bytes
+Three ways to sort a list of bytes, with their time for short and long lists. Use the tables to pick the one that fits your list.
+
 ## facts
-- Insertion sort is the best for a list that is nearly in order, such as sprites sorted by Y in every frame: then nearly nothing has to move. With 16 random bytes it is nearly as fast as Shell sort.
-- Shell sort is insertion sort with long steps first. It is much faster for long lists in bad order.
-- Counting sort does not compare. It counts how often each value is there, and writes the list again. Its time hardly depends on the order. It needs 256 bytes more.
-- Counting sort only gives the values. To sort objects, sort a list of their numbers, and compare the values they point to: see [../effects/sprite-multiplexer.md](../effects/sprite-multiplexer.md).
+- Insertion sort is best for a list that is nearly in order, such as sprites sorted by Y in every frame, because nearly nothing has to move. With 16 random bytes it is nearly as fast as Shell sort.
+- Shell sort is insertion sort that first moves bytes in long steps. It is much faster for long lists in bad order.
+- Counting sort does not compare. It counts how often each value occurs, and then writes the list again. Its time hardly depends on the order. It needs 256 bytes more.
+- Counting sort only gives you the values. To sort objects, sort a list of their numbers and compare the values they point to: see [../effects/sprite-multiplexer.md](../effects/sprite-multiplexer.md).
 
 ## lookup
-Cycles without `JSR` and `RTS`, no bad lines. A frame on PAL has 19656.
+The cycles are without `JSR` and `RTS`, and without bad lines. A frame on PAL has 19656 cycles.
 
 | routine | bytes | list | 16 bytes | 64 bytes | 255 bytes |
 |---|---:|---|---:|---:|---:|
@@ -75,16 +78,16 @@ sort_insert_end:
 ```
 
 ## constraints
-- `list` and `bins` MUST start on a page for these cycles. `list` MUST NOT be in page zero, because `list-1,x` has to be found there.
-- `sort_count` MUST have the table `bins`, 256 bytes. It fails if all 256 bytes of the list are the same, because a counter is one byte.
-- The routines sort bytes without sign. For signed bytes, `EOR #$80` all of them before and after.
-- The time of `sort_insert` grows with the square of the length: 4 times the length backwards takes 15 times as long.
+- `list` and `bins` MUST start on a page for these cycles. `list` MUST NOT be in page zero, because the routine also uses the address `list-1,x`.
+- `sort_count` MUST have the table `bins`, 256 bytes. It fails if the list is 256 bytes long and all of them are the same, because a counter is one byte.
+- The routines sort bytes without sign. For signed bytes, `EOR #$80` all of them before you sort and again after.
+- The time of `sort_insert` grows with the square of the length: a backwards list that is 4 times as long takes 15 times as long.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- Lists of 1 to 256 random bytes, 52 lengths, and 27 lists where the cycles are checked. A slow and simple sort makes the right answer.
+- The test sorts lists of 1 to 256 random bytes, in 52 lengths, and 27 lists where it also checks the cycles. A slow and simple sort gives the right answer to compare with.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy where the last pass has steps of 2.
+- A copy where the last pass has steps of 2 fails the test, as it should.
 
 ## links
 - 16-bit numbers: [sort-words.md](sort-words.md)

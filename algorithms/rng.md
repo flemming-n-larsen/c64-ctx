@@ -7,14 +7,17 @@ summary: "Random numbers from shift registers: 5 to 30 cycles, their periods, an
 keywords: [random number, LFSR, xorshift, random seed, random range]
 ---
 
+# Random numbers
+Small routines that make numbers that look random, and one that gives a fair number in a range such as 0 to 5. The tables show what each costs and how long it runs before it repeats.
+
 ## facts
-- These are not random: the same start value always gives the same row. That is useful for levels and star fields that must be the same each time.
-- `lfsr8` is the smallest and fastest. It gives 255 values, each once, and then the same row again.
-- `lfsr16` gives one new bit per call. Two numbers after one another are nearly the same, moved one bit. Call it 8 times for a new byte, or use only the carry.
-- `xorshift` gives a new byte per call. In 65535 calls every byte comes 256 times, but 0 only 255 times.
-- `lfsr32` is the same with 32 bits. Its row has 4,294,967,295 steps: called once per frame on PAL, it comes back after more than two years.
+- These numbers are not really random: the same start value always gives the same sequence. That is useful for levels and star fields that must be the same each time.
+- `lfsr8` is the smallest and fastest. It gives 255 values, each once, and then the same sequence again.
+- `lfsr16` gives one new bit per call. Two numbers in a row are nearly the same, moved by one bit. Call it 8 times for a new byte, or use only the carry.
+- `xorshift` gives a new byte per call. In 65535 calls every byte comes 256 times, except 0, which comes only 255 times.
+- `lfsr32` works like `lfsr16`, but with 32 bits. Its sequence has 4,294,967,295 steps: called once per frame on PAL, it starts over after more than two years.
 - Another generator with four bytes of state gives a whole byte per call: [../effects/rng.md](../effects/rng.md).
-- `range` throws away numbers that are too large. `AND` alone gives only ranges of 2, 4, 8 and so on; the rest of a division is not fair.
+- `range` throws away numbers that are too large. `AND` alone gives only ranges of 2, 4, 8 and so on, and the remainder of a division is not fair.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -25,7 +28,7 @@ keywords: [random number, LFSR, xorshift, random seed, random range]
 | `xorshift` | a random byte | `seed`, not 0 | A | 20 | 30 |
 | `range` | 0 to 5 | `seed`, not 0 | A | 10 | 48–489 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 | range | mask | thrown away |
 |---|---:|---:|
@@ -34,7 +37,7 @@ Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 togeth
 | 0–39 | 63 | 38 % |
 | 0–199 | 255 | 22 % |
 
-A different row in each game needs a start value that is different each time. Let the player press a key or the button, and read a running timer in that moment, such as `$DC04`:
+To get a different sequence in each game, you need a start value that is different each time. Let the player press a key or the button, and read a running timer at that moment, such as `$DC04`:
 
 ```text
 lda $dc04
@@ -94,22 +97,22 @@ range_end:
 ```
 
 ## constraints
-- The start value MUST NOT be 0: then all four give only 0.
-- A timer read right after the program starts is no good seed. The computer does the same things each time until a person does something.
-- `range` has no fixed time. It MUST NOT be used where cycles are counted. There, take a row of ready numbers from a table.
+- The start value MUST NOT be 0. With 0, all four generators give only 0.
+- Do not use a timer that is read right after the program starts. The computer does the same things each time until a person does something.
+- The time of `range` varies, so it MUST NOT be used where cycles are counted. There, read ready-made numbers from a table.
 - `RANGE` MUST NOT be more than `MASK` + 1.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- The rows of `lfsr8`, `lfsr16` and `xorshift` were followed until they came back: after exactly 255 and 65535 steps.
-- `lfsr32`: 65536 steps from 1 end at `$D603A18A`, as calculated on a PC. The length of its row was calculated there too: 2³² − 1 steps lead back to the start, and none of the shorter lengths that could divide it does.
-- `xorshift`: how often each byte comes. `range`: 49151 calls gave 0 8191 times, and 1 to 5 8192 times each.
+- The sequences of `lfsr8`, `lfsr16` and `xorshift` were followed until they came back: after exactly 255 and 65535 steps.
+- `lfsr32`: 65536 steps from 1 end at `$D603A18A`, as calculated on a PC. The length of its sequence was calculated there too: 2³² − 1 steps lead back to the start, and none of the shorter lengths that could divide it does.
+- `xorshift`: the test counts how often each byte comes. `range`: in 49151 calls, 0 came 8191 times, and 1 to 5 came 8192 times each.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong number in the 16-bit shift register.
+- A copy with a wrong number in the 16-bit shift register fails the test, as it should.
 
 ## links
 - a list in random order: [shuffle.md](shuffle.md)
-- longer row: [../effects/rng.md](../effects/rng.md)
+- a longer sequence: [../effects/rng.md](../effects/rng.md)
 - noise of the SID as random numbers: [../sid/waveforms.md](../sid/waveforms.md)
 - CIA timers: [../io/cia1.md](../io/cia1.md)
 

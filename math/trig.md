@@ -7,12 +7,15 @@ summary: "Sine table, angle from dx and dy (atan2) in 47-89 cycles, and a quick 
 keywords: [sine table, cosine, atan2, direction, distance]
 ---
 
+# Sine, direction and distance
+Fast routines for sine and cosine, for the direction to a point, and for a rough distance. Use them for movement along a curve, for aiming, and to see how far apart two things are.
+
 ## facts
-- Use a full circle of 256 steps: angles then fit in one byte and start over by themselves. 64 is a quarter.
-- `lda sine,x` is the fastest sine. Kick Assembler makes the table, one line of `.fill`. Cosine is the same table, 64 further on.
-- One quarter is enough when memory is short: `sine65` gives the same 256 values from 65 bytes.
-- `angle` finds the direction to a point. It takes the logarithm of both sides, so their ratio is a subtraction, and looks up the angle. It is at most 1 step of 256 from the right angle.
-- `distance` adds half of the shortest side to the longest. It is never too short, and at most 11.9 % too long, before rounding.
+- Divide the full circle into 256 steps. Angles then fit in one byte and start over by themselves. 64 is a quarter.
+- The fastest sine is a table: `lda sine,x`. Kick Assembler makes it with one line of `.fill`. Cosine is the same table, 64 further on.
+- When memory is short, one quarter of the table is enough: `sine65` gives the same 256 values from 65 bytes.
+- `angle` finds the direction to a point. It takes the logarithm of both sides, so their ratio is a subtraction, and then looks up the angle. The answer is at most 1 step of 256 from the right angle.
+- `distance` adds half of the shorter side to the longer one. Before rounding, it is never too short, and at most 11.9 % too long.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -21,7 +24,7 @@ keywords: [sine table, cosine, atan2, direction, distance]
 | `angle` | direction of `dx`, `dy` | `dx`, `dy`, signed | A = angle | 80 | 47–89 |
 | `distance` | about √(dx² + dy²) | `dx`, `dy`, signed | A | 35 | 31–48 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 | angle | direction on the screen | sine | cosine |
 |---:|---|---:|---:|
@@ -84,17 +87,17 @@ angle_end:
 ```
 
 ## constraints
-- `sine` and `logs` SHOULD start on a page; else some reads take one cycle more.
+- `sine` and `logs` SHOULD start on a page. Otherwise some reads take one cycle more.
 - `angle` and `distance` need differences from -128 to 127. On a wider screen, halve both first.
 - `angle` returns 0 when `dx` and `dy` are both 0.
-- `angle` needs 512 bytes of tables. [cordic.md](cordic.md) needs 18, but takes over 25 times as long.
+- `angle` needs 512 bytes of tables. [cordic.md](cordic.md) needs 18 bytes, but takes over 25 times as long.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- `sine65`: all 256 angles. `angle` and `distance`: 4096 differences, every fourth `dx` and `dy` from -128 to 124.
-- The limits of the distance error are checked by the assembler, for all differences up to 127.
+- `sine65` was run with all 256 angles. `angle` and `distance` were run with 4096 differences: every fourth `dx` and `dy` from -128 to 124.
+- The assembler checks the limits of the distance error, for all differences up to 127.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong start angle for one eighth of the circle.
+- A copy with a wrong start angle for one eighth of the circle fails the test, as it should.
 
 ## links
 - a sine table from 65 bytes: [make-tables.md](make-tables.md)

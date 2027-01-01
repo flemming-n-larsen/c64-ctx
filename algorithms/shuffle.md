@@ -7,11 +7,14 @@ summary: "Mix a list in random order: every number is there once, and all orders
 keywords: [shuffle, random order, permutation, cards, unique random, dissolve]
 ---
 
+# Mix a list in random order
+A routine that shuffles a list, so that every number is still there once and all orders are equally likely.
+
 ## facts
 - Use it for a pack of cards, levels in random order, or characters that appear one after the other until the screen is full.
-- From the last place down: change it with a random place that is not above it. Then go one down. This is the method of Fisher and Yates.
-- It is done after one round. Taking random numbers and throwing away those that came before gets slower and slower.
-- The random place must be fair: a number that is too large is thrown away, and a new one taken. A smaller mask, when it is enough, keeps this rare.
+- Start at the last place. Swap it with a random place that is not above it, then go one place down and do the same. This is the method of Fisher and Yates.
+- One pass through the list is enough. The other way, taking random numbers and throwing away those that came before, gets slower and slower.
+- The random place must be fair, so a number that is too large is thrown away and a new one is taken. The routine changes to a smaller mask as soon as that is enough, which keeps this rare.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -19,7 +22,7 @@ keywords: [shuffle, random order, permutation, cards, unique random, dissolve]
 | `fill` | the numbers 0 to `COUNT` − 1 in order |  | `table` | 12 | 897 |
 | `shuffle` | mix them | `table` | `table` | 51 | 7132–9509 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 The cycles are for 64 numbers.
 
@@ -70,16 +73,16 @@ shuffle_end:
 ```
 
 ## constraints
-- **The generator must be good enough.** With one of 16 bits, the same orders came back after about 700 shuffles of 64 numbers, and some places came up to three times less often than they should. This one has 32 bits of state.
-- `table` holds bytes. For other things, mix numbers and use them as an index.
-- The same start values give the same orders. Change them once with a timer, when the player presses a key: [rng.md](rng.md).
-- A pack that is mixed again can start from the old order. `fill` is needed only once.
+- **The random number generator must be good enough.** With a 16-bit one, the same orders came back after about 700 shuffles of 64 numbers, and some places came up to three times less often than they should. The generator here has 32 bits of state.
+- `table` holds bytes. To shuffle other things, shuffle numbers and use them as an index.
+- The same start values give the same orders. Change them once, with a timer, when the player presses a key: [rng.md](rng.md).
+- You can shuffle again from the old order. `fill` is needed only once.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 2048 shuffles of 64 numbers: after each one, every number is there once. Number 5 is counted in each place, and comes between 12 and 55 times. 32 is the mean.
+- 2048 shuffles of 64 numbers were run. After each one, every number is there once. The test counts where number 5 ends up: each place gets it between 12 and 55 times, and the mean is 32.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that does not throw away large numbers.
+- A copy that does not throw away large numbers fails the test, as it should.
 
 ## links
 - the generator: [../effects/rng.md](../effects/rng.md)

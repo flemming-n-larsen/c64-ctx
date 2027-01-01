@@ -7,12 +7,15 @@ summary: "A turning cube: 8 corners in 2050 cycles, perspective and hidden sides
 keywords: [3D, rotation, perspective, hidden sides, cube, wireframe]
 ---
 
+# Turn and show an object in 3D
+How to turn a cube around two axes, show it in perspective and leave out the lines you cannot see. The example does this with 8 corners and draws 25 pictures per second on PAL.
+
 ## facts
-- One small trick makes it fast: a × x / 64 = `quarter[a+x] - quarter[a-x]`, where `quarter[n]` = n² / 256. The numbers are so small that everything fits in bytes, also the result.
-- The sine and cosine are the same for all corners. They are written once per picture into the addresses of the table reads. A multiplication is then `LDA`, `SEC`, `SBC`: 10 to 12 cycles.
-- Turning around the upright axis: x' = x·cos − z·sin, z' = x·sin + z·cos. Turning around the other axis is the same with y and z'.
-- Perspective needs no division. A table gives the size for each distance, and the size is one more factor.
-- A side is visible when its corners still go clockwise on the screen. That is two multiplications for each side. A line is drawn when at least one of its two sides is visible.
+- Multiplication is fast because of one trick: a × x / 64 = `quarter[a+x] - quarter[a-x]`, where `quarter[n]` = n² / 256. The numbers are small enough that everything fits in bytes, even the result.
+- All corners use the same sine and cosine. Once per picture, the program writes them into the addresses of the instructions that read the table. A multiplication is then just `LDA`, `SEC`, `SBC`: 10 to 12 cycles.
+- To turn around the upright axis: x' = x·cos − z·sin, z' = x·sin + z·cos. The other axis works the same way, with y and z'.
+- Perspective makes distant things smaller, and it needs no division. A table gives the size for each distance, and you multiply by that size.
+- A side is visible when its corners still go clockwise on the screen. Checking this takes two multiplications per side. A line is drawn when at least one of its two sides is visible.
 
 ![A cube of light green lines, seen from above, with the hidden lines left out](../images/cube.png)
 
@@ -23,10 +26,10 @@ The same, larger:
 ## lookup
 | part | cycles |
 |---|---:|
-| turn 8 corners and make them flat | 2007–2046 |
+| turn 8 corners and find their places on the screen | 2007–2046 |
 | empty the picture, turn, find the visible sides, draw the lines | 23488–31002 |
 
-The numbers are without bad lines and interrupts. A frame on PAL has 19656 cycles, so this cube needs two frames for each picture: 25 pictures per second.
+The cycles are without bad lines and interrupts. A frame on PAL has 19656 cycles, so this cube needs two frames for each picture: 25 pictures per second.
 
 | table | bytes | content |
 |---|---:|---|
@@ -91,20 +94,20 @@ m2: adc quarter,y
 ```
 
 ## constraints
-- Every corner MUST be at most 64 from the middle of the object, or the sums do not fit in a byte.
-- The result is at most 2 dots from the exact place. With corners at ±37 it was 3 dots in a few pictures.
-- The way to find hidden sides works for objects without hollows, such as a cube. Others need their sides drawn from the back to the front.
-- `quarter` MUST start on a page. A read past the page takes one cycle more.
-- `show` waits for line 232, below the picture, so that a picture never changes while it is shown.
+- Every corner MUST be at most 64 from the middle of the object. Otherwise the sums do not fit in a byte.
+- A corner is at most 2 dots from its exact place. With corners at ±37 it was 3 dots off in a few pictures.
+- This way to find hidden sides works for objects without hollows, such as a cube. For other objects, draw the sides from the back to the front.
+- `quarter` MUST start on a page. A read that crosses into the next page takes one cycle more.
+- `show` waits for line 232, below the picture, so the picture never changes while it is being shown.
 - The object can turn, but not move through the room.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 256 positions: every corner against the exact place, calculated by Kick Assembler.
-- In the same positions, all six sides are visible or hidden as they should be, except when they are seen nearly from the edge; those are not compared.
+- 256 positions were run. Every corner was compared with its exact place, calculated by Kick Assembler.
+- In the same positions, all six sides are visible or hidden as they should be. Sides seen nearly from the edge were not compared.
 - `image:` locks one picture.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong sign in the second turn.
+- A copy with a wrong sign in the second turn fails the test, as it should.
 
 ## links
 - the same cube with filled sides: [../effects/filled-3d.md](../effects/filled-3d.md)

@@ -7,11 +7,14 @@ summary: "Play a PAL tune at the right speed on NTSC, and the other way round."
 keywords: [PAL, NTSC, tempo, CIA timer, music speed]
 ---
 
+# Play a tune at the right speed on PAL and NTSC
+A tune made for PAL plays too fast on an NTSC machine, and an NTSC tune plays too slowly on PAL. This page shows how to keep the speed with a timer, and gives the timer values.
+
 ## facts
-- A tune that is called once per frame plays 50 times per second on PAL and 60 on NTSC: a PAL tune is 19 % too fast on NTSC.
+- A tune that is called once per frame plays 50 times per second on PAL and 60 on NTSC. A PAL tune is therefore 19 % too fast on NTSC.
 - To keep the speed, call play from a CIA timer instead of the raster line. The timer counts how many cycles a frame of the *other* system lasts on this one.
-- The pitch is another matter. The same number in the SID is 3.8 % higher on NTSC. For the right pitch the tune needs another note table: see [../sid/frequency-table.md](../sid/frequency-table.md).
-- A timer call moves over the screen from frame to frame. Raster effects that need an exact place must not be stopped by it.
+- The pitch is a separate problem. The same number in the SID sounds 3.8 % higher on NTSC. For the right pitch the tune needs another note table: see [../sid/frequency-table.md](../sid/frequency-table.md).
+- The calls from a timer move over the screen from frame to frame. Raster effects that need an exact place must not be stopped by them.
 
 ## lookup
 | tune for | computer | timer | cycles between calls |
@@ -85,18 +88,18 @@ system: {
 ## constraints
 - The timer value is one less than the number of cycles.
 - `system` waits for the end of a frame. It MUST run once at the start, with interrupts off.
-- On the same system, the raster interrupt is better: it always comes at the same place on the screen.
+- When the tune and the computer use the same system, the raster interrupt is better. It always comes at the same place on the screen.
 - With the timer, the time between a raster effect and the music changes. Leave enough free time everywhere.
 - The oldest NTSC chips have shorter lines, and other countries had other clocks. They were not measured.
 
 ## verification
 - Covers: the speed on PAL and NTSC, in VICE. Real hardware has not been run.
-- Both kinds of tune on both systems: the number of calls in 512 frames is the right one.
+- Both kinds of tune were run on both systems. The number of calls in 512 frames is the right one.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the number of calls is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that calculates the ratio the wrong way round.
+- A copy that calculates the ratio the wrong way round fails the test, as it should.
 
 ## links
-- find the system: [../vic/variants.md](../vic/variants.md)
+- find out if it is PAL or NTSC: [../vic/variants.md](../vic/variants.md)
 - play a tune: [irq-music-player.md](irq-music-player.md)
 - CIA timers: [../io/cia1.md](../io/cia1.md)
 

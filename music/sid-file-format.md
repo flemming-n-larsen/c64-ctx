@@ -7,12 +7,16 @@ summary: "The PSID and RSID file format, versions 1 to 5: header, flags, speed a
 keywords: [SID file, PSID, RSID, HVSC, SID header]
 ---
 
+# The .sid file format
+What is in a `.sid` music file: where the tune goes in memory, which addresses to call, how often to call them, and which SID model it was made for. Use it to write a program that reads such files.
+
 ## facts
-- A `.sid` file is a header followed by C64 data: the tune with its own player.
-- Numbers in the header have the high byte first. The load address at the start of the data has the low byte first, as in a `.prg`.
-- **PSID** tunes are played by calling init once and play again and again. **RSID** tunes need a real C64: they set up their own interrupts, so there is no play address.
-- Version 1 has a header of `$76` bytes, versions 2 to 5 of `$7C` bytes.
-- Version 3 adds a second SID, version 4 a third, and version 5 up to 15, longer texts, and song lengths after the data.
+- A `.sid` file is a header followed by C64 data. The data is the tune together with its own player.
+- Numbers in the header have the high byte first. The load address at the start of the data is the other way round, with the low byte first, as in a `.prg`.
+- To play a **PSID** tune, call init once and then call play again and again.
+- **RSID** tunes need a real C64. They set up their own interrupts, so there is no play address.
+- The header is `$76` bytes long in version 1, and `$7C` bytes in versions 2 to 5.
+- Version 3 adds a second SID, and version 4 a third. Version 5 allows up to 15 SIDs, and adds longer texts, and song lengths after the data.
 
 ## lookup
 ### header
@@ -81,7 +85,7 @@ Kick Assembler reads the file with `LoadSid`: see [irq-music-player.md](irq-musi
 
 ## verification
 - Covers: offsets, types and names of the header, the flag bits, the memory map and the timer values, against the specification of 2026-10-09.
-- `scripts/test-sources.ps1` compares the tables with the file from HVSC. The file is locked by its SHA-256. When HVSC changes it, the test says so, and this page has to be read again.
+- `scripts/test-sources.ps1` compares the tables with the file from HVSC. The file is locked by its SHA-256. When HVSC changes the file, the test says so, and this page has to be read again.
 
 ## links
 - play a tune: [irq-music-player.md](irq-music-player.md)

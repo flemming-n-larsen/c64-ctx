@@ -7,11 +7,14 @@ summary: "Pack data in Kick Assembler and unpack it on the C64: RLE and a simple
 keywords: [compression, RLE, LZ77, unpack, decruncher, packed data]
 ---
 
+# Pack and unpack data
+Two ways to make data smaller: RLE, which shortens runs of the same byte, and a simple LZ, which copies from data it has already unpacked. Kick Assembler packs the data while it assembles, and a short routine unpacks it on the C64.
+
 ## facts
-- Pack on the big computer and only unpack on the C64. The two packers here are Kick Assembler functions, so the data is packed when the program is assembled.
-- RLE saves bytes that are repeated. It is good for pictures and screens with large empty areas, and useless for text.
-- LZ copies from what is unpacked already. A repeated byte is only a special case: copy from one byte back. So it saves everything that RLE saves, and also patterns and words.
-- Data can be unpacked over itself. Put the packed data at the end of the place, with a few bytes more. `Margin` calculates how many.
+- Pack the data on your PC and only unpack it on the C64. The two packers here are Kick Assembler functions, so the packing happens when the program is assembled.
+- RLE saves space where a byte is repeated. It is good for pictures and screens with large empty areas, and useless for text.
+- LZ copies from what is already unpacked. A repeated byte is just a special case: copy from one byte back. LZ therefore saves everything that RLE saves, and also finds patterns and words.
+- You can unpack data over itself. Put the packed data at the end of the area it will fill, plus a few bytes more. `Margin` calculates how many.
 
 ## lookup
 | data | bytes | RLE | cycles to unpack | LZ | cycles to unpack |
@@ -25,12 +28,12 @@ keywords: [compression, RLE, LZ77, unpack, decruncher, packed data]
 | `unrle` | 70 | repeated 11, others 16 |
 | `unlz` | 84 | 19 |
 
-The packed data is a row of blocks:
+The packed data is a series of blocks:
 
 | first byte | then | meaning |
 |---|---|---|
 | `$00` | | the end |
-| `$01`–`$7F` | so many bytes | take them as they are |
+| `$01`–`$7F` | that many bytes | copy them as they are |
 | `$83`–`$FF`, RLE | one byte | write it (first byte − `$80`) times |
 | `$83`–`$FF`, LZ | how far back, 1–255 | copy (first byte − `$80`) bytes from there |
 
@@ -93,19 +96,19 @@ forward:
 ```
 
 ## constraints
-- A copy in LZ MUST take the first byte first: it can read bytes that it has just written.
-- The packer looks only 255 bytes back. A picture of 8000 bytes, where the same pattern is one row higher, needs more: a row of a bitmap is 320 bytes.
-- The packer takes the longest copy at each place. That is not always the smallest result.
-- Data that cannot be packed grows by one byte for each 127, and one for the end.
-- `to` MUST point to the byte before the place.
-- To unpack over itself, the packed data MUST end at least `Margin` bytes after the unpacked data: 1 to 8 bytes here.
+- A copy in LZ MUST start with the first byte, because it can read bytes that it has just written.
+- The packer looks only 255 bytes back. That is too short for a picture of 8000 bytes where the same pattern is one row higher: a row of a bitmap is 320 bytes.
+- At each place the packer takes the longest copy it can find. That does not always give the smallest result.
+- Data that cannot be packed grows by one byte for every 127 bytes, plus one for the end.
+- `to` MUST point to the byte before the place where the data goes.
+- To unpack data over itself, the packed data MUST end at least `Margin` bytes after the unpacked data: 1 to 8 bytes here.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- Six blocks are unpacked and compared with the original, and also the place where the unpacking stopped.
-- The text is unpacked over itself with exactly the margin that was calculated.
+- Six blocks of data are unpacked and compared with the original. The test also checks where the unpacking stopped.
+- The text is also unpacked over itself, with exactly the margin that was calculated.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong address to copy from.
+- A copy with a wrong address to copy from fails the test, as it should.
 
 ## links
 - packers as tools: [../tools/crunchers.md](../tools/crunchers.md)

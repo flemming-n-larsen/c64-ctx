@@ -7,14 +7,17 @@ summary: "Note tables for PAL and NTSC, the formula, and code that picks the rig
 keywords: [frequency table, notes, PAL notes, NTSC notes, A440, pitch]
 ---
 
+# Note frequencies for PAL and NTSC
+The numbers to write to the SID for each note, with one table for PAL and one for NTSC. You also get the formula, and code that finds out which table to use.
+
 ## facts
 - The number in the frequency register is Hz × 16777216 / cycles per second. PAL has 985248 cycles per second, NTSC 1022727.
-- A tune with the PAL table sounds 3.8 % too high on NTSC, two thirds of a semitone. So a program for both needs two tables.
-- One note higher is × 1.0595, the twelfth root of 2. One octave higher is × 2. Kick Assembler calculates the whole table: one `.function` and two lines of `.fill`.
+- A tune that uses the PAL table sounds 3.8 % too high on NTSC. That is two thirds of a semitone. A program for both systems therefore needs two tables.
+- To go one note higher, multiply by 1.0595, the twelfth root of 2. To go one octave higher, multiply by 2. Kick Assembler calculates the whole table with one `.function` and two lines of `.fill`.
 - Do not calculate the octaves by doubling the lowest one. The low numbers are rounded, and the error doubles each time.
 
 ## lookup
-Octave 4 has the A of 440 Hz. The number of a note is 12 × octave + place in the octave.
+The columns 0 to 7 are the octaves. Octave 4 has the A of 440 Hz. The number of a note is 12 × octave + its place in the octave.
 
 ### PAL
 
@@ -106,19 +109,19 @@ system: {                       // changes A and X
 
 ## constraints
 - B-7 does not fit in 16 bits on PAL.
-- The lowest notes are at most 0.18 % wrong, because the register only takes whole numbers. That is 3 cents; a semitone has 100.
+- The lowest notes are at most 0.18 % wrong, because the register only takes whole numbers. That is 3 cents; a semitone is 100 cents.
 - `system` waits for the end of the frame and needs interrupts off. It MUST run once at the start, not in every frame.
 - The oldest NTSC chips have 262 lines of 64 cycles, and other countries had other clocks. Their pitch was not measured here.
 
 ## verification
 - Covers: the frequency of every note, on PAL and NTSC, in VICE. Real hardware has not been run.
-- 95 notes on PAL and on NTSC: the time of 1 to 128 waves of the sawtooth in cycles, against the frequency in Hz. The difference is at most 128 cycles of 33000 to 60000.
+- 95 notes were run on PAL and on NTSC. The time of 1 to 128 waves of the sawtooth is measured in cycles and compared with the frequency in Hz. The difference is at most 128 cycles of 33000 to 60000.
 - The two tables on this page come from the same formula as the tables in the program.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that is tuned to 450 Hz.
+- A copy that is tuned to 450 Hz fails the test, as it should.
 
 ## links
-- formula in use: [play-note.md](play-note.md)
+- the formula in use: [play-note.md](play-note.md)
 - a tune at the right speed on both: [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md)
 - PAL and NTSC: [../vic/variants.md](../vic/variants.md)
 

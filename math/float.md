@@ -7,15 +7,21 @@ summary: "Use BASIC's floating-point routines from assembly: addresses, format a
 keywords: [floating point, FAC, ARG, BASIC ROM math, power]
 ---
 
+# Use BASIC's floating-point math
+The BASIC ROM holds routines for numbers with a fraction, powers, sine, logarithm and more. This page lists their addresses and how to call them from assembly.
+
 ## facts
 - The BASIC ROM can add, multiply, divide and raise to a power, and has sine, logarithm and square root. Machine code can call it.
-- A number takes five bytes: one for the exponent, four for the mantissa. It is not the IEEE 754 format.
-- It is slow: a product takes about 1100 cycles, and a sine or a power more than a whole PAL frame of 19656. Use it to make tables, not while an effect runs.
+- A floating-point number takes five bytes: one for the exponent and four for the mantissa, which holds the digits. It is not the IEEE 754 format.
+- The routines are slow. A product takes about 1100 cycles, and a sine or a power takes more than a whole PAL frame of 19656. Use them to make tables, not while an effect runs.
 - `FSUB` and `FDIV` take the number in memory first: `FDIV` gives memory / FAC.
-- For a power, put the base in FAC, call `MOVAF`, load the exponent, load A from `$61`, and call `FPWRT`.
+- To raise a number to a power:
+  1. Put the base in FAC and call `MOVAF`.
+  2. Load the exponent into FAC.
+  3. Load A from `$61` and call `FPWRT`.
 
 ## lookup
-Two registers: `FAC` at `$61`, and `ARG` at `$69`. "Number at A/Y" is the address of five bytes, low byte in A, high byte in Y.
+The routines work on two registers in zero page: `FAC` at `$61`, and `ARG` at `$69`. "Number at A/Y" means the address of five bytes, with the low byte in A and the high byte in Y.
 
 | name | address | result | example | cycles |
 |---|---:|---|---|---:|
@@ -98,17 +104,17 @@ The most important lines:
 ```
 
 ## constraints
-- BASIC and KERNAL ROM MUST be visible: `$01` = `$37`, as after power on. `COS`, `SIN`, `TAN` and `ATN` are in the KERNAL ROM and use BASIC ROM too.
-- The routines use zero page in the BASIC area. The program MUST NOT keep its own data there.
+- BASIC and KERNAL ROM MUST be visible: `$01` = `$37`, as after power on. `COS`, `SIN`, `TAN` and `ATN` are in the KERNAL ROM, but they use the BASIC ROM too.
+- The routines use the BASIC area of zero page. The program MUST NOT keep its own data there.
 - An error, such as division by zero, jumps to BASIC's error message and does not return.
 - `GIVAYF` takes -32768 to 32767. `GETADR` takes 0 to 65535.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- Every row with an example: the result is made to text by `FOUT` and compared with the nine digits that BASIC prints, or compared as bytes. `MOVFM`, `MOVAF` and `FOUT` are used by the others.
+- Every row with an example was tested. The result is turned into text by `FOUT` and compared with the nine digits that BASIC prints, or compared as bytes. `MOVFM`, `MOVAF` and `FOUT` are used by the others.
 - Names and addresses were compared with the commented ROM listing below.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with `EXP` one byte too high.
+- A copy with `EXP` one byte too high fails the test, as it should.
 
 ## links
 - whole powers, much faster: [power.md](power.md)

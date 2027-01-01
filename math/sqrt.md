@@ -7,17 +7,20 @@ summary: "Square root of a 16-bit number, rounded down, in 268-348 cycles withou
 keywords: [square root, integer root, distance]
 ---
 
+# Square root
+A routine that gives the whole part of the square root of a 16-bit number. It needs only a table of 8 bytes, and you can use it to find an exact distance.
+
 ## facts
-- `sqrt16` finds the eight bits of the root one at a time, from the highest: it tries a bit, and keeps it if the square is not too big.
+- `sqrt16` finds the eight bits of the root one at a time, from the highest down. It tries a bit, and keeps it if the square is not too big.
 - The result is rounded down: the root of 65535 is 255.
-- An exact distance is `sqrt(dx² + dy²)`. When 12 % too long is good enough, `distance` in [trig.md](trig.md) takes 31 to 48 cycles.
+- An exact distance is `sqrt(dx² + dy²)`. If you can accept a result that can be 12 % too long, `distance` in [trig.md](trig.md) takes 31 to 48 cycles.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
 |---|---|---|---|---:|---:|
 | `sqrt16` | √`num` | `num`, 16 bits | Y | 59 | 268–348 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 The bytes include a table of 8.
 
@@ -68,14 +71,14 @@ sqrt16_end:
 ```
 
 ## constraints
-- `num` is changed.
+- The routine changes `num`.
 - `dx² + dy²` MUST NOT be over 65535.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- All 65536 numbers.
+- The test runs all 65536 numbers.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without `BCS take`.
+- A copy without `BCS take` fails the test, as it should.
 
 ## links
 - squares and products: [multiply.md](multiply.md)

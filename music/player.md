@@ -7,13 +7,16 @@ summary: "A small music player: three voices, arpeggio, vibrato, slides and hard
 keywords: [music player, arpeggio, vibrato, portamento, pulse width, tune data]
 ---
 
+# Write a music player
+A small, complete music player with its own tune. Read it to see how a player makes chords, vibrato and slides out of three voices, or use it as a start for your own.
+
 ## facts
-- A player is called once per frame. It counts down the frames of each note, reads the next one when it is over, and changes the sound a little in all frames between.
-- **Arpeggio:** three notes in turn, one per frame. Three voices then sound like many more.
+- A player is called once per frame. It counts down the frames of each note and reads the next note when that one is over. In all frames between, it changes the sound a little.
+- **Arpeggio:** the voice plays three notes in turn, one per frame. Three voices then sound like many more.
 - **Vibrato:** the frequency goes a little up and down. The step is 1/8 of the way to the next semitone, so it sounds the same for low and high notes.
-- **Slide** (portamento): the frequency moves to the new note in steps, and stops when it is there.
-- **Pulse width:** a slow change makes a plain pulse sound alive.
-- The player writes to 24 bytes in memory, and copies them to the SID at the end. So all writes come at the same time in each frame, the values can be read, and the player can also run with the I/O chips switched off.
+- **Slide** (portamento): the frequency moves to the new note in steps, and stops when it gets there.
+- **Pulse width:** a slow change of the width makes a plain pulse sound alive.
+- The player first writes to 24 bytes in memory, and copies them to the SID at the end. All writes then come at the same time in each frame, and a program can read the values. The player can also run with the I/O chips switched off.
 - To write bigger tunes, use a music editor. It gives you a file with its own player: see [irq-music-player.md](irq-music-player.md).
 
 ## lookup
@@ -89,18 +92,18 @@ tune_end:
 ```
 
 ## constraints
-- A note MUST be at least 3 frames long, because of the hard restart.
-- `play` MUST NOT run in two interrupts at the same time. Do not call it from the main program and an interrupt.
+- A note MUST be at least 3 frames long, because of the [hard restart](hard-restart.md).
+- `play` MUST NOT run in two interrupts at the same time. Do not call it both from the main program and from an interrupt.
 - `play` changes A, X, Y and `$FB`, `$FC`.
 - All voices use the same pulse width here.
 - The note table is for PAL. For NTSC see [../sid/frequency-table.md](../sid/frequency-table.md) and [pal-ntsc-playback.md](pal-ntsc-playback.md).
 
 ## verification
 - Covers: the values the player gives and the time it takes, on PAL in VICE. Real hardware has not been run.
-- 384 frames, twice through the tune: the time of each call, and a checksum of all 24 SID values in all frames.
-- Once, outside this test, the frequencies of all three voices were written down in every frame. The notes, chords, slides and the vibrato of half a semitone were as the tune says.
+- The test runs 384 frames, twice through the tune. It checks the time of each call, and a checksum of all 24 SID values in all frames.
+- The frequencies of all three voices were written down in every frame once, outside this test. The notes, chords, slides and the vibrato of half a semitone were as the tune says.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when the shortest and the longest call take as many cycles as written, and the checksum is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy where the hard restart comes one frame before the note.
+- A copy where the hard restart comes one frame before the note fails the test, as it should.
 
 ## links
 - start notes in time: [hard-restart.md](hard-restart.md)

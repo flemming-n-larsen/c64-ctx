@@ -7,14 +7,17 @@ summary: "Sort 16-bit numbers with Shell sort: 97 bytes, 4142 cycles for 16, 158
 keywords: [sort, 16-bit sort, shell sort, sorted words, sort keys]
 ---
 
+# Sort 16-bit numbers
+A short routine that sorts up to 256 numbers of 16 bits, with its time for lists of 16, 64 and 255 numbers. It can also sort objects by such a number.
+
 ## facts
-- The list stands in two tables: one page with the low bytes, and one with the high bytes. So X reaches both bytes of a number without doubling.
-- Shell sort is insertion sort with long steps first. It needs no stack and no more memory.
-- The numbers are compared from the low byte up: `CMP` for the low byte, `SBC` for the high byte, and carry clear means lower.
-- To sort objects, move their number in a third table in the same two places where `low` and `high` are moved.
+- The list is kept in two tables: one page with the low bytes, and one with the high bytes. One index in X then reaches both bytes of a number, and you do not have to double it.
+- Shell sort is insertion sort that first moves numbers in long steps. It needs no stack and no more memory.
+- Two numbers are compared from the low byte up: `CMP` for the low byte, then `SBC` for the high byte. Carry clear means lower.
+- To sort objects, keep their numbers in a third table. Move them in the same two places where the routine moves `low` and `high`.
 
 ## lookup
-Cycles without `JSR` and `RTS`, no bad lines. A frame on PAL has 19656.
+The cycles are without `JSR` and `RTS`, and without bad lines. A frame on PAL has 19656 cycles.
 
 | numbers | in order | random | backwards |
 |---:|---:|---:|---:|
@@ -22,7 +25,7 @@ Cycles without `JSR` and `RTS`, no bad lines. A frame on PAL has 19656.
 | 64 | 16390 | 26634 | 23094 |
 | 255 | 94006 | 158634 | 130006 |
 
-`sort_words` takes 97 bytes with `RTS` and the table of 6 gaps.
+`sort_words` takes 97 bytes, with `RTS` and the table of 6 step lengths (gaps).
 
 ## examples
 The whole program: [../examples/algorithms/sort-words.asm](../examples/algorithms/sort-words.asm)
@@ -83,15 +86,15 @@ insert:
 ## constraints
 - `low` and `high` MUST each start on a page for these cycles.
 - `count` is 1 to 255, and 0 means 256.
-- The numbers have no sign. For numbers with a sign, `EOR #$80` all the high bytes before and after.
-- 64 numbers take more than one frame. In a game, sort 16, or spread the work over several frames.
+- The numbers have no sign. For numbers with a sign, `EOR #$80` all the high bytes before you sort and again after.
+- 64 numbers that are not in order take more than one frame. In a game, sort 16, or spread the work over several frames.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- Eleven lists: in order, random and backwards with 16, 64 and 255 numbers, and random ones with 1 and 256. Each is compared with the list the assembler sorted.
-- Times over 65535 cycles are measured with two timers after one another.
+- Eleven lists were sorted: in order, random and backwards with 16, 64 and 255 numbers, and random ones with 1 and 256. Each is compared with the list the assembler sorted.
+- Times over 65535 cycles are measured with two timers that work together as one long counter.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that compares the high bytes without the low bytes.
+- A copy that compares the high bytes without the low bytes fails the test, as it should.
 
 ## links
 - bytes, and other ways to sort: [sort.md](sort.md)

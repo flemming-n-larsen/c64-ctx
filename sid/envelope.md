@@ -7,13 +7,18 @@ summary: "Attack, decay, sustain and release: all 16 times in cycles, and the sh
 keywords: [ADSR, envelope, attack, decay, sustain, release, ENV3]
 ---
 
+# Attack, decay, sustain and release
+The envelope controls how the volume of a note rises and falls. Here you can look up how long each setting takes, in cycles and in milliseconds, and see the shape of the curve.
+
 ## facts
-- The envelope is a number from 0 to 255. GATE on starts the attack, up to 255. Then the decay goes down to the sustain level and stays there. GATE off starts the release, down to 0.
+- The envelope is a number from 0 to 255.
+- When GATE goes on, the attack starts and runs up to 255. Then the decay goes down to the sustain level, and the envelope stays there.
+- When GATE goes off, the release starts and runs down to 0.
 - The attack is a straight line of 255 steps.
-- Decay and release are a curve: the lower the level, the longer each step takes. From 255 to 0 takes as long as 756 steps, three times the attack.
+- Decay and release are a curve: the lower the level, the longer each step takes. Going from 255 to 0 takes as long as 756 steps, three times the attack.
 - The sustain level is 17 × the value: 0, 17, 34 … 255.
-- Everything is counted in cycles of the computer. So the times are a little shorter on NTSC.
-- A new value for attack, decay or release can come up to 33 ms late: see [../music/hard-restart.md](../music/hard-restart.md).
+- The SID counts all times in cycles of the computer. The times are therefore a little shorter on NTSC.
+- A new value for attack, decay or release can take effect up to 33 ms late: see [../music/hard-restart.md](../music/hard-restart.md).
 
 ![Envelope of one note: green attack, yellow decay, white sustain, blue release](../images/sid-envelope.png)
 
@@ -52,17 +57,17 @@ One note, read from ENV3 every 5.9 ms: attack (green), decay (yellow), sustain (
 The whole program: [../examples/sid/envelope.asm](../examples/sid/envelope.asm)
 
 ## constraints
-- The sustain level MUST be set before the decay ends. The decay takes the time from 255 to the sustain level, not the whole time in the table.
-- A release from a low sustain level is shorter than in the table.
-- Only voice 3 can be read. All three voices are made the same way.
+- The sustain level MUST be set before the decay ends. The decay only takes the time from 255 down to the sustain level, not the whole time in the table.
+- A release that starts from a low sustain level is shorter than in the table.
+- A program can only read the envelope of voice 3. All three voices are made the same way.
 - The first step can come up to one step early or late, because the counter runs all the time.
 
 ## verification
 - Covers: all times, levels and the picture, with both SID models, in VICE. Real hardware has not been run.
-- All 16 attack times and all 16 decay times, within 1.5 steps, and all 16 sustain levels.
+- The test checks all 16 attack times and all 16 decay times, within 1.5 steps, and all 16 sustain levels.
 - The picture was compared with a separate model of the curve: no difference in any of the 320 columns.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong step time for value 2.
+- A copy with a wrong step time for value 2 fails the test, as it should.
 
 ## links
 - registers: [registers.md](registers.md)

@@ -7,10 +7,13 @@ summary: "Add and subtract 16-bit numbers, and mix signed bytes with 16-bit numb
 keywords: [16-bit add, 16-bit subtract, carry chain, sign extension]
 ---
 
+# Add and subtract 16-bit numbers
+How to add and subtract numbers that take two bytes, and how to add a single byte to them, with or without a sign. The table shows the size and time of each routine.
+
 ## facts
-- Add the low bytes first, with carry clear. Then add the high bytes with the carry that came out.
-- Subtract the low bytes first, with carry set. Carry clear afterwards means "borrow".
-- A signed byte must be made 16 bits wide before it is added: the high byte is `$00` or `$FF`. `add8signed` does it with one `DEC` instead.
+- To add, start with the low bytes and carry clear. Then add the high bytes with the carry that came out.
+- To subtract, start with the low bytes and carry set. Carry clear afterwards means "borrow".
+- Before you add a signed byte, it must be made 16 bits wide: the high byte is `$00` or `$FF`. `add8signed` does the same with one `DEC` instead.
 - `A = value - A` needs no temporary byte: `EOR #$FF`, `SEC`, `ADC value`.
 
 ## lookup
@@ -23,7 +26,7 @@ keywords: [16-bit add, 16-bit subtract, carry chain, sign extension]
 | `subfrom` | `b16 - A`, 8 bits | A, `b16` | A | 6 | 7 |
 | `extend` | signed byte to 16 bits | A | A = low, X = high | 8 | 7–8 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 ## examples
 The whole program: [../examples/math/add-sub.asm](../examples/math/add-sub.asm)
@@ -76,15 +79,15 @@ add8signed_end:
 ```
 
 ## constraints
-- Decimal mode MUST be off (`CLD`), unless decimal numbers are wanted.
-- A result over 65535 starts again from 0. After `add16`, carry tells that it happened.
+- Decimal mode MUST be off (`CLD`), unless you want to calculate with decimal numbers.
+- A result over 65535 starts again from 0. After `add16`, carry tells you that it happened.
 - The cycles are for numbers in zero page, `$FB` to `$FE`.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- `add16`: 65536 additions in a row. `sub16`: 65536 random pairs. The byte routines: all 256 or 65536 combinations.
+- `add16` was run with 65536 additions in a row, and `sub16` with 65536 random pairs. The byte routines were run with all 256 or 65536 combinations.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that counted the high byte up for negative numbers.
+- A copy that counted the high byte up for negative numbers fails the test, as it should.
 
 ## links
 - multiply: [multiply.md](multiply.md)

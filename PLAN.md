@@ -18,9 +18,9 @@ Goal: a reference for the original C64 where every fact is tested by a program t
 | Merge to `main`, tag `v2.0`, workflow `Documentation audit` on again | done |
 | Large examples as files: 163 programs of more than 50 lines, see [STYLE.md](STYLE.md) `## example-files` | done |
 | Every folder has a `README.md` with an introduction | done |
-| Every page written for people too, with the `humanizer` skill, one domain at a time; see [STYLE.md](STYLE.md) `## plain-text` | now |
+| Every page written for people too, with the `humanizer` skill, see [STYLE.md](STYLE.md) `## plain-text` | done |
 | Front page with pictures, for people who see the repository for the first time | done |
-| The subjects in [TOPICS.md](TOPICS.md) | after that |
+| The subjects in [TOPICS.md](TOPICS.md) | next |
 | Disk drive: own code in the drive, loaders; packers compared; parallax | after them |
 
 ## 2. Make it easy to find

@@ -15,7 +15,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 |---|---|---|
 | [algorithms/3d-math.md](algorithms/3d-math.md) | A turning cube: 8 corners in 2050 cycles, perspective and hidden sides. | 3D, rotation, perspective, hidden sides, cube, wireframe, 3d math |
 | [algorithms/compression.md](algorithms/compression.md) | Pack data in Kick Assembler and unpack it on the C64: RLE and a simple LZ. | compression, RLE, LZ77, unpack, decruncher, packed data |
-| [algorithms/line.md](algorithms/line.md) | Draw a line between two dots: 175 bytes, 36 to 50 cycles per dot. | line, Bresenham, wireframe, vector graphics, draw line |
+| [algorithms/line.md](algorithms/line.md) | Draw a line between two dots: 175 bytes, 35 to 50 cycles per dot in long lines. | line, Bresenham, wireframe, vector graphics, draw line |
 | [algorithms/number-32bit.md](algorithms/number-32bit.md) | 32-bit numbers as ten decimal digits: 2262 cycles to BCD, then text without zeros in front. | 32-bit number, decimal digits, BCD, leading zeros, large number, number 32bit |
 | [algorithms/number-conversion.md](algorithms/number-conversion.md) | Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed. | decimal, hexadecimal, BCD, number to text, text to number, bit reversal, number conversion |
 | [algorithms/rng.md](algorithms/rng.md) | Random numbers from shift registers: 5 to 30 cycles, their periods, and a fair range. | random number, LFSR, xorshift, random seed, random range, rng |
@@ -207,7 +207,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [tools/irq-loaders.md](tools/irq-loaders.md) | IRQ loaders and demo linkers that load from disk while effects and music run. | trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d64, irq loaders |
 | [tools/music-editors.md](tools/music-editors.md) | SID trackers and music tools, on PC and on the C64 itself. | trackers, SID composer, GoatTracker, SID Factory II, SID-Wizard, defMON, JCH, DMC, music editors |
 | [tools/native-tools.md](tools/native-tools.md) | Assemblers, packers and linkers that run on the C64 itself, and how to move their source to a PC. | native tools, Turbo Assembler, Turbo Macro Pro, TMPx, on-machine development |
-| [tools/transfer.md](tools/transfer.md) | Get a program from the PC onto a real C64: network cartridges, Ultimate, SD card, disk. | file transfer, real hardware, Ultimate, REST API, RR-Net, Codenet, SD2IEC, transfer |
+| [tools/transfer.md](tools/transfer.md) | Get a program from the PC onto a real C64: network cartridges, Ultimate, SD card. | file transfer, real hardware, Ultimate, REST API, RR-Net, Codenet, SD2IEC, transfer |
 | [vic/memory-and-banking.md](vic/memory-and-banking.md) | VIC-II banks, $DD00 and $D018 values with a tested formula, and where character ROM is seen. | VIC bank, bank select, screen base, charset base, screen setup, bank calculation, character ROM, memory and banking |
 | [vic/timing.md](vic/timing.md) | Cycles the CPU gets per line: normal, bad line, and with every combination of sprites; tested. | raster timing, cycles per line, sprite DMA, cycle stealing, CPU budget, raster time, timing |
 | [vic/variants.md](vic/variants.md) | PAL, NTSC, old NTSC and PAL-N: lines, cycles and frame rate, with a tested detection routine. | PAL, NTSC, PAL-N, 6567, 6569, 8565, chip variants, PAL NTSC detection, variants |

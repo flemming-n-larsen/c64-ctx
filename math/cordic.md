@@ -7,18 +7,21 @@ summary: "CORDIC: the direction of a point with only shifts and additions, 211 b
 keywords: [CORDIC, atan2, shift and add, vector rotation]
 ---
 
+# Find a direction without big tables
+CORDIC finds the direction to a point with nothing but shifts and additions. The routine is slow but needs only a tiny table. Angles are counted in 256 steps for a full circle.
+
 ## facts
-- CORDIC turns the point towards the axis in smaller and smaller steps, and adds up the angles it turned. Step `i` turns by the angle whose tangent is 1/2^i, so the turn itself is only shifts and additions.
-- Nine steps give the direction within 1 of 256.
+- CORDIC turns the point towards the axis in smaller and smaller steps, and adds up the angles it has turned. Step `i` turns by the angle whose tangent is 1/2^i. That choice means the turn itself is only shifts and additions.
+- Nine steps give the direction to within 1 of 256.
 - The table holds only the nine angles, 18 bytes.
-- It is slow on a 6502, which shifts one bit at a time. The routine with tables in [trig.md](trig.md) gives the same precision in 47 to 89 cycles.
+- The method is slow on a 6502, which shifts one bit at a time. The routine with tables in [trig.md](trig.md) is just as precise and takes 47 to 89 cycles.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
 |---|---|---|---|---:|---:|
 | `cordic` | direction of `dx`, `dy` | `dx`, `dy`, 16 bits, signed | A = angle | 211 | 2242–2332 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 | step | angle, of 256 | shifts of each number |
 |---:|---:|---:|
@@ -88,14 +91,14 @@ done:
 
 ## constraints
 - `dx` and `dy` MUST be between -8191 and 8191, and not both 0. The point gets longer while it turns.
-- Small numbers MUST be made bigger first, or the shifts leave nothing: the test multiplies them by 64.
+- Small numbers MUST be made bigger first, because the shifts would leave nothing of them. The test multiplies them by 64.
 - The routine changes its input.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 4095 directions: every fourth `dx` and `dy` from -128 to 124, times 64.
+- 4095 directions were run: every fourth `dx` and `dy` from -128 to 124, times 64.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with wrong low bytes in the angle table.
+- A copy with wrong low bytes in the angle table fails the test, as it should.
 
 ## links
 - faster, with tables: [trig.md](trig.md)

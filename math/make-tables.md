@@ -7,10 +7,13 @@ summary: "Make tables when the program starts: squares for multiplication, and a
 keywords: [table generator, sine table, square table, smaller file, intro, quarter sine]
 ---
 
+# Make tables when the program starts
+Two routines that fill tables in memory when the program starts, so the tables do not have to be in the file. One makes squares for fast multiplication, the other makes a whole sine from its first quarter.
+
 ## facts
-- Tables make the program file longer, and loading slower. Many of them can be made in less than two frames when the program starts.
-- **Squares:** from (n − 1)² / 4 to n² / 4 it is always n / 2 more, rounded down. So each value is the last one plus half the counter, and nothing is multiplied.
-- **Sine:** the first quarter is enough. The second is the same backwards, and the lower half is the same with the sign changed. 65 bytes become 256.
+- Tables make the program file longer and loading slower. Many of them can be made in less than two frames when the program starts.
+- **Squares:** the step from (n − 1)² / 4 to n² / 4 is always n / 2, rounded down. Each value is therefore the last one plus half the counter, and nothing is multiplied.
+- **Sine:** the first quarter is enough. The second quarter is the same values backwards, and the lower half is the same with the sign changed. This way 65 bytes become 256.
 - A packer does some of this by itself. Compare the packed sizes before you spend time on it.
 
 ## lookup
@@ -19,7 +22,7 @@ keywords: [table generator, sine table, square table, smaller file, intro, quart
 | `make_squares` | the four tables for [multiply.md](multiply.md) |  | 2048 bytes | 84 | 30467 |
 | `make_sine` | a whole sine, −127 to 127 | `quarter`, 65 bytes | `sine`, 257 bytes | 31 | 2538 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 | | in the file | made at the start |
 |---|---:|---:|
@@ -89,15 +92,15 @@ make_squares_end:
 ```
 
 ## constraints
-- The tables MUST NOT lie where the program or its file is.
-- `sine` takes one byte more than 256: the last one is the 0 of the next round.
+- The tables MUST NOT overlap the place where the program or its file is.
+- `sine` takes one byte more than 256. The last byte is the 0 that starts the next round.
 - Each table MUST start on a page, or the cycles are different.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
 - All 2048 + 257 bytes are compared with tables that the assembler made from the formula.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that adds too little in the upper half.
+- A copy that adds too little in the upper half fails the test, as it should.
 
 ## links
 - what the squares are for: [multiply.md](multiply.md)

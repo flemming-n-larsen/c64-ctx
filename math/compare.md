@@ -7,11 +7,14 @@ summary: "Compare 8- and 16-bit numbers, signed or unsigned, and which branch to
 keywords: [signed comparison, 16-bit compare, range check, branch]
 ---
 
+# Compare numbers
+How to find out which of two numbers is larger, for 8 and 16 bits, with and without a sign. For each routine the table says which branch instruction to use afterwards.
+
 ## facts
-- `CMP` works for unsigned numbers: `BCC` jumps when A is less, `BCS` when A is equal or more, `BEQ` when equal.
-- `CMP` does not change the overflow flag, so signed numbers need `SEC` and `SBC`. When overflow is set, bit 7 of the result is the wrong way round: `BVC` over an `EOR #$80`.
-- For 16 bits, `CMP` the low bytes and `SBC` the high bytes. Only carry is right afterwards, not zero.
-- One subtraction and one `CMP` check both ends of a range.
+- For unsigned numbers, use `CMP`. `BCC` then jumps when A is less, `BCS` when A is equal or more, and `BEQ` when they are equal.
+- For signed numbers you also need the overflow flag, and `CMP` does not change it. Use `SEC` and `SBC` instead. When overflow is set, bit 7 of the result is the wrong way round. Correct it with `EOR #$80`, and use `BVC` to jump over that when overflow is clear.
+- For 16 bits, use `CMP` on the low bytes and then `SBC` on the high bytes. Afterwards only carry is right, not the zero flag.
+- To check both ends of a range, one subtraction and one `CMP` are enough.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -22,7 +25,7 @@ keywords: [signed comparison, 16-bit compare, range check, branch]
 | `less16signed` | signed `a16 < b16` | `a16`, `b16` | `BMI` = less, `BPL` = not | 13 | 15–16 |
 | `equal16` | `a16 = b16` | `a16`, `b16` | `BEQ` = equal, `BNE` = not | 11 | 9–14 |
 
-Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
+The bytes include `RTS`. The cycles are without `JSR` and `RTS`, which take 12 together, and without bad lines.
 
 ## examples
 The whole program: [../examples/math/compare.asm](../examples/math/compare.asm)
@@ -84,14 +87,14 @@ equal16: {
 
 ## constraints
 - All the routines change A.
-- To ask for "greater", let the two numbers change places. "Greater" is not the opposite of "less", because they can be equal.
-- Decimal mode MUST be off when `SBC` is used.
+- To ask for "greater", swap the two numbers. "Greater" is not the opposite of "less", because they can be equal.
+- Decimal mode MUST be off when you use `SBC`.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 8 bits: all 256 or 65536 combinations. 16 bits: all 1296 pairs of 36 numbers around the places where a byte or the sign changes.
+- The 8-bit routines were run with all 256 or 65536 combinations. The 16-bit routines were run with all 1296 pairs of 36 numbers around the places where a byte or the sign changes.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without the overflow correction.
+- A copy without the overflow correction fails the test, as it should.
 
 ## links
 - subtraction: [add-sub.md](add-sub.md)
