@@ -7,8 +7,11 @@ summary: "Depth from sprites behind and in front of text, with different speeds;
 keywords: [parallax, sprite layers, depth illusion, foreground sprites, background sprites, X wrap]
 ---
 
+# Depth with sprites behind and in front of text
+How to make a flat text screen look deep. Some sprites fly behind the text and some in front of it, each layer at its own speed.
+
 ## facts
-- The C64 has one text screen. Sprites behind it and in front of it make it look like a room with several layers.
+- The C64 has only one text screen. With sprites behind it and in front of it, it looks like a room with several layers.
 - Four things tell the eye how far away an object is:
 
 | sign | far | near |
@@ -18,8 +21,8 @@ keywords: [parallax, sprite layers, depth illusion, foreground sprites, backgrou
 | color | close to the background | bright |
 | covered by | text and all nearer sprites | nothing |
 
-- `$D01B` puts each sprite behind or in front of the text. The sprite numbers give the order between sprites: nearest object, lowest number.
-- Slow layers need less than one pixel per frame. A second byte for the fraction gives any speed.
+- `$D01B` puts each sprite behind or in front of the text. The sprite numbers give the order between sprites: the nearest object has the lowest number.
+- Slow layers move less than one pixel per frame. Keep the fraction of X in a second byte, and you can use any speed.
 
 ## pictures
 | one moment | 36 frames later |
@@ -34,8 +37,8 @@ keywords: [parallax, sprite layers, depth illusion, foreground sprites, backgrou
 | far | 5–7 | ![blue](../images/color-6.png) blue | normal | ½ | 18 |
 
 ## facts — around the edge
-- A PAL line has 504 sprite X positions, 0–503. After 503 comes 0 again: X = 500 is 4 pixels to the left of X = 0.
-- So a sprite that leaves on the right can go on to 503 and come in on the left, also with double width. No special case is needed at the edge.
+- A PAL line has 504 sprite X positions, 0–503. After 503 comes 0 again, so X = 500 is 4 pixels to the left of X = 0.
+- A sprite that leaves on the right can therefore go on to 503 and come in on the left, also with double width. You do not need a special case at the edge.
 
 ## constraints
 - All sprites that go behind the text MUST have higher numbers than those in front. A sprite behind the text with a lower number cuts a hole in them; see [priority.md](priority.md) and [masking.md](masking.md).
@@ -101,7 +104,7 @@ msb:    .byte 0
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that draws all sprites at the positions in memory: 0 wrong pixels at 9 moments, also with sprites on their way over the edge. The test does not repeat this, because the picture moves.
-- The test was seen to fail on a copy with `LAST` = 252.
+- A copy with `LAST` = 252 fails the test, as it should.
 
 ## links
 - the rules: [priority.md](priority.md)

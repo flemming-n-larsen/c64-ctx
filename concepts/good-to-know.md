@@ -7,27 +7,30 @@ summary: "Short facts for demos and games that save cycles or hours, each with i
 keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 ---
 
+# Good to know
+Short tips for demos and games that save cycles or hours of searching, and some mistakes that are easy to make. Each row links to the tested page that explains it.
+
 ## lookup — cycles
 | good to know | page |
 |---|---|
-| Display off only in line 48: no bad lines in the frame, and sprites are still seen. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
+| Switch the display off only in line 48, and the frame has no bad lines. Sprites are still seen. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 | Text without bad lines: set YSCROLL to the line in cycle 55 of the last line of a row. The row is shown again, and a new character set makes it another text. | [../effects/text-without-bad-lines.md](../effects/text-without-bad-lines.md) |
-| Line 48 alone decides if a frame has bad lines. Display off later does not stop them. | [vic-bad-lines.md](vic-bad-lines.md) |
+| Line 48 alone decides if a frame has bad lines. If you switch the display off later, they still come. | [vic-bad-lines.md](vic-bad-lines.md) |
 | Use sprites with neighboring numbers: 0–3 cost 11 cycles on a line, but 0, 2, 4, 6 cost 17. | [../sprites/cost.md](../sprites/cost.md) |
 | A sprite off the screen costs as much as one in view. Clear its bit in `$D015`. | [../sprites/cost.md](../sprites/cost.md) |
 | A sprite with Y 0–55 costs twice on PAL: it starts again 256 lines later. | [../sprites/cost.md](../sprites/cost.md) |
 | A loop gets slower when its branch goes to another page, for example because code above it grew. Let the assembler check it. | [../optimization/speed.md](../optimization/speed.md) |
 | Copying 1,024 bytes in whole pages is faster than 1,000 bytes across pages. | [../optimization/speed.md](../optimization/speed.md) |
-| A loop in zero page is not faster. Only data and code that changes itself are. | [../optimization/advanced.md](../optimization/advanced.md) |
-| A pointer in zero page costs 1 cycle more per byte than an address written into the instruction. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
+| A loop does not get faster in zero page. Only data and code that changes itself do. | [../optimization/advanced.md](../optimization/advanced.md) |
+| If you use a pointer in zero page, each byte costs 1 cycle more than with an address written into the instruction. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
 | X = X + 8 takes 4 cycles with an undocumented opcode, and 8 without. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | The KERNAL takes almost two frames to clear the screen. Your own loop takes a quarter of one. | [../optimization/speed.md](../optimization/speed.md) |
-| Color RAM is read on bad lines only. All of it can be rewritten in the lines between, even twice per character row. | [../display-modes/hcb.md](../display-modes/hcb.md) |
-| A bad line with 8 sprites leaves the CPU 1 cycle on PAL. Start the bad line late, at column 12, and there are 16. | [../display-modes/shfli.md](../display-modes/shfli.md) |
+| The VIC-II reads color RAM on bad lines only. You can rewrite all of it in the lines between, even twice per character row. | [../display-modes/hcb.md](../display-modes/hcb.md) |
+| On a bad line with 8 sprites, the CPU has 1 cycle left on PAL. Start the bad line late, at column 12, and it has 16. | [../display-modes/shfli.md](../display-modes/shfli.md) |
 | `LDA #` + `STA` takes 6 cycles, and the beam draws 48 pixels meanwhile: one double-wide sprite. Six sprites can get new colors on one line. | [../display-modes/nufli.md](../display-modes/nufli.md) |
 | Leave out sprite 0: with sprites 1–6 the CPU gets cycles 55–56 right after a bad line, before the sprites are read. With 0–5 it gets them only after the sprites. The total is the same. | [../sprites/cost.md](../sprites/cost.md) |
-| Every matrix has its own sprite pointers. One `$D018` write changes all eight. | [../display-modes/sh.md](../display-modes/sh.md) |
-| Many numbers times the same number: with a square table, all but the first take 20–24 cycles. | [../math/multiply.md](../math/multiply.md) |
+| Every screen matrix has its own sprite pointers, so one write to `$D018` changes all eight. | [../display-modes/sh.md](../display-modes/sh.md) |
+| If you multiply many numbers by the same number, use a table of squares. All but the first multiplication then take 20–24 cycles. | [../math/multiply.md](../math/multiply.md) |
 | Dividing by 10 takes 30 cycles with shifts. A general 8-bit division takes 168–200. | [../math/divide.md](../math/divide.md) |
 | The direction to a point (atan2) takes 47–89 cycles with logarithm tables. | [../math/trig.md](../math/trig.md) |
 | One sine from the BASIC ROM takes more than a whole PAL frame. Make a table. | [../math/float.md](../math/float.md) |
@@ -36,17 +39,17 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | `JMP (table)` with the number written into its address is the fastest way to one of 128 routines: 11 cycles. | [../tasks/dispatch.md](../tasks/dispatch.md) |
 | A split between bitmap and text needs no stable raster: 18 cycles are free for the stores, and three of them need 8. | [../irq/screen-split.md](../irq/screen-split.md) |
 | `$D018` or `$DD00` one cycle too late in a split spoils the whole row. `$D011` and `$D016` spoil one line. | [../irq/screen-split.md](../irq/screen-split.md) |
-| Map positions with the tile in the high byte: the tile under an object is found in 26 cycles instead of 93. | [../game/positions.md](../game/positions.md) |
+| Keep map positions with the tile in the high byte. You then find the tile under an object in 26 cycles instead of 93. | [../game/positions.md](../game/positions.md) |
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
-| Kick Assembler cuts a number that is too big without a word: `lda #256` becomes `lda #0`. Check with `.errorif`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
+| Kick Assembler gives no warning when it cuts a number that is too big: `lda #256` becomes `lda #0`. Check with `.errorif`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
 | `.text` in Kick Assembler makes screen codes. For `CHROUT` and file names, use `.encoding "petscii_upper"`. | [../asm/kickassembler.md](../asm/kickassembler.md) |
-| Zero page that is defined below the code costs one byte and one cycle per use. Define it first. | [../asm/kickassembler.md](../asm/kickassembler.md) |
+| Define your zero page labels above the code. Each use of one that is defined below costs one more byte and one more cycle. | [../asm/kickassembler.md](../asm/kickassembler.md) |
 | `<address + 1` means something else in ca65 than in Kick Assembler and ACME. | [../asm/rosetta.md](../asm/rosetta.md) |
 | Two commands of the VICE monitor time a piece of code without changing it: `sw reset` and `sw`. | [../toolchains/vice.md](../toolchains/vice.md) |
 | The VIC bank can be changed with `$DD02` alone. Then a loader can write whole bytes to `$DD00`, and the picture stays. | [../io/cia2.md](../io/cia2.md) |
-| A read of color RAM has rubbish in the upper half: the byte the VIC-II has just read. Use `AND #$0F`. | [../io/color-ram.md](../io/color-ram.md) |
+| When you read color RAM, the upper half of the byte is rubbish from the byte the VIC-II has just read. Use `AND #$0F`. | [../io/color-ram.md](../io/color-ram.md) |
 | A timer set to n ends every n + 1 cycles. | [../io/cia1.md](../io/cia1.md) |
 | The clock of the CIA runs at the wrong speed in Europe until bit 7 of `$DC0E` is set. | [../io/cia1.md](../io/cia1.md) |
 | Reading `$DC0D` clears all events, also those you did not ask for. | [../io/cia1.md](../io/cia1.md) |
@@ -55,17 +58,17 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | `INC $D019` clears the waiting interrupt: `INC` writes the old value back first. 6 cycles, and no register is used. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
 | `STA $xxxx,X` takes 5 cycles even inside a page; `LDA $xxxx,X` takes 4, and 5 into the next page. Keep tables inside a page. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
 | An interrupt does not clear decimal mode. If the main program uses `SED`, a handler that adds needs `CLD`. | [../cpu/6502/registers-flags.md](../cpu/6502/registers-flags.md) |
-| `CHROUT` changes no register, and `CHRIN` and `ACPTR` only change A. X and Y can count in the loop. The manual says something else. | [../kernal/registers.md](../kernal/registers.md) |
-| The KERNAL interrupt takes about 220 cycles, but 1750 as long as a key is held: 28 raster lines. An effect can tremble when somebody presses a key. | [../kernal/time-irq.md](../kernal/time-irq.md) |
+| `CHROUT` changes no register, and `CHRIN` and `ACPTR` only change A. X and Y can count in the loop. The manual says otherwise. | [../kernal/registers.md](../kernal/registers.md) |
+| The KERNAL interrupt takes about 220 cycles, but 1750 while a key is held down. That is 28 raster lines, so an effect can tremble when somebody presses a key. | [../kernal/time-irq.md](../kernal/time-irq.md) |
 | The KERNAL clock `$A2` counts 60 per second on PAL too, since a CIA timer drives it. | [../kernal/time-irq.md](../kernal/time-irq.md) |
-| `OPEN` does not tell that a file is missing. Ask the drive through channel 15. | [../kernal/file-io.md](../kernal/file-io.md) |
+| `OPEN` does not tell you when a file is missing. Ask the drive through channel 15. | [../kernal/file-io.md](../kernal/file-io.md) |
 | `DEC $01` switches from `$35` to `$34`, and `INC $01` back: 5 cycles, and no register is used. Good for writing to the RAM under the I/O chips. | [../io/processor-port.md](../io/processor-port.md) |
 | `$02A7`–`$02FF` and, without a tape recorder, `$033C`–`$03FB` are free. Each can hold one or more sprites in the first VIC bank. | [../memory/map.md](../memory/map.md) |
 | Without a cartridge, a read of `$DE00` gives the byte the VIC-II reads in the same cycle. | [../memory/map.md](../memory/map.md) |
-| Hard restart needs two frames, and GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
+| Hard restart needs two frames, and you must write GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
 | Filter cutoff 0 is nearly silent on an 8580, but lets 360 Hz through on a 6581. The same value is another frequency on each. | [../sid/filter-sweep.md](../sid/filter-sweep.md) |
 | Samples on an 8580 are 5 times louder when the three voices stand still with control `$49` and sustain 15. | [../sid/digi-samples.md](../sid/digi-samples.md) |
-| Reading a SID register that cannot be read gives the last value written to any of them. It looks right in a test, and is not. | [../sid/registers.md](../sid/registers.md) |
+| Reading a SID register that cannot be read gives the last value written to any of them. It looks right in a test, but it is not. | [../sid/registers.md](../sid/registers.md) |
 | Three of four mixed waveforms are silent on a 6581 and not on an 8580. | [../sid/waveforms.md](../sid/waveforms.md) |
 | One table of n² / 256 multiplies two signed bytes in 10–12 cycles when one of them stays the same: 8 corners of a cube turn in 2050 cycles. | [../algorithms/3d-math.md](../algorithms/3d-math.md) |
 | `x² − y²` and `2xy` need no multiplication: 2xy = (x + y)² − x² − y², so a table of squares gives both. | [../effects/fractals.md](../effects/fractals.md) |
@@ -75,8 +78,8 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | `SAVE` over a file that exists saves nothing, and reports no error. Only the drive knows: status 63. | [../game/hiscore-names.md](../game/hiscore-names.md) |
 | Game logic in every second frame looks as smooth as in every frame: show the objects halfway in the frames between, with one `ADC` and one `ROR`. | [../game/half-rate.md](../game/half-rate.md) |
 | `CLI` inside an interrupt lets long work run while color splits stay in place. | [../irq/nested.md](../irq/nested.md) |
-| Random bytes masked with `AND` and thrown away when too large are fair. The rest of a division is not. | [../algorithms/rng.md](../algorithms/rng.md) |
-| LZ with a copy from one byte back is RLE. A packed file can be unpacked over itself with a few bytes of space. | [../algorithms/compression.md](../algorithms/compression.md) |
+| For a fair random number, mask a random byte with `AND` and throw it away when it is too large. The remainder of a division is not fair. | [../algorithms/rng.md](../algorithms/rng.md) |
+| When LZ packing copies from one byte back, it works as RLE. You can unpack a packed file over itself with a few bytes of space. | [../algorithms/compression.md](../algorithms/compression.md) |
 
 ## lookup — picture
 | good to know | page |
@@ -87,10 +90,10 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | A loop where every line is a bad line before cycle 12 puts itself right. A plain interrupt is enough, without a stable raster. | [../effects/fpp.md](../effects/fpp.md) |
 | One byte can go to both `$D018` and `$DD00`: they use different bits. That chooses between 16 color matrices for one load per line. | [../effects/line-plasma.md](../effects/line-plasma.md) |
 | In the FLI bug area, the opcode of the next instruction sets the third color. | [../display-modes/fli-background.md](../display-modes/fli-background.md) |
-| Two multicolor pictures in turn, half a pixel apart, give 320 wide steps and more colors for two writes per frame. | [../display-modes/interlace.md](../display-modes/interlace.md) |
-| Two screens with the same text and different sprite pointers: one store to `$D018` changes all pointers at once, in any cycle of the last sprite line. | [../sprites/behind-text.md](../sprites/behind-text.md) |
+| Two multicolor pictures in turn, half a pixel apart, give 320 steps across the picture and more colors, for two writes per frame. | [../display-modes/interlace.md](../display-modes/interlace.md) |
+| Use two screens with the same text and different sprite pointers. One store to `$D018` then changes all pointers at once, in any cycle of the last sprite line. | [../sprites/behind-text.md](../sprites/behind-text.md) |
 | Draw only the edges of an object, and EOR each byte with the one above: all sides are filled at the same time. | [../effects/filled-3d.md](../effects/filled-3d.md) |
-| A wave makes room: 15 sprite letters side by side need only 8 hardware sprites when no line meets more than 8. | [../effects/sprite-wave.md](../effects/sprite-wave.md) |
+| In a wave, 15 sprite letters side by side need only 8 hardware sprites, as long as no line meets more than 8 of them. | [../effects/sprite-wave.md](../effects/sprite-wave.md) |
 | A wave in a table of 256 steps that ends where it starts costs nothing per frame: begin at another X. | [../effects/bent-picture.md](../effects/bent-picture.md) |
 | A sprite behind the picture hides sprites with higher numbers, also where the picture covers it. | [../sprites/priority.md](../sprites/priority.md) |
 | A sprite in the background color is an invisible mask: other sprites rise from nowhere. Behind the picture, a mask lets an object fly through a frame. | [../sprites/masking.md](../sprites/masking.md) |
@@ -108,13 +111,13 @@ keywords: [good to know, tips, tricks, pitfalls, demo coding, game coding]
 | `$D012` has the low 8 bits only: 46 also matches line 302. Check bit 7 of `$D011` too. | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 | To measure without bad lines, switch the display off and wait for the next frame. The current one keeps its bad lines. | [../optimization/speed.md](../optimization/speed.md) |
 | `CMP` changes the carry. Between the two halves of a 16-bit addition or subtraction it gives wrong results. | [../optimization/advanced.md](../optimization/advanced.md) |
-| Many `ADC` in a row: when the sum passes 255, the carry adds 1 to the next one. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
-| Decimal mode (`SED`) goes into interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
+| When you use many `ADC` in a row and the sum passes 255, the carry adds 1 to the next one. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
+| Decimal mode (`SED`) stays on in interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
 
 ## verification
-- Covers: nothing is measured here. Every row links to a tested page, and `scripts/audit.ps1` checks that it does.
+- Covers: this page measures nothing itself. Every row links to a tested page, and `scripts/audit.ps1` checks that it does.
 
 ## links
 - all effects: [../effects/README.md](../effects/README.md)

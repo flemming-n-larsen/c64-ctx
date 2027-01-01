@@ -7,10 +7,13 @@ summary: "Read fields of 1 to 8 bits from packed data, with one byte of state."
 keywords: [bitstream, bit reader, getbit, variable length, end mark]
 ---
 
+# Read packed bits
+A small routine that reads fields of 1 to 8 bits, one after another, from packed data.
+
 ## facts
-- Data packed in fields of a few bits is the base of most unpackers, and of small tables.
-- `bits` holds the bits that are left, followed by a single 1 and zeros. When a shift leaves zero, only the 1 was left, and the next byte is fetched. So no counter is needed.
-- The number of bits is given the same way: the 1 in A is shifted out when the field is complete.
+- Data packed in fields of a few bits is what most unpackers are built on. Small tables use it too.
+- The byte `bits` holds the bits that are left, followed by a single 1 and zeros. When a shift leaves zero, only the 1 was left, and the routine gets the next byte. This way it needs no counter.
+- You tell the routine how many bits to read in the same way, with a single 1 in A. That 1 is shifted out when the field is complete.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -19,7 +22,7 @@ keywords: [bitstream, bit reader, getbit, variable length, end mark]
 
 Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
 
-The fewest cycles are for one bit that is ready; the most for eight bits with a new byte on the way.
+Reading one bit that is ready takes the fewest cycles. Reading eight bits takes the most, when the routine has to get a new byte on the way.
 
 ## examples
 The whole program: [../examples/tasks/bitstream.asm](../examples/tasks/bitstream.asm)
@@ -58,15 +61,15 @@ getbits_end:
 ```
 
 ## constraints
-- `getbits.next` MUST be set to the data, and `openbits` called, before the first field.
+- Before you read the first field, you MUST set `getbits.next` to the address of the data and call `openbits`.
 - The routine changes its own code, so it MUST be in RAM.
 - `bits` MUST be in zero page for these cycle numbers.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 200 fields of random width and value, packed by Kick Assembler.
+- The program reads 200 fields of random width and value, packed by Kick Assembler.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong start value.
+- A copy with a wrong start value fails the test, as it should.
 
 ## links
 - jump on the value: [dispatch.md](dispatch.md)

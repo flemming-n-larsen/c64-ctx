@@ -7,10 +7,13 @@ summary: "What each value of `$01` shows, and how to use the RAM under ROM and I
 keywords: [bank switching, processor port, RAM under ROM, KERNAL off]
 ---
 
+# Switch between ROM and RAM
+The C64 has RAM hidden under its ROMs and I/O chips. Here you can look up what each value of `$01` makes visible, and see how to read the hidden RAM.
+
 ## facts
 - `$01` decides what the CPU sees in three areas. The VIC does not follow it.
-- Writing to a ROM area always reaches the RAM below. Writing to `$D000` to `$DFFF` reaches the chips when I/O is on.
-- With the KERNAL off, an interrupt jumps through `$FFFE` in RAM, and NMI through `$FFFA`. The program must save A, X and Y itself.
+- When you write to a ROM area, the byte always goes to the RAM below. When you write to `$D000` to `$DFFF` and I/O is on, it goes to the chips.
+- With the KERNAL off, an interrupt jumps through the address at `$FFFE` in RAM, and an NMI through the one at `$FFFA`. Your program must then save A, X and Y itself.
 
 ## lookup
 | `$01` | `$A000`–`$BFFF` | `$D000`–`$DFFF` | `$E000`–`$FFFF` | use |
@@ -67,15 +70,16 @@ readchar: {
 ```
 
 ## constraints
-- While I/O or the KERNAL is off, no interrupt may come, unless the program has its own addresses in `$FFFE` and `$FFFA`. Use `SEI`.
-- `SEI` does not stop an NMI, such as the RESTORE key.
-- The table is for a C64 without a cartridge. Bits 3 to 5 of `$01` belong to the tape recorder; `$30` to `$37` keep them as after power on.
+- While I/O or the KERNAL is off, no interrupt may come, unless your program has put its own addresses in `$FFFE` and `$FFFA`. Use `SEI` to stop interrupts.
+- `SEI` does not stop an NMI, such as the one from the RESTORE key.
+- The table is for a C64 without a cartridge.
+- Bits 3 to 5 of `$01` belong to the tape recorder. The values `$30` to `$37` leave them as they are after power on.
 
 ## verification
 - Covers: the results of every step, in VICE. Real hardware has not been run.
-- All eight rows: one byte is read in each area and compared. The three reading routines. A raster interrupt in line 100 with the KERNAL off.
-- `scripts/test-vice.ps1` runs the program. `passed:` is only reached when every result is right, and `irq:` must come in line 100. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with a wrong value in the table for `$33`.
+- For each of the eight rows, the program reads one byte in each area and compares it. It also tests the three reading routines, and a raster interrupt in line 100 with the KERNAL off.
+- `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right, and `irq:` must come in line 100. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- A copy with a wrong value in the table for `$33` fails the test, as it should.
 
 ## links
 - own characters: [custom-charset.md](custom-charset.md)

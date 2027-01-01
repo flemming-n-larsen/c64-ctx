@@ -7,10 +7,13 @@ summary: "Copy memory, also when the areas overlap: which end to start from, and
 keywords: [memory copy, block copy, overlap, memmove]
 ---
 
+# Copy a block of memory
+Routines that copy memory from one place to another, also when the two areas overlap, with their size and speed.
+
 ## facts
-- When source and target overlap, the direction matters. To move data to a lower address, copy the first byte first. To a higher address, copy the last byte first. The other way destroys data that is not copied yet.
+- When source and target overlap, it matters which end you start from. To move data to a lower address, copy the first byte first. To move it to a higher address, copy the last byte first. The other way round destroys data that you have not copied yet.
 - When they do not overlap, both ways are right.
-- With fixed addresses and four copies in one loop, a screen takes 11465 cycles, over half a PAL frame of 19656. That is why screens are often switched with `$D018` instead of copied.
+- With fixed addresses and four copies in one loop, a screen takes 11465 cycles. That is over half a PAL frame of 19656. Programs therefore often switch between two screens with `$D018` instead of copying.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -63,15 +66,15 @@ copydown_end:
 ```
 
 ## constraints
-- `from` and `to` MUST be in zero page. For both routines they point to the first byte of the area.
-- X = 0 and Y = 0 copies nothing.
-- `copyscreen` MUST NOT be used when the areas overlap.
+- `from` and `to` MUST be in zero page. For both `copydown` and `copyup` they point to the first byte of the area.
+- With X = 0 and Y = 0, nothing is copied.
+- You MUST NOT use `copyscreen` when the areas overlap.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 200 and 600 bytes, moved by 1, 100 and 300 bytes, and 512 bytes, with both routines. Every byte is checked. `copyscreen`: all 1000 bytes.
+- Both routines moved 200 and 600 bytes by 1, 100 and 300 bytes, and they also moved 512 bytes. The program checks every byte. For `copyscreen` it checks all 1000 bytes.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that copied to a higher address with `copydown`.
+- A copy that copied to a higher address with `copydown` fails the test, as it should.
 
 ## links
 - fill: [memory-clear.md](memory-clear.md)

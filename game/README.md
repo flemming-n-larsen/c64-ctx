@@ -37,7 +37,7 @@ Start with the [game loop](../tasks/game-loop.md). Moving figures are in [sprite
 ### Extras
 | topic | page | what you get |
 |---|---|---|
-| Starfield rendering | [effects/starfield.md](../effects/starfield.md) | Four speeds with `ROL` in 16 characters |
+| Starfield | [effects/starfield.md](../effects/starfield.md) | Four speeds with `ROL` in 16 characters |
 | Random numbers | [effects/rng.md](../effects/rng.md) | 8 or 16 bits in 38 cycles |
 
 ## related

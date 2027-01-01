@@ -7,17 +7,20 @@ summary: "Cut other sprites off with a sprite: rise from nowhere, or fly through
 keywords: [sprite mask, masking, clipping, invisible sprite, hide behind, fly through]
 ---
 
+# Hide part of a sprite with another sprite
+A sprite can work as a mask that hides part of another sprite. Use it to let an object rise from nowhere, or to fly it through a frame.
+
 ## facts
-- A mask is a sprite nobody notices. It hides a part of another sprite, so the object looks cut off, or seems to go behind something.
-- The mask needs a **lower number** than the object: the lowest number wins between sprites.
-- **Mask in the background color**, in front (`$D01B` bit 0): the object disappears behind an edge that is not there.
-- **Mask behind the picture** (`$D01B` bit 1) with the shape of a part of the picture: the object goes behind that part, and stays in front of all the rest.
-- The object is not changed. Only the positions move.
+- A mask is a sprite that nobody notices. It hides a part of another sprite, so the object looks cut off or seems to go behind something.
+- The mask needs a lower number than the object, because the sprite with the lowest number is in front of the others.
+- The mask can have the background color and lie in front of the picture (its bit in `$D01B` is 0). The object then disappears behind an edge that is not there.
+- The mask can also lie behind the picture (its bit in `$D01B` is 1) and have the shape of a part of the picture. The object then goes behind that part, and stays in front of all the rest.
+- You do not change the image of the object, only the positions.
 
 ## pictures
 ![Balloons over gray blocks, the same without blocks, and balloons flying through white frames](../images/sprite-mask.png)
 
-From left to right: three moments of one movement.
+From left to right you see three moments of one movement.
 
 | row | mask | what is seen |
 |---|---|---|
@@ -31,7 +34,7 @@ From left to right: three moments of one movement.
 | 1. mask and balloon meet | the mask has the lower number and wins |
 | 2. the mask meets the post | the mask is behind, so the post is seen |
 
-- The mask must lie on foreground pixels only. Where it covers background, its own color shows.
+- The mask must lie on foreground pixels only. Where it lies over background, people see its own color.
 
 ## lookup — use
 | goal | mask |
@@ -84,15 +87,15 @@ first:      .byte 0, 12, 24
 ```
 
 ## constraints
-- A mask is a real sprite: it counts among the eight on a line, and costs cycles like the others.
-- A mask in the background color also covers text and bitmap under it, because it is in front of them.
-- On a background with a pattern or raster colors, a mask in one color is seen.
+- A mask is a real sprite. It counts as one of the eight on a line, and costs cycles like the others.
+- A mask in the background color also covers any text or bitmap under it, because it is in front of them.
+- If the background has a pattern or raster colors, people can see a mask in one color.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: 0 wrong pixels.
-- The test was seen to fail on a copy where the bottom masks are in front of the picture.
+- A copy where the bottom masks are in front of the picture fails the test, as it should.
 
 ## links
 - the rules: [priority.md](priority.md)

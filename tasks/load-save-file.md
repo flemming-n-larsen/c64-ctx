@@ -7,10 +7,13 @@ summary: "Load and save a file with the KERNAL, check errors, and how long it ta
 keywords: [load file, save file, SETLFS, SETNAM, disk speed]
 ---
 
+# Load and save a file
+How to load and save a file on disk with the KERNAL, see if it went well, and know how long it takes.
+
 ## facts
-- `SETNAM`, `SETLFS`, then `LOAD` or `SAVE`. Afterwards, carry set means an error, with the number in A.
-- The file starts with two bytes: the address it was saved from. `LOAD` can use that address or another one.
-- The KERNAL is slow: a file of 10003 bytes, such as a Koala picture, takes 24 to 27 seconds from a 1541, about 400 bytes per second. For anything bigger, use a fast loader; see [../tools/irq-loaders.md](../tools/irq-loaders.md).
+- Call `SETNAM`, then `SETLFS`, and then `LOAD` or `SAVE`. If carry is set afterwards, there was an error, and A holds its number.
+- The file starts with two bytes that hold the address it was saved from. `LOAD` can use that address or another one.
+- The KERNAL is slow: a file of 10003 bytes, such as a Koala picture, takes 24 to 27 seconds from a 1541. That is about 400 bytes per second. For anything bigger, use a fast loader; see [../tools/irq-loaders.md](../tools/irq-loaders.md).
 
 ## lookup
 | call | address | in |
@@ -29,7 +32,7 @@ keywords: [load file, save file, SETLFS, SETNAM, disk speed]
 |---:|---|
 | 4 | file not found |
 
-X/Y means low byte in X, high byte in Y.
+X/Y means the low byte in X and the high byte in Y.
 
 ## examples
 The whole program: [../examples/tasks/load-save-file.asm](../examples/tasks/load-save-file.asm)
@@ -87,16 +90,16 @@ name_end:
 ```
 
 ## constraints
-- The KERNAL MUST be visible, and its zero page MUST be intact.
+- The KERNAL MUST be visible, and the zero page bytes it uses MUST be intact.
 
 ## verification
 - Covers: saving, loading, the error and the time, with a 1541 in VICE. Real hardware has not been run.
-- On an empty disk in an emulated 1541: loading a file that is not there gives error 4; 10003 random bytes are saved, loaded to another address and compared. The time was measured with a CIA timer.
+- The program runs with an empty disk in an emulated 1541. First it loads a file that is not there, which gives error 4. Then it saves 10003 random bytes, loads them to another address and compares them. A CIA timer measured the time.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that saved one byte less.
+- A copy that saved one byte less fails the test, as it should.
 
 ## links
-- replace a file, and ask the drive if it went well: [../game/hiscore-names.md](../game/hiscore-names.md)
+- replace a file, and ask the drive if all went well: [../game/hiscore-names.md](../game/hiscore-names.md)
 - KERNAL calls: [../kernal/file-io.md](../kernal/file-io.md)
 - loaders for demos: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 - packing: [../tools/crunchers.md](../tools/crunchers.md)

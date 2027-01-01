@@ -7,11 +7,14 @@ summary: "Start machine code with RUN: the BASIC line, and what the machine is l
 keywords: [entry point, SYS line, BasicUpstart2, load address, autostart]
 ---
 
+# Start a program with RUN
+How to make a machine code program that starts when the user types `RUN`. The page explains the BASIC line it needs, and what the machine is like when your code begins.
+
 ## facts
 - A program file starts with two bytes, its load address. Kick Assembler writes them.
-- To start with `RUN`, the program begins with one BASIC line, `10 SYS 2061`, at `$0801`. In Kick Assembler `BasicUpstart2(start)` makes it.
-- Code after the short line can begin at `$080D`, which is 2061.
-- A program without the BASIC line loads with `LOAD "NAME",8,1` and starts with `SYS` and its address.
+- To start with `RUN`, a program needs one BASIC line at `$0801`: `10 SYS 2061`. In Kick Assembler, `BasicUpstart2(start)` makes such a line.
+- The line is short, so your code can begin at `$080D`, which is 2061.
+- You load a program without the BASIC line with `LOAD "NAME",8,1`, and start it with `SYS` and its address.
 
 ## lookup
 | address | bytes | means |
@@ -26,7 +29,7 @@ keywords: [entry point, SYS line, BasicUpstart2, load address, autostart]
 
 | at the start of the code | |
 |---|---|
-| `$01` | `$37`: BASIC, KERNAL and I/O are seen |
+| `$01` | `$37`: the CPU sees BASIC, KERNAL and I/O |
 | interrupts | on; the KERNAL's timer interrupt runs, through `$0314` = `$EA31` |
 | `$2B`, `$2C` | `$0801`, the start of the BASIC program |
 
@@ -80,7 +83,7 @@ passed:                         //! pal: line=100 hits>=100
 ```
 
 ## constraints
-- The line MUST stand at `$0801`, or `RUN` does not find it.
+- The BASIC line MUST be at `$0801`, or `RUN` does not find it.
 - To return to BASIC, end with `RTS` and leave the stack, the interrupts, `$01` and BASIC's zero page as they were.
 - A program that never returns can use almost all memory. It SHOULD stop the KERNAL's interrupts first; see [../irq/raster-interrupt.md](../irq/raster-interrupt.md).
 
@@ -88,7 +91,7 @@ passed:                         //! pal: line=100 hits>=100
 - Covers: the results of every step, in VICE. Real hardware has not been run.
 - The BASIC line starts the program, and the program checks the last table itself.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with `SYS 2060`.
+- A copy with `SYS 2060` fails the test, as it should.
 
 ## links
 - `$01`: [bank-switch-rom-ram.md](bank-switch-rom-ram.md)

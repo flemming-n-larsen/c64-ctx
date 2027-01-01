@@ -26,15 +26,15 @@ Short recipes for things nearly every program does: start, print text, read keys
 | Read keyboard input | [read-keyboard.md](read-keyboard.md) | `GETIN`, the buffer, the key that is down |
 | Load or save a file | [load-save-file.md](load-save-file.md) | KERNAL calls, errors and speed |
 | Install a custom character set | [custom-charset.md](custom-charset.md) | Copy the character ROM, draw own characters, set `$D018` |
-| Decimal digit counter with screen display | [game/scoring.md](../game/scoring.md) | BCD, or directly on the screen |
+| Count points and show them | [game/scoring.md](../game/scoring.md) | BCD, or directly on the screen |
 
 ### Memory and data
 | topic | page | what you get |
 |---|---|---|
 | Move a block of memory | [memory-move.md](memory-move.md) | Which end to start from when areas overlap; cycles |
-| Clear / zero a memory region | [memory-clear.md](memory-clear.md) | Any length, or a whole screen; cycles |
-| Dispatch to handler based on a byte value | [dispatch.md](dispatch.md) | Three jump tables, 11 to 24 cycles |
-| Decode variable-length bitfields from a byte stream | [bitstream.md](bitstream.md) | Fields of 1 to 8 bits |
+| Clear or fill memory | [memory-clear.md](memory-clear.md) | Any length, or a whole screen; cycles |
+| Jump to one of many routines, chosen by a byte | [dispatch.md](dispatch.md) | Four ways, 11 to 24 cycles |
+| Read packed fields of a few bits | [bitstream.md](bitstream.md) | Fields of 1 to 8 bits |
 
 ### Sprites and sound
 | topic | page | what you get |

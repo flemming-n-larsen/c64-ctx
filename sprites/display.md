@@ -7,13 +7,18 @@ summary: "Show a sprite: data, pointer, position, colors, multicolor and double 
 keywords: [sprite setup, sprite pointer, 64-byte alignment, multicolor sprite, sprite expansion, sprite position, enable sprite]
 ---
 
+# Show a sprite
+How to put a sprite on the screen: its shape, pointer, position and colors. The page also shows multicolor and double size, and has tables for addresses and positions.
+
 ## sequence
-1. Put the shape at an address that can be divided by 64: 21 rows of 3 bytes, and one unused byte.
-2. Write address / 64 to the sprite's pointer: `$07F8` + n with the screen at `$0400`.
+Sprites have the numbers 0 to 7. In these steps, n is the number of your sprite.
+
+1. Put the shape at an address that can be divided by 64. It is 21 rows of 3 bytes, and one unused byte.
+2. Write address / 64 to the sprite's pointer. With the screen at `$0400`, the pointer is at `$07F8` + n.
 3. Write X to `$D000` + 2n and bit 8 of X to bit n of `$D010`. Write Y to `$D001` + 2n.
 4. Write the color to `$D027` + n.
 5. Choose multicolor (`$D01C`), double width (`$D01D`), double height (`$D017`) and priority (`$D01B`).
-6. Set bit n of `$D015`. Do this last, so a half-finished sprite is never seen.
+6. Set bit n of `$D015`. Do this last, so nobody sees a half-finished sprite.
 
 ## lookup — shape
 The balloon from the Commodore 64 manual, and four of its 21 rows:
@@ -56,7 +61,7 @@ A dot is a 1 bit. The highest bit is on the left. All rows are in [../examples/k
 | first line seen | Y + 1 in raster lines |
 
 ## lookup — size
-The same 64 bytes in all four sizes, four times larger:
+The same 64 bytes shown in all four sizes. The picture is four times larger than on the screen:
 
 ![Four balloons: normal, twice as wide, twice as high, and twice as large in both directions](../images/balloon-sizes.png)
 
@@ -67,16 +72,16 @@ The same 64 bytes in all four sizes, four times larger:
 | 3, double height | 0 | 1 | 24 × 42 | 42 lines |
 | 4, both | 1 | 1 | 48 × 42 | 42 lines |
 
-- Dots get larger; there are no more of them.
-- The sprite grows to the right and down. The top left corner stays at X and Y.
-- Double width is free. Double height takes cycles on twice as many lines: [cost.md](cost.md).
+- The dots get larger, but there are no more of them.
+- The sprite grows to the right and down. Its top left corner stays at X and Y.
+- Double width costs no extra cycles. Double height takes cycles on twice as many lines: [cost.md](cost.md).
 
 ## pictures
-One shape in all modes. Each row is `%00011011`, `%00011011`, `%11110000`. On the gray characters: in front, then two more that [priority.md](priority.md) explains:
+One shape in all modes. Each row is `%00011011`, `%00011011`, `%11110000`. Three sprites lie on the gray characters. The first is in front, and [priority.md](priority.md) explains the other two:
 
 ![Five striped sprites on blue in different widths and heights, and three on a gray band](../images/sprite-modes.png)
 
-Stripes make each bit pair easy to see. Eight rows of the first, second, third and fifth, eight times larger:
+The stripes make each bit pair easy to see. Here are eight rows of the first, second, third and fifth sprite, eight times larger:
 
 | sprite | picture | pixel | dots | colors |
 |---|---|---|---:|---|
@@ -85,7 +90,7 @@ Stripes make each bit pair easy to see. Eight rows of the first, second, third a
 | double width | ![White stripes twice as wide](../images/sprite-modes-2.png) | 2 × 1 | 24 × 21 | as normal |
 | multicolor, double width and height | ![Wide yellow, cyan and red stripes](../images/sprite-modes-4.png) | 4 × 2 | 12 × 21 | as multicolor |
 
-`0` and `00` are transparent. `$D025` and `$D026` are shared by all multicolor sprites.
+`0` and `00` are transparent. All multicolor sprites share `$D025` and `$D026`.
 
 ## examples — sizes
 The whole program: [../examples/sprites/display-sizes.asm](../examples/sprites/display-sizes.asm)
@@ -176,14 +181,14 @@ colors: .byte 1, 3, 1, 1, 3, 13, 10, 5
 
 ## constraints
 - The shape MUST start at an address that can be divided by 64, inside the bank the VIC-II uses.
-- X above 255 MUST set the bit in `$D010`. All eight sprites share that register, so change only the sprite's own bit.
-- Clear the bit in `$D015` when a sprite is not used. Moving it off the screen does not give the cycles back: [cost.md](cost.md).
+- When X is above 255, you MUST set the sprite's bit in `$D010`. All eight sprites share that register, so change only that one bit.
+- When you do not use a sprite, clear its bit in `$D015`. Moving it off the screen does not give the cycles back: [cost.md](cost.md).
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on copies with another color in `$D025`, and without double width for balloon 2.
+- Two faulty copies fail the test, as they should: one with another color in `$D025`, and one without double width for balloon 2.
 - Every pixel of both pictures was compared with a separate model: no difference.
 - The program was also run with the other screens and shapes in the pointer table, and with a shape at `$1000`.
 

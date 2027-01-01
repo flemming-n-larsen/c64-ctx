@@ -7,10 +7,13 @@ summary: "Fly an object of 56 sprites over a text screen, up and down too, over 
 keywords: [giant sprite, huge sprite object, sprite bad line, flying object, sprites over text]
 ---
 
+# A giant object over text
+How to fly an object of 56 sprites over a text screen in all directions, using only the eight hardware sprites. The hard part is the bad lines, where the CPU has almost no time. This page shows a way around them.
+
 ## facts
 - Eight sprites side by side, used again in seven rows, make an object of 192 × 147 pixels. It moves in all directions over a normal text screen.
-- The top and bottom borders are open, so it can go into them.
-- It is one picture in 56 parts. All parts must change on time, or a stripe of the object is wrong.
+- The top and bottom borders are open, so the object can go into them.
+- The object is one picture in 56 parts. All of them must change on time, or a stripe of the object is wrong.
 
 ## pictures
 | one moment | later |
@@ -18,13 +21,13 @@ keywords: [giant sprite, huge sprite object, sprite bad line, flying object, spr
 | ![A giant yellow balloon with the C= sign over lines of text](../images/giant-object-1.png) | ![The balloon at another place, partly in the top border](../images/giant-object-2.png) |
 
 ## facts — the problem: bad lines
-- A new row needs new image pointers on one exact line, the last line of the row above. One write to `$D018` changes all eight, from a second screen with the same text; see [big-objects.md](big-objects.md).
-- When the object moves up and down, that line is sometimes a bad line. With eight sprites the CPU then has one cycle left, and the write comes too late.
-- Rows are 21 lines apart and bad lines 8. So with several rows, nearly every height has a row that meets one.
+- A new row needs new image pointers on one exact line, the last line of the row above; see [big-objects.md](big-objects.md). The new pointers lie in a second screen with the same text, so one write to `$D018` changes all eight.
+- When the object moves up and down, that line is sometimes a bad line, where the VIC-II stops the CPU to read text. With eight sprites the CPU then has one cycle left, and the write comes too late.
+- Rows are 21 lines apart and bad lines 8. So with several rows, nearly every height of the object has a row that meets a bad line.
 
 ## facts — the solution: change earlier
-- The pointers may change some lines too early, if the new images hold the end of the row above in their last lines. The VIC-II reads line 20 of the sprite from the new image; it must look like line 20 of the old one.
-- Those lines of the new image are free: its own last lines are shown by the row after it, which also comes early.
+- You may change the pointers some lines too early if the last lines of the new images hold the end of the row above. The VIC-II then reads line 20 of the sprite from the new image, so that line must look like line 20 of the old one.
+- Those lines of the new image are free to use. Its own last lines are shown by the row after it, which also comes early.
 
 | lines of an image | normal | changed 1 line early | changed 2 lines early |
 |---|---|---|---|
@@ -32,17 +35,17 @@ keywords: [giant sprite, huge sprite object, sprite bad line, flying object, spr
 | 19 | own row | own row | **row above** |
 | 20 | own row | **row above** | **row above** |
 
-- Further down the object the change may come earlier, but never later again. Two lines are enough for seven rows.
-- After the last row one more change shows the end of that row.
+- From row to row the change may come earlier, but never later again. Two lines are enough for seven rows.
+- After the last row, one more change shows the end of that row.
 - The assembler works out which images are needed: 16 rows instead of 7.
 
 ## constraints
-- **Side borders are closed.** To open them, a write must come on an exact cycle in every line, and on a bad line with eight sprites the CPU stands still then. The object can go behind the side borders, but is not seen there. Without text it can: [giant-object-borders.md](giant-object-borders.md).
-- **Two screens** with the same text are needed, 2 KB. Color RAM is shared.
-- **Memory:** 128 images take 8 KB, `$2000`–`$3FFF`.
-- **All eight sprites** are used on the lines of the object. No other sprites fit there.
-- **Height:** Y of the last change, `y + 147`, must be below line 248, where the bottom border is opened. In the example y goes from 26 to 98.
-- **X below 256** for the first sprite. For places further left or right, handle the ninth bit for each sprite.
+- The side borders are closed. To open them, a write must come on an exact cycle in every line, and on a bad line with eight sprites the CPU stands still then. The object can go behind the side borders, but nobody sees it there. Without text behind it, it can be seen there too: [giant-object-borders.md](giant-object-borders.md).
+- You need two screens with the same text, which take 2 KB. They share the color RAM.
+- The 128 images take 8 KB, `$2000`–`$3FFF`.
+- The object uses all eight sprites on its lines, so no other sprites fit there.
+- The last change, at Y = `y + 147`, must come before line 248, where the program opens the bottom border. In the example y goes from 26 to 98.
+- X of the first sprite must be below 256. To go further left or right, handle the ninth bit of X for each sprite.
 - Other interrupts must not delay the changes.
 - The object has one color in the example.
 
@@ -96,7 +99,7 @@ second:
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: 0 wrong pixels for all 73 heights, and at 12 moments of the flight. The test does not repeat this, because the picture moves.
 - Without early changes, 12 of 16 heights gave wrong pixels.
-- The test was seen to fail on a copy that opens the bottom border on line 247.
+- A copy that opens the bottom border on line 247 fails the test, as it should.
 
 ## links
 - pointers changed without a hurry, with two screens: [behind-text.md](behind-text.md)

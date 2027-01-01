@@ -7,12 +7,15 @@ summary: "Which sprite pixel is seen: sprite order, $D01B, multicolor background
 keywords: [sprite priority, $D01B, sprite behind background, sprite order, sprite masking, underlay]
 ---
 
+# Which sprite is in front
+When sprites and the picture overlap, the VIC-II has to choose which one you see. These are its rules, with a picture of each case and what you can use it for.
+
 ## facts
-- Between sprites the lowest number wins. `$D01B` does not change that.
-- Between a sprite and the picture, bit n of `$D01B` decides: 0 is in front, 1 is behind.
+- When two sprites overlap, the one with the lowest number wins. `$D01B` does not change that.
+- Between sprite n and the picture, bit n of `$D01B` decides: with 0 the sprite is in front, and with 1 it is behind.
 - "Behind" means behind the foreground only. In multicolor modes `00` and `01` are background, and `10` and `11` are foreground.
-- The VIC-II first chooses the sprite, then compares that one with the picture. A sprite that is behind can therefore hide another sprite that is in front.
-- The border covers everything, sprites too, until it is opened: [../effects/open-borders.md](../effects/open-borders.md).
+- The VIC-II first chooses between the sprites, and then compares the winner with the picture. A sprite behind the picture can therefore hide another sprite that is in front of it.
+- The border covers everything, sprites too, until you open it: [../effects/open-borders.md](../effects/open-borders.md).
 
 ## pictures
 Solid sprites on two kinds of characters. The top band is `%11110000` in hires, the lower band `%00011011` in multicolor:
@@ -31,7 +34,7 @@ Solid sprites on two kinds of characters. The top band is `%11110000` in hires, 
 | goal | how |
 |---|---|
 | walk behind trees, in front of the sky | sky in `00` and `01`, trees in `10` and `11`, bit in `$D01B` set |
-| cut a hole in a sprite | a sprite with a lower number, behind the picture, over it: the picture is seen through |
+| cut a hole in a sprite | place a sprite with a lower number over it, behind the picture: you see the picture through the hole |
 | hide a part of an object | a mask: see [masking.md](masking.md) |
 | several layers of depth | see [layers.md](layers.md) |
 | outline over a multicolor sprite | normal sprite with a lower number on top |
@@ -84,7 +87,7 @@ positions:
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with sprite 2 in front.
+- A copy with sprite 2 in front fails the test, as it should.
 - Every pixel of the picture was compared with a separate model: no difference.
 
 ## links

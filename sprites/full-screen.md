@@ -7,11 +7,14 @@ summary: "Cover the whole width and nearly all lines, borders too, with 88 sprit
 keywords: [sprites over whole screen, sprite wall, full width sprites, sprites in all borders, 88 sprites]
 ---
 
+# Cover the whole screen with sprites
+Eight sprites, used again in 11 rows, can cover the whole width of the picture and nearly all its lines, borders too. This page shows how, and what you have to give up for it.
+
 ## facts
-- Eight sprites with double width are 8 × 48 = 384 pixels: the whole width of the PAL picture in VICE, side borders included.
-- The same eight sprites are used again every 21 lines. 11 rows cover 231 lines, from line 36 to 266: 88 fields.
+- Eight sprites with double width are 8 × 48 = 384 pixels wide. That is the whole width of the PAL picture in VICE, side borders included.
+- The program uses the same eight sprites again every 21 lines. 11 rows cover 231 lines, from line 36 to 266. This gives 88 fields.
 - Every field has its own image, and could have its own color. The example gives each row one color.
-- There is no text or bitmap behind the sprites, because the program removes all bad lines.
+- There is no text or bitmap behind the sprites, because the program removes all [bad lines](../concepts/vic-bad-lines.md).
 
 ## pictures
 ![A balloon with the C= sign in 11 colors over the whole picture, divided by dotted lines into 8 x 11 fields](../images/sprite-full-screen.png)
@@ -24,7 +27,7 @@ keywords: [sprites over whole screen, sprite wall, full width sprites, sprites i
 | ![light blue](../images/color-e.png) light blue<br>above and below | the border color, on lines without sprites |
 
 ## sequence — one line, 46 cycles
-Eight sprites take 17 of the 63 cycles.
+Eight sprites take 17 of the 63 cycles here. [cost.md](cost.md) counts 19, but up to 3 of them are lost only while the CPU reads (see [../vic/timing.md](../vic/timing.md)), and this loop writes at that time. The program uses the rest like this:
 
 | cycles | work |
 |---:|---|
@@ -44,12 +47,12 @@ Eight sprites take 17 of the 63 cycles.
 | 249 | 24 rows: the bottom border stays open |
 
 ## constraints
-- **No text and no bitmap** at the same time. On a bad line with eight sprites the CPU stands still at the moment when the side border must be opened.
-- **The CPU is busy** on all 231 lines. Only the 34 cycles per line can be used, in fixed portions. The rest of the frame, about 70 lines, is free for music and movement.
-- **Double width:** one dot is two pixels wide. With normal width eight sprites cover 192 pixels.
-- **One color per field** in hires. Multicolor sprites give three, but with double width their dots are four pixels wide.
-- Memory: 88 images take 5,632 bytes.
-- The first `DEC $D016` must start on one exact cycle. Of the delays 323–330 only 328 gave a right picture.
+- You cannot show text or a bitmap at the same time. On a bad line with eight sprites, the CPU stands still at the moment when it must open the side border.
+- The CPU is busy on all 231 lines. You can only use the 34 cycles per line, in fixed portions. The rest of the frame, about 70 lines, is free for music and movement.
+- With double width, one dot is two pixels wide. With normal width, eight sprites cover only 192 pixels.
+- In hires, each field has one color. Multicolor sprites give three, but with double width their dots are four pixels wide.
+- The 88 images take 5,632 bytes of memory.
+- The first `DEC $D016` must start on one exact cycle. We tried the delays 323–330, and only 328 gave a right picture.
 - The timing is for PAL.
 
 ## examples
@@ -114,7 +117,7 @@ The most important lines:
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example, and `image:` locks the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model: 0 wrong pixels.
-- The test was seen to fail on a copy with `DELAY` = 329.
+- A copy with `DELAY` = 329 fails the test, as it should.
 
 ## links
 - a large object that moves over text: [giant-object.md](giant-object.md)

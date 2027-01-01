@@ -7,14 +7,17 @@ summary: "Cycles sprites take, also when hidden, and how to choose numbers and Y
 keywords: [sprite DMA, sprite cycles, off-screen sprite, sprite cost, Y position, sprite numbers, after a bad line]
 ---
 
+# What sprites cost
+Every sprite takes cycles from the CPU, even when nobody can see it. Here you can look up how many, and how to choose sprite numbers and Y positions that cost less.
+
 ## facts
-- A sprite takes 2 cycles per line, plus up to 3 before it. Neighboring numbers share the 3.
-- It costs the same when nobody sees it: X does not matter, and neither does the border or a display that is off.
-- Only `$D015` stops it. There is no Y from 0 to 255 that costs nothing.
-- **Y 0–55 costs twice on PAL.** Only eight bits of the raster line are compared, so Y 10 starts the sprite in line 10 and again in line 266.
+- On each of its lines a sprite takes 2 cycles, plus up to 3 before it. Sprites with neighboring numbers share those 3.
+- A sprite costs the same when nobody sees it. X makes no difference, and neither does the border or a display that is off.
+- The only way to stop the cost is to clear the sprite's bit in `$D015`. Every Y from 0 to 255 costs something.
+- **On PAL, Y 0–55 costs twice.** The VIC-II compares Y with only eight bits of the raster line. With Y 10 the sprite therefore starts in line 10 and again in line 266.
 
 ## pictures
-The same work three times. The bar is ![light blue](../images/color-e.png) light blue while the CPU works:
+The CPU does the same work three times. The bar is ![light blue](../images/color-e.png) light blue while it works:
 
 ![Three blue bars. The first has no balloons and is shortest, the third has four balloons and is longest](../images/sprite-cost.png)
 
@@ -53,7 +56,7 @@ Both lower bars show four balloons. Only their numbers differ.
 All 256 combinations are measured in [../vic/timing.md](../vic/timing.md).
 
 ## lookup — free cycles right after a bad line
-The CPU stops in cycle 12 of a bad line and gets the bus back in cycle 55, unless a sprite takes it first. A sprite with a higher number is read later:
+On a bad line the VIC-II reads the next row of text, and the CPU stops in cycle 12. It gets the bus back in cycle 55, unless a sprite takes it first. A sprite with a higher number is read later:
 
 | lowest sprite on the next line | free cycles between bad line and sprites |
 |---|---:|
@@ -63,7 +66,7 @@ The CPU stops in cycle 12 of a bad line and gets the bus back in cycle 55, unles
 | 3 | 6: cycles 55–60 |
 | 4 | 8: cycles 55–62 |
 
-- The cycles are moved, not won. Sprites 1–6 give back two cycles later than 0–5, so both sets cost the same in total.
+- You do not gain any cycles, they only come at another time. Sprites 1–6 give the bus back two cycles later than 0–5, so both sets cost the same in total.
 - Open side borders on a bad line need cycle 55, so sprite 0 must be off: [open-sides-over-text.md](open-sides-over-text.md).
 - Used in [../display-modes/mufli.md](../display-modes/mufli.md): a register is written just before the beam reaches the first sprite.
 
@@ -73,7 +76,7 @@ The CPU stops in cycle 12 of a bad line and gets the bus back in cycle 55, unles
 | four sprites on the same lines | numbers 0–3, not 0, 2, 4, 6: 11 cycles instead of 17 |
 | a write that must be done early on the line after a bad line | leave out sprite 0: numbers 1–6 instead of 0–5 |
 | hide a sprite | clear its bit in `$D015` |
-| hide a sprite without `$D015` | Y 250–255: not seen, and only one round |
+| hide a sprite without `$D015` | Y 250–255: not seen, and it only costs once |
 | no line with 1 cycle left | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 
 ## examples — the picture
@@ -119,7 +122,7 @@ xs: .byte 50, 80, 110, 140, 170, 200, 230, 255
 ```
 
 ## examples — the numbers
-The program counts the lost cycles of a frame in twelve situations. It reaches `passed` only when all are right.
+The program counts the lost cycles of a frame in twelve situations. It only reaches `passed` when all of them are right.
 
 The whole program: [../examples/sprites/cost-numbers.asm](../examples/sprites/cost-numbers.asm)
 
@@ -151,7 +154,7 @@ line0:
 ```
 
 ## examples — cycles after a bad line
-Six sprites twice, with a `NOP` that starts in cycle 11 of a bad line. The next `NOP` starts in cycle 8 of the next line with sprites 0–5, but already in cycle 56 of the same line with sprites 1–6. Both programs are at the same place in cycle 10.
+The program shows six sprites twice. Both times a `NOP` starts in cycle 11 of a bad line. With sprites 0–5 the next `NOP` starts in cycle 8 of the next line, but with sprites 1–6 it already starts in cycle 56 of the same line. Both programs are at the same place in cycle 10.
 
 The whole program: [../examples/sprites/cost-bad-line.asm](../examples/sprites/cost-bad-line.asm)
 
@@ -190,16 +193,16 @@ high3:
 ```
 
 ## constraints
-- Exact timing MUST count every sprite that is on, also the ones that are not seen.
+- For exact timing you MUST count every sprite that is on, also the ones that are not seen.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects 105 cycles for Y 4.
-- A copy of the last example with sprites 0–5 in both places was seen to fail.
+- A copy that expects 105 cycles for Y 4 fails the test, as it should.
+- A copy of the last example with sprites 0–5 in both places also fails.
 - The rows for lowest sprite 0–4 were measured with sprites up to number 5, 6 or 7.
-- Y 0, 10, 29, 30, 35, 54 and 55 were seen to cost twice, and 56, 57, 100, 150, 200, 229, 250, 254 and 255 once.
+- In the measurements, Y 0, 10, 29, 30, 35, 54 and 55 cost twice, and 56, 57, 100, 150, 200, 229, 250, 254 and 255 cost once.
 
 ## links
 - cycles per line: [../vic/timing.md](../vic/timing.md)

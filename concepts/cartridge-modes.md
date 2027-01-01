@@ -7,10 +7,13 @@ summary: "Make a cartridge of 8 or 16 KB: start code, and what the CPU sees in e
 keywords: [cartridge, EXROM, GAME, CBM80, ROML, ROMH, Ultimax, cartridge start]
 ---
 
+# Make a cartridge
+How a program on a cartridge starts, and what the CPU sees when an 8 KB, 16 KB or Ultimax cartridge is plugged in. There is a tested program for each of the three.
+
 ## facts
-- A cartridge pulls one or both of the lines EXROM and GAME down. Together with `$01` they decide what the CPU sees.
-- The KERNAL looks for `CBM80` at `$8004` right after reset. If it is there, it jumps to the address at `$8000`, before it has set up anything.
-- So the cartridge must call four routines itself before the KERNAL can be used: see `start` in the example.
+- A cartridge pulls one or both of the lines EXROM and GAME down. In the first table, 0 means pulled down. Together with `$01`, the two lines decide what the CPU sees.
+- Right after reset, the KERNAL looks for the text `CBM80` at `$8004`. If it is there, the KERNAL jumps to the address at `$8000`, before it has set up anything.
+- So the cartridge must call four routines itself before it can use the KERNAL. See `start` in the example.
 - Writing to the cartridge writes to the RAM below it, in the 8 KB and the 16 KB mode.
 
 ## lookup
@@ -33,7 +36,7 @@ keywords: [cartridge, EXROM, GAME, CBM80, ROML, ROMH, Ultimax, cartridge start]
 | `$31` | RAM | RAM | RAM | characters | **RAM** | RAM |
 | `$30` | RAM | RAM | RAM | RAM | RAM | RAM |
 
-With 16 KB, `$31` does not show the character ROM. Use `$33` or `$32` to copy it.
+With 16 KB, `$31` does not show the character ROM. To copy it, use `$33` or `$32`.
 
 ### Ultimax
 | addresses | the CPU sees |
@@ -47,7 +50,7 @@ With 16 KB, `$31` does not show the character ROM. Use `$33` or `$32` to copy it
 `$01` changes nothing in this mode.
 
 ## examples
-An 8 KB cartridge. The 16 KB and Ultimax programs stand below it.
+This is an 8 KB cartridge. The 16 KB and Ultimax programs come after it.
 
 The whole program: [../examples/concepts/cartridge-modes.asm](../examples/concepts/cartridge-modes.asm)
 
@@ -120,17 +123,17 @@ start:
 ```
 
 ## constraints
-- Code that sets `$01` to `$35` or `$34` takes the cartridge away. It MUST NOT run in the cartridge itself: copy it to RAM first, as the test does.
+- Code that sets `$01` to `$35` or `$34` takes the cartridge away. Such code MUST NOT run in the cartridge itself. Copy it to RAM first, as the test does.
 - Code at `$8000` MUST set the stack pointer first.
-- RESTORE goes through the second address at `$8002`. Without an `RTI` there the program can stop.
+- The RESTORE key goes through the second address, at `$8002`. If there is no `RTI` there, the program can stop.
 - An Ultimax cartridge has no KERNAL and no character ROM. It must set up every chip itself.
-- More than 16 KB needs a cartridge that switches banks. Each type does it in its own way.
+- For more than 16 KB you need a cartridge that switches banks. Each type does it in its own way.
 
 ## verification
 - Covers: the three modes, in VICE. Real hardware has not been run.
-- 8 KB and 16 KB: the start, the text through the KERNAL, and all eight values of `$01` at the four addresses. Ultimax: RAM, cartridge, chips and the empty areas.
+- For 8 KB and 16 KB, the programs test the start, the text through the KERNAL, and all eight values of `$01` at the four addresses. For Ultimax, they test RAM, cartridge, chips and the empty areas.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects the cartridge with `$01` = `$31`.
+- A copy that expects the cartridge with `$01` = `$31` fails the test, as it should.
 
 ## links
 - `$01` without a cartridge: [../tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md)

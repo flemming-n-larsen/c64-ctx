@@ -7,9 +7,12 @@ summary: "Fill any number of bytes, or a whole screen, with one value; bytes and
 keywords: [memory clear, fill memory, clear screen, zero fill]
 ---
 
+# Clear or fill memory
+Two routines that fill memory with one value: one for any number of bytes, and a faster one for a whole screen.
+
 ## facts
-- For a fixed area, `STA address,X` with several stores in one loop is fastest: a whole screen in 6251 cycles, about 6 cycles per byte.
-- For an address and length that are only known when the program runs, use `STA (pointer),Y`: about 11 cycles per byte.
+- If you know the area when you write the program, use `STA address,X` with several stores in one loop. This is the fastest way: it fills a whole screen in 6251 cycles, about 6 cycles per byte.
+- If the address and length are only known when the program runs, use `STA (pointer),Y`. It takes about 11 cycles per byte.
 - A loop that counts X down from 250 and stores four times fills exactly 1000 bytes. Filling 1024 bytes would overwrite the sprite pointers at `$07F8` to `$07FF`.
 
 ## lookup
@@ -74,14 +77,14 @@ screen_end:
 
 ## constraints
 - `ptr` MUST be in zero page.
-- `fill` takes 0 to 65535 bytes. X = 0 and Y = 0 fills nothing.
+- `fill` can fill 0 to 65535 bytes. With X = 0 and Y = 0 it fills nothing.
 - Even `screen` takes about a third of a PAL frame. Do it while the screen is off, or below the picture.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- `fill`: 256 lengths from 0 to 1020 bytes, with a check of the bytes before and after. `screen`: all 1000 bytes, and the 24 after it are kept.
+- `fill` was tested with 256 lengths from 0 to 1020 bytes, with a check of the bytes before and after. For `screen`, the program checks all 1000 bytes, and that the 24 after them are kept.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that filled 249 bytes in each part.
+- A copy that filled 249 bytes in each part fails the test, as it should.
 
 ## links
 - copy: [memory-move.md](memory-move.md)

@@ -7,12 +7,15 @@ summary: "Keep positions as tile and place in the tile: collision lookup in 26 c
 keywords: [object position, world coordinates, map collision, subpixel, sprite position]
 ---
 
+# Where things are in a level
+How to store the position of an object in a level that is much wider than the screen. With this form you can quickly ask the map what is at a place, and still find where the sprite goes on the screen.
+
 ## facts
 - A level is wider than a sprite register can hold, so an object needs 16 bits for each direction.
-- Choose the bits so that the high byte is the number of the tile. Then no shifting is needed to ask the map what is there. The same question with positions in pixels takes 91 to 93 cycles: see [tilemaps.md](tilemaps.md).
-- With tiles of 32 pixels, the low byte has 5 bits for the pixel and 3 bits left over. They hold eighths of a pixel, so slow movement and acceleration come for free.
-- A tile is 4 × 4 characters here. For tiles of 16 pixels there are 4 bits for the pixel and 4 for parts of it, and `spritex` shifts once more.
-- The price is paid when the sprite is placed: the camera is subtracted, and the result is shifted down to pixels.
+- The level is built from tiles. Choose the bits so that the high byte is the number of the tile. Then you can ask the map what is there without any shifting. With positions in pixels, the same question takes 91 to 93 cycles: see [tilemaps.md](tilemaps.md).
+- With tiles of 32 pixels, the low byte has 5 bits for the pixel and 3 bits left over. Those 3 bits hold eighths of a pixel, so slow movement and acceleration come for free.
+- A tile is 4 × 4 characters here. With tiles of 16 pixels, there are 4 bits for the pixel and 4 for parts of it, and `spritex` has to shift once more.
+- You pay for this when you place the sprite. The routine subtracts the camera, which is the left edge of the screen, and shifts the result down to pixels.
 
 ## lookup
 | bits | 15–8 | 7–3 | 2–0 |
@@ -27,7 +30,7 @@ keywords: [object position, world coordinates, map collision, subpixel, sprite p
 
 Bytes include `RTS`. Cycles do not include `JSR` and `RTS`, which take 12 together, and there are no bad lines.
 
-A speed of 8 is one pixel per frame. 127 is nearly 16 pixels.
+A speed of 8 is one pixel per frame, and 127 is nearly 16 pixels.
 
 ## examples
 The whole program: [../examples/game/positions.asm](../examples/game/positions.asm)
@@ -86,16 +89,16 @@ outside:
 
 ## constraints
 - `px` MUST be inside the map in `tileat`: the routine does not check it. 40 × 24 tiles are 1280 × 768 pixels.
-- `tileat` tells about one point. Ask for the point between the feet to stand on a floor, and for the front edge to stop at a wall.
-- An object MUST NOT move more than the thickness of a wall in one step, or it can jump over it: 32 pixels here.
+- `tileat` only looks at one point. To let a figure stand on a floor, ask for the point between its feet. To stop it at a wall, ask for its front edge.
+- An object MUST NOT move more than the thickness of a wall in one step, or it can jump over the wall. Here a wall is 32 pixels thick.
 - `spritex` says "outside" when the left edge of the sprite is more than 24 pixels left of the picture, or in the right border. A sprite of double width is then still partly visible at the left.
-- `camera` is the left edge of the picture in the same form. Its low 3 bits SHOULD be 0, so all objects are rounded in the same way.
+- `camera` is the left edge of the picture, in the same form as the positions. Its low 3 bits SHOULD be 0, so all objects are rounded in the same way.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- `tileat`: all 960 tiles. `move`: all 256 speeds from 20 places. `spritex`: 4096 places in a row, each an eighth of a pixel from the last, from outside on the left to outside on the right.
+- `tileat` was tested with all 960 tiles, and `move` with all 256 speeds from 20 places. `spritex` was tested with 4096 places in a row, each an eighth of a pixel from the last, from outside on the left to outside on the right.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with the left edge at 23.
+- A copy with the left edge at 23 fails the test, as it should.
 
 ## links
 - the map, and the level as characters: [tilemaps.md](tilemaps.md)

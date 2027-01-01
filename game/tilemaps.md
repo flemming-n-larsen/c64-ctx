@@ -7,10 +7,13 @@ summary: "Build a level from tiles, and ask what is at a place, for collisions."
 keywords: [tile map, tiles, level data, background collision, map]
 ---
 
+# Build a level from tiles
+A level built from tiles, small blocks of 4 × 4 characters, takes little memory. This page shows how to store one, draw it, and ask what is at a place when something moves there.
+
 ## facts
-- A level of characters is large: 160 × 96 is 15360 bytes. With tiles of 4 × 4 characters the map is 40 × 24 = 960 bytes, plus 16 bytes for each kind of tile.
-- `expand` writes the whole level as characters once, when it starts. Drawing and collisions are then simple and fast. It costs the 15360 bytes.
-- `charat` tells which character is at a place in pixels. Number the characters so that all solid ones stand together; then one `CMP` tells if something is a floor.
+- A level stored as characters is large: 160 × 96 characters take 15360 bytes. With tiles of 4 × 4 characters, the map is only 40 × 24 = 960 bytes, plus 16 bytes for each kind of tile.
+- When the level starts, `expand` writes the whole level as characters once. Drawing and collisions are then simple and fast, but this costs the 15360 bytes.
+- `charat` tells you which character is at a place in pixels. Number the characters so that all solid ones come together. Then one `CMP` tells you if something is a floor.
 - Each character has a fixed color here, so the map needs no color data.
 
 ## lookup
@@ -82,17 +85,17 @@ charat_end:
 ```
 
 ## constraints
-- A level as characters MUST fit in free memory. For larger levels, keep the tiles and draw only the new row or column from them.
+- The level as characters MUST fit in free memory. If your level is larger, keep only the tiles, and draw just the new row or column from them.
 - A tile number MUST be 0 to 15 in `expand`, because tile number × 16 has to fit in one byte.
 - `px` MUST be under 1280 and `py` under 768: the routine does not check it.
-- The width of 4 characters makes the numbers easy: shifts instead of multiplications.
+- Tiles 4 characters wide make the calculation easy, with shifts instead of multiplications.
 
 ## verification
 - Covers: the routines, their cycles and the picture, on PAL in VICE. Real hardware has not been run.
-- All 15360 characters: `charat` on the finished level gives the same as a separate way through the map and the tiles.
+- For all 15360 characters, `charat` on the finished level gives the same as a separate way through the map and the tiles.
 - The picture was compared with a separate model of map, tiles and characters: 0 wrong pixels.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that writes three of the four rows in each tile.
+- A copy that writes three of the four rows in each tile fails the test, as it should.
 
 ## links
 - positions where the high byte is the tile: [positions.md](positions.md)

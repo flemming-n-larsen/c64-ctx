@@ -7,11 +7,14 @@ summary: "Put a score in the right place in a high score table and move the rest
 keywords: [high score, score table, insert, ranking]
 ---
 
+# A high score table
+How to put a new score in its right place in a table of the five best, and move the lower ones down.
+
 ## facts
-- A table is sorted already, so the new score is compared from the last place and up, until an old one is not lower.
-- BCD scores compare like other numbers: `CMP` the low byte, `SBC` the next ones, and carry clear means lower. Decimal mode is not needed.
+- The table is already sorted. So the routine starts at the last place and compares upwards, until it finds an old score that is not lower than the new one.
+- Scores in BCD, with a decimal digit in every half byte, compare like other numbers. `CMP` the low byte and `SBC` the next ones. Carry clear means lower. You do not need decimal mode.
 - An equal score goes after the old one. The first player to reach it keeps the place.
-- X tells the place, so names in the same order can be moved in the same way.
+- X tells you the place. If you keep names in the same order, you can move them in the same way.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -73,13 +76,13 @@ insert_end:
 
 ## constraints
 - Decimal mode MUST be off.
-- The table is gone when the power is. To keep it, save it as a file; see [../tasks/load-save-file.md](../tasks/load-save-file.md).
+- The table is lost when you switch the power off. To keep it, save it as a file; see [../tasks/load-save-file.md](../tasks/load-save-file.md).
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 40 scores in a row, among them 0 and two equal ones. After each, the place and the whole table are compared with a list that the assembler sorted.
+- The program inserts 40 scores in a row, among them 0 and two equal ones. After each one, it compares the place and the whole table with a list that the assembler sorted.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy with the comparison turned round.
+- A copy with the comparison turned round fails the test, as it should.
 
 ## links
 - names, and the table on disk: [hiscore-names.md](hiscore-names.md)

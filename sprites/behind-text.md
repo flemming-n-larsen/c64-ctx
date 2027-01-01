@@ -7,13 +7,16 @@ summary: "A multicolor picture on the whole screen: 35 sprites behind ordinary t
 keywords: [sprite underlay, sprites behind text, background picture, more colors, D01B, D018]
 ---
 
+# A sprite picture behind text
+How to put a multicolor picture behind a whole screen of ordinary text or a bitmap. The picture is made of 35 sprites: seven hardware sprites, used again in five rows.
+
 ## facts
-- Sprites behind the picture are seen where the text has background. So the text lies over a picture with three more colors, without FLI.
+- Sprites behind the text show through wherever the text has background. This puts the text on top of a picture with three more colors, without FLI.
 - Seven sprites with double width cover 336 pixels. With double height, 5 rows cover 210 lines.
-- **Pointers without a hurry:** the pointers lie in the last bytes of the screen. Two screens hold the same text but different pointers. One `STA $D018` then changes all 7 pointers at once.
-- This store can come anywhere in the last line of a row of sprites, after the sprites of this line have been read. An ordinary interrupt is good enough.
-- The next row needs new heights. They are written 41 lines before, just after the row above has started. A sprite looks at its height only when it is not being shown.
-- The text can change at any time, but in both screens.
+- The sprite pointers choose the image of each sprite. They lie in the last bytes of the screen, so the program uses two screens with the same text but different pointers. One `STA $D018` then changes all 7 pointers at once.
+- This store can come anywhere in the last line of a row of sprites, once the VIC-II has read the sprites of that line. An ordinary interrupt is good enough.
+- The next row needs new heights (Y). The program writes them 41 lines before, just after the row above has started. This is safe because a sprite only looks at its height when it is not being shown.
+- You can change the text at any time, but you have to change it in both screens.
 
 ## lookup
 | event | raster line (PAL) | cycle |
@@ -88,23 +91,23 @@ change:
 ```
 
 ## constraints
-- Dots of the picture behind are 4 × 2 pixels. Without double size they are 2 × 1, but 8 sprites cover only 192 pixels then.
-- New heights MUST NOT be written before the next row has started, in cycle 55 of the last line. The example writes the pointers first, and that takes long enough.
-- The pointers of the first row MUST be written again below the picture. The last row ends on line 260, and the example waits until line 262, so it also works with an open border.
-- In a multicolor picture, pair `01` counts as background: sprites are seen in front of it. See [priority.md](priority.md).
+- Each dot of the picture behind is 4 × 2 pixels. Without double size a dot is 2 × 1, but then 8 sprites cover only 192 pixels.
+- You MUST NOT write new heights before the next row has started, in cycle 55 of the last line. The example writes the pointers first, which takes long enough.
+- Below the picture, you MUST write the pointers of the first row again. The last row ends on line 260. The example waits until line 262, so it also works with an open border.
+- In a multicolor picture, bit pair `01` counts as background, so sprites are seen in front of it. See [priority.md](priority.md).
 - In a hires bitmap, the background of a cell is its second color, and the sprite hides it.
 - Only sprite 7 is free for other things.
-- Use dark colors behind light text. White on light gray cannot be read.
+- Use dark colors behind light text. Nobody can read white on light gray.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - The picture was compared with a separate model of the text and the picture behind: 0 wrong pixels of 64,000. Its hash is part of the test.
-- `scripts/test-vice.ps1` runs the program. It compares the hash of the picture too. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that changes the pointers of one row 3 lines too early.
+- `scripts/test-vice.ps1` runs the program and also compares the hash of the picture. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
+- A copy that changes the pointers of one row 3 lines too early fails the test, as it should.
 
 ## links
 - which one is in front: [priority.md](priority.md)
-- a large object in front, in the same way: [giant-object.md](giant-object.md)
+- the same method for a large object in front: [giant-object.md](giant-object.md)
 - cycles that sprites take: [cost.md](cost.md)
 - sprites and a bitmap together for more colors: [../display-modes/rgbx.md](../display-modes/rgbx.md), [../display-modes/nufli.md](../display-modes/nufli.md)
 

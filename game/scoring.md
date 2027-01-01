@@ -7,10 +7,13 @@ summary: "Keep a score in BCD, or count directly on the screen; cycles and displ
 keywords: [score, BCD, decimal mode, points, digit counter]
 ---
 
+# Count and show a score
+Two ways to keep a score of six digits: as decimal numbers in memory that you write to the screen, or as digits that count directly on the screen.
+
 ## facts
-- With decimal mode (`SED`), `ADC` adds two decimal digits per byte and carries correctly. The score is then easy to show: every half byte is a digit.
-- A counter that only goes up by 1, 10 or 100 can live on the screen itself: add 1 to the digit, and when it passes "9", write "0" and go one digit to the left.
-- Showing six digits takes longer than adding. Do it only when the score has changed.
+- In decimal mode (`SED`), `ADC` adds two decimal digits per byte and carries correctly. This form is called BCD. The score is then easy to show, because every half byte is a digit.
+- A counter that only goes up by 1, 10 or 100 can live on the screen itself. Add 1 to the digit. When it passes "9", write "0" and go one digit to the left.
+- It takes longer to show six digits than to add points, so only do it when the score has changed.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -77,16 +80,16 @@ points: .byte 0, 0
 ```
 
 ## constraints
-- Decimal mode MUST be off again before anything else is calculated, and an interrupt MUST NOT come while it is on, unless it starts with `CLD`.
+- You MUST switch decimal mode off again before you calculate anything else. An interrupt MUST NOT come while it is on, unless the interrupt routine starts with `CLD`.
 - `points` MUST be in BCD too: 125 points is `$25`, `$01`.
-- Over 999,999 the score starts again from 0. Carry is lost here; it is set after the last `ADC`.
-- The digits on the screen MUST be set to "0" (`$30`) first.
+- Above 999,999 the score starts again from 0. Carry is set after the last `ADC` when this happens, but this routine loses it.
+- Before you use `countup`, you MUST set the digits on the screen to "0" (`$30`).
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- 8000 additions of 125 points, from 0 to 1,000,000. After each one, `showscore` and the counter on the screen must show the same number.
+- The program adds 125 points 8000 times, from 0 to 1,000,000. After each addition, `showscore` and the counter on the screen must show the same number.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy without decimal mode.
+- A copy without decimal mode fails the test, as it should.
 
 ## links
 - high scores: [hiscore.md](hiscore.md)

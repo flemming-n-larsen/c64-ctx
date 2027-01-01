@@ -7,12 +7,15 @@ summary: "Names in the high score table with the joystick, and the table on disk
 keywords: [high score, enter name, initials, save scores, scratch file, drive status, file exists]
 ---
 
+# Names in the high score table
+Let the player enter a name of three letters with the joystick, and keep the high score table on disk.
+
 ## facts
-- `enter` is called once per frame. It keeps the joystick of the last frame, and only what is newly pressed counts. So one push is one letter, however long it is held.
+- Call `enter` once per frame. It remembers the joystick from the last frame and only counts what is newly pressed. So one push gives one letter, however long the player holds it.
 - The letters go in a circle: space, A to Z, and space again.
-- **The first time** there is no file. `LOAD` then comes back with carry set and error 4, and the table in the program is still there.
-- **A file is not replaced by `SAVE`.** With an old file of the same name nothing is saved, and `SAVE` still comes back without an error. The drive knows: its status is 63, "file exists".
-- So: remove the old file with the command `S0:name`, save, and ask the drive. Status 0 means that all went well.
+- The first time, there is no file. `LOAD` then comes back with carry set and error 4, and the table in the program is still there.
+- **`SAVE` does not replace a file.** If there is an old file with the same name, nothing is saved, and `SAVE` still comes back without an error. Only the drive knows: its status is 63, "file exists".
+- So remove the old file first, with the command `S0:name`. Then save, and ask the drive for its status. Status 0 means that all went well.
 
 ## lookup
 | routine | does | in | out | bytes | cycles |
@@ -78,18 +81,18 @@ save_only: {
 ```
 
 ## constraints
-- The joystick gives 0 for pressed. Turn it round first: `LDA $DC00`, `EOR #$FF`, `AND #$1F`.
-- The KERNAL MUST be visible, and its interrupts and page zero as after power on. Music and raster effects stop while the disk works.
-- Between removing and saving there is no table on the disk. To be safe, save under a new name, remove the old one, and rename.
-- The letters are PETSCII here. For the screen, `AND #$3F` gives screen codes.
+- The joystick gives 0 for pressed, and `enter` needs 1. Turn the bits round first: `LDA $DC00`, `EOR #$FF`, `AND #$1F`.
+- The KERNAL MUST be visible, and its interrupts and zero page MUST be as after power on. Music and raster effects stop while the disk works.
+- Between removing the old file and saving the new one, there is no table on the disk. To be safe, save under a new name, remove the old file, and rename the new one.
+- The letters are in PETSCII here. To show them on the screen, `AND #$3F` turns them into screen codes.
 - The file is 32 bytes, but takes a whole block of 254.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
-- With an emulated 1541 and an empty disk: load without a file; save; a name made by 17 frames of joystick, compared letter by letter; `SAVE` over the old file gives 63; remove and save; clear the table, load it and compare.
-- Status 21, 26, 67 and 72 were read once by hand: no disk, a write protected disk, 0 free blocks, and a file longer than the free blocks. The test does not repeat this.
+- The program runs with an emulated 1541 and an empty disk. It loads when there is no file, and then saves. It enters a name with 17 frames of joystick, compared letter by letter. `SAVE` over the old file gives 63, and then it removes the file and saves. At the end it clears the table, loads it and compares.
+- Status 21, 26, 67 and 72 were read once by hand, with no disk, a write protected disk, 0 free blocks, and a file longer than the free blocks. The test does not repeat this.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every result, cycle number and size is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that counts a held joystick again.
+- A copy that counts a held joystick again fails the test, as it should.
 
 ## links
 - the place in the table: [hiscore.md](hiscore.md)

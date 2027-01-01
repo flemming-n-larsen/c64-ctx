@@ -7,14 +7,17 @@ summary: "What $D01E and $D01F report in sixteen situations, and what they do no
 keywords: [sprite collision, $D01E, $D01F, hit detection, collision latch, multicolor collision]
 ---
 
+# Sprite collisions
+The VIC-II can tell you when a sprite touches another sprite or the picture. This page shows what its two registers report in sixteen situations, what they leave out, and how to use them in a game.
+
 ## facts
 - `$D01E` has a bit for every sprite that touched another sprite. `$D01F` has a bit for every sprite that touched the picture.
-- Bits stay set until the register is read. Reading clears all eight.
-- Only pixels count, not boxes. Transparent parts that overlap give nothing.
-- The registers say *who* was hit, not by *whom* or *where*.
+- The bits stay set until you read the register. Reading it clears all eight.
+- Only the pixels that are drawn count. If just the transparent parts of two sprites overlap, nothing is reported.
+- The registers say *who* was hit, but not by *whom* or *where*.
 
 ## pictures
-Each balloon asks the registers whether it was hit. Hit is ![light red](../images/color-a.png) light red, not hit is ![light green](../images/color-d.png) light green:
+The program asks the registers which balloons were hit. A balloon that was hit is ![light red](../images/color-a.png) light red, and the others are ![light green](../images/color-d.png) light green:
 
 ![Eight balloons: two overlap and are red, five are green, and one on a light gray band is red](../images/collisions.png)
 
@@ -94,7 +97,7 @@ finished:
 ```
 
 ## examples — all sixteen situations
-The program sets up all sixteen situations, waits a frame for each, and compares both registers with the expected values. It reaches `passed` only when all are right.
+The program sets up the sixteen situations one by one. It waits a frame for each and compares both registers with the expected values. It only reaches `passed` when all of them are right.
 
 The whole program: [../examples/sprites/collisions-situations.asm](../examples/sprites/collisions-situations.asm)
 
@@ -153,16 +156,16 @@ next:
 ```
 
 ## constraints
-- Read each register only once per frame. A second read gives 0, until the sprites are drawn again.
-- After sprites are moved, the register MUST be read once to throw the old bits away.
-- With a multiplexer the bits belong to the hardware sprite. Read them before the sprite is used again.
+- Read each register only once per frame. A second read gives 0 until the sprites are drawn again.
+- After you move sprites, you MUST read the register once to throw the old bits away.
+- A multiplexer uses each hardware sprite for several objects, and the bits belong to the hardware sprite. Read them before that sprite is used again.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run.
 - `scripts/test-vice.ps1` runs the example in x64sc and checks the stated labels.
 - Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- The test was seen to fail on a copy that expects a hit from pair `01`.
-- The hits in the picture equal a calculation with the dots of the balloon.
+- A copy that expects a hit from pair `01` fails the test, as it should.
+- The hits in the picture are the same as those calculated from the dots of the balloon.
 - "Display off" was measured with the same program and `$0B` in `$D011`.
 
 ## links
