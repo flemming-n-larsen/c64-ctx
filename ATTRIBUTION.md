@@ -181,7 +181,7 @@ syntax summaries in our own words. Respective upstream sources:
 | Philip Timmermann | The colors of the VIC-II: the pepto palette and Colodore | [www.pepto.de](https://www.pepto.de/projects/colorvic/), [www.colodore.com](https://www.colodore.com/) |
 | Ilkka Sjöstedt | Old VIC-II colors and color blending | [ilesj.wordpress.com](https://ilesj.wordpress.com/2016/03/30/old-vic-ii-colors-and-color-blending/) |
 | Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops and IRQ loaders; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
-| Linus Åkesson (lft) | Bit streams; the loader Spindle; Sidreloc | [www.linusakesson.net](https://www.linusakesson.net/) |
+| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc | [www.linusakesson.net](https://www.linusakesson.net/) |
 | Jon Woods (Kodiak) | Graphics that use luma; games in ECM | [kodiak64.co.uk](https://kodiak64.co.uk/) |
 | Piotr Fusik | RECOIL: how more than 100 picture formats are stored (MIT) | [recoil.sourceforge.net](https://recoil.sourceforge.net/), [sourceforge.net](https://sourceforge.net/p/recoil/code/) |
 | The writers of C64-Wiki | Graphics modes, NUFLI, comparison of IRQ loaders (GFDL) | [www.c64-wiki.com](https://www.c64-wiki.com/) |

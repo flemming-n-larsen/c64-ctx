@@ -54,6 +54,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Unofficial picture mode spec (FLI, IFLI, NUFLI, ECI…) | [display-modes/README.md](display-modes/README.md) | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | Per-mode specs for unofficial picture formats. |
 | Demo/game effect technique | [effects/README.md](effects/README.md) | [tasks/README.md](tasks/README.md) | Named effect patterns built on task and I/O facts. |
 | Open the borders | [effects/open-borders.md](effects/open-borders.md) | [irq/stable-timing.md](irq/stable-timing.md) | Top/bottom and side border removal. |
+| Scroll a whole bitmap: VSP, line crunch, AGSP | [effects/agsp.md](effects/agsp.md) | [effects/dma-delay.md](effects/dma-delay.md) | VSP crashes some C64s; the second page says how to avoid it. |
 | Scrolling text and character scrollers | [effects/scrolltext.md](effects/scrolltext.md) | [effects/dycp.md](effects/dycp.md) | Smooth scroll via `$D016`/`$D011`. |
 | Game loop, tile maps, scrolling, score | [game/README.md](game/README.md) | [tasks/game-loop.md](tasks/game-loop.md) | Routes to game/, effects/, sprites/, tasks/. |
 | 6502 math: multiply, divide, trig, fixed-point | [math/multiply.md](math/multiply.md) | [math/README.md](math/README.md) | No native multiply/divide on 6502. |

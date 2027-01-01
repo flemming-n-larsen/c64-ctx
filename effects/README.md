@@ -41,6 +41,9 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | Landscape with depth (parallax) | [parallax.md](parallax.md) | Four bands at their own speed, and sprites in front |
 | Background at half speed behind a level | [parallax-chars.md](parallax-chars.md) | A pattern that moves inside 16 characters |
 | Move the screen down (FLD) | [fld.md](fld.md) | Delays the next bad line with YSCROLL |
+| Move a bitmap up (line crunch) | [line-crunch.md](line-crunch.md) | One write per line takes a whole row away |
+| Move a bitmap sideways (VSP, DMA delay) | [dma-delay.md](dma-delay.md) | One write to `$D011`, and why some machines crash |
+| Scroll a bitmap in all directions (AGSP) | [agsp.md](agsp.md) | A large map in 50 pictures per second |
 
 ### 3D and stars
 | topic | page | what you get |

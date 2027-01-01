@@ -63,6 +63,7 @@ finished:
 - A copy with a gap of 21 fails the test, as it should.
 
 ## links
+- the other way, up: [line-crunch.md](line-crunch.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 - text scrolling: [scrolltext.md](scrolltext.md)
 - open borders: [open-borders.md](open-borders.md)

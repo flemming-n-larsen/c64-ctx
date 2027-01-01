@@ -42,6 +42,9 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Keep map positions with the tile in the high byte. You then find the tile under an object in 26 cycles instead of 93. | [../game/positions.md](../game/positions.md) |
 | A whole background can move at its own speed behind a level for 17 raster lines per frame: change the 16 characters it is made of, not the screen. | [../effects/parallax-chars.md](../effects/parallax-chars.md) |
 | Copying a whole screen takes over half a PAL frame. Change `$D018` instead. | [../tasks/memory-move.md](../tasks/memory-move.md) |
+| A bad line that is ended when `STA $D011` starts in cycle 0–7 costs nothing, and takes a whole text row away. One cycle later there are wrong pixels, two later the CPU stops. | [../effects/line-crunch.md](../effects/line-crunch.md) |
+| The garbage line of VSP fits on line 50, under the border: no line of the picture is lost. | [../effects/dma-delay.md](../effects/dma-delay.md) |
+| A bitmap has exactly the 1,024 cells that the VIC-II counts, so it can scroll for ever in all directions. Only the new row and column are drawn. | [../effects/agsp.md](../effects/agsp.md) |
 | Color RAM can be rewritten in one frame while the screen scrolls: start below the picture and go down row by row. The beam does not catch up. | [../game/scrolling.md](../game/scrolling.md) |
 | The KERNAL loads about 400 bytes per second: a Koala picture takes 24–27 seconds. | [../tasks/load-save-file.md](../tasks/load-save-file.md) |
 | One address makes every `LOAD` fast, also in BASIC: put your own routine in `$0330`, and hand over to the old address what it cannot do. | [../drive/fast-load.md](../drive/fast-load.md) |
@@ -121,6 +124,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | When you use many `ADC` in a row and the sum passes 255, the carry adds 1 to the next one. | [../optimization/self-modifying-code.md](../optimization/self-modifying-code.md) |
 | Decimal mode (`SED`) stays on in interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
+| VSP crashes some C64s. Only bytes at addresses ending in `7` or `F` are damaged. `-VICIIvspbug` in VICE shows if your program survives. | [../effects/dma-delay.md](../effects/dma-delay.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
 
 ## verification

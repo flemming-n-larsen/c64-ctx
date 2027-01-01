@@ -58,7 +58,7 @@ Each folder has its own introduction and a list of its pages.
 | [graphics](graphics/README.md) | All 8 combinations of ECM, BMM and MCM: memory layout and where the colors come from |
 | [display-modes](display-modes/README.md) | FLI, IFLI, NUFLI, UFLI, ECI, HCB, and other unofficial picture formats |
 | [sprites](sprites/README.md) | Registers, display, collisions, more than 8 sprites, sprites in the border |
-| [effects](effects/README.md) | Raster bars, scrollers, parallax, FLD, DYCP, fire, plasma, starfield, 3D |
+| [effects](effects/README.md) | Raster bars, scrollers, parallax, VSP, FLD, DYCP, fire, plasma, starfield, 3D |
 | [irq](irq/README.md) | IRQ and NMI setup, raster timing, stable raster, several tasks at once |
 | [sid](sid/README.md) | Registers, waveforms, envelope, note tables, filter, samples, which SID chip is in the machine |
 | [music](music/README.md) | Play tunes, write a player, hard restart, PAL and NTSC speed, `.sid` files |

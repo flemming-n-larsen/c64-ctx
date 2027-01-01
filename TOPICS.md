@@ -20,9 +20,9 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Screen tricks
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Line crunch | text rows squeezed to one line, scrolling a bitmap upwards | [VIC article](https://cebix.net/VIC-Article.txt) |
-| VSP / DMA delay | the whole picture moved sideways, and the crash on some machines | VIC article |
-| AGSP | any-direction bitmap scrolling from the two above | — |
+| AGSP with sprites | the sprite pointers lie in cells of the picture: how to keep both right; a panel in the black area | [effects/agsp.md](effects/agsp.md) |
+| A whole program that survives the VSP crash | code, music and graphics arranged so that the bytes at `7` and `F` are safe, run with VICE's model of the crash and on real machines | [effects/dma-delay.md](effects/dma-delay.md) |
+| VSP, line crunch and AGSP on NTSC | 65 cycles per line | [effects/agsp.md](effects/agsp.md) |
 | Music together with full-screen sprite effects | cycles a player takes per frame, and what fits: the player in the free lines; a tune written for a call every 2nd, 3rd or 4th frame; the player split over several frames; SID registers recorded in advance and only copied | [sprites/full-screen.md](sprites/full-screen.md) |
 | TRIFLI, MRFLI, ASSLACE, Megatext, MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found. George Taylor describes TRI-FLI in 1996 as an idea, not as a finished mode ([disC=overy 1](http://www.devili.iki.fi/pub/Commodore/docs/magazines/discovery/issue1.txt)) | a program that shows them, taken apart |
 | Several 3D objects at once | sides sorted from back to front and filled one by one; objects made of sprites; pictures per second | [effects/filled-3d.md](effects/filled-3d.md) |

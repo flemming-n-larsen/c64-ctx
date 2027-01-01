@@ -109,6 +109,7 @@ nocolors:
 - A copy without the colors of the last two columns fails the test, as it should.
 
 ## links
+- a bitmap in all directions, with less to draw, but not safe on all machines: [../effects/agsp.md](../effects/agsp.md)
 - the level: [tilemaps.md](tilemaps.md)
 - layers at different speeds: [../effects/parallax.md](../effects/parallax.md)
 - one line of text: [../effects/scrolltext.md](../effects/scrolltext.md)

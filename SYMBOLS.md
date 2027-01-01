@@ -344,6 +344,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `FDIV` | [math/float.md](math/float.md) |  |
 | `FILE` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `FIRE` | [asm/kickassembler.md](asm/kickassembler.md) |  |
+| `FLD` | [effects/line-crunch.md](effects/line-crunch.md) |  |
 | `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, display-modes/file-formats.md, display-modes/afli.md, display-modes/hcb.md |
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FNDLIN` | [basic/routines.md](basic/routines.md) |  |
@@ -493,7 +494,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SPOT` | [tools/graphics-converters.md](tools/graphics-converters.md) |  |
 | `SQR` | [basic/routines.md](basic/routines.md) | math/float.md, basic/functions.md |
 | `SRE` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
-| `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md, optimization/self-modifying-code.md, optimization/speedcode.md, display-modes/nufli.md |
+| `STA` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/speed.md, effects/line-crunch.md, optimization/self-modifying-code.md, optimization/speedcode.md |
 | `STEP` | [basic/keywords.md](basic/keywords.md) |  |
 | `STOP` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/registers.md, io/keyboard-with-joysticks.md, charset/keyboard-matrix.md, basic/keywords.md |
 | `STR` | [basic/functions.md](basic/functions.md) |  |
@@ -523,6 +524,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `VAL` | [basic/functions.md](basic/functions.md) |  |
 | `VECTOR` | [kernal/registers.md](kernal/registers.md) | kernal/time-irq.md |
 | `VERIFY` | [basic/keywords.md](basic/keywords.md) |  |
+| `VSP` | [concepts/good-to-know.md](concepts/good-to-know.md) |  |
 | `WAIT` | [basic/keywords.md](basic/keywords.md) |  |
 | `XAA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `XFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |

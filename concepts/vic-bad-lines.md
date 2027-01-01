@@ -33,6 +33,8 @@ On every eighth line of the picture, the VIC-II stops the CPU to read the next r
 | no bad lines, but sprites and raster bars | display off in line 48, on again from line 49 | [../effects/no-bad-lines.md](../effects/no-bad-lines.md) |
 | no bad lines, nothing to show | display off all the time; the border then covers sprites too | [../vic/timing.md](../vic/timing.md) |
 | move the screen down | keep YSCROLL different from the line number | [../effects/fld.md](../effects/fld.md) |
+| move a picture up | end the bad line in its first cycles: the row goes away | [../effects/line-crunch.md](../effects/line-crunch.md) |
+| move a picture sideways | begin a bad line in the middle of a line | [../effects/dma-delay.md](../effects/dma-delay.md) |
 | new colors on every line | make every line a bad line | [../display-modes/fli.md](../display-modes/fli.md) |
 | free time beside the picture | work in lines 248–311 and 0–47 | [../irq/raster-interrupt.md](../irq/raster-interrupt.md) |
 
