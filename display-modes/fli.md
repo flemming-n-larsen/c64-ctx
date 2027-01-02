@@ -26,7 +26,7 @@ A normal bitmap gets new colors once in eight lines. FLI makes the VIC-II read t
 | lines 197–199 | Repeat the colors of line 196: raster lines 248–250 are past the last possible bad line, 247 |
 
 - In columns 0–2 the picture shows the matrix value `$FF`. Bit pair `11` gets its color there from the next opcode; see [fli-background.md](fli-background.md).
-- Give those three columns a fixed look, or cover them.
+- Give those three columns a fixed look, or cover them: [fli-full-width.md](fli-full-width.md) shows the picture there with one sprite.
 
 ## pictures
 ![Colored stripes that change on every line, with a gray strip at the left](../images/fli.png)
