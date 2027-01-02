@@ -2,7 +2,7 @@
 type: reference
 domain: io
 granularity: recipe
-verified: source
+verified: vice
 summary: "PRG, P00, T64, TAP and other files byte by byte, and a program that converts between them."
 keywords: [PRG, P00, T64, TAP, G64, file format, tape image, convert]
 ---
@@ -132,6 +132,8 @@ def tape_byte(value):
     return bytes([LONG, MEDIUM]) + b''.join(bytes([MEDIUM, SHORT] if bit else [SHORT, MEDIUM]) for bit in bits)
 ```
 
+The files were made from this program: [../examples/io/file-formats.asm](../examples/io/file-formats.asm). It is small, and it checks that every byte of it has arrived.
+
 ## constraints
 - The program reads only what the KERNAL wrote on a tape. Turbo loaders have their own pulses, and each has its own.
 - It reads the first copy of each block, and stops if a byte or the sum is wrong. It does not repair a bad tape with the second copy.
@@ -139,7 +141,8 @@ def tape_byte(value):
 
 ## verification
 - Covers: P00, T64 and TAP as the Python program writes them, in VICE 3.11 x64sc. G64 is from the manual of VICE and is not tested here.
-- A program with 256 random bytes checks its own sum and the address of its end. It was started from the PRG, the P00, the T64 and the TAP, and was right each time. The TAP was loaded by the KERNAL, pulse by pulse.
+- A program with 256 random bytes checks its own sum and the address of its end. `scripts/test-vice.ps1` starts it from the PRG, the P00, the T64 and the TAP, and it is right each time. The KERNAL loads the TAP, pulse by pulse.
+- A T64 with one wrong byte fails the test, as it should.
 - The program reads its own three files back, and gets the same PRG each time.
 
 ## links
@@ -148,6 +151,6 @@ def tape_byte(value):
 - loaders, with their own way of using the disk: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 
 ## sources
-- measurement: the files of the program on this page, started in VICE
+- measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the example of this page
 - P00, T64, TAP and G64: [VICE manual, chapter 17](https://vice-emu.sourceforge.io/vice_17.html)
 - what the KERNAL writes: c64-wiki.com, [Datassette Encoding](https://www.c64-wiki.com/wiki/Datassette_Encoding)

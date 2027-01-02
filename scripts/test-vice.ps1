@@ -32,6 +32,8 @@ every listed picture has been seen; a picture that is not listed fails.
 `disk: name.d64` is for a source that makes a disk image of that name: the image is put in drive 8,
 and its first program is loaded and run. `insert: name.d64` stands under a label: when the program gets
 there, this other image from the same source takes the place of the disk in the drive.
+`also: name.tap name.t64` runs the block again from each of these files, which hold the same program and
+stand in the folder of the example.
 
 `cartridge: 8` starts the block as a cartridge instead of a program: 8 KB from $8000. `16` is 16 KB
 from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000. `cartridge: name.crt` is for a source that
@@ -98,7 +100,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Inserts = @(); Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Inserts = @(); Files = @(''); Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -111,6 +113,7 @@ function Get-Directives($Block) {
             if ($matches[2]) { $spec.Sids = $matches[2] -split ',' }
             continue
         }
+        if ($directive -match '^also:((?:\s+[\w-]+\.(?:p00|t64|tap))+)$') { $spec.Files += -split $matches[1]; continue }
         if ($directive -eq 'disk: empty') { $spec.Disk = $true; continue }
         if ($directive -match '^disk:\s*([\w-]+\.d64)$') { $spec.Disk = $matches[1]; continue }
         if ($directive -match '^insert:\s*([\w-]+\.d64)$') {
@@ -189,8 +192,9 @@ try {
             if ($line -match '^al C:([0-9a-fA-F]+) \.(\w+)$') { $addressOf[$matches[2]] = [Convert]::ToInt32($matches[1], 16) }
         }
 
-        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) { foreach ($sid in $spec.Sids) {
+        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) { foreach ($sid in $spec.Sids) { foreach ($file in $spec.Files) {
             $shown = if ($spec.Sids.Count -gt 1) { "$standard SID $sid" } else { $standard }
+            if ($file) { $shown += " $file"; $start = @('-autostart', (Join-Path $block.Folder $file)) }
             $claims = @($spec.Claims | Where-Object { $_.Standard -eq $standard })
             $image = $spec.Images["$standard$sid"] ?? $spec.Images[$standard]
             $labels = @(@($claims | ForEach-Object { $_.Label }) + @(if ($image) { $image.Label }) + @($spec.Inserts | ForEach-Object { $_.Label }) | Sort-Object -Unique)
@@ -198,7 +202,7 @@ try {
             if ($missing) { throw "$($block.File):$($block.Line): no such label: $($missing -join ', ')" }
 
             $commands = Join-Path $dir "$standard$sid.mon"
-            $log = Join-Path $dir "$standard$sid.log"
+            $log = Join-Path $dir "$standard$sid$file.log"
             $picture = Join-Path $dir "$standard$sid.png"
             Set-Content -LiteralPath $commands -Value @(
                 $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
@@ -274,7 +278,7 @@ try {
                     Write-Host "FAIL $($claim.Where)  $($claim.Label) ${shown}: claimed $expected hits>=$($claim.MinHits), measured $actual hits=$($observed.Count)" -ForegroundColor Red
                 }
             }
-        } }
+        } } }
     }
 }
 finally {
