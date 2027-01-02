@@ -177,7 +177,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D418` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/filter-sweep.md, sid/play-note.md |
 | `$D419` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
 | `$D41A` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
-| `$D41B` | [sid/registers.md](sid/registers.md) | sid/waveforms.md, sid/model-detect.md, sid/samples-8bit.md, music/sound-effects.md |
+| `$D41B` | [sid/registers.md](sid/registers.md) | sid/noise.md, sid/waveforms.md, sid/model-detect.md, sid/samples-8bit.md |
 | `$D41C` | [sid/registers.md](sid/registers.md) | memory/map.md |
 | `$D420` | [sid/registers.md](sid/registers.md) | memory/map.md, music/sid-file-format.md |
 | `$D4E7` | [sid/frequency-table.md](sid/frequency-table.md) |  |
@@ -530,6 +530,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `TAN` | [math/float.md](math/float.md) | basic/functions.md |
 | `TAX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
 | `TAY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `TEST` | [sid/noise.md](sid/noise.md) | concepts/good-to-know.md |
 | `THEN` | [basic/keywords.md](basic/keywords.md) |  |
 | `TKSA` | [kernal/serial-bus.md](kernal/serial-bus.md) | kernal/registers.md |
 | `TSX` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |

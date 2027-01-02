@@ -196,6 +196,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [sid/filter-sweep.md](sid/filter-sweep.md) | The filter: set the cutoff, move it, and what the numbers mean on each SID model. | filter, cutoff, resonance, low-pass, band-pass, high-pass, sweep, filter sweep |
 | [sid/frequency-table.md](sid/frequency-table.md) | Note tables for PAL and NTSC, the formula, and code that picks the right one. | frequency table, notes, PAL notes, NTSC notes, A440, pitch |
 | [sid/model-detect.md](sid/model-detect.md) | Find out in 34 bytes if the SID is a 6581 or an 8580. | SID detection, 6581, 8580, SID model, OSC3, model detect |
+| [sid/noise.md](sid/noise.md) | How the SID makes noise: a shift register of 23 bits, how to restart it, and what silences it. | SID noise, shift register, LFSR, TEST bit, OSC3, drums, silent noise, noise |
 | [sid/play-note.md](sid/play-note.md) | Start and end a note on any voice, with sounds from a table. | play note, GATE, chord, sound table, instrument |
 | [sid/registers.md](sid/registers.md) | All 29 SID registers, their bits, and what can be read back. | SID registers, 6581, 8580, control register, D418, registers |
 | [sid/samples-8bit.md](sid/samples-8bit.md) | Play 8-bit samples on one SID voice, 7819 per second on PAL, with a picture and a tune. | 8-bit samples, digi, PCM, TEST bit, triangle, oscillator, NMI, jitter, samples 8bit |

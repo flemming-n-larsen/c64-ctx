@@ -23,6 +23,7 @@ For complete tunes and players, go to [music](../music/README.md).
 | topic | page | what you get |
 |---|---|---|
 | Waveforms, ring modulation, sync, mixed waveforms | [waveforms.md](waveforms.md) | Pictures from both SID models |
+| Noise | [noise.md](noise.md) | The row of values calculated, and what stops it |
 | Attack, decay, sustain, release | [envelope.md](envelope.md) | All times in cycles and ms |
 | Filter | [filter-sweep.md](filter-sweep.md) | Cutoff in Hz on both models, sweep |
 

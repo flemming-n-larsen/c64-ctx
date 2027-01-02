@@ -224,7 +224,7 @@ The makers of the older programs for the C64 are named in the tables in `tools/`
 - Site: https://codebase64.net/
 - License: CC Attribution-NonCommercial-Share Alike 4.0 International
   (https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- Contributors: many. The authors named on the articles used here are Achim,
+- Contributors: many. The authors named on the articles used here are Achim, Asger Alstrup,
   Bitbreaker, Cadaver, Compyx, Conrad, Cruzer, Decomp, EternityForest, FTC,
   Gordian, JackAsser, Johan Forslöf (doynax), Krill, lft, MagerValp, mixer,
   Monte Carlos, Ninja, Oswald, Richard Bayliss, Sokrates, SounDemon,

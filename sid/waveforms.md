@@ -92,7 +92,7 @@ sample: {
 ## constraints
 - A tune that uses mixed waveforms sounds different on the other SID. Test it with both: `-sidenginemodel 256` and `257` in VICE.
 - Ring modulation and sync need a frequency in the voice before. That voice MAY be silent.
-- Noise MUST NOT be mixed with another waveform. The manual advises against it.
+- Noise MUST NOT be mixed with another waveform. It can fall silent for good: see [noise.md](noise.md).
 - `$D41B` only shows voice 3. The other two voices cannot be read.
 - Both pictures show one kind of chip as VICE simulates it. Mixed waveforms on your own SID can look different.
 

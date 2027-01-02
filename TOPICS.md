@@ -44,7 +44,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Samples with 8 bits on NTSC or with many sprites | lines of 65 cycles; an NMI that stays clear of 8 sprites | [sid/samples-8bit.md](sid/samples-8bit.md) |
 | More than 16 levels from `$D418` | whether its upper bits, for the filter, give levels between the 16, on both SID models | [sid/digi-samples.md](sid/digi-samples.md) |
 | Song formats of music editors | how a tune is stored in the files of SID Factory II, SID-Wizard and others, for a converter; GoatTracker is in [music/goattracker.md](music/goattracker.md) | [tools/music-editors.md](tools/music-editors.md) |
-| How the noise of the SID works | its shift register of 23 bits: when it repeats, and how TEST starts it again | [sid/waveforms.md](sid/waveforms.md) |
 
 ## Hardware
 | topic | what a tested page would show | where to start |

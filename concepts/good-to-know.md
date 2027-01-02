@@ -86,6 +86,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | `DEC $01` switches from `$35` to `$34`, and `INC $01` back: 5 cycles, and no register is used. Good for writing to the RAM under the I/O chips. | [../io/processor-port.md](../io/processor-port.md) |
 | `$02A7`–`$02FF` and, without a tape recorder, `$033C`–`$03FB` are free. Each can hold one or more sprites in the first VIC bank. | [../memory/map.md](../memory/map.md) |
 | Without a cartridge, a read of `$DE00` gives the byte the VIC-II reads in the same cycle. | [../memory/map.md](../memory/map.md) |
+| Noise mixed with another waveform can silence the noise of that voice for good. Only a long TEST brings it back: 3 frames on a 6581 in VICE, and up to 10 seconds on an 8580. | [../sid/noise.md](../sid/noise.md) |
 | Hard restart needs two frames, and you must write GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
 | Filter cutoff 0 is nearly silent on an 8580, but lets 360 Hz through on a 6581. The same value is another frequency on each. | [../sid/filter-sweep.md](../sid/filter-sweep.md) |
 | Samples on an 8580 are 5 times louder when the three voices stand still with control `$49` and sustain 15. | [../sid/digi-samples.md](../sid/digi-samples.md) |
