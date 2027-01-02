@@ -30,6 +30,7 @@ For complete tunes and players, go to [music](../music/README.md).
 ### More
 | topic | page | what you get |
 |---|---|---|
+| Samples with about 6 bits | [samples-volume-table.md](samples-volume-table.md) | All 256 values of `$D418` and a table; make one for your own SID |
 | Samples with 4 bits | [digi-samples.md](digi-samples.md) | 8000 per second through the volume, on both models |
 | Samples with 8 bits | [samples-8bit.md](samples-8bit.md) | 7819 per second on one voice, with a tune on the other two |
 | 6581 or 8580? | [model-detect.md](model-detect.md) | 34 bytes |

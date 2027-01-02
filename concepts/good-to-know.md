@@ -89,6 +89,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Noise mixed with another waveform can silence the noise of that voice for good. Only a long TEST brings it back: 3 frames on a 6581 in VICE, and up to 10 seconds on an 8580. | [../sid/noise.md](../sid/noise.md) |
 | Hard restart needs two frames, and you must write GATE before the envelope. In the usual order a note with attack 0 can still come 33 ms late. | [../music/hard-restart.md](../music/hard-restart.md) |
 | Filter cutoff 0 is nearly silent on an 8580, but lets 360 Hz through on a 6581. The same value is another frequency on each. | [../sid/filter-sweep.md](../sid/filter-sweep.md) |
+| `$D418` gives more than 16 levels: with two voices through the filter, its upper bits make samples as good as about 6 bits. | [../sid/samples-volume-table.md](../sid/samples-volume-table.md) |
 | Samples on an 8580 are 5 times louder when the three voices stand still with control `$49` and sustain 15. | [../sid/digi-samples.md](../sid/digi-samples.md) |
 | A new disk in the drive has another ID, and every read fails with error 11 until the drive has made a search, job `$B0`. | [../effects/two-disks.md](../effects/two-disks.md) |
 | Calculate the music some frames ahead and put the SID values in a queue: then the effect only has to leave 193 cycles per frame, the same each time. | [../music/tight-time.md](../music/tight-time.md) |

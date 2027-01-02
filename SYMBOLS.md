@@ -178,7 +178,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D415` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md |
 | `$D416` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md |
 | `$D417` | [sid/registers.md](sid/registers.md) | sid/filter-sweep.md |
-| `$D418` | [sid/registers.md](sid/registers.md) | sid/digi-samples.md, sid/filter-sweep.md, sid/play-note.md |
+| `$D418` | [sid/samples-volume-table.md](sid/samples-volume-table.md) | sid/registers.md, sid/digi-samples.md, sid/filter-sweep.md, sid/play-note.md |
 | `$D419` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
 | `$D41A` | [sid/registers.md](sid/registers.md) | io/mouse-1351.md |
 | `$D41B` | [sid/registers.md](sid/registers.md) | sid/noise.md, sid/waveforms.md, sid/model-detect.md, sid/samples-8bit.md |

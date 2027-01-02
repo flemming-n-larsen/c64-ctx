@@ -90,6 +90,7 @@ half: .byte 0
 - A copy that never finds the end of the sample fails the test, as it should.
 
 ## links
+- about 6 bits through the same register, with a table: [samples-volume-table.md](samples-volume-table.md)
 - samples with 8 bits on one voice, and how to turn a WAV file into samples: [samples-8bit.md](samples-8bit.md)
 - registers: [registers.md](registers.md)
 - NMI: [../irq/nmi.md](../irq/nmi.md)
