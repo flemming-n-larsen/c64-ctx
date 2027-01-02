@@ -187,7 +187,7 @@ syntax summaries in our own words. Respective upstream sources:
 | SounDemon | Samples with 8 bits on one SID voice, from Vandalism News 50 | [forum.midibox.org](https://forum.midibox.org/t/combined-waveforms-with-noise-uses-for-waveform-fragments/13019) |
 | Jon Woods (Kodiak) | Graphics that use luma; games in ECM | [kodiak64.co.uk](https://kodiak64.co.uk/) |
 | Piotr Fusik | RECOIL: how more than 100 picture formats are stored (MIT) | [recoil.sourceforge.net](https://recoil.sourceforge.net/), [sourceforge.net](https://sourceforge.net/p/recoil/code/) |
-| The writers of C64-Wiki | Graphics modes, NUFLI, comparison of IRQ loaders (GFDL) | [www.c64-wiki.com](https://www.c64-wiki.com/) |
+| The writers of C64-Wiki | Graphics modes, PAL and NTSC, NUFLI, comparison of IRQ loaders (GFDL) | [www.c64-wiki.com](https://www.c64-wiki.com/) |
 | The writers of the NESdev Wiki | Unofficial opcodes, and how to save cycles on a 6502 | [www.nesdev.org](https://www.nesdev.org/wiki/) |
 | The VICE team | Test programs and notes from real machines | [svn.code.sf.net](https://svn.code.sf.net/p/vice-emu/code/testprogs/) |
 | The High Voltage SID Collection | The tunes' home, and the description of the SID file | [www.hvsc.c64.org](https://www.hvsc.c64.org/) |
@@ -222,7 +222,7 @@ The makers of the older programs for the C64 are named in the tables in `tools/`
 - License: CC Attribution-NonCommercial-Share Alike 4.0 International
   (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Contributors: many. The authors named on the articles used here are Achim,
-  Bitbreaker, Cadaver, Compyx, Conrad, Cruzer, EternityForest, FTC,
+  Bitbreaker, Cadaver, Compyx, Conrad, Cruzer, Decomp, EternityForest, FTC,
   Gordian, JackAsser, Johan Forslöf (doynax), Krill, lft, MagerValp, mixer,
   Monte Carlos, Ninja, Oswald, Richard Bayliss, Sokrates, SounDemon,
   Sven Goldt and Marko Mäkelä, Ullrich von Bassewitz, Veikko Sariola, Verz,

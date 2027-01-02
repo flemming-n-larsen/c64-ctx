@@ -6,6 +6,8 @@ Goal: one place for what is known about programming the original C64, for people
 
 Order: first the pages (section 1), then the move (section 4), then the web site (section 2), and last the test on a real C64 (section 3) and telling the scene.
 
+Topics before the move: games, sound and graphics (GoatTracker, 3D, gray dots), and disk and hardware (known loaders, drive as a second CPU, file formats, REU, large cartridges). NTSC versions and the narrow topics come after the move.
+
 ## 1. Content
 
 **Self-contained:** everything important stands in the repository, with credit to the public pages behind it. Known gaps: the subjects in [TOPICS.md](TOPICS.md).
