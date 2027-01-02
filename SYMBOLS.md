@@ -102,7 +102,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$01DE` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01F0` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, optimization/secret-opcodes.md, cpu/6502/instruction-set.md |
+| `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, drive/gcr.md, optimization/secret-opcodes.md |
 | `$D000` | [io/vic-ii.md](io/vic-ii.md) | io/reu.md, memory/map.md, tasks/custom-charset.md, concepts/cartridge-modes.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md |
 | `$D002` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -295,7 +295,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `ASR` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `ATLAS` | [effects/multi-part.md](effects/multi-part.md) |  |
 | `ATMDS` | [tools/music-editors.md](tools/music-editors.md) |  |
-| `ATN` | [math/float.md](math/float.md) | basic/functions.md, concepts/good-to-know.md |
+| `ATN` | [math/float.md](math/float.md) | drive/transfer-methods.md, basic/functions.md, concepts/good-to-know.md |
 | `BALLOON` | [examples/kickassembler-sprite.md](examples/kickassembler-sprite.md) |  |
 | `BCC` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md |
 | `BCS` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md |
