@@ -37,9 +37,9 @@ Frames from the start of a part until the next one is in memory, for [../effects
 | this is loaded | blocks | tracks 1 and 2: by name | by place | tracks 17 and 16: by name | by place |
 |---|---:|---:|---:|---:|---:|
 | part 2 | 7 | 151 | 79 | 99 | 79 |
-| part 3 and the picture | 4 + 9 | 335–339 | 234 | 237–287 | 226–227 |
-| part 4 | 2 | 145–146 | 36–84 | 60–103 | 83–84 |
-| part 1 | 2 | 98–146 | 84 | 101 | 81 |
+| part 3 and the picture | 4 + 9 | 298–302 | 196 | 200–250 | 189 |
+| part 4 | 2 | 96–105 | 36–80 | 59–100 | 29–80 |
+| part 1 | 2 | 146 | 84 | 101 | 81 |
 
 By place, it makes little difference for this demo whether the files are close to track 18.
 

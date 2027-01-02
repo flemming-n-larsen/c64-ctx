@@ -12,6 +12,7 @@ Large letters, a plasma, a picture and a last page of text follow each other, an
 
 ## facts
 - A small base stays in memory: loader, unpacker, music, interrupt, fade and script. Everything else comes and goes.
+- The picture is packed and is [unpacked while it loads](../drive/load-unpack.md). It never needs room for the packed file, and is ready 37 frames sooner than with unpacking afterwards.
 - There are two places for the code of the parts, `$2000` and `$3000`. One part runs in the first place while the next one is loaded into the second. Then they change roles.
 - Every part begins with the same three jumps: set up, once per frame, and leave. The base needs to know nothing else about a part.
 - The script shows a part for a fixed time, but waits longer if the next one is not in memory yet. A slow disk makes a part longer, and the change stays clean.
@@ -25,29 +26,41 @@ Frames after the start of a part, in eight runs that began with the disk in diff
 | while this part runs | its cycles per frame | this is loaded | disk blocks | files on tracks 1 and 2 | on tracks 17 and 16 |
 |---|---:|---|---:|---:|---:|
 | 1, letters | 7,900 | part 2 | 7 | 151 | 99 |
-| 2, plasma | 10,500 | part 3 and the packed picture | 4 + 9 | 335–339 | 237–287 |
-| 3, picture | 2,700 | part 4 | 2 | 145–146 | 60–103 |
-| 4, text | 7,100 | part 1 | 2 | 98–146 | 101 |
+| 2, plasma | 10,500 | part 3 and the packed picture | 4 + 9 | 298–302 | 200–250 |
+| 3, picture | 2,700 | part 4 | 2 | 96–105 | 59–100 |
+| 4, text | 7,100 | part 1 | 2 | 146 | 101 |
 
 - The directory is on track 18, and the loader reads it for each file. Files close to it are found sooner. Kick Assembler fills the disk from track 1. With track and sector in place of the names, this way is saved: [../drive/direct-load.md](../drive/direct-load.md) has the numbers for this demo.
 - A small file is not much faster than a large one when the drive has had a pause: the two blocks of part 4 need about as long as the nine blocks of the picture that follow directly after part 3.
 
+### Is it worth packing the parts too?
+The parts are not packed here, so that one call of Kick Assembler makes the disk. In a copy they were packed with ZX0 first:
+
+| part | bytes | packed | blocks | packed | ready after, files on tracks 1 and 2 |
+|---|---:|---:|---:|---:|---|
+| 1 | 317 | 207 | 2 | 1 | 141 frames instead of 146 |
+| 2 | 1,536 | 346 | 7 | 2 | 98 instead of 151 |
+| 3, with the picture | 1,009 | 733 | 4 | 3 | 339 instead of 298–302 |
+| 4 | 421 | 330 | 2 | 2 | 96 instead of 96–105 |
+
+Only part 2, with its tables, gets much smaller, and only there it pays. For a small file the time goes to finding it, and a change in the files also changes where the disk is when the next one is asked for.
+
 ### The same demo, loaded in a black pause
 | before | black screen |
 |---|---:|
-| part 2 | 3.5 s |
-| part 3, with the picture | 7.4 s |
+| part 2 | 3.7 s |
+| part 3, with the picture | 7.1 s |
 | part 4 | 2.6 s |
 
 ### Memory
 | address | what |
 |---|---|
+| `$0200`–`$02FD` | one block of a packed file |
 | `$0400` | screen of parts 1, 2 and 4 |
-| `$0801`–`$11FF` | the base |
+| `$0801`–`$12C0` | the base |
 | `$2000`–`$2FFF` | parts 1 and 3 |
 | `$3000`–`$3FFF` | parts 2 and 4 |
 | `$5000`–`$7FFF` | the picture of part 3, its colors and its sprite; empty or being filled in all other parts |
-| `$8000` | a packed file, until it is unpacked |
 
 ### What a part may do
 | | |
@@ -88,8 +101,7 @@ again:
     jsr $2000 + LEAVE
     Start($3000)
     Load(name3)
-    Load(name_picture)
-    Unpack(COLORS)
+    LoadPacked(name_picture, COLORS)
     Until(450)
     jsr $3000 + LEAVE
 ```
@@ -144,7 +156,8 @@ To add a part, give it a segment, a name, a line in `.disk`, and the lines in th
 ## verification
 - Covers: one whole round of the demo and the start of the next one, from its own disk, on PAL in VICE with a 1541. Real hardware and NTSC have not been run.
 - The program compares the number of calls to the music with the number of frames that a CIA timer has counted. It also checks that the next part was in memory before each part had been shown for its time.
-- Eight runs began with the disk in different positions, and all passed. The cycle counter of VICE gave the times. For the last column of the table, the same files were put on tracks 17 and 16 by a script.
+- Eight runs began with the disk in different positions, and all passed. The program counted the frames, and the cycle counter of VICE gave the seconds of the pause. For the last column of the table, the same files were put on tracks 17 and 16 by a script.
+- The packed parts were measured with a copy, in six runs. Both ways passed the test of the program.
 - The pause was measured with a copy that loads after `LEAVE`.
 - The pictures are not compared, because they change all the time.
 - `scripts/test-vice.ps1` builds the disk, starts it with `LOAD"*",8,1`, and runs it. It only reaches `passed:` when no frame was lost and every part was ready in time. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
@@ -155,6 +168,7 @@ To add a part, give it a segment, a name, a line in `.disk`, and the lines in th
 - the same demo on two disks: [two-disks.md](two-disks.md)
 - the loader: [../drive/irq-loader.md](../drive/irq-loader.md)
 - fades: [../colors/luma-clusters.md](../colors/luma-clusters.md)
+- unpack while it loads: [../drive/load-unpack.md](../drive/load-unpack.md)
 - segments in Kick Assembler: [../asm/kickassembler.md](../asm/kickassembler.md)
 
 ## sources

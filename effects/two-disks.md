@@ -53,8 +53,7 @@ Asking, in the script:
 
 ```kickass excerpt
     Ask("2", name3)             // part 3 is only on disk 2
-    Load(name_picture)
-    Unpack(COLORS)
+    LoadPacked(name_picture, COLORS)
     jsr $4000 + LEAVE
 ```
 

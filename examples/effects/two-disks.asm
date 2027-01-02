@@ -36,8 +36,7 @@ again:
     Until(300)
     jsr $3000 + LEAVE
     Ask("2", name3)             // part 3 is only on disk 2
-    Load(name_picture)
-    Unpack(COLORS)
+    LoadPacked(name_picture, COLORS)
     jsr $4000 + LEAVE
     Start($2000)
     Load(name4)

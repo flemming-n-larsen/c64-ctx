@@ -6,7 +6,6 @@
 .const DISTANCE = 18            // sectors apart, for an interrupt that takes about 10,500 cycles
 
 .const SCREEN  = $0400
-.const PACKED  = $8000          // a packed file waits here until it is unpacked
 .const COLORS  = $5800          // the picture of part 3, in VIC bank 1
 .const SCREEN2 = $5c00
 .const KEEP    = $5400          // its screen, while the real one is still black
@@ -20,7 +19,7 @@
 .segmentdef Part2 [start=$3000] // one part runs while the next one is loaded into the other place
 .segmentdef Part3 [start=$2000]
 .segmentdef Part4 [start=$3000]
-.segmentdef Picture [start=PACKED]
+.segmentdef Picture [start=$8000] // packed: its address is not used
 
 #if !TWO_DISKS                  // two-disks.asm has its own disks and script
 .disk [filename="multi-part.d64", name="C64 ATLAS", id="01", interleave=DISTANCE] {
@@ -40,8 +39,7 @@
 .segment Base
 BasicUpstart2(start)
 * = $0810
-#import "../drive/loader.asm"
-#import "../algorithms/unzx0.asm"
+#import "../drive/stream.asm"    // the loader, and the unpacker that works while it loads
 
 // ---- the script: the whole demo, read from top to bottom ----
 #if !TWO_DISKS
@@ -56,8 +54,7 @@ again:
     jsr $2000 + LEAVE
     Start($3000)
     Load(name3)
-    Load(name_picture)
-    Unpack(COLORS)
+    LoadPacked(name_picture, COLORS)
     Until(450)
     jsr $3000 + LEAVE
     Start($2000)
@@ -78,16 +75,15 @@ again:
     jsr loader.load
     bcs *                       // not found, or not readable
 }
-.macro Unpack(to) {
-    lda #<PACKED
-    sta zx0.from
-    lda #>PACKED
-    sta zx0.from+1
+.macro LoadPacked(name, to) {   // unpack it while it loads
     lda #<to
-    sta zx0.to
+    sta stream.target
     lda #>to
-    sta zx0.to+1
-    jsr zx0.unzx0
+    sta stream.target+1
+    ldx #<name
+    ldy #>name
+    jsr stream.load
+    bcs *
 }
 .macro Start(part) {
     lda #0                      // no part: only the music goes on
