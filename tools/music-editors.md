@@ -26,7 +26,7 @@ Programs for writing SID music, on a PC and on the C64 itself. There are also to
 ## lookup — on the C64
 | tool | by | newest seen | CSDb |
 |---|---|---|---|
-| SID-Wizard 1.97 | Hermit | 2026-06-24 | [262561](https://csdb.dk/release/?id=262561) |
+| SID-Wizard 1.97 ([song file](../music/sid-wizard.md)) | Hermit | 2026-06-24 | [262561](https://csdb.dk/release/?id=262561) |
 | [defMON](https://defmon.vandervecken.com/) V20201008 | Hack n' Trade | 2020-10-08 | [196474](https://csdb.dk/release/?id=196474) |
 | [SDI (SID Duzz' It)](https://sourceforge.net/projects/sidduzzit/) V2.1.7 | SHAPE | 2014-10-12 | [133692](https://csdb.dk/release/?id=133692) |
 | JCH Editor V3.04 | JCH / Vibrants | 1991 | [14037](https://csdb.dk/release/?id=14037) |

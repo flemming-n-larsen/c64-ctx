@@ -485,6 +485,19 @@ foreach ($row in Get-TableRows $page) {
 Test-Complete $page 'block' $blocks.Keys $seen
 Test-Value $page 1 'number of sequence bytes' $n @($ranges).Count
 
+# --- SID-Wizard song file --------------------------------------------------------------
+$page = 'music/sid-wizard.md'
+$wizard = '60b50d9f31bd77de24402a89855b93c55901dc16'
+$file = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "c64-ctx/swm-$($wizard.Substring(0, 8))-SWM-spec.src"
+if (-not (Test-Path -LiteralPath $file)) {
+    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/anarkiwi/sid-wizard/$wizard/native/sources/SWM-spec.src" -OutFile $file
+}
+$positions = @{}
+foreach ($match in [regex]::Matches((Get-Content -LiteralPath $file -Raw), '(?m)^(\w+)\s*=\s*(\d+)')) { $positions[$match.Groups[1].Value] = '$' + ([int]$match.Groups[2].Value).ToString('X2') }
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -match 'header$' -and $row.Cells[1] -cmatch '^[A-Z_]+$') { Test-Value $page $row.Line $row.Cells[1] $row.Cells[0] $positions[$row.Cells[1]] }
+}
+
 # --- markers --------------------------------------------------------------------------
 $marked = 0
 foreach ($file in Get-CorpusMarkdownFiles $repoRoot) {

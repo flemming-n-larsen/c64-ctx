@@ -81,6 +81,8 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `github.com/spartaomg/SPOT` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/spartaomg/Sparkle2` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/micheldebree/retropixels` | `primary` | The tool's own project: authority on that tool only. |
+| `github.com/anarkiwi/sid-wizard` | `primary` | Copy of Hermit's source code and manual for SID-Wizard: authority on that tool only. |
+| `github.com/anarkiwi/pysidwizard` | `check` | Independent description of the same song format. |
 | `github.com/Chordian/sidfactory2` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/tildearrow/furnace` | `primary` | The tool's own project: authority on that tool only. |
 | `github.com/cadaver/siddump` | `primary` | The tool's own project: authority on that tool only. |
