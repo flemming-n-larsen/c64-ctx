@@ -56,8 +56,18 @@ In a packed Koala file, a repeated byte is stored as three bytes: `$FE`, the val
 | FLI with one background | `.flm` | 17,410 | the same, background `$4381` |
 | FLI with a background per line | `.bml` | 17,474 | backgrounds `$0002`, color RAM `$0102`, screens `$0502`, bitmap `$2502` |
 | Hires FLI | `.afl` | 16,385 | screens `$0002`, bitmap `$2002`; see [afli.md](afli.md) |
+| Big FLI, 400 lines | `b` in the third byte | 33,795 | color RAM `$0003`, screens `$0403` and `$4403`, bitmaps `$2403` and `$6403`. In the lower half everything is moved 24 cells; see [fli-400.md](fli-400.md) |
 | Multicolor interlace | `.mci` | 19,434 | screens `$0002` and `$4402`, bitmaps `$0402` and `$2402`, color RAM `$4802`, background `$03EA`; see [interlace.md](interlace.md) |
 | Hires interlace | `.hle` | 32,770 | bitmaps `$0002` and `$6002`, screens `$2002` and `$4002` |
+
+## lookup — pictures and logos with four fixed colors
+Each dot is two bits, as in a multicolor picture, but the four colors are the same everywhere. The shapes lie cell by cell, 40 cells in a row. In `.ile` and `.mle` the second set is moved one pixel to the right and shown in turn with the first, as in [text-interlace.md](text-interlace.md).
+
+| format | size | pixels | first set | second set | colors for `00`, `01`, `10`, `11` |
+|---|---:|---|---:|---:|---|
+| `.cle` | 8,194 | 320 × 200 | `$0002` | — | `$1F44`, `$1F42` high half, `$1F42` low half, `$1F43` |
+| `.ile` | 4,098 | 320 × 48 | `$0802` | `$0002` | `$0FFE`, `$0FFF`, `$1000`, `$1001` |
+| `.mle` | 4,098 | 320 × 56, at most 256 cells | `$0802` | `$0002` | not in the file. RECOIL shows black, brown, orange, green |
 
 For files of UFLI, NUFLI, MUFLI and other modes with sprites, see their pages in [README.md](README.md).
 

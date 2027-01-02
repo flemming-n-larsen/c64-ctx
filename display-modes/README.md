@@ -17,6 +17,7 @@ The price is time. In many of these modes the CPU has no time for anything else 
 |---|---|---|
 | FLI: a new `$D018` on every line | [fli.md](fli.md) | How every line becomes a bad line; 8 screen matrices; the FLI bug |
 | FLI in all 40 columns | [fli-full-width.md](fli-full-width.md) | One sprite covers the FLI bug and shows the picture there |
+| Big FLI: 400 lines that scroll | [fli-400.md](fli-400.md) | Two FLI pictures in two VIC banks, seen as one |
 | AFLI: hires FLI | [afli.md](afli.md) | Two new colors in every 8 × 1 pixels |
 | FLI with a new background on every line; color of the FLI bug | [fli-background.md](fli-background.md) | `$D021`, `$D018` and `$D011` in 23 cycles |
 | HCB: half char bitmap | [hcb.md](hcb.md) | Four new colors in every 4 × 4 pixels; color RAM rewritten every four lines |

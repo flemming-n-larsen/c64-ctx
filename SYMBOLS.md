@@ -16,7 +16,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$0000` | [memory/hidden-ram.md](memory/hidden-ram.md) | memory/map.md, memory/symbols.md, charset/chargen-primary.md, io/cia2.md |
 | `$0001` | [memory/hidden-ram.md](memory/hidden-ram.md) | memory/map.md, memory/symbols.md, memory/zero-page.md |
 | `$0002` | [memory/zero-page.md](memory/zero-page.md) | display-modes/eci.md, display-modes/afli.md, display-modes/nufli.md, display-modes/ufli.md |
-| `$0003` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md |
+| `$0003` | [memory/symbols.md](memory/symbols.md) | memory/zero-page.md, display-modes/file-formats.md |
 | `$0005` | [memory/symbols.md](memory/symbols.md) |  |
 | `$0007` | [memory/symbols.md](memory/symbols.md) |  |
 | `$0012` | [cpu/6502/addressing-modes.md](cpu/6502/addressing-modes.md) | display-modes/ifli.md |
@@ -127,7 +127,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$D015` | [io/vic-ii.md](io/vic-ii.md) | sprites/cost.md, sprites/display.md, concepts/good-to-know.md |
 | `$D016` | [io/vic-ii.md](io/vic-ii.md) | irq/screen-split.md, effects/demo.md, effects/dycp.md, sprites/open-sides-over-text.md |
 | `$D017` | [io/vic-ii.md](io/vic-ii.md) | effects/dysp.md, sprites/layers.md, sprites/display.md |
-| `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mufli.md, irq/screen-split.md, display-modes/rgbx.md |
+| `$D018` | [io/vic-ii.md](io/vic-ii.md) | display-modes/fli.md, display-modes/mufli.md, display-modes/fli-400.md, irq/screen-split.md |
 | `$D019` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/nested.md, optimization/secret-opcodes.md, effects/sprite-multiplexer.md |
 | `$D01A` | [io/vic-ii.md](io/vic-ii.md) | music/irq-music-player.md, irq/overview.md, irq/raster-interrupt.md |
 | `$D01B` | [io/vic-ii.md](io/vic-ii.md) | display-modes/rgbx.md, sprites/priority.md, effects/sprite-stars.md, sprites/masking.md |
@@ -207,7 +207,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DC0E` | [io/cia1.md](io/cia1.md) | concepts/good-to-know.md |
 | `$DC0F` | [io/cia1.md](io/cia1.md) | io/cia2.md, memory/map.md |
 | `$DCFF` | [memory/map.md](memory/map.md) |  |
-| `$DD00` | [io/cia2.md](io/cia2.md) | irq/screen-split.md, sid/frequency-table.md, memory/map.md, io/vic-ii.md |
+| `$DD00` | [io/cia2.md](io/cia2.md) | display-modes/fli-400.md, irq/screen-split.md, sid/frequency-table.md, memory/map.md |
 | `$DD01` | [io/cia2.md](io/cia2.md) |  |
 | `$DD02` | [io/cia2.md](io/cia2.md) | drive/fast-transfer.md, drive/irq-loader.md, effects/multi-part.md, effects/line-plasma.md |
 | `$DD03` | [io/cia2.md](io/cia2.md) |  |
@@ -277,7 +277,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$FFDE` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md, kernal/registers.md |
 | `$FFE1` | [kernal/jump-table.md](kernal/jump-table.md) | tasks/read-keyboard.md, charset/keyboard-matrix.md, kernal/time-irq.md, kernal/registers.md |
 | `$FFE4` | [kernal/jump-table.md](kernal/jump-table.md) | examples/kickassembler-sprite.md, tasks/read-keyboard.md, charset/petscii.md, kernal/keyboard-screen.md |
-| `$FFE7` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/registers.md |
+| `$FFE7` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/registers.md, display-modes/fli-400.md |
 | `$FFEA` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/time-irq.md, kernal/registers.md |
 | `$FFED` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md |
 | `$FFF0` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md, basic/machine-code-bridge.md, tasks/print-to-screen.md |
@@ -372,7 +372,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `FILE` | [kernal/file-io.md](kernal/file-io.md) |  |
 | `FIRE` | [asm/kickassembler.md](asm/kickassembler.md) |  |
 | `FLD` | [effects/line-crunch.md](effects/line-crunch.md) |  |
-| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, display-modes/file-formats.md, display-modes/afli.md, display-modes/hcb.md |
+| `FLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | concepts/color-mixing.md, display-modes/afli.md, display-modes/file-formats.md, display-modes/hcb.md |
 | `FMULT` | [math/float.md](math/float.md) |  |
 | `FNDLIN` | [basic/routines.md](basic/routines.md) |  |
 | `FOUND` | [kernal/file-io.md](kernal/file-io.md) |  |
@@ -402,7 +402,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `INPUT` | [basic/routines.md](basic/routines.md) | basic/io.md |
 | `INT` | [basic/routines.md](basic/routines.md) | math/float.md, basic/functions.md |
 | `INX` | [display-modes/fli-background.md](display-modes/fli-background.md) | cpu/6502/instruction-set.md, optimization/advanced.md, optimization/self-modifying-code.md |
-| `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) |  |
+| `INY` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | display-modes/fli-400.md |
 | `IOBASE` | [kernal/registers.md](kernal/registers.md) |  |
 | `IOINIT` | [kernal/registers.md](kernal/registers.md) |  |
 | `IRQ` | [irq/overview.md](irq/overview.md) |  |

@@ -118,6 +118,7 @@ begin:
 ## links
 - the other direction, sideways: [dma-delay.md](dma-delay.md)
 - both together: [agsp.md](agsp.md)
+- with a tall FLI picture: [../display-modes/fli-400.md](../display-modes/fli-400.md)
 - bad lines: [../concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md)
 
 ## sources

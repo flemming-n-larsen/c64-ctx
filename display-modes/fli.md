@@ -117,6 +117,7 @@ line:                               // 23 cycles: all a bad line leaves over
 - A copy with `DELAY` = 40 fails the test, as it should.
 
 ## links
+- a FLI picture of 400 lines that scrolls: [fli-400.md](fli-400.md)
 - bad lines that start earlier, without the FLI bug: [../effects/fpp.md](../effects/fpp.md)
 - two frames of FLI: [ifli.md](ifli.md)
 - the hires version: [afli.md](afli.md)
