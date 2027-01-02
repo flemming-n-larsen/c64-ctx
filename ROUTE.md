@@ -172,6 +172,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [memory/map.md](memory/map.md) | The whole address space: what is where after power on, mirrors, and the start values. | memory map, address ranges, mirrors, free memory, unknown address, start values, map |
 | [memory/symbols.md](memory/symbols.md) | Named addresses and their aliases: processor port, BASIC and KERNAL workspace, vectors. | symbols, aliases, labels, workspace, vector table |
 | [memory/zero-page.md](memory/zero-page.md) | Who owns which zero-page bytes and which are safe for user code. | zero page, free bytes, KERNAL workspace, BASIC workspace |
+| [music/goattracker.md](music/goattracker.md) | Export a GoatTracker 2 song to any address, play it, and add sound effects; the .sng format. | GoatTracker, gt2reloc, sng, music player, sound effects, zero page |
 | [music/hard-restart.md](music/hard-restart.md) | Make every note start in time: two frames of rest, and GATE before the envelope. | hard restart, ADSR bug, envelope delay, GATE, note start |
 | [music/irq-music-player.md](music/irq-music-player.md) | Play a finished tune from a raster interrupt, and see how much time it takes. | music player, IRQ playback, init, play, raster time, LoadSid, irq music player |
 | [music/pal-ntsc-playback.md](music/pal-ntsc-playback.md) | Play a PAL tune at the right speed on NTSC, and the other way round. | PAL, NTSC, tempo, CIA timer, music speed, pal ntsc playback |

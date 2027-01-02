@@ -27,6 +27,7 @@ Is a name missing or wrong, or do you not want your work used here? Open an issu
 | Random numbers, `xorshift` | Veikko Sariola, after George Marsaglia and John Metcalf | CC BY-NC-SA 4.0, from codebase64.net | `algorithms/rng.md` |
 | SID model detection | SounDemon, after a tip from Dag Lem; put together by FTC | CC BY-NC-SA 4.0, from codebase64.net | `sid/model-detect.md` |
 | The NMI for samples with 8 bits: method and order of the writes | SounDemon, in Vandalism News 50; the timer of 126 cycles and the jitter correction after Linus Åkesson | no license known; written again | `sid/samples-8bit.md` |
+| The player in `goattracker-tune.bin` and `goattracker-tune-small.bin` | Cadaver (Lasse Öörni), from GoatTracker 2.77 | free for any purpose, says its source code | `music/goattracker.md` |
 | The shape of the C= sign | Alien426, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Commodore_C%3D_logo.svg) | CC BY-SA 4.0 | the balloon programs in `sprites/`, `display-modes/file-formats.md` |
 | The small balloon sprite, 63 bytes | Commodore Business Machines, [Commodore 64 User's Guide, chapter 6](https://www.commodore.ca/manuals/c64_users_guide/c64-users_guide-06-sprite_graphics.pdf), program "Up, up, and away!" | Commodore's copyright; no free license known | `examples/kickassembler-sprite.md`, `effects/text-without-bad-lines.md`, and `collisions`, `cost`, `display`, `layers` and `masking` in `sprites/` |
 

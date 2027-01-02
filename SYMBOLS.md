@@ -532,10 +532,12 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `VECTOR` | [kernal/registers.md](kernal/registers.md) | kernal/time-irq.md |
 | `VERIFY` | [basic/keywords.md](basic/keywords.md) |  |
 | `VSP` | [concepts/good-to-know.md](concepts/good-to-know.md) |  |
+| `W20` | [music/goattracker.md](music/goattracker.md) |  |
 | `WAIT` | [basic/keywords.md](basic/keywords.md) |  |
 | `XAA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `XFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `XIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `XSCROLL` | [display-modes/ifli.md](display-modes/ifli.md) |  |
 | `YSCROLL` | [effects/credits.md](effects/credits.md) | concepts/vic-bad-lines.md, effects/text-without-bad-lines.md, concepts/good-to-know.md |
+| `Z40` | [music/goattracker.md](music/goattracker.md) |  |
 | `ZX0` | [algorithms/packers.md](algorithms/packers.md) |  |
