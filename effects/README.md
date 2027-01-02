@@ -58,6 +58,7 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | Starfield | [starfield.md](starfield.md) | Four speeds with `ROL` in 16 characters |
 | 72 stars from 8 sprites | [sprite-stars.md](sprite-stars.md) | One pixel each, used again in 9 bands |
 | 144 dots that fly towards you | [3d-dots.md](3d-dots.md) | 50 pictures per second, one piece of code for each dot |
+| Several solid cubes | [filled-3d-objects.md](filled-3d-objects.md) | The nearest covers the others: sort by distance, fill line by line |
 | A turning cube with filled sides | [filled-3d.md](filled-3d.md) | 16 pictures per second: draw the edges, then fill with EOR |
 
 ### Sprites and borders

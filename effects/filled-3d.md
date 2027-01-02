@@ -97,7 +97,7 @@ entry: .fill 4, <(dots + i*DOT)
 
 ## constraints
 - The fill works for one object without holes that is seen from outside, such as a cube.
-- Two objects that overlap mix their colors, because both are combined by EOR. Draw them in two buffers, or use sprites for one of them.
+- Two objects that overlap mix their colors, because both are combined by EOR. How to draw several: [filled-3d-objects.md](filled-3d-objects.md).
 - Three colors are enough for a cube, because you never see opposite sides together. Other objects need colors chosen so that neighbours are different. Two neighbours with the same color have no edge between them.
 - If a dot is missing or drawn twice, you get a stripe down to the bottom of the picture. The test looks for that.
 - Clearing and filling take the same time whatever the object is. To get more pictures per second, the best way is a smaller window.
