@@ -22,7 +22,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Sound
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Samples with 8 bits on NTSC or with many sprites | lines of 65 cycles; an NMI that stays clear of 8 sprites | [sid/samples-8bit.md](sid/samples-8bit.md) |
+| Samples with 8 bits on NTSC or with many sprites | lines of 65 cycles. With 8 sprites and a bad line the processor stands still into the next line, so the NMI has no time to take its jitter away. It probably needs a part of the screen without bad lines | [sid/samples-8bit.md](sid/samples-8bit.md) |
 
 ## Hardware
 | topic | what a tested page would show | where to start |
