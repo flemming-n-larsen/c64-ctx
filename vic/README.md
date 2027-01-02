@@ -28,6 +28,7 @@ This folder covers banks, timing and the different versions of the chip. The reg
 | When a line is a bad line | [concepts/vic-bad-lines.md](../concepts/vic-bad-lines.md) | The three conditions |
 | Avoid all bad lines and keep sprites | [effects/no-bad-lines.md](../effects/no-bad-lines.md) | Display off only in line 48 |
 | Raster interrupt | [irq/raster-interrupt.md](../irq/raster-interrupt.md) | With and without the KERNAL |
+| Gray dots on the 8565 | [gray-dots.md](gray-dots.md) | When they come, and how to hide them |
 | What PAL and NTSC are, and the chips | [variants.md](variants.md) | Lines, cycles, one system or both, detection |
 
 ### The picture

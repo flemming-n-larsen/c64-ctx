@@ -111,6 +111,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | good to know | page |
 |---|---|
 | The 16 colors have 9 brightness levels. Two colors on the same level blend well and contrast badly. | [../colors/luma-clusters.md](../colors/luma-clusters.md) |
+| On the 8565 in newer C64s, each write to a color register that is being drawn shows one light gray pixel, also when the color stays the same. | [../vic/gray-dots.md](../vic/gray-dots.md) |
 | In multicolor, pair `01` counts as background: sprites go in front of it and do not collide with it. | [../sprites/collisions.md](../sprites/collisions.md) |
 | Make the bad line before cycle 12 instead of after cycle 14, and the FLI bug is gone: all 40 columns are right. But each line then shows the top line of the same row. | [../effects/fpp.md](../effects/fpp.md) |
 | A loop where every line is a bad line before cycle 12 puts itself right. A plain interrupt is enough, without a stable raster. | [../effects/fpp.md](../effects/fpp.md) |

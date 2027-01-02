@@ -30,7 +30,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | FLI logo that bends | bitmap and colors together, each part stored in three versions: up, straight, down | [effects/bent-picture.md](effects/bent-picture.md) |
 | Julia set that moves | c changed a little for each picture, in low resolution, calculated over several frames | [effects/fractals.md](effects/fractals.md) |
 | One character set that turns into another | remove the old pixels and add the new ones, in scattered order | [effects/blending.md](effects/blending.md), [algorithms/shuffle.md](algorithms/shuffle.md) |
-| Gray dots on the newer VIC-II | a write to a color register shows a gray dot on the 8565: when, and how to hide it; `x64sc -model c64c` against `c64` | [vic/variants.md](vic/variants.md) |
 | ECM with more than four backgrounds | `$D021`–`$D024` changed in every second frame, or from row to row | [display-modes/ecm.md](display-modes/ecm.md) |
 | Sprites in the open border on NTSC | the frame has 263 lines: which Y comes twice, and what is left of a sprite at the bottom; first and last line that can be seen on real screens | [effects/open-borders.md](effects/open-borders.md) |
 | 3D turned around three axes | nine numbers for each frame, then nine multiplications for each point; objects that move through the room | [algorithms/3d-math.md](algorithms/3d-math.md) |

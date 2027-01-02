@@ -13,7 +13,7 @@ Bars of color across the screen and the border, made by changing two color regis
 ## facts
 - To make raster bars, write a new color to `$D020` (border) and `$D021` (background) once per raster line. The colors come from a table.
 - You do not have to open the borders, because `$D020` colors the closed border.
-- To keep the edges clean, write both colors while the beam is outside the visible picture.
+- To keep the edges clean, write both colors while the beam is outside the visible picture. On the 8565 this also hides the [gray dots](../vic/gray-dots.md).
 - A normal PAL line has 63 cycles for the CPU. On a bad line, where the VIC-II takes cycles for itself, the code below has only 20. The two kinds of line therefore need different code. The example has no loop: it writes out the code for every line.
 
 ## pictures

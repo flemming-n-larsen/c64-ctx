@@ -45,7 +45,7 @@ $failures = [System.Collections.Generic.List[string]]::new()
 $count = 0
 
 function Get-PictureSpec($Block) {
-    $spec = @{ Run = 40000000; Disk = $false; Hashes = @{}; Pictures = @(); Derived = @(); Inserts = @() }
+    $spec = @{ Run = 40000000; Vic = '6569'; Disk = $false; Hashes = @{}; Pictures = @(); Derived = @(); Inserts = @() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -54,6 +54,7 @@ function Get-PictureSpec($Block) {
         $directive = $matches[1]
         $where = "$($Block.File):$($Block.Line + $i + 1)"
         if ($directive -match '^run:\s*cycles=(\d+)') { $spec.Run = [int]$matches[1] }
+        elseif ($directive -match '^vic:\s*(8565|6569)$') { $spec.Vic = $matches[1] }
         elseif ($directive -eq 'disk: empty') { $spec.Disk = $true }
         elseif ($directive -match '^disk:\s*([\w-]+\.d64)$') { $spec.Disk = $matches[1] }
         elseif ($directive -match '^insert:\s*([\w-]+\.d64)$') { $spec.Inserts += @{ Label = $label; Disk = $matches[1] } }
@@ -72,7 +73,7 @@ function Get-PictureSpec($Block) {
     return $spec
 }
 
-function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string]$Target, [string]$Sid, $Disk, $Inserts) {
+function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string]$Target, [string]$Sid, $Disk, $Inserts, $Vic) {
     $drive = @()
     $start = @('-autostartprgmode', '1', $Program)
     if ($Disk) {
@@ -91,7 +92,7 @@ function Save-ViceScreen($Dir, $Program, [string]$Address, [int]$Cycles, [string
     }
     Set-Content -LiteralPath $commands -Value $lines
     Start-Process -FilePath $X64sc -WorkingDirectory $Dir -Wait -RedirectStandardOutput "$Target.out" -RedirectStandardError "$Target.err" -ArgumentList (@(
-        '-default', '-silent', '-warp', '-pal', '-sidenginemodel', ($Sid -eq '8580' ? 257 : 256), '-limitcycles', $Cycles) + $drive + $palette + @('-moncommands', $commands,
+        '-default', '-silent', '-warp', '-pal', '-VICIImodel', $Vic, '-sidenginemodel', ($Sid -eq '8580' ? 257 : 256), '-limitcycles', $Cycles) + $drive + $palette + @('-moncommands', $commands,
         '-monlog', '-monlogname', "$Target.log") + $start)
     if (-not (Test-Path -LiteralPath $Target)) { throw "VICE took no picture for $Program" }
 }
@@ -122,7 +123,7 @@ try {
                 $done = $wanted -and (Test-Path -LiteralPath $target) -and (Get-ImageHash $target) -eq $wanted[$picture.Frame - 1]
                 for ($try = 0; $try -lt $tries -and -not $done; $try++) {
                     $shot = Join-Path $dir "$([guid]::NewGuid().ToString('n')).png"
-                    Save-ViceScreen $dir (Join-Path $dir 'block.prg') $symbols[$picture.Label] ([int]($picture.Cycles ?? $spec.Run) + $try * 19656) $shot $picture.Sid $spec.Disk $spec.Inserts
+                    Save-ViceScreen $dir (Join-Path $dir 'block.prg') $symbols[$picture.Label] ([int]($picture.Cycles ?? $spec.Run) + $try * 19656) $shot $picture.Sid $spec.Disk $spec.Inserts $spec.Vic
                     $done = -not $wanted -or (Get-ImageHash $shot) -eq $wanted[$picture.Frame - 1]
                     if ($done) { Copy-Item -LiteralPath $shot -Destination $target -Force }
                 }

@@ -104,6 +104,7 @@ names:  .text "PAL     NTSC    OLD NTSCPAL-N   "
 - The clock rates are those in the source code of VICE. Frames per second is the clock divided by cycles per frame.
 
 ## links
+- a difference you can see between the 6569 and the 8565: [gray-dots.md](gray-dots.md)
 - cycles the CPU gets: [timing.md](timing.md)
 - stable raster on both: [../irq/stable-timing.md](../irq/stable-timing.md)
 - music speed: [../music/pal-ntsc-playback.md](../music/pal-ntsc-playback.md)
