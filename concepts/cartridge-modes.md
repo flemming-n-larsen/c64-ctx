@@ -127,7 +127,7 @@ start:
 - Code at `$8000` MUST set the stack pointer first.
 - The RESTORE key goes through the second address, at `$8002`. If there is no `RTI` there, the program can stop.
 - An Ultimax cartridge has no KERNAL and no character ROM. It must set up every chip itself.
-- For more than 16 KB you need a cartridge that switches banks. Each type does it in its own way.
+- For more than 16 KB you need a cartridge that switches banks: see [large-cartridges.md](large-cartridges.md).
 
 ## verification
 - Covers: the three modes, in VICE. Real hardware has not been run.

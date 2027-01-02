@@ -49,7 +49,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Hardware
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Cartridges larger than 16 KB | bank switching, for example Magic Desk | — |
 | MIDI cartridges of other makes | addresses and control values of DATEL, Namesoft and Maplin, tested in VICE; messages where the status byte is left out | [io/midi.md](io/midi.md) |
 | KoalaPad | the drawing tablet: read like paddles | [io/mouse-1351.md](io/mouse-1351.md) |
 | PAL-M, the C64 of Brazil | lines, cycles and frame rate, from a primary source | [vic/variants.md](vic/variants.md) |

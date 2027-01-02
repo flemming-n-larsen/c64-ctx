@@ -27,6 +27,7 @@ Background you need before the effects make sense: where the picture starts and 
 | Banking ROM, RAM, I/O, character ROM | [tasks/bank-switch-rom-ram.md](../tasks/bank-switch-rom-ram.md) | All eight values of `$01`, tested |
 | Interrupts: IRQ and NMI | [irq/overview.md](../irq/overview.md) | The vectors and the sources |
 | Make a cartridge | [cartridge-modes.md](cartridge-modes.md) | 8 or 16 KB, start code, and what the CPU sees in each mode |
+| Make a larger cartridge | [large-cartridges.md](large-cartridges.md) | Banks on Magic Desk and EasyFlash, and the CRT file |
 | PETSCII, screen codes and keyboard codes | [charset](../charset/README.md) | Three different ways to number a letter |
 
 ### Tips

@@ -211,14 +211,15 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DD0D` | [sid/samples-8bit.md](sid/samples-8bit.md) | io/cia2.md, irq/nmi.md, irq/stable-timing.md, irq/overview.md |
 | `$DD0F` | [io/cia2.md](io/cia2.md) | memory/map.md |
 | `$DDFF` | [memory/map.md](memory/map.md) |  |
-| `$DE00` | [io/midi.md](io/midi.md) | memory/map.md, concepts/good-to-know.md |
+| `$DE00` | [concepts/large-cartridges.md](concepts/large-cartridges.md) | io/midi.md, memory/map.md, concepts/good-to-know.md |
+| `$DE02` | [concepts/large-cartridges.md](concepts/large-cartridges.md) |  |
 | `$DE07` | [io/midi.md](io/midi.md) |  |
 | `$DE08` | [io/midi.md](io/midi.md) |  |
 | `$DE09` | [io/midi.md](io/midi.md) |  |
 | `$DE30` | [io/midi.md](io/midi.md) |  |
 | `$DE38` | [io/midi.md](io/midi.md) |  |
 | `$DEFF` | [memory/map.md](memory/map.md) |  |
-| `$DF00` | [io/reu.md](io/reu.md) | memory/map.md |
+| `$DF00` | [io/reu.md](io/reu.md) | memory/map.md, concepts/large-cartridges.md |
 | `$DF01` | [io/reu.md](io/reu.md) |  |
 | `$DF02` | [io/reu.md](io/reu.md) |  |
 | `$DF03` | [io/reu.md](io/reu.md) |  |
@@ -229,6 +230,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DF08` | [io/reu.md](io/reu.md) |  |
 | `$DF09` | [io/reu.md](io/reu.md) |  |
 | `$DF0A` | [io/reu.md](io/reu.md) |  |
+| `$DF80` | [concepts/large-cartridges.md](concepts/large-cartridges.md) |  |
 | `$DFFF` | [io/reu.md](io/reu.md) | memory/map.md, concepts/cartridge-modes.md, music/sound-effects.md, music/sid-file-format.md |
 | `$FF00` | [io/reu.md](io/reu.md) |  |
 | `$FF48` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/overview.md, irq/raster-interrupt.md |

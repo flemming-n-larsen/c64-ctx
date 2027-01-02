@@ -34,7 +34,8 @@ and its first program is loaded and run. `insert: name.d64` stands under a label
 there, this other image from the same source takes the place of the disk in the drive.
 
 `cartridge: 8` starts the block as a cartridge instead of a program: 8 KB from $8000. `16` is 16 KB
-from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000.
+from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000. `cartridge: name.crt` is for a source that
+writes a cartridge file of that name, with banks.
 
 `port1: mouse` or `port2: mouse` connects a 1351 mouse that nobody moves; `paddles` the same with paddles.
 `vic: 8565` uses the newer PAL chip instead of the 6569.
@@ -117,7 +118,7 @@ function Get-Directives($Block) {
             $spec.Inserts += @{ Label = $label; Disk = $matches[1] }
             continue
         }
-        if ($directive -match '^cartridge:\s*(8|16|ultimax)$') { $spec.Cartridge = $matches[1]; continue }
+        if ($directive -match '^cartridge:\s*(8|16|ultimax|[\w-]+\.crt)$') { $spec.Cartridge = $matches[1]; continue }
         if ($directive -match '^vic:\s*(8565|6569)$') { $spec.Options += '-VICIImodel', $matches[1]; continue }
         if ($directive -match '^reu:\s*(128|256|512|16384)$') { $spec.Options += '-reu', '-reusize', $matches[1]; continue }
         if ($directive -eq 'midi: passport') { $spec.Options += '-midi', '-miditype', '1'; continue }
@@ -172,7 +173,8 @@ try {
             continue
         }
         $start = $spec.Disk -is [string] ? @('-autostart', (Join-Path $dir $spec.Disk)) : @('-autostartprgmode', '1', $program)
-        if ($spec.Cartridge) {
+        if ($spec.Cartridge -like '*.crt') { $start = @('-cartcrt', (Join-Path $dir $spec.Cartridge)) }
+        elseif ($spec.Cartridge) {
             # A cartridge image is the memory from $8000 on, without a load address.
             $prg = [IO.File]::ReadAllBytes($program)
             $image = [byte[]]::new($(if ($spec.Cartridge -eq '8') { 0x2000 } elseif ($spec.Cartridge -eq '16') { 0x4000 } else { 0x8000 }))

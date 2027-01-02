@@ -113,6 +113,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `www.scale2x.it` | `primary` | The page of the algorithm's author: authority on Scale2x only. |
 | `recoil.sourceforge.net` | `check` | Format list of a picture viewer that reads the files. Its source shows the file layouts. |
 | `www.linusakesson.net` | `check` | Tools and articles by one author. |
+| `skoe.de` | `primary` | The maker of EasyFlash: authority on that cartridge. |
 | `www.zimmers.net` | `check` | Old archive of Commodore documents and programs, by many authors. |
 | `forum.midibox.org` | `check` | Forum. Used for its copy of an article from a disk magazine. |
 | `deepsid.chordian.net` | `check` | Online SID player. |

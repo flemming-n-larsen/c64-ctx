@@ -1,6 +1,7 @@
 /.idea/
 /.junie/
 *.prg
+*.crt
 *.sym
 *.vs
 *.d64
