@@ -106,6 +106,7 @@ show:   .fill 256, d018(floor(i * LINES / 256))         // 256 angles in a quart
 - A copy that waits 8 cycles more fails the test, as it should.
 
 ## links
+- time for shadows and other colors on each line, with a bad line on every second line: [fpp.md](fpp.md)
 - the same loop used to stretch a picture: [fpp.md](fpp.md)
 - sine tables: [../math/trig.md](../math/trig.md)
 
