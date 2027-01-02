@@ -1,0 +1,18 @@
+name: A credit is missing or wrong
+description: Your work, or the work of somebody else, needs another name, link or license, or has to go
+labels: [credit]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Where is the work used?
+      description: The page or the file
+    validations:
+      required: true
+  - type: textarea
+    id: credit
+    attributes:
+      label: Whose work is it, and what should it say?
+      description: If it should not be here at all, write that.
+    validations:
+      required: true

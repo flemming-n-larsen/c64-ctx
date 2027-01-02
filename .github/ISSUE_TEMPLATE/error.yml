@@ -1,0 +1,27 @@
+name: Something is wrong
+description: A fact, a number or an example is not right
+labels: [error]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: The link or the file name, for example vic/timing.md
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what is right?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: A small program, a manual with its page, or what you saw on a real C64. If you are not sure, write that.
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      description: Only if you have run it. For example C64C PAL with 8565 and 8580, C64 Ultimate, or VICE 3.11

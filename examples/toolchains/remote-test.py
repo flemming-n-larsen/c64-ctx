@@ -10,7 +10,6 @@ import time
 import zlib
 
 sys.dont_write_bytecode = True
-sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORT = 6517
 spec = importlib.util.spec_from_file_location("remote", os.path.join(HERE, "vice-remote.py"))

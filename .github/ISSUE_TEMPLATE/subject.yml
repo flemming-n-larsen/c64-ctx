@@ -1,0 +1,15 @@
+name: A subject is missing
+description: Something you looked for and did not find
+labels: [subject]
+body:
+  - type: textarea
+    id: subject
+    attributes:
+      label: What did you look for?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Where is it explained, or which demo or game shows it?
+      description: Links help. Leave it empty if you do not know any.

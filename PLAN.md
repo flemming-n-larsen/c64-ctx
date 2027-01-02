@@ -31,14 +31,11 @@ Goal: one place for what is known about programming the original C64, for people
 | The other subjects in [TOPICS.md](TOPICS.md) | next |
 
 ## 2. Make it easy to find
-Every content page is verified, so this can start.
+Done: [CONTRIBUTING.md](CONTRIBUTING.md), three forms for issues, a checklist for pull requests, and topics on GitHub.
 
 | step | why |
 |---|---|
-| GitHub topics: `c64`, `commodore-64`, `demoscene`, `6502`, `vic-ii`, `kick-assembler` | The repository has none, so it does not show up in topic lists. |
 | Web site with GitHub Pages, built from the same Markdown files | People can browse and search engines can find it. No second copy of the text. |
-| GitHub Issues with three forms: an error on a page (page, what is wrong, how you know), a suggestion for a new subject, and a missing or wrong credit | Issues are on, but without forms. People can report things without knowing how the repository works. To be ready when the repository moves. |
-| `CONTRIBUTING.md` and a checklist for pull requests: source or test, no lost facts, audit green | Others can send corrections. GitHub runs the audit; the VICE tests are run by a maintainer before the merge, because they only run locally. |
 | Links on the front page and on every page of the web site: "report an error", "suggest a change" | The way from finding an error to reporting it is short. |
 | Say on every page if it is tested | The front matter has it, but people do not see it. |
 | Tell the scene: CSDb, Lemon64 | Last, when the site is up. |

@@ -80,6 +80,8 @@ Read [AGENTS.md](AGENTS.md) first. Search [ROUTE.md](ROUTE.md) for a topic or [S
 
 ## Help to write it
 
+Found an error, or is a subject missing? [Tell us](CONTRIBUTING.md). That page also says how to change something yourself.
+
 [STYLE.md](STYLE.md) says how pages are written and tested, [TOPICS.md](TOPICS.md) lists the subjects that have no page yet, and [PLAN.md](PLAN.md) says what comes next.
 
 ## Sources
