@@ -14,7 +14,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Screen tricks
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| AGSP with sprites | the sprite pointers lie in cells of the picture: how to keep both right; a panel in the black area | [effects/agsp.md](effects/agsp.md) |
 | A whole program that survives the VSP crash | code, music and graphics arranged so that the bytes at `7` and `F` are safe, run with VICE's model of the crash and on real machines | [effects/dma-delay.md](effects/dma-delay.md) |
 | VSP, line crunch and AGSP on NTSC | 65 cycles per line | [effects/agsp.md](effects/agsp.md) |
 | TRIFLI, MRFLI, ASSLACE, Megatext, MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found. George Taylor describes TRI-FLI in 1996 as an idea, not as a finished mode ([disC=overy 1](http://www.devili.iki.fi/pub/Commodore/docs/magazines/discovery/issue1.txt)) | a program that shows them, taken apart |

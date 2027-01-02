@@ -20,6 +20,10 @@ Scroll a full bitmap in color over a map that is larger than the screen, in ever
 - The new place of a cell is `first cell + row * 40 + column`, and only its lowest 10 bits count.
 - It works the same way with characters. One new cell is then 2 bytes and not 10.
 
+- **Sprites:** the sprite pointers are the last 8 bytes of the color matrix, and the same bytes are the colors of cells 1016–1023. Use two matrices. One has all colors. The other has the same colors, but the pointers in the last 8 bytes.
+- The VIC-II reads colors only on the bad line of a row, and pointers at the end of every line. So the matrix with all colors is needed for one bad line only, in the row with cells 1016–1023. Everywhere else the other one is used.
+- The change back must come right after the bad line, before the pointers are read. With sprites 3–7 there is time for it. The pointers of sprites 0–2 are read too early.
+
 ## lookup: one frame on PAL
 | lines | what happens |
 |---|---|
@@ -29,6 +33,13 @@ Scroll a full bitmap in color over a map that is larger than the screen, in ever
 | 81 | at the end of the line, from black to the picture |
 | 82–250 | the picture, 304 × 169 pixels |
 | 82 to the next 44 | move, draw and calculate the next frame |
+
+| cycles of the change, with sprites 3–7 on that line | |
+|---|---|
+| 61 of the line before, to 10 | the sprites stop the CPU inside `STA $D018,X` |
+| 12 | the write: all colors |
+| 12–54 | the bad line |
+| after 54 | `STY $D018`: the matrix with the pointers |
 
 | work after line 81 | cycles |
 |---|---:|
@@ -93,19 +104,51 @@ addCell:
     rts
 ```
 
+With an airship made of five sprites over the same map: [../examples/effects/agsp-sprites.asm](../examples/effects/agsp-sprites.asm)
+
+| the change lies in one row | the cells 1016–1023 lie in two rows |
+|---|---|
+| ![An airship over a road, houses and the coast](../images/agsp-sprites-1.png) | ![The airship over woods and houses](../images/agsp-sprites-2.png) |
+
+The change itself. A timer that counts one raster line tells how late the interrupt is:
+
+```kickass excerpt
+.macro Change(extra) {
+    lda #TIMER                  // how late is it in this line?
+    sec
+    sbc $dd04
+    sta into2
+    lda #ALL
+    ldy #POINTERS
+    ldx #0
+    bpl into2: slide2           // each byte further in is one cycle less
+slide2:
+    .fill 30, $c9
+    .byte $c5, $ea
+    nop
+on: sta $d018,x                 // the sprites stop the CPU in the middle of this instruction
+    wait(extra)
+    sty $d018                   // and the bad line stops it in this one
+}
+```
+
 ## constraints
+- With sprites as in the second program: use sprites 3–7 only, all five at the same height, and below line 99. The first three rows take their colors before the sprites begin.
+- When the sprites are not on the line before the bad line, they don't stop the CPU. Then 13 cycles more are needed between the two writes.
+- Each new cell is written to both matrices, except the 8 cells with the pointers. In the slowest frame the second program is ready in line 26, and it must be ready in line 44.
 - The top 31 lines of the screen are black: they are needed for up to 25 rows that go away. Put a panel there only if it uses no sprites on lines 46–81 and no text.
 - All drawing must be done before line 44. In the example about 2,300 cycles are left in the slowest frame for music and the game, and the interrupt does not count in that.
 - The camera must not move more than 8 pixels per frame each way, because only one column and one row are hidden and ready. The example was tested with up to 3.
-- The pointers of the sprites are the last 8 bytes of the color matrix. They are also the colors of cells 1016–1023, and these move over the screen. With sprites, 8 cells get wrong colors unless you handle them.
+- The pointers of the sprites are the last 8 bytes of the color matrix. They are also the colors of cells 1016–1023, and these move over the screen. With only one matrix, 8 cells get wrong colors when there are sprites.
 - The bitmap has two colors in each cell of 8 × 8 pixels. Multicolor needs color RAM too, so there is one byte more to write for each cell.
 
 ## verification
 - Covers: PAL in VICE. NTSC and real hardware have not been run. An NTSC line has 65 cycles, so the loop and the delays must be changed.
 - `scripts/test-vice.ps1` assembles and runs the example, and checks the cycle of every write. When the drawing is late, the program stops and the test fails. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - The picture was compared with a separate model that draws the map itself and moves its own camera: 0 wrong pixels of 51,376, in two frames. In two more, which VICE stopped in the middle of the picture, only the lines where it stopped were different. The test does not repeat this.
+- The program with sprites was compared with a model that draws the map and the airship: 0 wrong pixels of 2,618,526 in 58 frames. In 33 of them the change came while the sprites were on that line, and in 7 there were two rows.
 - The times were taken from 651 frames.
-- A copy that draws each cell twice is late, and fails the test, as it should.
+- A copy that draws each cell twice is late, and fails the test, as it should. So does a copy with sprites that makes the change 2 cycles earlier.
 
 ## links
 - scrolling with characters, which is safe on all machines: [../game/scrolling.md](../game/scrolling.md)
