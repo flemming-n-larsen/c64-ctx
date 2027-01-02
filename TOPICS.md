@@ -8,7 +8,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | The first `LOAD` that never returns | in about 1 of 100 runs in VICE the KERNAL waits for ever when the drive is used right after the start; where it waits, and if a real C64 does it too | — |
-| Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
+| Known loaders measured | Spindle, Krill, Sparkle and Bitfire with the same data: seconds, and how much time is left for the effect | [tools/irq-loaders.md](tools/irq-loaders.md) has what each one needs |
 | A picture from disk on NTSC | fewer lines below the picture: the colors split in another way, or two steps with the text already black | [drive/load-picture.md](drive/load-picture.md) |
 
 ## Screen tricks

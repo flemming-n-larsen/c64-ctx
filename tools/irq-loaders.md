@@ -24,6 +24,23 @@ Loaders that read from disk while your effects and music keep running, and tools
 | Krill's Loader, version 194 | Krill / Plush | 2022-11-24 | CSDb [226124](https://csdb.dk/release/?id=226124). |
 | [Covert Bitops loader system](https://cadaver.github.io/tools.html) | Cadaver | V3.06 | Small loader without linker; works on 1541, 1571, 1581, CMD drives and SD2IEC. Version 3 sends two bits at a time; it expects `$01` = `$35` and can save over files of the same size. |
 
+## lookup — what the loader needs
+From the documentation of each loader.
+
+| | Spindle 3.1 | Bitfire |
+|---|---|---|
+| resident code | one page, `$0200` by default; you choose the page | `$7E` bytes for raw loading, below `$200` with everything on; `$F000` in the supplied `config.inc` |
+| buffer | one page, `$0300` by default, free between calls | none named |
+| zero page | 5 bytes, `$F4`–`$F8` by default, free between calls | at most 11 bytes: 5 for loading, 6 for unpacking |
+| choosing what to load | the next job of a script, or a jump to a place in the script | by number, or the next one; 126 files per disk side |
+| under I/O | yes, but never into the I/O registers or color RAM | load it packed, then unpack it under I/O with a call of its own |
+| [the way it sends](../drive/transfer-methods.md) | at a fixed speed, 18 cycles for two bits, 19 with other drives on | two bits with ATN, 72 cycles per byte |
+| other drives on the cable | it silences 1541, 1541-II, 1570, 1571 and 1581 | nothing said |
+| 40 tracks | yes | yes, with the option `--40` |
+| NTSC | yes, since 3.1 | works in VICE, not tested on a real machine, says its author |
+| needed to build a disk | programs for Windows and Linux are in the package | a C compiler and ACME |
+| license | MIT for the program | BSD-3-Clause |
+
 ## lookup — disk image tools
 | tool | runs on | use |
 |---|---|---|
@@ -36,7 +53,7 @@ Loaders that read from disk while your effects and music keep running, and tools
 - Test on a real drive or with true drive emulation. Our VICE runs of *Colors* used `-drive8truedrive`; other settings were not tried.
 
 ## verification
-- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The programs have not been run. What a loader does and needs is taken from its own documentation.
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The second table was compared with the Spindle 3.1 manual and release notes and with Bitfire's `readme.txt`, `README.md` and `config.inc` on 2027-01-02. The programs have not been run. What a loader does and needs is taken from its own documentation.
 
 ## links
 
@@ -47,6 +64,7 @@ Loaders that read from disk while your effects and music keep running, and tools
 
 - project page: https://github.com/spartaomg/Sparkle2
 - project page: https://www.linusakesson.net/software/spindle/v3.php
+- manual: https://www.linusakesson.net/software/spindle/v3manual.pdf
 - project page: https://github.com/bboxy/bitfire
 - project page: https://cadaver.github.io/tools.html
 - project page: https://style64.org/dirmaster
