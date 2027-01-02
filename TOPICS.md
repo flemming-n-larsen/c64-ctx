@@ -20,11 +20,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | TRIFLI, MRFLI, ASSLACE, Megatext, MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found. George Taylor describes TRI-FLI in 1996 as an idea, not as a finished mode ([disC=overy 1](http://www.devili.iki.fi/pub/Commodore/docs/magazines/discovery/issue1.txt)) | a program that shows them, taken apart |
 | Sprites in the open border on NTSC | the frame has 263 lines: which Y comes twice, and what is left of a sprite at the bottom; first and last line that can be seen on real screens | [effects/open-borders.md](effects/open-borders.md) |
 
-## Scrolling
-| topic | what a tested page would show | where to start |
-|---|---|---|
-| Free colors while scrolling | a color of its own for every place in a tile. Color RAM can be moved in place from the top down, in two halves, before the beam comes: time for a step in every second frame? | [game/scroll-tiles.md](game/scroll-tiles.md) |
-
 ## Sound
 | topic | what a tested page would show | where to start |
 |---|---|---|
