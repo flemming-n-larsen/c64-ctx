@@ -82,6 +82,8 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$012D` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0139` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$013F` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$0145` | [drive/memory-map.md](drive/memory-map.md) |  |
+| `$0146` | [drive/memory-map.md](drive/memory-map.md) |  |
 | `$014B` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0152` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$015F` | [sid/frequency-table.md](sid/frequency-table.md) |  |
@@ -90,9 +92,11 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$017B` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$018A` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0192` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$0196` | [drive/memory-map.md](drive/memory-map.md) |  |
+| `$0197` | [drive/memory-map.md](drive/memory-map.md) |  |
 | `$01A1` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01AA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
-| `$01BA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$01BA` | [sid/frequency-table.md](sid/frequency-table.md) | drive/memory-map.md |
 | `$01C3` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01D4` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01DE` | [sid/frequency-table.md](sid/frequency-table.md) |  |

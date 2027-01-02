@@ -18,6 +18,8 @@ The 1541 can run a program that you send to it, and the C64 is free meanwhile. T
 - The first thing to send is the command `I`, or load a file. Otherwise the DOS does not know the ID of the disk, and the read job ends with error 11.
 
 ## lookup
+The whole map, with the bits of `$1C00` and the zero page, is in [memory-map.md](memory-map.md).
+
 ### Memory of the 1541
 | address | what |
 |---:|---|

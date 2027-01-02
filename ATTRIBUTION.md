@@ -185,6 +185,8 @@ syntax summaries in our own words. Respective upstream sources:
 | Ilkka Sjöstedt | Old VIC-II colors and color blending | [ilesj.wordpress.com](https://ilesj.wordpress.com/2016/03/30/old-vic-ii-colors-and-color-blending/) |
 | Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops, IRQ loaders and music players; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
 | Thomas Giesel (skoe) | The guide to EasyFlash | [skoe.de](https://skoe.de/easyflash/files/devdocs/EasyFlash-ProgRef.pdf) |
+| The maker of sta.c64.org | Memory map of the 1541 | [sta.c64.org](https://sta.c64.org/cbm1541mem.html) |
+| Peter Schepers | Collection of texts about drives and file formats, among them a map of the 1541 after Lothar Englisch and Norbert Szczepanowski | [ist.uwaterloo.ca](https://ist.uwaterloo.ca/~schepers/MJK/ascii/1541map.txt) |
 | Richard Hable | How to program the REU | [www.zimmers.net](https://www.zimmers.net/anonftp/pub/cbm/documents/chipdata/programming.reu) |
 | Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping*; a player of one raster line in *Air on a Rasterline* | [www.linusakesson.net](https://www.linusakesson.net/) |
 | SounDemon | Samples with 8 bits on one SID voice, from Vandalism News 50 | [forum.midibox.org](https://forum.midibox.org/t/combined-waveforms-with-noise-uses-for-waveform-fragments/13019) |
