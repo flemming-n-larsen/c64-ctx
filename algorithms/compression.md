@@ -113,6 +113,7 @@ forward:
 ## links
 - stronger packers, measured: [packers.md](packers.md)
 - packers as tools: [../tools/crunchers.md](../tools/crunchers.md)
+- short codes for what comes often: [huffman.md](huffman.md)
 - numbers with fewer than 8 bits: [../tasks/bitstream.md](../tasks/bitstream.md)
 - levels from tiles: [../game/tilemaps.md](../game/tilemaps.md)
 

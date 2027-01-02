@@ -73,6 +73,7 @@ getbits_end:
 
 ## links
 - jump on the value: [dispatch.md](dispatch.md)
+- codes of different length: [../algorithms/huffman.md](../algorithms/huffman.md)
 - packing: [../algorithms/compression.md](../algorithms/compression.md)
 
 ## sources

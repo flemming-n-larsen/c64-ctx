@@ -31,6 +31,7 @@ The plain arithmetic behind them, such as multiplication and sine, is in [math](
 |---|---|---|
 | Pack and unpack data | [compression.md](compression.md) | RLE and LZ, with packers in Kick Assembler script |
 | Choose a packer | [packers.md](packers.md) | ZX0, Exomizer, TSCrunch and others on the same files, and a ZX0 unpacker |
+| Short codes for what comes often | [huffman.md](huffman.md) | Text in 4.1 bits per character, read one at a time |
 
 ### Drawing
 | topic | page | what you get |

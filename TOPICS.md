@@ -59,6 +59,5 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |
-| Codes of different length | a tree of small tables, as in Huffman codes: short codes for what comes often | [tasks/bitstream.md](tasks/bitstream.md) |
 | Threads switched by an NMI | the IRQ stays free for the screen | [irq/cooperative-threads.md](irq/cooperative-threads.md) |
 | Programs in MADS or Buddy Assembler | how to know them, and their directives in Kick Assembler | [asm/rosetta.md](asm/rosetta.md) |
