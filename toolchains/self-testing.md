@@ -3,8 +3,8 @@ type: reference
 domain: toolchains
 granularity: recipe
 verified: vice
-summary: "Programs that test themselves: green or red border, and exit codes that a script can read."
-keywords: [self-testing, self-checking test, green border, red border, debugcart, exit code, automatic test]
+summary: "Programs that test themselves, exit codes for scripts, and two routines compared for every input."
+keywords: [self-testing, self-checking test, green border, red border, debugcart, exit code, automatic test, compare routines]
 ---
 
 # Let a program test itself
@@ -21,6 +21,7 @@ How to write a small program that runs your routine, compares the results with t
 | you want to | do |
 |---|---|
 | see if a routine is right | green or red border, as in the example |
+| see if a faster routine still gives the same results, and if it is faster | compare it with the old one for every input: see below |
 | let a script check it | `-debugcart` and `$D7FF` |
 | know how long a routine takes, and how much time is left | [raster-time.md](raster-time.md) |
 | know how many cycles it takes | [the stopwatch of VICE](vice.md#time-a-piece-of-code-without-changing-it), or `Timed` and `Cycles` in [measure.asm](../scripts/lib/measure.asm) |
@@ -75,7 +76,22 @@ x64sc -default -warp -debugcart -limitcycles 9000000 -autostartprgmode 1 self-te
 
 The exit code is 0 when everything is right and 1 when the program found an error. It is also 1 when the program hangs, because `-limitcycles` then ends VICE. Read it with `echo $?` in a Unix shell. In PowerShell, start VICE with `Start-Process -Wait -PassThru` and read `ExitCode`.
 
+### Compare two routines
+[../examples/toolchains/compare.asm](../examples/toolchains/compare.asm) gives both routines every value of A with every value of X. It stops with a red border at the first different result, and `a_in` and `x_in` then have that input. At the end it shows the bytes and cycles of both. Put your own two routines at `first` and `second`.
+
+The two in the program multiply A by X. One always makes eight rounds. The other stops when no bits are left in A, which looks like the quicker way:
+
+| | bytes | lowest | average | highest |
+|---|---:|---:|---:|---:|
+| `first`, eight rounds | 24 | 137 | 153 | 169 |
+| `second`, stops early | 44 | 31 | 275 | 375 |
+
+`second` wins only when A is small. It has to shift a number of 16 bits, and that costs more than the rounds it saves. The average of all inputs shows this, and a try with a few small numbers does not.
+
+65,536 inputs take about a minute on a C64, and a few seconds in VICE with `-warp`. In the cycles, `JSR` and `RTS` are left out, which take 12 together.
+
 ## constraints
+- The average counts every input once. If your program mostly uses small numbers, measure with those.
 - The test sees only what it compares. A routine that also changes a register or a byte it should leave alone passes, unless the test looks at that too.
 - Start a program with interrupts many times, at different moments. An error can need a certain start: the interrupt in [../sid/samples-8bit.md](../sid/samples-8bit.md) first failed in only 3 of 12 starts.
 - Remove the write to `$D7FF` from the finished program. It lies in the area where the registers of the SID are repeated.
@@ -83,6 +99,8 @@ The exit code is 0 when everything is right and 1 when the program found an erro
 
 ## verification
 - Covers: `divide_10` with all 256 inputs, on PAL in VICE. Real hardware has not been run.
+- Also covers: both multiplications with all 65,536 inputs, and the numbers in the table. The lowest values are the same as those counted from the instructions.
+- A copy of `second` with an error stops with a red border, as it should.
 - With `-debugcart` the example ended with exit code 0. A copy that calculates A × 26 / 256 in place of `divide_10` ended with 1, and the monitor showed that it stopped at 69.
 - `scripts/test-vice.ps1` runs the program. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 

@@ -44,14 +44,12 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Hardware
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| KoalaPad | the drawing tablet: read like paddles | [io/mouse-1351.md](io/mouse-1351.md) |
-| PAL-M, the C64 of Brazil | lines, cycles and frame rate, from a primary source | [vic/variants.md](vic/variants.md) |
+| PAL-M, the C64 of Brazil | lines, cycles and frame rate. The chip is the 6573, and no source with its timing was found | [vic/variants.md](vic/variants.md) |
 
 ## Tools
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Image converters | the same picture through png2prg, Mufflon and others, checked with RECOIL | [tools/graphics-converters.md](tools/graphics-converters.md) |
-| Comparing two routines | same result for all inputs, with cycles and bytes | — |
 
 ## Games and programs
 | topic | what a tested page would show | where to start |

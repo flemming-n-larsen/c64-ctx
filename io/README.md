@@ -28,7 +28,7 @@ The I/O chips share their addresses with RAM. What you see there depends on the 
 | Joystick | [joystick.md](joystick.md) | Find new presses, move an object, and keep the keyboard out of it |
 | Keyboard players together with one or two joysticks | [keyboard-with-joysticks.md](keyboard-with-joysticks.md) | Keys that are safe to use |
 | Keyboard | [tasks/read-keyboard.md](../tasks/read-keyboard.md) | The matrix: [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md) |
-| Mouse and paddles | [mouse-1351.md](mouse-1351.md) | Port choice, movement from the counter, buttons |
+| Mouse, paddles and KoalaPad | [mouse-1351.md](mouse-1351.md) | Port choice, movement from the counter, buttons |
 | REU, the memory expansion | [reu.md](reu.md) | One byte per cycle; its size; a large world with free colors |
 | MIDI | [midi.md](midi.md) | Five makes of cartridge: find out which one is there, send, receive messages |
 
