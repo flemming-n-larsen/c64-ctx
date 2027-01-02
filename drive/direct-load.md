@@ -32,7 +32,7 @@ Frames in VICE on PAL, 50 per second, the average of four rounds. The files were
 C and D stand in the second sector of the directory, so the drive has to read one more sector to find their names. Reading the whole directory, two sectors here, takes 21 frames, once.
 
 ### The demo in four parts
-Frames from the start of a part until the next one is in memory, for [../effects/multi-part.md](../effects/multi-part.md):
+Frames from the start of a part until the next one is in memory, for [../effects/multi-part.md](../effects/multi-part.md), which loads by place from tracks 1 and 2:
 
 | this is loaded | blocks | tracks 1 and 2: by name | by place | tracks 17 and 16: by name | by place |
 |---|---:|---:|---:|---:|---:|

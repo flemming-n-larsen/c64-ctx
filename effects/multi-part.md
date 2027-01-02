@@ -13,6 +13,7 @@ Large letters, a plasma, a picture and a last page of text follow each other, an
 ## facts
 - A small base stays in memory: loader, unpacker, music, interrupt, fade and script. Everything else comes and goes.
 - The picture is packed and is [unpacked while it loads](../drive/load-unpack.md). It never needs room for the packed file, and is ready 37 frames sooner than with unpacking afterwards.
+- The files are loaded [by track and sector](../drive/direct-load.md). The source calculates the places from the sizes of the files, so the drive never has to read the directory, and the files are hidden there.
 - There are two places for the code of the parts, `$2000` and `$3000`. One part runs in the first place while the next one is loaded into the second. Then they change roles.
 - Every part begins with the same three jumps: set up, once per frame, and leave. The base needs to know nothing else about a part.
 - The script shows a part for a fixed time, but waits longer if the next one is not in memory yet. A slow disk makes a part longer, and the change stays clean.
@@ -23,41 +24,40 @@ Large letters, a plasma, a picture and a last page of text follow each other, an
 ### Time until the next part is in memory
 Frames after the start of a part, in eight runs that began with the disk in different positions. 50 frames are one second.
 
-| while this part runs | its cycles per frame | this is loaded | disk blocks | files on tracks 1 and 2 | on tracks 17 and 16 |
-|---|---:|---|---:|---:|---:|
-| 1, letters | 7,900 | part 2 | 7 | 151 | 99 |
-| 2, plasma | 10,500 | part 3 and the packed picture | 4 + 9 | 298–302 | 200–250 |
-| 3, picture | 2,700 | part 4 | 2 | 96–105 | 59–100 |
-| 4, text | 7,100 | part 1 | 2 | 146 | 101 |
+| while this part runs | its cycles per frame | this is loaded | disk blocks | ready after |
+|---|---:|---|---:|---:|
+| 1, letters | 7,900 | part 2 | 7 | 78–79 |
+| 2, plasma | 10,500 | part 3 and the packed picture | 4 + 9 | 196 |
+| 3, picture | 2,700 | part 4 | 2 | 36–80 |
+| 4, text | 7,100 | part 1 | 2 | 83 |
 
-- The directory is on track 18, and the loader reads it for each file. Files close to it are found sooner. Kick Assembler fills the disk from track 1. With track and sector in place of the names, this way is saved: [../drive/direct-load.md](../drive/direct-load.md) has the numbers for this demo.
-- A small file is not much faster than a large one when the drive has had a pause: the two blocks of part 4 need about as long as the nine blocks of the picture that follow directly after part 3.
+With names in place of track and sector, the same loads took 96 to 302 frames: see [../drive/direct-load.md](../drive/direct-load.md).
 
 ### Is it worth packing the parts too?
 The parts are not packed here, so that one call of Kick Assembler makes the disk. In a copy they were packed with ZX0 first:
 
-| part | bytes | packed | blocks | packed | ready after, files on tracks 1 and 2 |
+| part | bytes | packed | blocks | packed | ready after |
 |---|---:|---:|---:|---:|---|
-| 1 | 317 | 207 | 2 | 1 | 141 frames instead of 146 |
-| 2 | 1,536 | 346 | 7 | 2 | 98 instead of 151 |
-| 3, with the picture | 1,009 | 733 | 4 | 3 | 339 instead of 298–302 |
-| 4 | 421 | 330 | 2 | 2 | 96 instead of 96–105 |
+| 1 | 317 | 207 | 2 | 1 | 79 frames instead of 83 |
+| 2 | 1,536 | 346 | 7 | 2 | 36–37 instead of 78–79 |
+| 3, with the picture | 1,009 | 733 | 4 | 3 | 204–205 instead of 196 |
+| 4 | 421 | 330 | 2 | 2 | 34–80 instead of 36–80 |
 
-Only part 2, with its tables, gets much smaller, and only there it pays. For a small file the time goes to finding it, and a change in the files also changes where the disk is when the next one is asked for.
+Only part 2, with its tables, gets much smaller, and only there it pays. The others save one block or none.
 
 ### The same demo, loaded in a black pause
 | before | black screen |
 |---|---:|
-| part 2 | 3.7 s |
-| part 3, with the picture | 7.1 s |
-| part 4 | 2.6 s |
+| part 2 | 2.0 s |
+| part 3, with the picture | 4.0 s |
+| part 4 | 1.3 s |
 
 ### Memory
 | address | what |
 |---|---|
 | `$0200`–`$02FD` | one block of a packed file |
 | `$0400` | screen of parts 1, 2 and 4 |
-| `$0801`–`$12C0` | the base |
+| `$0801`–`$1310` | the base |
 | `$2000`–`$2FFF` | parts 1 and 3 |
 | `$3000`–`$3FFF` | parts 2 and 4 |
 | `$5000`–`$7FFF` | the picture of part 3, its colors and its sprite; empty or being filled in all other parts |
@@ -139,10 +139,25 @@ The disk. Each part is a segment with its own address, and becomes a file:
 // ...
 .disk [filename="multi-part.d64", name="C64 ATLAS", id="01", interleave=DISTANCE] {
     [name="DEMO", type="prg", segments="Base"],
-    [name="PART 1", type="prg", segments="Part1"],
+    [name="PART 1", type="prg", hide, segments="Part1"],
 ```
 
-To add a part, give it a segment, a name, a line in `.disk`, and the lines in the script.
+The places of the files, in the same order as in `.disk`. This is the last thing in the base, because the size of the base decides where the first part begins:
+
+```kickass excerpt
+places:
+.const SIZES = List().add(Blocks($0801, places + 5*16), Blocks(part1, part1_end), Blocks(part2, part2_end),
+                          Blocks(part3, part3_end), Blocks(picture, picture_end), Blocks(part4, part4_end))
+.const PLACES = Places(SIZES, DISTANCE)     // in the order of the .disk
+.macro Place(number) {          // in place of a name: 1, track and sector
+    .byte 1, >PLACES.get(number), <PLACES.get(number)
+    .fill 13, 0
+}
+name1: Place(1)
+name2: Place(2)
+```
+
+To add a part, give it a segment, a line in `.disk`, a size and a place in the same order, and the lines in the script.
 
 ## constraints
 - A part MUST NOT touch the place where the next one is being loaded, also not for tables or sprites.
@@ -151,23 +166,25 @@ To add a part, give it a segment, a name, a line in `.disk`, and the lines in th
 - Interrupts MUST NOT write to `$DD00`. Parts change the VIC bank with `$DD02`.
 - The disk MUST stay in the drive. To use more than one disk, see [two-disks.md](two-disks.md).
 - When a file cannot be read, the script stops there, and the part on the screen goes on.
+- Do not copy single files to another disk: they get new places there. Copy the whole disk.
 - PAL only: the frame counter and the notes are made for it.
 
 ## verification
 - Covers: one whole round of the demo and the start of the next one, from its own disk, on PAL in VICE with a 1541. Real hardware and NTSC have not been run.
 - The program compares the number of calls to the music with the number of frames that a CIA timer has counted. It also checks that the next part was in memory before each part had been shown for its time.
-- Eight runs began with the disk in different positions, and all passed. The program counted the frames, and the cycle counter of VICE gave the seconds of the pause. For the last column of the table, the same files were put on tracks 17 and 16 by a script.
-- The packed parts were measured with a copy, in six runs. Both ways passed the test of the program.
+- Eight runs began with the disk in different positions, and all passed. The program counted the frames, and the cycle counter of VICE gave the seconds of the pause.
+- The packed parts were measured with a copy, in eight runs. Both ways passed the test of the program.
 - The pause was measured with a copy that loads after `LEAVE`.
 - The pictures are not compared, because they change all the time.
 - `scripts/test-vice.ps1` builds the disk, starts it with `LOAD"*",8,1`, and runs it. It only reaches `passed:` when no frame was lost and every part was ready in time. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
-- Two broken copies fail, as they should: one where a part takes longer than a frame, and one that gives part 2 only 250 frames.
+- Two broken copies fail, as they should: one where a part takes longer than a frame, and one that gives part 2 only 150 frames.
 
 ## links
 - begin on the BASIC screen: [basic-start.md](basic-start.md)
 - the same demo on two disks: [two-disks.md](two-disks.md)
 - the loader: [../drive/irq-loader.md](../drive/irq-loader.md)
 - fades: [../colors/luma-clusters.md](../colors/luma-clusters.md)
+- load by track and sector: [../drive/direct-load.md](../drive/direct-load.md)
 - unpack while it loads: [../drive/load-unpack.md](../drive/load-unpack.md)
 - segments in Kick Assembler: [../asm/kickassembler.md](../asm/kickassembler.md)
 

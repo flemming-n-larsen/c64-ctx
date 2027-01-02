@@ -11,7 +11,7 @@ keywords: [two disks, disk change, disk swap, disk side, disk ID, trackmo, multi
 When a demo does not fit on one disk, somebody has to change it. This one shows a page that asks for the other disk while the music goes on. Nobody has to press a key: the demo goes on when the right disk is in the drive. It is [the demo in four parts](multi-part.md) with two parts on each disk.
 
 ## facts
-- The demo knows which disk is in the drive by the names of the files. It tries to load a part that is only on the other disk. If the file is not found or the disk cannot be read, it waits half a second and tries again.
+- Here the files are loaded by name, and so the demo knows which disk is in the drive by the names of the files. It tries to load a part that is only on the other disk. If the file is not found or the disk cannot be read, it waits half a second and tries again.
 - Loading runs in the main program and everything on the screen in the interrupt, so the failed tries cannot be seen or heard.
 - No disk, the old disk and a wrong disk all give the same answer: not yet. The demo needs no list of errors.
 - Files that are loaded by track and sector have no name to look for. Then the title of the disk tells which one it is: [../drive/direct-load.md](../drive/direct-load.md).

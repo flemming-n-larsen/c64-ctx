@@ -24,11 +24,11 @@
 #if !TWO_DISKS                  // two-disks.asm has its own disks and script
 .disk [filename="multi-part.d64", name="C64 ATLAS", id="01", interleave=DISTANCE] {
     [name="DEMO", type="prg", segments="Base"],
-    [name="PART 1", type="prg", segments="Part1"],
-    [name="PART 2", type="prg", segments="Part2"],
-    [name="PART 3", type="prg", segments="Part3"],
-    [name="PICTURE", type="prg", segments="Picture"],
-    [name="PART 4", type="prg", segments="Part4"]
+    [name="PART 1", type="prg", hide, segments="Part1"],
+    [name="PART 2", type="prg", hide, segments="Part2"],
+    [name="PART 3", type="prg", hide, segments="Part3"],
+    [name="PICTURE", type="prg", hide, segments="Picture"],
+    [name="PART 4", type="prg", hide, segments="Part4"]
 }
 #endif
 // What every part has at its start: three jumps
@@ -39,6 +39,7 @@
 .segment Base
 BasicUpstart2(start)
 * = $0810
+#import "../drive/disk-places.asm"
 #import "../drive/stream.asm"    // the loader, and the unpacker that works while it loads
 
 // ---- the script: the whole demo, read from top to bottom ----
@@ -366,11 +367,13 @@ setup: {
     .text text
     .fill 16 - text.size(), $a0
 }
+#if TWO_DISKS                   // found by name. On one disk they have places: see the end of this file
 name1: Name("PART 1")
 name2: Name("PART 2")
 name3: Name("PART 3")
 name4: Name("PART 4")
 name_picture: Name("PICTURE")
+#endif
 .encoding "screencode_upper"
 
 .align $100
@@ -455,6 +458,7 @@ each:
 letters: .fill 40, 0
 text: .text "A DEMO IN FOUR PARTS FROM ONE DISK"
 }
+part1_end:
 
 // ---- part 2: a plasma in color memory ----
 .segment Part2
@@ -522,6 +526,7 @@ map:    .fill 64, 0             // must start on a page: the wave down is its lo
 .align $100
 sine:   .fill 512, round(15.5 + 15.5*sin(toRadians(i*360/256)))
 }
+part2_end:
 
 // ---- part 3: a picture that is uncovered column by column, and eight balls ----
 .segment Part3
@@ -640,8 +645,10 @@ ball:   .for (var y = 0; y < 21; y++) {
         }
 wave:   .fill 256, round(160 + 40*sin(toRadians(i*360/256)))
 }
+part3_end:
 .segment Picture
-    .import binary "../drive/picture.zx0"
+picture: .import binary "../drive/picture.zx0"
+picture_end:
 
 // ---- part 4: a last page of text, and stars behind it ----
 .segment Part4
@@ -726,6 +733,7 @@ text:   .text "   EVERY PART CAME FROM THE DISK        "
         .text "   AND THE MUSIC NEVER STOPPED          "
         .text "   NOW IT ALL BEGINS AGAIN              "
 }
+part4_end:
 
 // ---- test: no frame is lost, every part is ready in time, and the screen is black only for a moment ----
 .segment Base
@@ -801,3 +809,20 @@ bad:
 gone: .word 0
 shown_for: .word 300, 450, 300, 300
 }
+
+// ---- where the files are on the disk. This must be the last thing in the base: its size decides where they begin ----
+#if !TWO_DISKS
+places:
+.const SIZES = List().add(Blocks($0801, places + 5*16), Blocks(part1, part1_end), Blocks(part2, part2_end),
+                          Blocks(part3, part3_end), Blocks(picture, picture_end), Blocks(part4, part4_end))
+.const PLACES = Places(SIZES, DISTANCE)     // in the order of the .disk
+.macro Place(number) {          // in place of a name: 1, track and sector
+    .byte 1, >PLACES.get(number), <PLACES.get(number)
+    .fill 13, 0
+}
+name1: Place(1)
+name2: Place(2)
+name3: Place(3)
+name_picture: Place(4)
+name4: Place(5)
+#endif
