@@ -30,6 +30,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | FLI logo that bends | bitmap and colors together, each part stored in three versions: up, straight, down | [effects/bent-picture.md](effects/bent-picture.md) |
 | Julia set that moves | c changed a little for each picture, in low resolution, calculated over several frames | [effects/fractals.md](effects/fractals.md) |
 | One character set that turns into another | remove the old pixels and add the new ones, in scattered order | [effects/blending.md](effects/blending.md), [algorithms/shuffle.md](algorithms/shuffle.md) |
+| Gray dots on the newer VIC-II | a write to a color register shows a gray dot on the 8565: when, and how to hide it; `x64sc -model c64c` against `c64` | [vic/variants.md](vic/variants.md) |
 | ECM with more than four backgrounds | `$D021`–`$D024` changed in every second frame, or from row to row | [display-modes/ecm.md](display-modes/ecm.md) |
 | Sprites in the open border on NTSC | the frame has 263 lines: which Y comes twice, and what is left of a sprite at the bottom; first and last line that can be seen on real screens | [effects/open-borders.md](effects/open-borders.md) |
 | 3D turned around three axes | nine numbers for each frame, then nine multiplications for each point; objects that move through the room | [algorithms/3d-math.md](algorithms/3d-math.md) |
@@ -48,6 +49,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Samples with 8 bits on NTSC or with many sprites | lines of 65 cycles; an NMI that stays clear of 8 sprites | [sid/samples-8bit.md](sid/samples-8bit.md) |
 | More than 16 levels from `$D418` | whether its upper bits, for the filter, give levels between the 16, on both SID models | [sid/digi-samples.md](sid/digi-samples.md) |
 | Song formats of music editors | how a tune is stored in the editor's own file, for a converter | [tools/music-editors.md](tools/music-editors.md) |
+| A tune from GoatTracker in your own program | export to a fixed address, the two calls, zero page and time, and how the editor stores patterns | [tools/music-editors.md](tools/music-editors.md) |
 | How the noise of the SID works | its shift register of 23 bits: when it repeats, and how TEST starts it again | [sid/waveforms.md](sid/waveforms.md) |
 
 ## Hardware
@@ -64,6 +66,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 |---|---|---|
 | Image converters | the same picture through png2prg, Mufflon and others, checked with RECOIL | [tools/graphics-converters.md](tools/graphics-converters.md) |
 | Comparing two routines | same result for all inputs, with cycles and bytes | — |
+| File formats in one place | PRG, D64, TAP, T64 and CRT, byte by byte, from the manual of VICE and compared with real files | [io/disk-formats.md](io/disk-formats.md) |
 | Snapshots and video from VICE | save the state of the machine, go on from it, and record a demo | [toolchains/vice.md](toolchains/vice.md) |
 
 ## Games and programs

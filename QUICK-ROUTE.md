@@ -77,6 +77,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Self-modifying code | [optimization/self-modifying-code.md](optimization/self-modifying-code.md) | [optimization/speedcode.md](optimization/speedcode.md) | Change number, address, opcode or jump. |
 | Size optimization / sizecoding | [optimization/sizecoding.md](optimization/sizecoding.md) | [optimization/speedcode.md](optimization/speedcode.md) | ROM routine reuse and byte-saving tricks. |
 | Kick Assembler: every directive | [asm/kickassembler.md](asm/kickassembler.md) | [asm/rosetta.md](asm/rosetta.md) | The second page is for source written for ACME, 64tass or ca65. |
+| Change a program while it runs in VICE | [toolchains/remote.md](toolchains/remote.md) | [toolchains/vice.md](toolchains/vice.md) | A Python tool: build on save, swap graphics, read memory, take pictures. |
 | Build, run, find errors, time code | [toolchains/vice.md](toolchains/vice.md) | [asm/kickassembler.md](asm/kickassembler.md) | Options of VICE and commands of its monitor. |
 | Test a routine, green or red border | [toolchains/self-testing.md](toolchains/self-testing.md) | [toolchains/vice.md](toolchains/vice.md) | Also exit codes for scripts. |
 | How much time is left in a frame | [toolchains/raster-time.md](toolchains/raster-time.md) | [vic/timing.md](vic/timing.md) | Colors in the border, or numbers when an effect needs the border. |
