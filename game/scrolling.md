@@ -93,7 +93,7 @@ nocolors:
 
 ## constraints
 - One frame is too short to show a new screen and also draw the next hidden one. So there are at least two frames from one new screen to the next. When the camera wants to go faster, the picture waits one frame and then catches up.
-- The camera moves 2 pixels sideways and 1 up or down per frame here. Other speeds were not tested.
+- The camera moves 2 pixels sideways and 1 up or down per frame here. For more speed see [scroll-tiles.md](scroll-tiles.md).
 - You MUST change `$D011` between cycle 55 of line 215 and cycle 11 of line 216. If you do it later, line 216 can become a bad line, and the panel shows the wrong row.
 - The last row of the level needs up to 7 lines after line 215. That is why the panel starts in line 223, and why the lines between are black.
 - You MUST set 38 columns and 24 rows, so the border hides the edges that are being filled.
@@ -110,6 +110,7 @@ nocolors:
 
 ## links
 - a bitmap in all directions, with less to draw, but not safe on all machines: [../effects/agsp.md](../effects/agsp.md)
+- a level larger than memory, and up to 8 pixels per frame: [scroll-tiles.md](scroll-tiles.md)
 - the level: [tilemaps.md](tilemaps.md)
 - layers at different speeds: [../effects/parallax.md](../effects/parallax.md)
 - one line of text: [../effects/scrolltext.md](../effects/scrolltext.md)

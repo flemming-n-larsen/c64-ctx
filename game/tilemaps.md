@@ -85,7 +85,7 @@ charat_end:
 ```
 
 ## constraints
-- The level as characters MUST fit in free memory. If your level is larger, keep only the tiles, and draw just the new row or column from them.
+- The level as characters MUST fit in free memory. If your level is larger, keep only the tiles, and draw just the new row or column from them: see [scroll-tiles.md](scroll-tiles.md).
 - A tile number MUST be 0 to 15 in `expand`, because tile number × 16 has to fit in one byte.
 - `px` MUST be under 1280 and `py` under 768: the routine does not check it.
 - Tiles 4 characters wide make the calculation easy, with shifts instead of multiplications.

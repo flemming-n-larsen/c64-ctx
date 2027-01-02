@@ -127,6 +127,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [game/hiscore.md](game/hiscore.md) | Put a score in the right place in a high score table and move the rest down. | high score, score table, insert, ranking, hiscore |
 | [game/positions.md](game/positions.md) | Keep positions as tile and place in the tile: collision lookup in 26 cycles, sprite X in 73. | object position, world coordinates, map collision, subpixel, sprite position, positions |
 | [game/scoring.md](game/scoring.md) | Keep a score in BCD, or count directly on the screen; cycles and display. | score, BCD, decimal mode, points, digit counter, scoring |
+| [game/scroll-tiles.md](game/scroll-tiles.md) | A level of 1024 x 256 characters from 16 KB of tiles, up to 8 pixels per frame any way. | scrolling, tile map, large level, fast scrolling, color RAM scroll, double buffer, scroll tiles |
 | [game/scrolling.md](game/scrolling.md) | Scroll a level of many screens in all directions, with colors and a fixed panel. | scrolling, multidirectional, double buffer, color RAM scroll, status panel |
 | [game/tilemaps.md](game/tilemaps.md) | Build a level from tiles, and ask what is at a place, for collisions. | tile map, tiles, level data, background collision, map, tilemaps |
 | [graphics/plot.md](graphics/plot.md) | Set one pixel anywhere in a bitmap: 40 cycles in hires, 74 in multicolor. And where its byte is. | plot, pixel, bitmap address, set pixel, hires, multicolor, 320x200 |

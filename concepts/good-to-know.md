@@ -38,6 +38,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | A BASIC program with 500 short strings can stand still for 22 seconds, when memory is full or at `FRE(0)`. Twice as many strings take four times as long. | [../basic/variables.md](../basic/variables.md) |
 | `JMP (table)` with the number written into its address is the fastest way through a table to one of 128 routines: 11 cycles. | [../tasks/dispatch.md](../tasks/dispatch.md) |
 | A list of addresses in the stack runs one routine after the other, with only the 6 cycles of `RTS` between them. | [../tasks/dispatch.md](../tasks/dispatch.md) |
+| With one color for each tile of 4 × 4 characters, a step of the scrolling changes only one column or row of colors in four. A new screen in every frame is then possible, 8 pixels per frame. | [../game/scroll-tiles.md](../game/scroll-tiles.md) |
 | A split between bitmap and text needs no stable raster: 18 cycles are free for the stores, and three of them need 8. | [../irq/screen-split.md](../irq/screen-split.md) |
 | `$D018` or `$DD00` one cycle too late in a split spoils the whole row. `$D011` and `$D016` spoil one line. | [../irq/screen-split.md](../irq/screen-split.md) |
 | Keep map positions with the tile in the high byte. You then find the tile under an object in 26 cycles instead of 93. | [../game/positions.md](../game/positions.md) |

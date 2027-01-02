@@ -17,6 +17,7 @@ Start with the [game loop](../tasks/game-loop.md). Moving figures are in [sprite
 |---|---|---|
 | Level built from tiles; what is at a place | [tilemaps.md](tilemaps.md) | Level of 160 × 96 characters from 960 bytes; collisions |
 | Scroll a large level in all directions | [scrolling.md](scrolling.md) | Two screens, color RAM in the same frame, fixed panel |
+| Scroll a level larger than memory, and faster | [scroll-tiles.md](scroll-tiles.md) | 1024 × 256 characters from 16 KB, 8 pixels per frame |
 | Keep track of where things are | [positions.md](positions.md) | Tile and place in the tile: collision lookup in 26 cycles, sprite X in 73 |
 
 ### Movement and speed

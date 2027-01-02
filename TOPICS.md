@@ -38,10 +38,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Scrolling
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Levels larger than memory | only the new row or column drawn from the tiles; speeds over 2 pixels per frame; NTSC | [game/scrolling.md](game/scrolling.md) |
-| Free colors while scrolling | a color of its own for every place in the level, copied in time | [game/scrolling.md](game/scrolling.md) |
-| One color for each tile | with tiles 4 characters wide, a step to the side changes only one column of colors in four; cycles saved | [game/scrolling.md](game/scrolling.md) |
-| Scrolling in all directions, one character at a time | scroll values that rest in the middle, 3 or 4, so a turn leaves time; the work spread over the steps; on NTSC the colors written in two halves | [game/scrolling.md](game/scrolling.md) |
+| Free colors while scrolling | a color of its own for every place in a tile. Color RAM can be moved in place from the top down, in two halves, before the beam comes: time for a step in every second frame? | [game/scroll-tiles.md](game/scroll-tiles.md) |
 
 ## Sound
 | topic | what a tested page would show | where to start |
