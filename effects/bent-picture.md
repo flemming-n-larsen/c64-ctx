@@ -4,11 +4,11 @@ domain: effects
 granularity: recipe
 verified: vice
 summary: "A logo that bends in two directions: each column has its own height, each line its own x."
-keywords: [bending logo, bent picture, two waves, rubber, tech-tech, D016, distort]
+keywords: [bending logo, bent picture, two waves, rubber, tech-tech, D016, distort, FLI logo]
 ---
 
 # A logo that bends in two directions
-The logo waves up and down and from side to side at the same time. The page shows how to combine the two movements and what it costs to make the picture or the movement larger.
+The logo waves up and down and from side to side at the same time. The page shows how to combine the two movements and what it costs to make the picture or the movement larger. A second program bends a FLI logo, and there the colors move along.
 
 ## facts
 - The program uses two effects at the same time. They do not disturb each other.
@@ -18,12 +18,21 @@ The logo waves up and down and from side to side at the same time. The page show
 - The sideways wave needs no work between frames. It is a table of 256 steps that ends where it starts, and the program only starts reading at another place in it.
 - Each column has two empty lines above it and two below it. They overwrite the old picture, so nothing has to be cleared.
 
+- **Colors that move along:** in a FLI picture every line has its own colors in screen RAM. A column then moves up and down when its bitmap bytes and its color bytes are both written again. That takes 16 cycles for each byte of the logo.
+- The FLI loop has 3 spare cycles per line even when it also writes `$D016`. So the FLI logo can wave to the sides too, 0 to 7 pixels, and nothing has to be drawn for that.
+
 ## lookup
 | event | raster line (PAL) |
 |---|---:|
 | stable raster | 82 |
 | window of 16 rows | 83–210 |
 | drawing | 211 to 47 in the next frame |
+
+| FLI logo, 14 × 7 characters | raster line (PAL) |
+|---|---:|
+| stable raster | 119 |
+| logo | 123–178 |
+| drawing | 179 to 78 in the next frame |
 
 | to change | cost |
 |---|---:|
@@ -35,6 +44,12 @@ The logo waves up and down and from side to side at the same time. The page show
 | one moment | 36 frames later |
 |---|---|
 | ![The text C64 in many colors, bent like a wave](../images/bent-1.png) | ![The same text with another bend](../images/bent-2.png) |
+
+The FLI logo:
+
+| one moment | 3 times larger |
+|---|---|
+| ![The letters FLI in many colors, bent](../images/bent-fli.png) | ![The same letters, larger: the color stripes follow the bend](../images/bent-fli-zoom.png) |
 
 ## examples
 The whole program: [../examples/effects/bent-picture.asm](../examples/effects/bent-picture.asm)
@@ -80,7 +95,22 @@ draw:
     rts
 ```
 
+The FLI logo: [../examples/effects/bent-fli.asm](../examples/effects/bent-fli.asm). Each line on the screen has its own place in the bitmap and in one of eight matrices, so the program contains one copy of these lines for each byte.
+
+```kickass excerpt
+        .for (var i = 0; i < LINES; i++) {
+            .var row = ROW + floor(i / 8)
+            lda picture + c*64 + i,x
+            sta BITMAP + row*320 + (COLUMN + c)*8 + mod(i, 8)
+            lda colors + c*64 + i,x
+            sta SCREENS + mod(i, 8)*$400 + row*40 + COLUMN + c
+        }
+```
+
 ## constraints
+- In the FLI logo, bit pair `11` has one fixed color, because color memory can't change on each line.
+- Keep the FLI logo out of the first three columns. The bitmap is empty there, so the FLI bug is not seen.
+- The code that draws the FLI logo takes 12 bytes for each byte: 9.4 KB for 14 columns of 56 lines. A logo with many more columns needs two frames for each step, or a second VIC bank.
 - From one frame to the next, a column MUST NOT move further than the number of empty lines, which is 2 here. For a faster wave, make `MARGIN` larger.
 - The drawing MUST end before line 80, where the next picture starts. In the example 32 raster lines are free there.
 - While the window is shown, the CPU only writes `$D018` and `$D016`. On lines without a bad line you can replace the spare `NOP`s with color changes.
@@ -93,8 +123,11 @@ draw:
 - The picture was compared with a separate model that bends the letters of the character ROM: 0 wrong pixels of 15,360 in 12 moments. The test does not repeat this, because the picture changes every frame.
 - `scripts/test-vice.ps1` runs the program. It checks the lines and cycles in the comments. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - A copy that starts 20 cycles later fails the test, as it should.
+- The FLI logo was compared with a model, colors included: 0 wrong pixels of 179,200 in 10 moments, for each of 5 start cycles in a row. The test does not repeat this.
+- A copy of the FLI logo that reads the colors one line too late fails the test, as it should.
 
 ## links
+- how FLI works: [../display-modes/fli.md](../display-modes/fli.md)
 - only to the sides: [swing.md](swing.md)
 - letters that move up and down: [dycp.md](dycp.md)
 - each line from any place in a picture: [fpp.md](fpp.md)
