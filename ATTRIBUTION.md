@@ -47,7 +47,7 @@ CPU instruction timing (cycle counts), opcode bytes, and addressing-mode data in
 `src/6502` in this repository.
 
 I/O register data for VIC-II (`io/vic-ii.md`), SID (`sid/registers.md`), CIA1 (`io/cia1.md`),
-and CIA2 (`io/cia2.md`) — including register addresses, bit fields, and timing notes —
+and CIA2 (`io/cia2.md`), including register addresses, bit fields, and timing notes,
 is derived from `src/c64io` in this repository. The curated `vic/` and
 `sprites/` pages use the same register names.
 
@@ -56,13 +56,13 @@ BASIC token byte values in `basic/tokens.md`, error messages in `basic/errors.md
 are derived from `src/c64disasm` in this repository.
 
 Charset facts in `charset/petscii.md`, `charset/screen-codes.md`,
-`charset/control-codes.md`, and `charset/keyboard-matrix.md` — including PETSCII
+`charset/control-codes.md`, and `charset/keyboard-matrix.md`, including PETSCII
 byte ranges, control-code names, screen-code conversion rules, and 8×8 keyboard
-matrix positions — are derived from `src/charset` in this repository.
+matrix positions, are derived from `src/charset` in this repository.
 
-Memory facts in `memory/map.md`, `memory/symbols.md`, and `memory/zero-page.md` —
+Memory facts in `memory/map.md`, `memory/symbols.md`, and `memory/zero-page.md`,
 including sub-region ranges, KERNAL/BASIC workspace symbols, page-3 indirect
-vectors, and CPU hardware vectors at `$FFFA-$FFFF` — are derived from `src/c64mem`
+vectors, and CPU hardware vectors at `$FFFA-$FFFF`, are derived from `src/c64mem`
 in this repository.
 
 Full license text (reproduced as required by BSD 2-Clause):
@@ -95,7 +95,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## Rebecca Bettencourt — charset interchange maps
+## Rebecca Bettencourt: charset interchange maps
 
 - Files: `src/charset/C64IPRI.TXT`, `src/charset/C64IALT.TXT` (in mist64/c64ref)
 - Author: Rebecca Bettencourt <support@kreativekorp.com>
@@ -111,10 +111,10 @@ Opcode bytes and mnemonic assignments in `cpu/6502/illegal-opcodes.md` are
 sourced from mist64/c64ref (see above). Stability classifications, behavioral
 notes, and quirks are derived from the following community reference documents:
 
-- **"NMOS 6510 Unintended Opcodes"** — No More Secrets (2010).
+- **"NMOS 6510 Unintended Opcodes"**: No More Secrets (2010).
   The definitive community reference for undocumented 6510 opcode behavior,
   stability, and flag effects.
-- **"64doc"** — John West and Marko Makela.
+- **"64doc"**: John West and Marko Makela.
   Early community documentation of undocumented 6502/6510 opcodes; basis for
   the VICE mnemonic convention used by mist64/c64ref.
 
@@ -149,11 +149,11 @@ The following pages summarize factual interface contracts from original
 manuals or maintained format specifications. No manual text or listings are
 reproduced:
 
-- **Commodore 1351 Mouse User's Manual** — Commodore Business Machines, Inc.,
+- **Commodore 1351 Mouse User's Manual**: Commodore Business Machines, Inc.,
   1986; used by `io/mouse-1351.md`.
-- **Passport MIDI Interface User's Manual** — Passport Designs, Inc.; used by
+- **Passport MIDI Interface User's Manual**: Passport Designs, Inc.; used by
   `io/midi.md` for the Passport/Syntech hardware map.
-- **SID File Format Description** — HVSC format documentation by Michael
+- **SID File Format Description**: HVSC format documentation by Michael
   Schwendt, Simon White, Dag Lem, Wilfred Bos, and LaLa; used by
   `music/sid-file-format.md`.
 
@@ -166,10 +166,10 @@ The `asm/` domain pages cite each assembler's own documentation as their
 upstream source. No code or text is copied from these projects; pages contain
 syntax summaries in our own words. Respective upstream sources:
 
-- **ACME** — Marco Baye; https://sourceforge.net/projects/acme-crossass/
-- **KickAssembler** — Mads Nielsen; http://theweb.dk/KickAssembler/
-- **CA65 / cc65** — cc65 contributors; https://cc65.github.io/ (zlib license)
-- **64tass** — Soci/Singular; https://sourceforge.net/projects/tass64/
+- **ACME**: Marco Baye; https://sourceforge.net/projects/acme-crossass/
+- **KickAssembler**: Mads Nielsen; http://theweb.dk/KickAssembler/
+- **CA65 / cc65**: cc65 contributors; https://cc65.github.io/ (zlib license)
+- **64tass**: Soci/Singular; https://sourceforge.net/projects/tass64/
 
 ## Articles and sites
 
@@ -240,6 +240,6 @@ The `toolchains/` domain pages cite each tool's own documentation as their
 upstream source. No code or text is copied from these projects; pages contain
 workflow summaries in our own words. Respective upstream sources:
 
-- **VICE** — VICE team; https://vice-emu.sourceforge.io/ (GPL-2.0).
+- **VICE**: VICE team; https://vice-emu.sourceforge.io/ (GPL-2.0).
   Workflow and CLI conventions in `toolchains/vice.md` are derived from the
   VICE manual (`vice.pdf`) distributed with each release.

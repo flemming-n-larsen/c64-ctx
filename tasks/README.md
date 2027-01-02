@@ -33,7 +33,7 @@ Short recipes for things nearly every program does: start, print text, read keys
 |---|---|---|
 | Move a block of memory | [memory-move.md](memory-move.md) | Which end to start from when areas overlap; cycles |
 | Clear or fill memory | [memory-clear.md](memory-clear.md) | Any length, or a whole screen; cycles |
-| Jump to one of many routines, chosen by a byte | [dispatch.md](dispatch.md) | Four ways, 11 to 24 cycles |
+| Jump to one of many routines, chosen by a byte | [dispatch.md](dispatch.md) | Seven ways, 6 to 24 cycles |
 | Read packed fields of a few bits | [bitstream.md](bitstream.md) | Fields of 1 to 8 bits |
 
 ### Sprites and sound

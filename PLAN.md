@@ -1,8 +1,10 @@
-# PLAN — what we do next
+# PLAN: what we do next
 
 Not corpus content. Topics nobody has started are in [TOPICS.md](TOPICS.md).
 
 Goal: one place for what is known about programming the original C64, for people and for AI agents. It uses what others have found out and credits them, avoids the errors in existing articles, and adds what is missing; see [README.md](README.md) `## What this is for`. Every fact is tested by a program that runs in VICE, or compared with a primary source. VICE is not a C64: until a program has run on a real one, we say "tested in VICE", never "proven".
+
+Order: first the pages (section 1), then the move (section 4), then the web site (section 2), and last the test on a real C64 (section 3) and telling the scene.
 
 ## 1. Content
 
@@ -28,7 +30,7 @@ Goal: one place for what is known about programming the original C64, for people
 | Loading a picture while another part runs | done |
 | A demo in several parts from one disk | done |
 | Purpose on the front page, and everybody credited in [ATTRIBUTION.md](ATTRIBUTION.md); the audit checks it | done |
-| The other subjects in [TOPICS.md](TOPICS.md) | next |
+| The other subjects in [TOPICS.md](TOPICS.md), each with a tested page or section, written with the `humanizer` skill | in progress |
 
 ## 2. Make it easy to find
 Done: [CONTRIBUTING.md](CONTRIBUTING.md), three forms for issues, a checklist for pull requests, and topics on GitHub.
@@ -54,4 +56,4 @@ A Commodore 64 Ultimate is a second opinion, not an original: it rebuilds the ch
 |---|---|
 | New name? `c64-ctx` says little to people. | **Decided: C64 Atlas**, repository name `c64-atlas`. Not renamed yet. |
 | Move it out of the personal account? | Yes, to a free GitHub organization with the same name. It looks like a project, and others can become maintainers. GitHub sends old links on to the new address. |
-| When? | In one go, just before the web site, so its address never changes. |
+| When? | When the pages are done, in one go, just before the web site, so its address never changes. |

@@ -210,7 +210,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [tasks/bank-switch-rom-ram.md](tasks/bank-switch-rom-ram.md) | What each value of `$01` shows, and how to use the RAM under ROM and I/O. | bank switching, processor port, RAM under ROM, KERNAL off, bank switch rom ram |
 | [tasks/bitstream.md](tasks/bitstream.md) | Read fields of 1 to 8 bits from packed data, with one byte of state. | bitstream, bit reader, getbit, variable length, end mark |
 | [tasks/custom-charset.md](tasks/custom-charset.md) | Copy the character ROM to RAM, change characters, and show them with `$D018`. | custom charset, own characters, character ROM, font |
-| [tasks/dispatch.md](tasks/dispatch.md) | Jump to handler number A, four ways, in 11 to 24 cycles, for up to 256 handlers. | dispatch, jump table, RTS trick, indirect jump, state machine |
+| [tasks/dispatch.md](tasks/dispatch.md) | Jump to handler number A, seven ways, in 6 to 24 cycles. | dispatch, jump table, RTS trick, indirect jump, state machine |
 | [tasks/game-loop.md](tasks/game-loop.md) | A game loop with a frame interrupt that keeps its speed when a frame is lost. | game loop, frame sync, frameskip, main loop, joystick |
 | [tasks/load-save-file.md](tasks/load-save-file.md) | Load and save a file with the KERNAL, check errors, and how long it takes. | load file, save file, SETLFS, SETNAM, disk speed, load save file |
 | [tasks/memory-clear.md](tasks/memory-clear.md) | Fill any number of bytes, or a whole screen, with one value; bytes and cycles. | memory clear, fill memory, clear screen, zero fill |

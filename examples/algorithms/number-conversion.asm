@@ -1,6 +1,6 @@
 // Explained in algorithms/number-conversion.md: Numbers as decimal or hex digits, BCD, digits back to a number, and bits reversed.
 BasicUpstart2(start)
-//! run: cycles=191000000
+//! run: cycles=196000000
 
 .const num = $fb                // 16-bit number, low byte first
 .const tmp = $fd
@@ -151,6 +151,46 @@ reverse: {
 }
 reverse_end:
 
+// Hexadecimal digits at text,x as a number in num. Stops at the first other character.
+// The letters are letter to letter + 5, after AND #mask has removed the SHIFT bits.
+.macro HexNumber(letter, mask) {
+    lda #0
+    sta num
+    sta num+1
+next:
+    lda text,x
+    sec
+    sbc #'0'
+    cmp #10
+    bcc digit
+    lda text,x
+    and #mask
+    sbc #letter                 // the carry is set here
+    cmp #6
+    bcs done
+    adc #10
+digit:
+    asl                         // the digit to the upper half
+    asl
+    asl
+    asl
+    ldy #4
+!:  asl                         // and from there into num
+    rol num
+    rol num+1
+    dey
+    bne !-
+    inx
+    bne next
+done:
+    rts
+}
+.align $40                      // no branch crosses a page
+hexnumber: HexNumber($41, $7f)  // PETSCII
+hexnumber_end:
+.align $40
+hexscreen: HexNumber($01, $3f)  // screen codes
+
 text: .fill 6, 0                // the last one ends the number
 bcd:  .fill 3, 0
 
@@ -162,6 +202,7 @@ bcd:  .fill 3, 0
 .errorif bcd16_end - bcd16 != 44, "size"
 .errorif number_end - number != 53, "size"
 .errorif hex8_end - hex8 != 34, "size"
+.errorif hexnumber_end - hexnumber != 47, "size"
 .errorif reverse_end - reverse != 10, "size"
 
 start:
@@ -275,6 +316,14 @@ allbits:
     inx
     bne allbits
     Cycles(84, 84)
+
+    HexPairs(hexnumber, $41)    // A to F
+    HexPairs(hexnumber, $c1)    // the same with SHIFT
+    HexPairs(hexscreen, $01)
+    HexPairs(hexscreen, $41)
+    Cycles(413, 465)
+    HexAll(hexnumber, $41, $7f)
+    HexAll(hexscreen, $01, $3f)
     jsr test_frame
 passed:                         //! pal: line=100 hits>=100
     jmp *-3
@@ -326,6 +375,82 @@ pair: {                         // digits X and A must be the BCD byte Y
     cmp bcd,y
     Equal()
     rts
+}
+// Four digits: every byte as the upper half of the number, another one as the lower half
+.macro HexPairs(routine, letter) {
+    lda #0
+    sta n
+next:
+    lda n
+    eor #$11
+    sta n+1
+    ldx #0
+    lda n
+    jsr two
+    lda n+1
+    jsr two
+    lda #0
+    sta text,x
+    tax
+    Timed(routine)
+    cpx #4
+    Equal()
+    lda num+1
+    cmp n
+    Equal()
+    lda num
+    cmp n+1
+    Equal()
+    inc n
+    beq end
+    jmp next
+two:
+    pha
+    lsr
+    lsr
+    lsr
+    lsr
+    jsr one
+    pla
+    and #15
+one:
+    tay
+    lda chars,y
+    sta text,x
+    inx
+    rts
+chars: .fill 16, i < 10 ? $30 + i : letter + i - 10
+end:
+}
+// Every character alone: a digit gives its value, all others stop the routine at once
+.macro HexAll(routine, letter, mask) {
+    lda #0
+    sta text+1
+    sta n
+next:
+    lda n
+    sta text
+    ldx #0
+    jsr routine
+    ldy n
+    lda num
+    cmp value,y
+    Equal()
+    txa
+    cmp places,y
+    Equal()
+    inc n
+    bne next
+    jmp end
+value:  .fill 256, max(hexvalue(i, letter, mask), 0)
+places: .fill 256, hexvalue(i, letter, mask) < 0 ? 0 : 1
+end:
+}
+.function hexvalue(c, letter, mask) {
+    .if (c >= $30 && c <= $39) .return c - $30
+    .var l = (c & mask) - letter
+    .if (l >= 0 && l < 6) .return l + 10
+    .return -1
 }
 high_digit: .text "0123456789abcdef"
 .function mirror(b) {

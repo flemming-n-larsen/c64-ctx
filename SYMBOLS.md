@@ -77,6 +77,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$010C` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0116` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$011C` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$0120` | [tasks/dispatch.md](tasks/dispatch.md) |  |
 | `$0127` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$012D` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$0139` | [sid/frequency-table.md](sid/frequency-table.md) |  |
@@ -485,7 +486,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `SHFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | tools/graphics-editors.md |
 | `SHI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/sh.md |
 | `SHIFLI` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) | display-modes/shfli.md, tools/graphics-editors.md |
-| `SHIFT` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
+| `SHIFT` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | algorithms/number-conversion.md |
 | `SHIFXL` | [graphics/unofficial-modes.md](graphics/unofficial-modes.md) |  |
 | `SHS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `SHX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |

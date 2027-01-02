@@ -1,4 +1,4 @@
-# TOPICS — candidates we do not cover yet
+# TOPICS: candidates we do not cover yet
 
 Not corpus content and not facts: a list to choose from. Agents MUST NOT answer from this file. When a topic gets its tested page, delete its row. Add a row when work on something else turns up a topic without a page.
 
@@ -74,7 +74,5 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 |---|---|---|
 | Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |
 | Codes of different length | a tree of small tables, as in Huffman codes: short codes for what comes often | [tasks/bitstream.md](tasks/bitstream.md) |
-| Faster jumps through a table | all routines on one page, or each at the start of its own page: only one byte of the `JMP` changes; the table in the stack | [tasks/dispatch.md](tasks/dispatch.md) |
-| Hexadecimal text to a number | both cases of A–F | [algorithms/number-conversion.md](algorithms/number-conversion.md) |
 | Threads switched by an NMI | the IRQ stays free for the screen | [irq/cooperative-threads.md](irq/cooperative-threads.md) |
 | Programs in MADS or Buddy Assembler | how to know them, and their directives in Kick Assembler | [asm/rosetta.md](asm/rosetta.md) |
