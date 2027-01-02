@@ -23,7 +23,7 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Samples with 8 bits on NTSC or with many sprites | lines of 65 cycles; an NMI that stays clear of 8 sprites | [sid/samples-8bit.md](sid/samples-8bit.md) |
-| Song formats of music editors | how a tune is stored in the files of SID Factory II, SID-Wizard and others, for a converter; GoatTracker is in [music/goattracker.md](music/goattracker.md) | [tools/music-editors.md](tools/music-editors.md) |
+| Song formats of music editors | how a tune is stored in the files of SID-Wizard and others, for a converter; done: [GoatTracker](music/goattracker.md) and [SID Factory II](music/sid-factory-2.md) | [tools/music-editors.md](tools/music-editors.md) |
 
 ## Hardware
 | topic | what a tested page would show | where to start |

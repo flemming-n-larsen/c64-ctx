@@ -15,6 +15,7 @@ How the sound itself is made is in [SID](../sid/README.md). Programs for composi
 |---|---|---|
 | Play a finished tune | [irq-music-player.md](irq-music-player.md) | Raster interrupt, `LoadSid`, time on the screen |
 | A tune from GoatTracker 2 | [goattracker.md](goattracker.md) | Export, sound effects, time of each option, the song file |
+| Song file of SID Factory II | [sid-factory-2.md](sid-factory-2.md) | The bytes of a `.sf2` file, and a program that reads them |
 | Tune behind the ROM or the I/O chips | [tune-integration.md](tune-integration.md) | `$01`, copy of the SID registers |
 | The right speed on PAL and NTSC | [pal-ntsc-playback.md](pal-ntsc-playback.md) | Timer values |
 | Sound effects while the tune plays | [sound-effects.md](sound-effects.md) | For any tune: one write starts an effect |

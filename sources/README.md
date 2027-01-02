@@ -100,6 +100,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `github.com/ice00/jc64` | `primary` | The tool's own project: authority on that tool only. |
 | `multipaint.kameli.net` | `primary` | The tool's own page: authority on that tool only. |
 | `blog.chordian.net` | `primary` | SID Factory II's own page: authority on that tool only. |
+| `github.com/Chordian/sidfactory2` | `primary` | Source code of SID Factory II: authority on its file format only. |
 | `defmon.vandervecken.com` | `primary` | The tool's own page: authority on that tool only. |
 | `prog8.readthedocs.io` | `primary` | The tool's own page: authority on that tool only. |
 | `www.georg-rottensteiner.de` | `primary` | The tool's own page: authority on that tool only. |

@@ -17,7 +17,7 @@ Programs for writing SID music, on a PC and on the C64 itself. There are also to
 ## lookup — PC
 | tool | runs on | newest seen | notes |
 |---|---|---|---|
-| [SID Factory II](https://blog.chordian.net/sf2/) | Windows, macOS, Linux | build 20260314 | JCH, Laxity and others; open beta. Choice of players, and you can set the player's zero-page addresses. Converts NP20 and GoatTracker tunes. The page has downloads, [manual](https://chordian.net/files/sf2/SIDFactoryII_20260314_User_Manual.pdf) and a tutorial series; [source](https://github.com/Chordian/sidfactory2). CSDb [260181](https://csdb.dk/release/?id=260181). |
+| [SID Factory II](https://blog.chordian.net/sf2/) | Windows, macOS, Linux | build 20260314 | JCH, Laxity and others; open beta. Choice of players, and you can set the player's zero-page addresses. Converts NP20 and GoatTracker tunes. The page has downloads, [manual](https://chordian.net/files/sf2/SIDFactoryII_20260314_User_Manual.pdf) and a tutorial series; the song file is described in [sid-factory-2.md](../music/sid-factory-2.md); [source](https://github.com/Chordian/sidfactory2). CSDb [260181](https://csdb.dk/release/?id=260181). |
 | [GoatTracker 2](https://sourceforge.net/projects/goattracker2/) | Windows, macOS, Linux | 2.77 | Cadaver. How to use its tunes: [../music/goattracker.md](../music/goattracker.md). Also on the [author's tools page](https://cadaver.github.io/tools.html). |
 | [CheeseCutter](https://github.com/theyamo/CheeseCutter) | Cross-platform | SDL2 port, March 2026 | Abaddon. Includes the ACME assembler. |
 | [Furnace](https://tildearrow.org/furnace/) | Windows, macOS, Linux | active | Tracker for many sound chips; [source](https://github.com/tildearrow/furnace). Check its SID export before use. |

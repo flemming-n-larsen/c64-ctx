@@ -458,6 +458,33 @@ if (Test-Path -LiteralPath $sidFile) {
     foreach ($key in $fields.Keys) { if (-not $seen[$key] -and $key -ne '+16 metadata') { Test-Value $page 1 "header field $key" 'missing' $fields[$key] } }
 }
 
+# --- SID Factory II song file ---------------------------------------------------------
+$page = 'music/sid-factory-2.md'
+$editor = 'c0d58bb91fdc0a39419bd592e1fdbedc70989f40'
+$sf2 = @{}
+foreach ($name in 'driver/driver_info.h', 'datasources/datasource_sequence.cpp') {
+    $file = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) "c64-ctx/sf2-$($editor.Substring(0, 8))-$(Split-Path $name -Leaf)"
+    if (-not (Test-Path -LiteralPath $file)) {
+        Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Chordian/sidfactory2/$editor/SIDFactoryII/source/runtime/editor/$name" -OutFile $file
+    }
+    $sf2[(Split-Path $name -Leaf)] = Get-Content -LiteralPath $file -Raw
+}
+$blocks = @{}
+foreach ($match in [regex]::Matches($sf2['driver_info.h'], '(ID_\w+) = ([1-9]),')) { $blocks[$match.Groups[2].Value] = $match.Groups[1].Value }
+$ranges = [regex]::Matches($sf2['datasource_sequence.cpp'], '(?m)^\s*// ([0-9a-f]{2})(?: - ([0-9a-f]{2}))?\s*=') | ForEach-Object {
+    '$' + $_.Groups[1].Value.ToUpper() + $(if ($_.Groups[2].Success) { '–$' + $_.Groups[2].Value.ToUpper() })
+}
+$seen = @{}; $n = 0
+foreach ($row in Get-TableRows $page) {
+    if ($row.Heading -match 'header blocks$' -and $row.Cells[0] -match '^\d$') {
+        $seen[$row.Cells[0]] = $true
+        Test-Value $page $row.Line "block $($row.Cells[0])" $row.Cells[1] $blocks[$row.Cells[0]]
+    }
+    if ($row.Heading -match ' sequence$' -and $row.Cells[0] -match '^\$') { Test-Value $page $row.Line "sequence byte $($n + 1)" $row.Cells[0] @($ranges)[$n]; $n++ }
+}
+Test-Complete $page 'block' $blocks.Keys $seen
+Test-Value $page 1 'number of sequence bytes' $n @($ranges).Count
+
 # --- markers --------------------------------------------------------------------------
 $marked = 0
 foreach ($file in Get-CorpusMarkdownFiles $repoRoot) {
