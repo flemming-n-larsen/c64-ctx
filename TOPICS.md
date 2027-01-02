@@ -14,7 +14,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
 | How loaders send a byte | one bit or two at a time, with or without the ATN line, at a fixed speed or step by step: speed, and what each one needs, such as one drive on the bus or no sprites | [C64-Wiki: Comparison of IRQ loaders](https://www.c64-wiki.com/wiki/Comparison_of_IRQ_loaders) |
 | A picture from disk on NTSC | fewer lines below the picture: the colors split in another way, or two steps with the text already black | [drive/load-picture.md](drive/load-picture.md) |
-| Unpacking while loading | time from start to picture when the data is unpacked as it arrives | — |
 
 ## Screen tricks
 | topic | what a tested page would show | where to start |

@@ -72,11 +72,13 @@ Pack the file on your PC with `zx0 level.bin level.zx0`, and include it with `.i
 ```kickass excerpt
 literals:
     jsr number
+// ...
     lda from
     ldx from+1
     jsr move
     sty from                    // Y and A: the place after the last byte read
     sta from+1
+// ...
     jsr getbit
     bcs newback
     jsr number                  // once more the same distance
@@ -113,6 +115,7 @@ copy:
 - how RLE and LZ work: [compression.md](compression.md)
 - where to get the packers: [../tools/crunchers.md](../tools/crunchers.md)
 - load the packed file: [../drive/irq-loader.md](../drive/irq-loader.md)
+- unpack while it loads, and when packing pays: [../drive/load-unpack.md](../drive/load-unpack.md)
 - load and show a packed picture: [../drive/load-picture.md](../drive/load-picture.md)
 
 ## sources

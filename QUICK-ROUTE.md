@@ -45,6 +45,7 @@ One table that leads from a question to the page that answers it. It is made for
 | Letters or objects that burst like fireworks | [effects/fireworks.md](effects/fireworks.md) | [effects/basic-start.md](effects/basic-start.md) | Sprites with the pixels of the letters. |
 | A demo in several parts from disk | [effects/multi-part.md](effects/multi-part.md) | [drive/load-picture.md](drive/load-picture.md) | Parts loaded while the one before runs; makes the disk. |
 | Load a picture while another part runs | [drive/load-picture.md](drive/load-picture.md) | [algorithms/packers.md](algorithms/packers.md) | Packed Koala picture, shown on one frame. |
+| Unpack while loading; is packing worth it? | [drive/load-unpack.md](drive/load-unpack.md) | [algorithms/packers.md](algorithms/packers.md) | Frames, disk blocks and RAM for three ways to load. |
 | Load by track and sector | [drive/direct-load.md](drive/direct-load.md) | [drive/irq-loader.md](drive/irq-loader.md) | The table is made with the disk; frames saved for each file. |
 | PETSCII art in the directory | [drive/directory-art.md](drive/directory-art.md) | [drive/direct-load.md](drive/direct-load.md) | A drawing on each disk, with a mark like [2/3]. |
 | Load while music and an effect run | [drive/irq-loader.md](drive/irq-loader.md) | [tools/irq-loaders.md](tools/irq-loaders.md) | A small loader with source, and the finished ones. |

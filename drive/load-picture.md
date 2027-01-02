@@ -60,7 +60,7 @@ If the next sector passes the head before the C64 has fetched the last one, the 
 ### Memory
 | address | what |
 |---|---|
-| `$0810`–`$11A6` | program, loader, unpacker and test |
+| `$0810`–`$11D6` | program, loader, unpacker and test |
 | `$4340` | the ball once more, for VIC bank 1 |
 | `$5800` | 1,000 colors for `$D800`, then the background color |
 | `$5C00` | screen of the picture, sprite pointers at `$5FF8` |
@@ -162,6 +162,7 @@ show: {
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when all this is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 
 ## links
+- unpack while it loads: [load-unpack.md](load-unpack.md)
 - other picture formats: [../display-modes/file-formats.md](../display-modes/file-formats.md)
 - a whole demo that loads its parts this way: [../effects/multi-part.md](../effects/multi-part.md)
 - parts, fades and a script: [../effects/demo.md](../effects/demo.md)

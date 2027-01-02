@@ -1,6 +1,9 @@
 // Explained in algorithms/packers.md: The unpacker for ZX0, for #import: jsr zx0.unzx0
-#importonce
+#if STREAM                      // drive/stream.asm imports this once more, for data that comes from the disk
+.filenamespace zx0_stream
+#else
 .filenamespace zx0
+#endif
 
 .const back = $f5               // how far back to copy from, as a negative number
 .const bits = $f7               // bits still to read, with a 1 behind the last one
@@ -18,11 +21,15 @@ unzx0: {
     sta back+1
 literals:
     jsr number
+#if STREAM
+    jsr literals_from_disk      // drive/stream.asm: the data comes block by block
+#else
     lda from
     ldx from+1
     jsr move
     sty from                    // Y and A: the place after the last byte read
     sta from+1
+#endif
     jsr getbit
     bcs newback
     jsr number                  // once more the same distance
@@ -96,6 +103,7 @@ refill:                         // A is kept
     sta bits
     txa
     rts
+#if !STREAM
 getbyte:                        // carry is kept
     ldy #0
     lda (from),y
@@ -103,6 +111,7 @@ getbyte:                        // carry is kept
     bne !+
     inc from+1
 !:  rts
+#endif
 // Copy len bytes from A/X to to, the first one first. Out: Y/A = the place after the last byte read
 move: {
     sta source

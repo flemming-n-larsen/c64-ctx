@@ -26,6 +26,12 @@ load_to:
     jsr send
     lda #1
     bne receive.all_bytes
+// Only ask for the file. Then fetch it with "next_block", one sector at a time: all its bytes go to "to"
+open:
+    jsr send
+    lda #1
+    sta next_block.first
+    rts
 
 // Send 16 bytes from X/Y, each bit when the drive is ready for it
 send: {
@@ -60,10 +66,17 @@ bits: .byte 0
 receive: {
     lda #0
 all_bytes:
-    sta first
-nextblock:
+    sta next_block.first
+!:  jsr next_block
+    bcc !-
+    cmp #255                    // sets the carry for an error
+    rts
+}
+// Fetch the next block: 254 bytes, fewer in the last one. Out: "count" bytes came, and "to" is behind them.
+// Carry set: there was none. A = 0 for the end of the file, 255 for an error
+next_block: {
     bit $dd00                   // bit 6 = CLOCK: low while the drive reads from the disk
-    bvc nextblock
+    bvc next_block
     jsr pause                   // and a moment more: the drive gets the first byte ready
     jsr getbyte                 // how many bytes: 0 = the end, 255 = error
     sta count
@@ -95,11 +108,12 @@ data:
     bcc !+
     inc to+1
 !:  jsr endblock
-    jmp nextblock
+    clc
+    rts
 end:
     jsr endblock
     lda count
-    cmp #255                    // sets the carry for an error
+    sec
     rts
 count: .byte 0
 }

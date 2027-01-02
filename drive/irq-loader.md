@@ -44,12 +44,12 @@ With less than 10, the next sector has already passed the head when the drive is
 ### Memory
 | what | bytes |
 |---|---:|
-| loader in the C64, must stay | 247 |
+| loader in the C64, must stay | 262 |
 | program in the drive, from `$0500` | 417 |
 | zero page in the C64, `$FB`–`$FE` | 4 |
 
 ## examples
-The loader alone, to import in your program: [../examples/drive/loader.asm](../examples/drive/loader.asm). A program that uses and tests it: [../examples/drive/irq-loader.asm](../examples/drive/irq-loader.asm). Its names are in the namespace `loader`, so you write `jsr loader.install` and `jsr loader.load`. Call `install` once while the KERNAL is still there, and then `load` for each file:
+The loader alone, to import in your program: [../examples/drive/loader.asm](../examples/drive/loader.asm). A program that uses and tests it: [../examples/drive/irq-loader.asm](../examples/drive/irq-loader.asm). Its names are in the namespace `loader`, so you write `jsr loader.install` and `jsr loader.load`. Call `install` once while the KERNAL is still there, and then `load` for each file. To work on the data while it comes, call `open` once and then `next_block` for each sector, as [load-unpack.md](load-unpack.md) does.
 
 ```kickass excerpt
 load:
@@ -57,12 +57,12 @@ load:
     jmp receive
 ```
 
-Receiving the blocks of a file:
+Receiving a block:
 
 ```kickass excerpt
-nextblock:
+next_block: {
     bit $dd00                   // bit 6 = CLOCK: low while the drive reads from the disk
-    bvc nextblock
+    bvc next_block
     jsr pause                   // and a moment more: the drive gets the first byte ready
     jsr getbyte                 // how many bytes: 0 = the end, 255 = error
     sta count
@@ -131,6 +131,7 @@ wait:
 - finished loaders: [../tools/irq-loaders.md](../tools/irq-loaders.md)
 - a picture behind a running effect: [load-picture.md](load-picture.md)
 - save the time for the directory: [direct-load.md](direct-load.md)
+- unpack while it loads: [load-unpack.md](load-unpack.md)
 - load less: [../algorithms/packers.md](../algorithms/packers.md)
 
 ## sources
