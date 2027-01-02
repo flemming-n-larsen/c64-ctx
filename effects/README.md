@@ -36,7 +36,7 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | Plasma | [plasma.md](plasma.md) | 1000 cells per frame from two waves |
 | Plasma in 16 colors | [line-plasma.md](line-plasma.md) | Blocks of 4 × 1 pixels, 50 pictures per second |
 | Fire effect | [fire.md](fire.md) | Mean of four cells below, multicolor characters |
-| Mandelbrot and Julia sets | [fractals.md](fractals.md) | The whole screen in about 32 seconds, only with squares |
+| Mandelbrot and Julia sets | [fractals.md](fractals.md) | The whole screen in about 32 seconds, only with squares; a Julia set that moves |
 
 ### Bend and move a picture
 | topic | page | what you get |
