@@ -38,6 +38,7 @@ from $8000, and `ultimax` is 8 KB from $8000 and 8 KB from $E000.
 
 `port1: mouse` or `port2: mouse` connects a 1351 mouse that nobody moves; `paddles` the same with paddles.
 `vic: 8565` uses the newer PAL chip instead of the 6569.
+`reu: 512` connects a REU with that many KB: 128, 256, 512 or 16384.
 `midi: passport` connects a Passport MIDI interface without instruments.
 
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
@@ -118,6 +119,7 @@ function Get-Directives($Block) {
         }
         if ($directive -match '^cartridge:\s*(8|16|ultimax)$') { $spec.Cartridge = $matches[1]; continue }
         if ($directive -match '^vic:\s*(8565|6569)$') { $spec.Options += '-VICIImodel', $matches[1]; continue }
+        if ($directive -match '^reu:\s*(128|256|512|16384)$') { $spec.Options += '-reu', '-reusize', $matches[1]; continue }
         if ($directive -eq 'midi: passport') { $spec.Options += '-midi', '-miditype', '1'; continue }
         if ($directive -match '^port([12]):\s*(mouse|paddles)$') {
             $spec.Options += "-controlport$($matches[1])device", @{ mouse = '3'; paddles = '2' }[$matches[2]]

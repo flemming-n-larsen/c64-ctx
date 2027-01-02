@@ -49,7 +49,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Hardware
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| REU | copying with DMA, measured; VICE emulates it | — |
 | Cartridges larger than 16 KB | bank switching, for example Magic Desk | — |
 | MIDI cartridges of other makes | addresses and control values of DATEL, Namesoft and Maplin, tested in VICE; messages where the status byte is left out | [io/midi.md](io/midi.md) |
 | KoalaPad | the drawing tablet: read like paddles | [io/mouse-1351.md](io/mouse-1351.md) |

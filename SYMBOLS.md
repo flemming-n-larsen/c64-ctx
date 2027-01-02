@@ -99,7 +99,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$01F0` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, optimization/secret-opcodes.md, cpu/6502/instruction-set.md |
-| `$D000` | [io/vic-ii.md](io/vic-ii.md) | memory/map.md, tasks/custom-charset.md, concepts/cartridge-modes.md, music/sound-effects.md |
+| `$D000` | [io/vic-ii.md](io/vic-ii.md) | io/reu.md, memory/map.md, tasks/custom-charset.md, concepts/cartridge-modes.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md |
 | `$D002` | [io/vic-ii.md](io/vic-ii.md) |  |
 | `$D003` | [io/vic-ii.md](io/vic-ii.md) |  |
@@ -218,8 +218,19 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DE30` | [io/midi.md](io/midi.md) |  |
 | `$DE38` | [io/midi.md](io/midi.md) |  |
 | `$DEFF` | [memory/map.md](memory/map.md) |  |
-| `$DF00` | [memory/map.md](memory/map.md) |  |
-| `$DFFF` | [memory/map.md](memory/map.md) | concepts/cartridge-modes.md, music/sound-effects.md, music/sid-file-format.md, music/tune-integration.md |
+| `$DF00` | [io/reu.md](io/reu.md) | memory/map.md |
+| `$DF01` | [io/reu.md](io/reu.md) |  |
+| `$DF02` | [io/reu.md](io/reu.md) |  |
+| `$DF03` | [io/reu.md](io/reu.md) |  |
+| `$DF04` | [io/reu.md](io/reu.md) |  |
+| `$DF05` | [io/reu.md](io/reu.md) |  |
+| `$DF06` | [io/reu.md](io/reu.md) |  |
+| `$DF07` | [io/reu.md](io/reu.md) |  |
+| `$DF08` | [io/reu.md](io/reu.md) |  |
+| `$DF09` | [io/reu.md](io/reu.md) |  |
+| `$DF0A` | [io/reu.md](io/reu.md) |  |
+| `$DFFF` | [io/reu.md](io/reu.md) | memory/map.md, concepts/cartridge-modes.md, music/sound-effects.md, music/sid-file-format.md |
+| `$FF00` | [io/reu.md](io/reu.md) |  |
 | `$FF48` | [memory/map.md](memory/map.md) | memory/symbols.md, irq/overview.md, irq/raster-interrupt.md |
 | `$FF81` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/keyboard-screen.md, kernal/registers.md |
 | `$FF84` | [kernal/jump-table.md](kernal/jump-table.md) | kernal/registers.md |
@@ -452,6 +463,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `RESTOR` | [kernal/time-irq.md](kernal/time-irq.md) | kernal/registers.md |
 | `RESTORE` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) | basic/keywords.md, irq/overview.md, irq/raster-interrupt.md, concepts/good-to-know.md |
 | `RETURN` | [basic/io.md](basic/io.md) | basic/keywords.md, basic/program-structure.md |
+| `REU` | [io/reu.md](io/reu.md) | concepts/good-to-know.md |
 | `RGCD` | [sources/scene-sites.md](sources/scene-sites.md) |  |
 | `RIGHT` | [basic/functions.md](basic/functions.md) |  |
 | `RLA` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |

@@ -143,6 +143,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [io/midi.md](io/midi.md) | Send and receive MIDI with a Passport cartridge: registers and three short routines. | MIDI, Passport, ACIA, 6850, cartridge, play note, synthesizer |
 | [io/mouse-1351.md](io/mouse-1351.md) | Read the 1351 mouse: choose the port, turn its counter into movement, and its two buttons. | 1351 mouse, mouse, paddles, POTX, POTY, pointing device, mouse 1351 |
 | [io/processor-port.md](io/processor-port.md) | The port of the 6510 at $00 and $01: memory banking, tape recorder and unused bits. | processor port, LORAM, HIRAM, CHAREN, direction register, tape recorder, fast bank switch |
+| [io/reu.md](io/reu.md) | Use a REU: copy one byte per cycle, fill, swap, compare, find its size, and scroll with it. | REU, RAM expansion unit, DMA, 1750, 1764, fast copy, memory expansion, $DF01 |
 | [io/vic-ii.md](io/vic-ii.md) | Every VIC-II register with its bit fields: raster, screen, sprites, interrupts, color. | VIC-II registers, bit fields, raster register, memory pointers, 6569, vic ii |
 | [irq/cooperative-threads.md](irq/cooperative-threads.md) | Several endless programs at once: each has a part of the stack; switched by interrupt or by JSR. | threads, cooperative threads, multitasking, context switch, stack slice, yield |
 | [irq/nested.md](irq/nested.md) | Long work in an interrupt that other interrupts can break into, with a guard. | nested interrupts, re-entrant, CLI in interrupt, guard, long work, priority, nested |

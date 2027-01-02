@@ -75,6 +75,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Reading `$DC0D` clears all events, also those you did not ask for. | [../io/cia1.md](../io/cia1.md) |
 | With a 16 KB cartridge, `$01` = `$31` gives RAM at `$D000` and not the character ROM. | [cartridge-modes.md](cartridge-modes.md) |
 | The mouse needs its port chosen for 1.6 milliseconds before the value is right, and the KERNAL changes the port in every interrupt. | [../io/mouse-1351.md](../io/mouse-1351.md) |
+| A REU copies one byte per cycle, also below the picture: the whole screen with its colors takes 50 raster lines. The CPU and its interrupts stand still meanwhile. | [../io/reu.md](../io/reu.md) |
 | `INC $D019` clears the waiting interrupt: `INC` writes the old value back first. 6 cycles, and no register is used. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
 | `STA $xxxx,X` takes 5 cycles even inside a page; `LDA $xxxx,X` takes 4, and 5 into the next page. Keep tables inside a page. | [../cpu/6502/addressing-modes.md](../cpu/6502/addressing-modes.md) |
 | An interrupt does not clear decimal mode. If the main program uses `SED`, a handler that adds needs `CLD`. | [../cpu/6502/registers-flags.md](../cpu/6502/registers-flags.md) |

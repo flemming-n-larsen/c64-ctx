@@ -98,7 +98,7 @@ nocolors:
 - The last row of the level needs up to 7 lines after line 215. That is why the panel starts in line 223, and why the lines between are black.
 - You MUST set 38 columns and 24 rows, so the border hides the edges that are being filled.
 - The game itself, sprites and music must share the time that is left. The frame with colors has the least. Sprites also take cycles from the split.
-- If every place in the level has a color of its own, the color table does not work, and you must copy the colors.
+- If every place in the level has a color of its own, the color table does not work, and you must copy the colors. With a [REU](../io/reu.md) there is time to copy everything.
 
 ## verification
 - Covers: the scrolling, the split and the time, on PAL in VICE. NTSC, which has fewer lines, and real hardware have not been run.
