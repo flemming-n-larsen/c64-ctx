@@ -216,15 +216,20 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$DD0F` | [io/cia2.md](io/cia2.md) | memory/map.md |
 | `$DDFF` | [memory/map.md](memory/map.md) |  |
 | `$DE00` | [concepts/large-cartridges.md](concepts/large-cartridges.md) | io/midi.md, memory/map.md, concepts/good-to-know.md |
-| `$DE02` | [concepts/large-cartridges.md](concepts/large-cartridges.md) |  |
+| `$DE01` | [io/midi.md](io/midi.md) |  |
+| `$DE02` | [io/midi.md](io/midi.md) | concepts/large-cartridges.md |
+| `$DE03` | [io/midi.md](io/midi.md) |  |
+| `$DE04` | [io/midi.md](io/midi.md) |  |
+| `$DE05` | [io/midi.md](io/midi.md) |  |
+| `$DE06` | [io/midi.md](io/midi.md) |  |
 | `$DE07` | [io/midi.md](io/midi.md) |  |
 | `$DE08` | [io/midi.md](io/midi.md) |  |
 | `$DE09` | [io/midi.md](io/midi.md) |  |
 | `$DE30` | [io/midi.md](io/midi.md) |  |
 | `$DE38` | [io/midi.md](io/midi.md) |  |
 | `$DEFF` | [memory/map.md](memory/map.md) |  |
-| `$DF00` | [io/reu.md](io/reu.md) | memory/map.md, concepts/large-cartridges.md |
-| `$DF01` | [io/reu.md](io/reu.md) |  |
+| `$DF00` | [io/reu.md](io/reu.md) | io/midi.md, memory/map.md, concepts/large-cartridges.md |
+| `$DF01` | [io/reu.md](io/reu.md) | io/midi.md |
 | `$DF02` | [io/reu.md](io/reu.md) |  |
 | `$DF03` | [io/reu.md](io/reu.md) |  |
 | `$DF04` | [io/reu.md](io/reu.md) |  |
@@ -340,6 +345,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `CTRL` | [charset/keyboard-matrix.md](charset/keyboard-matrix.md) |  |
 | `DART` | [drive/directory-art.md](drive/directory-art.md) |  |
 | `DATA` | [basic/routines.md](basic/routines.md) | basic/keywords.md |
+| `DATEL` | [io/midi.md](io/midi.md) |  |
 | `DCM` | [concepts/color-mixing.md](concepts/color-mixing.md) |  |
 | `DCP` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `DEBUG` | [asm/kickassembler.md](asm/kickassembler.md) |  |
@@ -404,6 +410,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `JAM` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `JCH` | [tools/music-editors.md](tools/music-editors.md) |  |
 | `JMP` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | cpu/pitfalls.md, optimization/sizecoding.md, cpu/6502/addressing-modes.md, irq/overview.md |
+| `JMS` | [io/midi.md](io/midi.md) |  |
 | `JSR` | [cpu/6502/instruction-set.md](cpu/6502/instruction-set.md) | optimization/advanced.md, optimization/sizecoding.md, optimization/self-modifying-code.md |
 | `LAS` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |
 | `LAX` | [cpu/6502/illegal-opcodes.md](cpu/6502/illegal-opcodes.md) |  |

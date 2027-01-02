@@ -42,7 +42,8 @@ writes a cartridge file of that name, with banks.
 `port1: mouse` or `port2: mouse` connects a 1351 mouse that nobody moves; `paddles` the same with paddles.
 `vic: 8565` uses the newer PAL chip instead of the 6569.
 `reu: 512` connects a REU with that many KB: 128, 256, 512 or 16384.
-`midi: passport` connects a Passport MIDI interface without instruments.
+`midi: passport` connects a MIDI interface without instruments: sequential, passport, datel, namesoft or maplin.
+With more than one name, separated by commas, the block runs once with each.
 
 One VICE run is made per video standard named in the block. Runs use `-default`, so the
 user's VICE settings are neither read nor written. Colors are those of colors/palette.md. Local only; not run in CI.
@@ -100,7 +101,7 @@ function ConvertTo-Range([string]$text) {
 
 # Returns @{ Cycles; Claims = list of @{ Label; Standard; Line; Cycle; MinHits; SourceLine } }
 function Get-Directives($Block) {
-    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Inserts = @(); Files = @(''); Claims = [System.Collections.Generic.List[object]]::new() }
+    $spec = @{ Cycles = 40000000; Sids = @('6581'); Disk = $false; Cartridge = $null; Options = @(); Images = @{}; Inserts = @(); Files = @(''); Midis = @(''); Claims = [System.Collections.Generic.List[object]]::new() }
     $label = $null
     for ($i = 0; $i -lt $Block.Body.Count; $i++) {
         $text = $Block.Body[$i]
@@ -124,7 +125,7 @@ function Get-Directives($Block) {
         if ($directive -match '^cartridge:\s*(8|16|ultimax|[\w-]+\.crt)$') { $spec.Cartridge = $matches[1]; continue }
         if ($directive -match '^vic:\s*(8565|6569)$') { $spec.Options += '-VICIImodel', $matches[1]; continue }
         if ($directive -match '^reu:\s*(128|256|512|16384)$') { $spec.Options += '-reu', '-reusize', $matches[1]; continue }
-        if ($directive -eq 'midi: passport') { $spec.Options += '-midi', '-miditype', '1'; continue }
+        if ($directive -match '^midi: ((?:sequential|passport|datel|namesoft|maplin)(?:,(?:sequential|passport|datel|namesoft|maplin))*)$') { $spec.Midis = $matches[1] -split ','; continue }
         if ($directive -match '^port([12]):\s*(mouse|paddles)$') {
             $spec.Options += "-controlport$($matches[1])device", @{ mouse = '3'; paddles = '2' }[$matches[2]]
             continue
@@ -192,9 +193,11 @@ try {
             if ($line -match '^al C:([0-9a-fA-F]+) \.(\w+)$') { $addressOf[$matches[2]] = [Convert]::ToInt32($matches[1], 16) }
         }
 
-        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) { foreach ($sid in $spec.Sids) { foreach ($file in $spec.Files) {
+        foreach ($standard in ($spec.Claims | ForEach-Object { $_.Standard } | Sort-Object -Unique)) { foreach ($sid in $spec.Sids) { foreach ($file in $spec.Files) { foreach ($midi in $spec.Midis) {
             $shown = if ($spec.Sids.Count -gt 1) { "$standard SID $sid" } else { $standard }
             if ($file) { $shown += " $file"; $start = @('-autostart', (Join-Path $block.Folder $file)) }
+            $midiOptions = @()
+            if ($midi) { $shown += " $midi"; $midiOptions = '-midi', '-miditype', "$([array]::IndexOf(@('sequential', 'passport', 'datel', 'namesoft', 'maplin'), $midi))" }
             $claims = @($spec.Claims | Where-Object { $_.Standard -eq $standard })
             $image = $spec.Images["$standard$sid"] ?? $spec.Images[$standard]
             $labels = @(@($claims | ForEach-Object { $_.Label }) + @(if ($image) { $image.Label }) + @($spec.Inserts | ForEach-Object { $_.Label }) | Sort-Object -Unique)
@@ -202,7 +205,7 @@ try {
             if ($missing) { throw "$($block.File):$($block.Line): no such label: $($missing -join ', ')" }
 
             $commands = Join-Path $dir "$standard$sid.mon"
-            $log = Join-Path $dir "$standard$sid$file.log"
+            $log = Join-Path $dir "$standard$sid$file$midi.log"
             $picture = Join-Path $dir "$standard$sid.png"
             Set-Content -LiteralPath $commands -Value @(
                 $labels | ForEach-Object { 'trace exec ${0:x4}' -f $addressOf[$_] }
@@ -217,7 +220,7 @@ try {
                     if ($spec.Disk -isnot [string]) { & (Join-Path (Split-Path $X64sc -Parent) 'c1541.exe') -format 'test,01' d64 $image8 *> $null }
                     $drive = @('-drive8truedrive', '-drive8type', '1541', '-8', $image8)
                 }
-                @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $spec.Options + $palette + @(
+                @('-default', '-silent', '-warp', "-$standard", '-sidenginemodel', @{ '6581' = 256; '8580' = 257 }[$sid], '-limitcycles', $Cycles) + $drive + $spec.Options + $midiOptions + $palette + @(
                     '-moncommands', $commands, '-monlog', '-monlogname', $Log) + $start
             }
             # About 1 run in 100 with a disk drive hangs in the first LOAD of the KERNAL, also in programs without
@@ -278,7 +281,7 @@ try {
                     Write-Host "FAIL $($claim.Where)  $($claim.Label) ${shown}: claimed $expected hits>=$($claim.MinHits), measured $actual hits=$($observed.Count)" -ForegroundColor Red
                 }
             }
-        } } }
+        } } } }
     }
 }
 finally {

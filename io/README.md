@@ -30,7 +30,7 @@ The I/O chips share their addresses with RAM. What you see there depends on the 
 | Keyboard | [tasks/read-keyboard.md](../tasks/read-keyboard.md) | The matrix: [../charset/keyboard-matrix.md](../charset/keyboard-matrix.md) |
 | Mouse and paddles | [mouse-1351.md](mouse-1351.md) | Port choice, movement from the counter, buttons |
 | REU, the memory expansion | [reu.md](reu.md) | One byte per cycle; its size; a large world with free colors |
-| MIDI | [midi.md](midi.md) | Passport cartridge: send and receive |
+| MIDI | [midi.md](midi.md) | Five makes of cartridge: find out which one is there, send, receive messages |
 
 ### Disk
 | topic | page | what you get |

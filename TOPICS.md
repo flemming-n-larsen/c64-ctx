@@ -44,7 +44,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Hardware
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| MIDI cartridges of other makes | addresses and control values of DATEL, Namesoft and Maplin, tested in VICE; messages where the status byte is left out | [io/midi.md](io/midi.md) |
 | KoalaPad | the drawing tablet: read like paddles | [io/mouse-1351.md](io/mouse-1351.md) |
 | PAL-M, the C64 of Brazil | lines, cycles and frame rate, from a primary source | [vic/variants.md](vic/variants.md) |
 
@@ -59,5 +58,4 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |
-| Threads switched by an NMI | the IRQ stays free for the screen | [irq/cooperative-threads.md](irq/cooperative-threads.md) |
 | Programs in MADS or Buddy Assembler | how to know them, and their directives in Kick Assembler | [asm/rosetta.md](asm/rosetta.md) |

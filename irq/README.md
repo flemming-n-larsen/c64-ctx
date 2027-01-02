@@ -30,7 +30,7 @@ New to this? Read the [overview](overview.md), then [the raster interrupt](raste
 | topic | page | what you get |
 |---|---|---|
 | Long work in an interrupt | [nested.md](nested.md) | Other interrupts can break into it, and a guard keeps it from starting twice |
-| Several programs at once (threads) | [cooperative-threads.md](cooperative-threads.md) | One stack part for each, switched by interrupt or by `JSR yield` |
+| Several programs at once (threads) | [cooperative-threads.md](cooperative-threads.md) | One stack part for each, switched by IRQ, by NMI or by `JSR yield` |
 | Play music from an interrupt | [music/irq-music-player.md](../music/irq-music-player.md) | Once per frame |
 
 ## related

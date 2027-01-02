@@ -187,6 +187,7 @@ syntax summaries in our own words. Respective upstream sources:
 | Cadaver (Lasse Öörni) | The "Rants" about scrolling, game loops, IRQ loaders and music players; tools for music and disk | [cadaver.github.io](https://cadaver.github.io/) |
 | Thomas Giesel (skoe) | The guide to EasyFlash | [skoe.de](https://skoe.de/easyflash/files/devdocs/EasyFlash-ProgRef.pdf) |
 | The maker of sta.c64.org | Memory map of the 1541 | [sta.c64.org](https://sta.c64.org/cbm1541mem.html) |
+| Jeff Glatt | MIDI specification explained: running status | [midi.teragonaudio.com](http://midi.teragonaudio.com/tech/midispec/run.htm) |
 | Peter Schepers | Collection of texts about drives and file formats, among them a map of the 1541 after Lothar Englisch and Norbert Szczepanowski | [ist.uwaterloo.ca](https://ist.uwaterloo.ca/~schepers/MJK/ascii/1541map.txt) |
 | Richard Hable | How to program the REU | [www.zimmers.net](https://www.zimmers.net/anonftp/pub/cbm/documents/chipdata/programming.reu) |
 | Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping*; a player of one raster line in *Air on a Rasterline* | [www.linusakesson.net](https://www.linusakesson.net/) |
@@ -195,7 +196,7 @@ syntax summaries in our own words. Respective upstream sources:
 | Piotr Fusik | RECOIL: how more than 100 picture formats are stored (MIT) | [recoil.sourceforge.net](https://recoil.sourceforge.net/), [sourceforge.net](https://sourceforge.net/p/recoil/code/) |
 | The writers of C64-Wiki | Graphics modes, PAL and NTSC, NUFLI, comparison of IRQ loaders (GFDL) | [www.c64-wiki.com](https://www.c64-wiki.com/) |
 | The writers of the NESdev Wiki | Unofficial opcodes, and how to save cycles on a 6502 | [www.nesdev.org](https://www.nesdev.org/wiki/) |
-| The VICE team | Test programs and notes from real machines | [svn.code.sf.net](https://svn.code.sf.net/p/vice-emu/code/testprogs/) |
+| The VICE team | Test programs and notes from real machines; the source, for MIDI cartridges and the KoalaPad | [svn.code.sf.net](https://svn.code.sf.net/p/vice-emu/code/testprogs/), [VICE-Team/svn-mirror](https://github.com/VICE-Team/svn-mirror) |
 | The High Voltage SID Collection | The tunes' home, and the description of the SID file | [www.hvsc.c64.org](https://www.hvsc.c64.org/) |
 | CSDb and its users | Who made which release, and when | [csdb.dk](https://csdb.dk/) |
 | Pouët and scene.org | Names, dates and the released programs | [www.pouet.net](https://www.pouet.net/), [files.scene.org](https://files.scene.org/) |
