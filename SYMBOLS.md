@@ -71,7 +71,7 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$00FE` | [memory/zero-page.md](memory/zero-page.md) |  |
 | `$00FF` | [memory/zero-page.md](memory/zero-page.md) | memory/map.md, memory/symbols.md |
 | `$0100` | [memory/map.md](memory/map.md) | memory/zero-page.md, math/float.md, asm/kickassembler.md, cpu/6502/registers-flags.md |
-| `$0101` | [kernal/registers.md](kernal/registers.md) |  |
+| `$0101` | [io/file-formats.md](io/file-formats.md) | kernal/registers.md |
 | `$0102` | [display-modes/file-formats.md](display-modes/file-formats.md) |  |
 | `$010A` | [memory/zero-page.md](memory/zero-page.md) |  |
 | `$010C` | [sid/frequency-table.md](sid/frequency-table.md) |  |

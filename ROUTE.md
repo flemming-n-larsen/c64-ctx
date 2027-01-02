@@ -139,6 +139,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [io/cia2.md](io/cia2.md) | CIA 2: VIC bank, serial bus lines, user port and NMI, with two ways to change the bank. | CIA2, 6526, VIC bank, serial bus, user port, NMI, DD00, DD02 |
 | [io/color-ram.md](io/color-ram.md) | Color RAM at $D800: four bits per character, what a read gives, and a fast fill. | color RAM, text color, D800, fill color, upper nibble, four bits |
 | [io/disk-formats.md](io/disk-formats.md) | How a 1541 disk is laid out: tracks, free sectors, directory, files; read any sector. | D64, disk layout, directory, BAM, track and sector, read sector, D71, D81, disk formats |
+| [io/file-formats.md](io/file-formats.md) | PRG, P00, T64, TAP and other files byte by byte, and a program that converts between them. | PRG, P00, T64, TAP, G64, file format, tape image, convert, file formats |
 | [io/joystick.md](io/joystick.md) | Read a joystick with new presses only, move an object, and keep the keyboard out of it. | joystick, fire button, control port, newly pressed, edge detection, move with joystick |
 | [io/keyboard-with-joysticks.md](io/keyboard-with-joysticks.md) | Keyboard players together with one or two joysticks: safe keys and a tested read routine. | keyboard and joystick, three players, extra buttons, ghost keys, key conflict, multiplayer, keyboard with joysticks |
 | [io/midi.md](io/midi.md) | Send and receive MIDI with a Passport cartridge: registers and three short routines. | MIDI, Passport, ACIA, 6850, cartridge, play note, synthesizer |

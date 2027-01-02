@@ -36,6 +36,7 @@ The I/O chips share their addresses with RAM. What you see there depends on the 
 | topic | page | what you get |
 |---|---|---|
 | Layout of a disk | [disk-formats.md](disk-formats.md) | Sectors, directory, D64/D71/D81; read any sector |
+| PRG, P00, T64, TAP and other files | [file-formats.md](file-formats.md) | Byte by byte, and a program that converts them |
 | Disk and tape with the KERNAL | [kernal/file-io.md](../kernal/file-io.md) | Commands to the drive: [../kernal/serial-bus.md](../kernal/serial-bus.md) |
 | Fast loaders | [tools/irq-loaders.md](../tools/irq-loaders.md) | Load while music and effects run |
 

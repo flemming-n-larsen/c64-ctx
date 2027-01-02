@@ -58,7 +58,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 |---|---|---|
 | Image converters | the same picture through png2prg, Mufflon and others, checked with RECOIL | [tools/graphics-converters.md](tools/graphics-converters.md) |
 | Comparing two routines | same result for all inputs, with cycles and bytes | — |
-| File formats in one place | PRG, D64, TAP, T64 and CRT, byte by byte, from the manual of VICE and compared with real files | [io/disk-formats.md](io/disk-formats.md) |
 | Snapshots and video from VICE | save the state of the machine, go on from it, and record a demo | [toolchains/vice.md](toolchains/vice.md) |
 
 ## Games and programs
