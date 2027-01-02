@@ -128,7 +128,7 @@ routine: {
 - A copy that expects 250 cycles fails the test, as it should.
 
 ## links
-- control VICE from a script while it runs: [remote.md](remote.md)
+- control VICE from a script, save its state, record a video: [remote.md](remote.md)
 - what the directives make: [../asm/kickassembler.md](../asm/kickassembler.md)
 - colors in screenshots: [../colors/palettes.md](../colors/palettes.md)
 - timing of interrupts: [../irq/stable-timing.md](../irq/stable-timing.md)

@@ -5,6 +5,8 @@
 # python vice-remote.py put game.prg [from to]     the same with a PRG: to its own address, or only this part of it
 # python vice-remote.py get score 4                read 4 bytes. Names come from a .vs file: --symbols game.vs
 # python vice-remote.py regs | shot picture.png | joy 2 left,fire 10 | keys "RUN\r" | reset | quit
+# python vice-remote.py save here.vsf | load here.vsf   the whole state of the machine
+# python vice-remote.py video irq 500 demo.mp4      500 pictures with sound, one each time the program gets to "irq"
 # python vice-remote.py watch game.asm             build and start again each time a file in the folder is saved
 # python vice-remote.py watch game.asm --put font  the same, but only write from the label "font" to "font_end"
 import argparse
@@ -14,6 +16,7 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import zlib
 
@@ -85,8 +88,17 @@ class Vice:
     def joystick(self, port, value, frames=0):
         self.send(0xA3, struct.pack("<BHH", port, value, frames))
 
-    def picture(self, path):
-        """The visible part of the screen as a PNG, in the colors that VICE has now."""
+    def state(self, command, path):
+        """$41 saves the state of the machine in a file, $42 takes it back."""
+        name = os.path.abspath(path).replace("\\", "/").encode()
+        self.send(command, (b"\0\0" if command == 0x41 else b"") + bytes([len(name)]) + name)
+
+    def resource(self, name, value):
+        name, value = name.encode(), value.encode()
+        self.send(0x52, bytes([0, len(name)]) + name + bytes([len(value)]) + value)
+
+    def frame(self):
+        """The visible part of the screen: width, height, lines of color numbers, and the colors."""
         data = self.send(0x84, b"\1\0")
         fields, width, lines, left, top = struct.unpack_from("<IHHHH", data)
         left -= 32                  # from the 320 x 200 pixels inside to the border, as in the screenshots of VICE
@@ -95,13 +107,55 @@ class Vice:
         palette = self.send(0x91, b"\1")
         count = struct.unpack_from("<H", palette)[0]
         colors = b"".join(palette[3 + i * 4:6 + i * 4] for i in range(count))
-        rows = b"".join(b"\0" + pixels[(top + y) * width + left:(top + y) * width + left + inner] for y in range(height))
+        return inner, height, [pixels[(top + y) * width + left:][:inner] for y in range(height)], colors
+
+    def picture(self, path):
+        """The screen as a PNG, in the colors that VICE has now."""
+        inner, height, lines, colors = self.frame()
+        rows = b"".join(b"\0" + line for line in lines)
 
         def chunk(kind, body):
             return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
         with open(path, "wb") as file:
             file.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", inner, height, 8, 3, 0, 0, 0))
                        + chunk(b"PLTE", colors) + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
+    def video(self, address, count, path):
+        """One picture each time the program gets to the address, and the sound of the same time."""
+        number = struct.unpack_from("<I", self.send(0x12, struct.pack("<HHBBBB", address, address, 1, 1, 4, 0)))[0]
+        sound = os.path.join(tempfile.mkdtemp(), "sound.wav")
+        movie = None
+        for i in range(count + 1):
+            self.go()
+            while self.answer()[0] != 0x62:     # until the C64 has stopped again
+                pass
+            if i == 0:
+                self.resource("SoundRecordDeviceArg", sound.replace("\\", "/"))
+                self.resource("SoundRecordDeviceName", "wav")
+                continue
+            width, height, lines, colors = self.frame()
+            if movie is None:
+                rate = "985248/19656" if height == 272 else "1022730/17095"
+                silent = path + ".silent.mp4"
+                movie = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
+                                          f"{width}x{height}", "-r", rate, "-i", "-", "-vf", "scale=iw*3:ih*3:flags=neighbor",
+                                          "-pix_fmt", "yuv420p", "-crf", "16", silent], stdin=subprocess.PIPE)
+                red, green, blue = (bytes(colors[j::3]).ljust(256, b"\0") for j in range(3))
+            picture = b"".join(lines)
+            rgb = bytearray(3 * len(picture))
+            rgb[0::3], rgb[1::3], rgb[2::3] = picture.translate(red), picture.translate(green), picture.translate(blue)
+            movie.stdin.write(rgb)
+        self.resource("SoundRecordDeviceName", "\0")     # no name: stop recording
+        self.send(0x13, struct.pack("<I", number))
+        self.go()
+        time.sleep(0.3)                         # VICE closes the sound file in the next frame
+        movie.stdin.close()
+        movie.wait()
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", sound, "-c:v", "copy", "-b:a", "192k", path], check=True)
+        os.remove(silent)
+        os.remove(sound)
+        os.rmdir(os.path.dirname(sound))
 
 
 def labels(path):
@@ -159,7 +213,7 @@ def watch(options):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["run", "put", "get", "regs", "shot", "joy", "keys", "reset", "quit", "watch"])
+    parser.add_argument("command", choices=["run", "put", "get", "regs", "shot", "joy", "keys", "save", "load", "video", "reset", "quit", "watch"])
     parser.add_argument("what", nargs="*")
     parser.add_argument("--port", type=int, default=6502)
     parser.add_argument("--symbols", help="a .vs file, to use labels as addresses")
@@ -187,6 +241,10 @@ def main():
             print(" ".join(f"{name}={value:x}" for name, value in vice.registers().items()))
         elif options.command == "shot":
             vice.picture(what[0])
+        elif options.command in ("save", "load"):
+            vice.state(0x41 if options.command == "save" else 0x42, what[0])
+        elif options.command == "video":
+            vice.video(address(what[0]), int(what[1]), what[2])
         elif options.command == "joy":
             bits = sum(JOYSTICK[i] for i in what[1].split(",") if i)
             vice.joystick(int(what[0]), bits, int(what[2]) if len(what) > 2 else 0)

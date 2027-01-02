@@ -14,7 +14,7 @@ VICE can show which raster line and cycle the program has reached. The timing nu
 |---|---|---|
 | Let a program test itself | [self-testing.md](self-testing.md) | Green or red border, exit codes for scripts |
 | See how much time is left | [raster-time.md](raster-time.md) | Border colors, and three ways that work when an effect uses the border |
-| Change a program while it runs | [remote.md](remote.md) | New builds start when you save; graphics are swapped without a restart; pictures and joystick from a script |
+| Change a program while it runs | [remote.md](remote.md) | New builds start when you save; graphics are swapped without a restart; pictures, video, saved states and joystick from a script |
 | Build, run and find errors | [vice.md](vice.md) | Kick Assembler and VICE: options, monitor, stopwatch |
 
 ## related

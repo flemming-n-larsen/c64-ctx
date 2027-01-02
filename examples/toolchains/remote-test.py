@@ -88,6 +88,23 @@ try:
     corners = {rows[y * 385 + x] for y in (0, 271) for x in (1, 384)}
     check("all four corners of it show the red border", corners == {2})
 
+    state = os.path.join(folder, "s.vsf")
+    saved = ask(lambda v: (v.state(0x41, state), v.get(names["frames"], 2)))[1]
+    time.sleep(0.5)
+    check("the program goes on after the state is saved", ask(lambda v: v.get(names["frames"], 2)) != saved)
+    check("and is back where it was", ask(lambda v: (v.state(0x42, state), v.get(names["frames"], 2)))[1] == saved)
+
+    if shutil.which("ffmpeg"):
+        movie = os.path.join(folder, "v.mp4")
+        before = ask(frames)
+        ask(lambda v: v.video(names["passed"], 100, movie))
+        check("a video of 100 frames", 100 <= ask(frames) - before < 150)
+        shown = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-show_entries",
+                                "stream=codec_type,width,height,nb_read_packets,duration", "-of", "csv=p=0", movie],
+                               capture_output=True, text=True).stdout.split()
+        check("100 pictures", shown[0].startswith("video,1152,816,") and shown[0].endswith(",100"))
+        check("and sound of the same length", shown[1].startswith("audio,") and abs(float(shown[1].split(",")[1]) - 2) < 0.15)
+
     watcher = subprocess.Popen([sys.executable, os.path.join(HERE, "vice-remote.py"), "watch", source, "--put", "font",
                                 "--port", str(PORT), "--kickass", kickass], stdout=subprocess.PIPE, text=True)
     check("watch starts the program", watcher.stdout.readline() == "started\n")

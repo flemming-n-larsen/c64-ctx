@@ -3,12 +3,12 @@ type: reference
 domain: toolchains
 granularity: recipe
 verified: vice
-summary: "Control a running VICE from outside: start new builds, change graphics or code, take pictures."
-keywords: [binary monitor, live reload, hot swap, VICE remote, automation, watch files, screenshot, debugging]
+summary: "Control a running VICE from outside: new builds, new graphics, pictures, saved states, video."
+keywords: [binary monitor, live reload, hot swap, VICE remote, automation, save state, record video]
 ---
 
 # Change a program while it runs in VICE
-VICE can take commands from another program over the network. Save your source, and the new build starts by itself. Or write only the new character set into memory, and the effect runs on with it. An AI agent can use the same way to look into memory, press the joystick and take pictures.
+VICE can take commands from another program over the network. Save your source, and the new build starts by itself. Or write only the new character set into memory, and the effect runs on with it. An AI agent can use the same way to look into memory, press the joystick and take pictures, or record a demo as a video.
 
 ## facts
 - VICE must be started with `-binarymonitor`. It then listens on a port of your own PC, 6502 unless you choose another one.
@@ -30,6 +30,8 @@ VICE can take commands from another program over the network. Save your source, 
 | `get 0xd020`, `get score 4` | reads 1 or 4 bytes. For names, add `--symbols game.vs` |
 | `regs` | registers, raster line and cycle |
 | `shot picture.png` | a picture, 384 x 272 on PAL and 384 x 247 on NTSC |
+| `save here.vsf`, `load here.vsf` | the whole state of the machine: save it, and go on from it later |
+| `video irq 500 demo.mp4` | 500 pictures with sound: one each time the program gets to the label `irq`, with `--symbols game.vs`. Needs [ffmpeg](https://ffmpeg.org/) |
 | `joy 2 left,fire 10` | the joystick in port 2, for 10 frames |
 | `keys "RUN\r"` | types |
 | `watch game.asm` | builds and starts again each time a file in the folder is saved |
@@ -57,6 +59,9 @@ All numbers stand with the low byte first.
 | `$02` | write memory | the same, then the bytes |
 | `$12` | stop at an address | first, last, 1 = stop, 1 = on, 4 = when executed, 1 = only once |
 | `$31` | registers | 0 |
+| `$41` | save the state | 0 for the ROMs, 0 for the disks, length of the name, name |
+| `$42` | take it back | length of the name, name |
+| `$52` | change a setting | 0 for a text, length of the name, name, length of the value, value |
 | `$72` | type | length, text |
 | `$84` | picture | 1, 0 |
 | `$A3` | joystick, from VICE 3.11 | port, value in 2 bytes, frames in 2 bytes |
@@ -83,15 +88,28 @@ font_end:
 
 With `watch remote.asm --put font`, each saved change of the character can be seen at once on the running screen.
 
+To find a fault late in a demo, save the state shortly before it. Each try then starts there, and not at the beginning.
+
+To record a demo, give `video` a label that the program passes once per frame, such as its first raster interrupt:
+
+```
+python vice-remote.py --symbols demo.vs video irq 3000 demo.mp4
+```
+
+That is one minute on PAL. The video has the exact frame rate of the C64, 50.125 on PAL, and three pixels for each one.
+
 ## constraints
+- For `video`, start VICE **without** `-warp`: with it the sound file stays empty. The program runs at most at its normal speed meanwhile.
+- A frame where the program does not get to the label is missing in the video, and sound and picture drift apart.
+- A state from another version of VICE may not load. Keep the source, and use a state only for a short time.
 - Give VICE the address `127.0.0.1`. With another one, other computers could control it. There is no password.
 - With `--put`, nothing before the part may get longer or shorter. When it does, run `watch` without `--put` again.
 - A routine that runs while it is written may crash. Change it at a moment when it does not run, or start again.
 - Only one program can be connected at a time. `vice-remote.py` connects for each command and leaves again.
 
 ## verification
-- Covers: `run`, `put`, `get`, `regs`, `shot` and `joy` as functions, and `watch` with `--put`, on PAL with VICE 3.11 on Windows. The other commands of the tool were each run once. The size of a picture on NTSC was checked once.
-- [remote-test.py](../examples/toolchains/remote-test.py) starts a VICE of its own, builds `remote.asm` and runs it. It changes the characters, and checks that the frame counter of the program runs on. It presses fire, and the border must turn red. Then it changes the source and checks that only 16 bytes are written and the counter does not begin again.
+- Covers: `run`, `put`, `get`, `regs`, `shot`, `save`, `load`, `video` and `joy` as functions, and `watch` with `--put`, on PAL with VICE 3.11 on Windows. The other commands of the tool were each run once. The size of a picture on NTSC was checked once.
+- [remote-test.py](../examples/toolchains/remote-test.py) starts a VICE of its own, builds `remote.asm` and runs it. It changes the characters, and checks that the frame counter of the program runs on. It presses fire, and the border must turn red. It saves the state, and after loading it the frame counter has its old value. A video of 100 pictures must have sound of the same length, within 0.15 seconds. Then it changes the source and checks that only 16 bytes are written and the counter does not begin again.
 - Writing the changed part came 0.5 to 0.6 seconds after the file was saved. A new program ran 0.5 to 1.8 seconds after the command.
 - `scripts/test-vice.ps1` runs the small program alone.
 - A copy whose `watch` always starts again fails the test, as it should.
