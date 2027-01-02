@@ -9,7 +9,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 |---|---|---|
 | Drive memory map and its two 6522 chips | registers read back from the drive | 1541 ROM listings |
 | The first `LOAD` that never returns | in about 1 of 100 runs in VICE the KERNAL waits for ever when the drive is used right after the start; where it waits, and if a real C64 does it too | — |
-| Drive as a second CPU | the drive calculates while the C64 shows an effect | — |
 | GCR decoding while the disk turns | decoding that keeps up with the disk | [lft: GCR decoding on the fly](https://www.linusakesson.net/programming/gcr-decoding) |
 | Known loaders in Kick Assembler | Spindle, Krill, Sparkle and Bitfire on the same data | [Spindle manual](https://www.linusakesson.net/software/spindle/v3manual.pdf) |
 | How loaders send a byte | one bit or two at a time, with or without the ATN line, at a fixed speed or step by step: speed, and what each one needs, such as one drive on the bus or no sprites | [C64-Wiki: Comparison of IRQ loaders](https://www.c64-wiki.com/wiki/Comparison_of_IRQ_loaders) |

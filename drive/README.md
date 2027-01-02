@@ -14,6 +14,7 @@ These pages go from a first program in the drive to a loader that fetches files 
 |---|---|---|
 | Run your own program in the drive | [own-code.md](own-code.md) | Send it, start it, read a sector, fetch the result; the drive's memory |
 | Send data fast | [fast-transfer.md](fast-transfer.md) | Two bits at a time, 15 times as fast as the KERNAL |
+| Calculate in the drive | [second-cpu.md](second-cpu.md) | A fractal made by both CPUs in little more than half the time |
 | Load while the demo runs | [irq-loader.md](irq-loader.md) | A complete loader: 262 bytes in the C64, 417 in the drive |
 | Load without the directory | [direct-load.md](direct-load.md) | Track and sector in place of a name; up to 72 frames less for each file |
 | PETSCII art in the directory | [directory-art.md](directory-art.md) | A drawing on every disk, with a mark like `[2/3]`; from Petmate to Kick Assembler |
