@@ -14,6 +14,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | page | answers | terms |
 |---|---|---|
 | [algorithms/3d-math.md](algorithms/3d-math.md) | A turning cube: 8 corners in 2050 cycles, perspective and hidden sides. | 3D, rotation, perspective, hidden sides, cube, wireframe, 3d math |
+| [algorithms/3d-matrix.md](algorithms/3d-matrix.md) | 3D objects that turn around three axes and move: a matrix in 1,300 cycles, 320 per corner. | 3D, rotation matrix, three axes, perspective, several objects, wireframe, 3d matrix |
 | [algorithms/compression.md](algorithms/compression.md) | Pack data in Kick Assembler and unpack it on the C64: RLE and a simple LZ. | compression, RLE, LZ77, unpack, decruncher, packed data |
 | [algorithms/line.md](algorithms/line.md) | Draw a line between two dots: 175 bytes, 35 to 50 cycles per dot in long lines. | line, Bresenham, wireframe, vector graphics, draw line |
 | [algorithms/number-32bit.md](algorithms/number-32bit.md) | 32-bit numbers as ten decimal digits: 2262 cycles to BCD, then text without zeros in front. | 32-bit number, decimal digits, BCD, leading zeros, large number, number 32bit |

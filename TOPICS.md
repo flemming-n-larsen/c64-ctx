@@ -32,7 +32,6 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 | One character set that turns into another | remove the old pixels and add the new ones, in scattered order | [effects/blending.md](effects/blending.md), [algorithms/shuffle.md](algorithms/shuffle.md) |
 | ECM with more than four backgrounds | `$D021`–`$D024` changed in every second frame, or from row to row | [display-modes/ecm.md](display-modes/ecm.md) |
 | Sprites in the open border on NTSC | the frame has 263 lines: which Y comes twice, and what is left of a sprite at the bottom; first and last line that can be seen on real screens | [effects/open-borders.md](effects/open-borders.md) |
-| 3D turned around three axes | nine numbers for each frame, then nine multiplications for each point; objects that move through the room | [algorithms/3d-math.md](algorithms/3d-math.md) |
 
 ## Scrolling
 | topic | what a tested page would show | where to start |

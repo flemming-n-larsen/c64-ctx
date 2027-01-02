@@ -37,6 +37,7 @@ The plain arithmetic behind them, such as multiplication and sine, is in [math](
 |---|---|---|
 | Draw a line | [line.md](line.md) | Bresenham in a picture of characters |
 | Turn and show an object in 3D | [3d-math.md](3d-math.md) | Turning cube, perspective, hidden sides |
+| Turn around three axes, move, and show two objects | [3d-matrix.md](3d-matrix.md) | A matrix without multiplications, 320 cycles per corner |
 
 ## related
 - [Math](../math/README.md): multiplication and fixed-point numbers, which the algorithms use.

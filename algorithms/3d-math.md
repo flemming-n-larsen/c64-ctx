@@ -99,7 +99,7 @@ m2: adc quarter,y
 - This way to find hidden sides works for objects without hollows, such as a cube. For other objects, draw the sides from the back to the front.
 - `quarter` MUST start on a page. A read that crosses into the next page takes one cycle more.
 - `show` waits for line 232, below the picture, so the picture never changes while it is being shown.
-- The object can turn, but not move through the room.
+- The object can turn around two axes, but not move through the room. [3d-matrix.md](3d-matrix.md) does both, with three axes.
 
 ## verification
 - Covers: the results and cycles of every routine on the page, in VICE. Real hardware has not been run.
