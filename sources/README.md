@@ -116,6 +116,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `skoe.de` | `primary` | The maker of EasyFlash: authority on that cartridge. |
 | `sta.c64.org` | `check` | Memory maps and tables for the C64 and its drive. |
 | `github.com/VICE-Team/svn-mirror` | `check` | Source of VICE: what the emulator does, often with notes from real machines. |
+| `mads.atari8.info` | `primary` | The tool's own manual: authority on that tool only. |
 | `midi.teragonaudio.com` | `check` | Jeff Glatt's explanation of the MIDI specification. |
 | `ist.uwaterloo.ca` | `check` | Peter Schepers' collection of texts about drives and file formats. |
 | `www.zimmers.net` | `check` | Old archive of Commodore documents and programs, by many authors. |

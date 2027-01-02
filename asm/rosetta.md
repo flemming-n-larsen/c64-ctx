@@ -3,12 +3,12 @@ type: reference
 domain: asm
 granularity: recipe
 verified: vice
-summary: "Read source written for ACME, 64tass or ca65, and turn it into Kick Assembler."
-keywords: [ACME, 64tass, ca65, convert source, translate assembler, port source, syntax]
+summary: "Read source for ACME, 64tass, ca65, MADS or PAL, and turn it into Kick Assembler."
+keywords: [ACME, 64tass, ca65, MADS, PAL, convert source, port source, syntax]
 ---
 
-# Read source for ACME, 64tass and ca65
-How to write the same thing in ACME, 64tass, ca65 and Kick Assembler. Use the tables to find out which assembler a source file was written for, and to turn it into Kick Assembler.
+# Read source for other assemblers
+How to write the same thing in ACME, 64tass, ca65 and Kick Assembler. Use the tables to find out which assembler a source file was written for, and to turn it into Kick Assembler. MADS, which comes from the Atari, and PAL, which ran on the C64 itself, have a table of their own.
 
 ## facts
 - The instructions of the CPU are written the same way in ACME, 64tass, ca65 and Kick Assembler. Only the directives differ.
@@ -23,6 +23,8 @@ How to write the same thing in ACME, 64tass, ca65 and Kick Assembler. Use the ta
 | `!byte`, `!to`, `+name` as a line | ACME |
 | `.logical`, `.here`, `#name` as a line, `.endm` | 64tass |
 | `.segment "CODE"`, `.proc`, `.res`, `@loop:` | ca65 |
+| `org $2000`, `dta`, `ins`, `icl`, `ift` | MADS |
+| lines with BASIC numbers, `sys 700`, `.opt oo`, `.asc` | PAL |
 | `.pc`, `.var`, `BasicUpstart2`, `!loop:` | Kick Assembler |
 
 ### Text
@@ -60,6 +62,30 @@ How to write the same thing in ACME, 64tass, ca65 and Kick Assembler. Use the ta
 | macro | `!macro name .a { }` | `name .macro a` … `.endm` | `.macro name a` … `.endmacro` | `.macro name(a) { }` |
 | its value inside | `.a` | `\a` or `\1` | `a` | `a` |
 | call it | `+name 1` | `#name 1` | `name 1` | `name(1)` |
+
+### MADS and PAL
+| | MADS | PAL | Kick Assembler |
+|---|---|---|---|
+| start address | `org $1000` | `*=$1000` | `* = $1000` |
+| bytes | `dta 1, 2`, `.byte 1, 2` or `.by 1 2` | `.byte 1,2` | `.byte 1, 2` |
+| bytes in hex | `.he 0 55 AA FF` | | `.byte $00, $55, $aa, $ff` |
+| words | `dta a($2320, $4444)` or `.word` | `.word $2320,$4444` | `.word $2320, $4444` |
+| text | `dta c'abc'` gives Atari ASCII, `dta d'abc'` Atari screen codes | `.asc "abc"` gives PETSCII | `.text`, with the right `.encoding` |
+| leave 256 bytes free | `.ds 256` | `*=*+256` | `.fill 256, 0` |
+| next page | `.align` | | `.align $100` |
+| binary file | `ins 'f'` | | `.import binary "f"` |
+| source file | `icl 'f'` | `.file 8,"f"` goes on with that file and does not come back | `#import "f"` |
+| constant | `A = 1` | `a = 1` | `.const A = 1` |
+| can change | `a set a+1`, or a name that begins with `?` | `a _ a+1` (the arrow to the left) | `.var a`, then `.eval a = a + 1` |
+| own space for names | `.local name` … `.endl`, `.proc name` … `.endp` | | `name: { }` |
+| repeat | `.rept 3` … `.endr` | `.goto` to a line before | `.for (var i = 0; i < 3; i++) { }` |
+| only if | `ift x` … `eif`, or `.if x` … `.endif` | `.if x:` and the rest of the line | `.if (x) { }` |
+| several instructions on a line | `lda #0 \ sta $d020` | `lda #0:sta $d020` | `lda #0; sta $d020` |
+| comment | `;`, `//`, `*` at the start of a line | `;` | `//` |
+
+- `.var` in MADS reserves memory for a variable of the running program. It is not the `.var` of Kick Assembler.
+- Without `opt h-`, MADS writes the header of an Atari program in front of the code.
+- `<` and `>` are the low and the high byte in PAL too. `.byte` takes only the first letter of a text there, so text is always `.asc`.
 
 ### Make a program file
 | assembler | command |
@@ -159,7 +185,7 @@ label: .byte 1, 2, 3
 ## verification
 - Covers: the lines of Kick Assembler in the example.
 - The bytes in `want` for text, `!hex`, `.logical` and `.ptext` are those that the manuals of ACME and 64tass show for the same line. Kick Assembler makes the same bytes.
-- ACME, 64tass and ca65 were not run. Their columns were read in the manuals: ACME from 2019, 64tass 1.54, and ca65 on 2027-01-01.
+- ACME, 64tass, ca65, MADS and PAL were not run. Their columns were read in the manuals: ACME from 2019, 64tass 1.54, ca65 on 2027-01-01, and MADS 1.9.5 and PAL 64 on 2027-01-02.
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when every byte is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 - A copy with the wrong encoding for `!pet` fails the test, as it should.
 
@@ -172,4 +198,6 @@ label: .byte 1, 2, 3
 - ACME: [AllPOs.txt](https://github.com/meonwax/acme/blob/99fae48b1fc44a3fc25b84d51857d36c1d6967e1/docs/AllPOs.txt) and [QuickRef.txt](https://github.com/meonwax/acme/blob/99fae48b1fc44a3fc25b84d51857d36c1d6967e1/docs/QuickRef.txt)
 - 64tass: [README](https://github.com/andrzejsliwa/64tass/blob/7af7d0115f827f5bb8ae763f5391ceeb8bc6e265/README)
 - ca65: [ca65 Users Guide](https://cc65.github.io/doc/ca65.html) and [ld65 Users Guide](https://cc65.github.io/doc/ld65.html)
+- MADS: [Mad-Assembler 1.9.5, English manual](https://mads.atari8.info/mads_eng.html)
+- PAL: [PAL 64 Manual](https://ist.uwaterloo.ca/~schepers/PAL.TXT), pages 20–29 and 46
 - The code is this repository's own.

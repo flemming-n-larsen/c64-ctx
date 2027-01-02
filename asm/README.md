@@ -13,7 +13,7 @@ To build and run a program, go to [toolchains](../toolchains/README.md).
 | topic | page | what you get |
 |---|---|---|
 | What each directive of Kick Assembler makes | [kickassembler.md](kickassembler.md) | Tested byte by byte. Pitfalls, segments, options |
-| Read ACME, 64tass or ca65 source | [rosetta.md](rosetta.md) | The same thing in four assemblers |
+| Read ACME, 64tass, ca65, MADS or PAL source | [rosetta.md](rosetta.md) | The same thing in each of them and in Kick Assembler |
 | Start a program with RUN | [tasks/program-entrypoints.md](../tasks/program-entrypoints.md) | The BASIC line and the load address |
 
 ## related

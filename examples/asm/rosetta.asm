@@ -48,6 +48,12 @@ ptext_end:
 // 64tass, a macro in the manual: #copy label, $500
     copy(label, 3, $0500)
 label: .byte 1, 2, 3
+// MADS: dta a($2320, $4444)      PAL: .word $2320,$4444
+    .word $2320, $4444
+// MADS: .he 0 55 AA FF
+    .byte $00, $55, $aa, $ff
+// PAL: .byte <$1234,>$1234
+    .byte <$1234, >$1234
 made_end:
 
 .macro copy(from, size, to) {
@@ -73,6 +79,9 @@ want:
     .byte $a9, $80, $85, $00, $4c, $00, $03
     .byte $a2, 3, $bd, <label, >label, $9d, $00, $05, $ca, $10, $f7
     .byte 1, 2, 3
+    .byte $20, $23, $44, $44
+    .byte $00, $55, $aa, $ff
+    .byte $34, $12
 want_end:
 .errorif made_end - made != want_end - want, "size"
 

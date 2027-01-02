@@ -26,7 +26,7 @@ whole-file entry point use [QUICK-ROUTE.md](QUICK-ROUTE.md); for a `$`-address o
 | [algorithms/sort-words.md](algorithms/sort-words.md) | Sort 16-bit numbers with Shell sort: 97 bytes, 4142 cycles for 16, 158634 for 255. | sort, 16-bit sort, shell sort, sorted words, sort keys, sort words |
 | [algorithms/sort.md](algorithms/sort.md) | Sort bytes: insertion, Shell and counting sort compared, 298 to 816750 cycles. | sort, insertion sort, shell sort, counting sort, sorted list |
 | [asm/kickassembler.md](asm/kickassembler.md) | What each Kick Assembler directive makes, byte by byte, and its pitfalls. | Kick Assembler, KickAss, directives, macros, pseudo commands, segments, encoding, labels, kickassembler |
-| [asm/rosetta.md](asm/rosetta.md) | Read source written for ACME, 64tass or ca65, and turn it into Kick Assembler. | ACME, 64tass, ca65, convert source, translate assembler, port source, syntax, rosetta |
+| [asm/rosetta.md](asm/rosetta.md) | Read source for ACME, 64tass, ca65, MADS or PAL, and turn it into Kick Assembler. | ACME, 64tass, ca65, MADS, PAL, convert source, port source, syntax, rosetta |
 | [basic/errors.md](basic/errors.md) | All BASIC V2 error messages with their numbers, causes and a line that gives each one. | BASIC errors, error messages, SYNTAX ERROR, ILLEGAL QUANTITY, on error, errors |
 | [basic/examples.md](basic/examples.md) | Complete small BASIC V2 programs: keys, a menu, DATA loaders, a guessing game, hex dump. | BASIC examples, runnable listings, sample programs, GET keypress, examples |
 | [basic/functions.md](basic/functions.md) | Every BASIC V2 function with an example, its limits and the rounding traps. | BASIC functions, string functions, random numbers, rounding, hex conversion, functions |
