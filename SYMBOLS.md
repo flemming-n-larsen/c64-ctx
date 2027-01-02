@@ -101,7 +101,9 @@ deliberately excluded; reach those through [ROUTE.md](ROUTE.md).
 | `$01D4` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01DE` | [sid/frequency-table.md](sid/frequency-table.md) |  |
 | `$01F0` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$01F9` | [effects/dma-delay.md](effects/dma-delay.md) |  |
 | `$01FA` | [sid/frequency-table.md](sid/frequency-table.md) |  |
+| `$01FE` | [effects/dma-delay.md](effects/dma-delay.md) |  |
 | `$01FF` | [memory/map.md](memory/map.md) | memory/zero-page.md, cpu/6502/registers-flags.md, drive/gcr.md, optimization/secret-opcodes.md |
 | `$D000` | [io/vic-ii.md](io/vic-ii.md) | io/reu.md, memory/map.md, tasks/custom-charset.md, concepts/cartridge-modes.md |
 | `$D001` | [io/vic-ii.md](io/vic-ii.md) | sprites/display.md |

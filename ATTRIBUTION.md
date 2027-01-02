@@ -191,7 +191,7 @@ syntax summaries in our own words. Respective upstream sources:
 | Jeff Glatt | MIDI specification explained: running status | [midi.teragonaudio.com](http://midi.teragonaudio.com/tech/midispec/run.htm) |
 | Peter Schepers | Collection of texts: the manual of the assembler PAL 64, drives and file formats, among them a map of the 1541 after Lothar Englisch and Norbert Szczepanowski | [ist.uwaterloo.ca](https://ist.uwaterloo.ca/~schepers/MJK/ascii/1541map.txt) |
 | Richard Hable | How to program the REU | [www.zimmers.net](https://www.zimmers.net/anonftp/pub/cbm/documents/chipdata/programming.reu) |
-| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping*; a player of one raster line in *Air on a Rasterline* | [www.linusakesson.net](https://www.linusakesson.net/) |
+| Linus Åkesson (lft) | Bit streams; the cause of the VSP crash, and how a program avoids it; the loader Spindle; Sidreloc; samples with 8 bits in *Platform Hopping*; a player of one raster line in *Air on a Rasterline* | [www.linusakesson.net](https://www.linusakesson.net/) |
 | Pex "Mahoney" Tufvesson | Samples through all bits of `$D418`, from *Musik Run/Stop* | [livet.se/mahoney](https://livet.se/mahoney/c64-files/Musik_RunStop_Technical_Details_by_Pex_Mahoney_Tufvesson_v2.pdf) |
 | SounDemon | Samples with 8 bits on one SID voice, from Vandalism News 50 | [forum.midibox.org](https://forum.midibox.org/t/combined-waveforms-with-noise-uses-for-waveform-fragments/13019) |
 | Jon Woods (Kodiak) | Graphics that use luma; games in ECM | [kodiak64.co.uk](https://kodiak64.co.uk/) |

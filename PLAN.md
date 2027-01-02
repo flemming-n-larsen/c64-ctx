@@ -6,7 +6,7 @@ Goal: one place for what is known about programming the original C64, for people
 
 Order: first the pages (section 1), then the move (section 4), then the web site (section 2), and last the test on a real C64 (section 3) and telling the scene.
 
-Topics before the move: games, sound and graphics (GoatTracker, 3D, gray dots), and disk and hardware (known loaders, drive as a second CPU, file formats, REU, large cartridges). NTSC versions and the narrow topics come after the move.
+Topics before the move: games, sound and graphics (GoatTracker, 3D, gray dots), and disk and hardware (known loaders, drive as a second CPU, file formats, REU, large cartridges). They are done, except for the row in [TOPICS.md](TOPICS.md).
 
 ## 1. Content
 
@@ -32,7 +32,7 @@ Topics before the move: games, sound and graphics (GoatTracker, 3D, gray dots), 
 | Loading a picture while another part runs | done |
 | A demo in several parts from one disk | done |
 | Purpose on the front page, and everybody credited in [ATTRIBUTION.md](ATTRIBUTION.md); the audit checks it | done |
-| The other subjects in [TOPICS.md](TOPICS.md), each with a tested page or section, written with the `humanizer` skill | in progress |
+| The other subjects in [TOPICS.md](TOPICS.md), each with a tested page or section, written with the `humanizer` skill | done, except for three loaders |
 
 ## 2. Make it easy to find
 Done: [CONTRIBUTING.md](CONTRIBUTING.md), three forms for issues, a checklist for pull requests, and topics on GitHub.

@@ -57,6 +57,8 @@ The fifth is calculated for an effect of 1,100 cycles: to unpack the picture wit
 
 To load the packed picture with more detail without unpacking it takes 211 frames with the smallest effect. Unpacking while loading adds nothing to that. The picture of this page takes 117, so there it adds 12: each packed byte becomes more data, and the unpacker has more to do between two blocks.
 
+Spindle is a finished loader, and it loads and unpacks the same data in less than a third of the time: 38 frames for the picture. Its numbers are in [irq-loaders.md](../tools/irq-loaders.md).
+
 One turn of the disk is 10 frames. Differences smaller than that can come from where the disk was when the load began.
 
 ### Best distance between the sectors

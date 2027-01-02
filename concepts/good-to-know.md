@@ -55,6 +55,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Sectors closer together do not load faster with every loader. With a distance of 9 instead of 10, ours takes over 50 % longer, because each sector has just gone by. | [../drive/irq-loader.md](../drive/irq-loader.md) |
 | The best distance between the sectors of a file depends on your effect. With the distance the DOS uses, 10, a small effect doubles the loading time; with 13 it does not. | [../drive/load-picture.md](../drive/load-picture.md) |
 | Unpacking can be free. The C64 waits for the disk most of the time, and a picture of 10 KB, unpacked while it loaded, was ready as soon as its packed file alone: 209 frames instead of 324. | [../drive/load-unpack.md](../drive/load-unpack.md) |
+| A picture of 10 KB can come from a 1541 in 0.8 seconds, unpacked, while your interrupts run. With Spindle it took 38 frames, and 68 when an effect used half of each frame. | [../drive/load-unpack.md](../drive/load-unpack.md) |
 | A new picture can take over color RAM between two frames: start in the middle of the old frame and stay behind the beam. That leaves time enough on NTSC too. | [../drive/load-picture.md](../drive/load-picture.md) |
 | Put the files of a demo close to track 18. The loader reads the directory there for each file, and a small part was in memory 50 frames sooner from track 17 than from track 1. Kick Assembler fills a disk from track 1. | [../drive/direct-load.md](../drive/direct-load.md) |
 | Looking up the name can take longer than loading the file. A file of one block on track 2 took 84 frames by name and 12 by track and sector. | [../drive/direct-load.md](../drive/direct-load.md) |
@@ -149,7 +150,7 @@ Short tips for demos and games that save cycles or hours of searching, and some 
 | Decimal mode (`SED`) stays on in interrupts too: 9 + 1 becomes `$10` there. | [../optimization/secret-opcodes.md](../optimization/secret-opcodes.md) |
 | `SEI` does not stop RESTORE. A CIA 2 timer can. | [../irq/nmi.md](../irq/nmi.md) |
 | With `$01` = `$34`, a tune that writes to `$D400` writes into RAM. You can read its values there, change some, and send them to the SID: sound effects over any tune. | [../music/sound-effects.md](../music/sound-effects.md) |
-| VSP crashes some C64s. Only bytes at addresses ending in `7` or `F` are damaged. `-VICIIvspbug` in VICE shows if your program survives. | [../effects/dma-delay.md](../effects/dma-delay.md) |
+| VSP crashes some C64s. Only bytes at addresses ending in `7` or `F` are damaged. `-VICIIvspbug` in VICE shows if your program survives. `$FFFF`, the high byte of the interrupt vector, is such an address, and so is one of each eight bytes of the stack. | [../effects/dma-delay.md](../effects/dma-delay.md) |
 | Bank 1 and bank 3 have no character ROM. | [../vic/memory-and-banking.md](../vic/memory-and-banking.md) |
 
 ## verification

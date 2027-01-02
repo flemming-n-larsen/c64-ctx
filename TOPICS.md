@@ -7,9 +7,4 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Disk drive
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| Known loaders measured | Spindle, Krill, Sparkle and Bitfire with the same data: seconds, and how much time is left for the effect | [tools/irq-loaders.md](tools/irq-loaders.md) has what each one needs |
-
-## Screen tricks
-| topic | what a tested page would show | where to start |
-|---|---|---|
-| A whole program that survives the VSP crash | code, music and graphics arranged so that the bytes at `7` and `F` are safe, run with VICE's model of the crash and on real machines | [effects/dma-delay.md](effects/dma-delay.md) |
+| More loaders measured | Krill, Sparkle and Bitfire with the same data as Spindle: frames, beside effects of different size | [tools/irq-loaders.md](tools/irq-loaders.md) has the table for Spindle |

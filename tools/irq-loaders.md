@@ -3,7 +3,7 @@ type: reference
 domain: tools
 granularity: irq-loaders
 verified: links
-summary: "IRQ loaders and demo linkers that load from disk while effects and music run."
+summary: "IRQ loaders and demo linkers, what each one needs, and Spindle measured."
 keywords: [trackmo, IRQ loader, Sparkle, Spindle, Bitfire, Krill, disk image, d64]
 ---
 
@@ -41,6 +41,21 @@ From the documentation of each loader.
 | needed to build a disk | programs for Windows and Linux are in the package | a C compiler and ACME |
 | license | MIT for the program | BSD-3-Clause |
 
+## lookup — Spindle measured
+Frames from the call until the data is unpacked and ready, on a 1541 in VICE. The data and the effects are those of [../drive/load-unpack.md](../drive/load-unpack.md), where the small loader of this repository was measured. The effect is an interrupt that takes this many cycles of each frame.
+
+| data | bytes | packed by Spindle | PAL, 1,100 | 3,700 | 6,300 | 9,700 | NTSC, 1,100 | our loader, PAL, 1,100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| picture | 10,048 | 3,070 | 38 | 40 | 52 | 68 | 48 | 129 |
+| picture with more detail | 10,240 | 6,525 | 64 | 65 | 83 | 116 | 78 | 209 |
+| program | 4,650 | 2,393 | 28 | 28 | 32 | 45 | 32 | 118 |
+| random bytes | 8,000 | 8,113 | 76 | 83 | 90 | 129 | 91 | 269 |
+
+- Spindle was 3.3 to 4.2 times as fast as our loader beside the small effect. The picture with its colors is ready after 0.8 seconds.
+- An effect of 3,700 cycles, almost a fifth of the PAL frame, cost at most 7 frames. With half of the frame taken, loading took 1.6 to 1.8 times as long.
+- An NTSC frame is shorter: 48 of them are 0.8 seconds, the same as 38 on PAL.
+- Each number is the mean of four loads. The distance between blocks was Spindle's own choice, and its memory addresses were the default ones.
+
 ## lookup — disk image tools
 | tool | runs on | use |
 |---|---|---|
@@ -53,7 +68,8 @@ From the documentation of each loader.
 - Test on a real drive or with true drive emulation. Our VICE runs of *Colors* used `-drive8truedrive`; other settings were not tried.
 
 ## verification
-- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The second table was compared with the Spindle 3.1 manual and release notes and with Bitfire's `readme.txt`, `README.md` and `config.inc` on 2027-01-02. The programs have not been run. What a loader does and needs is taken from its own documentation.
+- Checked: names, versions, dates, licenses and links, on the projects' own pages on 2027-01-01; CSDb numbers on 2026-12-30. The second table was compared with the Spindle 3.1 manual and release notes and with Bitfire's `readme.txt`, `README.md` and `config.inc` on 2027-01-02. What a loader does and needs is taken from its own documentation.
+- Spindle 3.1 was run in VICE 3.11 x64sc with its own disk image writer: 16 loads for each of the five columns, with every byte compared after each load and no wrong bytes. The repository's tests do not repeat this. The other loaders have not been run.
 
 ## links
 
