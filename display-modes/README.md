@@ -42,7 +42,7 @@ The price is time. In many of these modes the CPU has no time for anything else 
 ### Without exact timing
 | topic | page | what you get |
 |---|---|---|
-| ECM: extended color mode | [ecm.md](ecm.md) | Text with four backgrounds; 64 characters |
+| ECM: extended color mode | [ecm.md](ecm.md) | Text with four backgrounds, or four in every row; 64 characters |
 | Hires color mixing: checkerboard, DCM, ALM, four colors | [hires-color-mixing.md](hires-color-mixing.md) | 136 two-color mixes or 4 colors per cell; one `$D018` write per frame |
 | Character matrix: a plot area of 128 × 128 pixels | [char-matrix.md](char-matrix.md) | 256 characters as a small bitmap; one plot in 29 cycles |
 
