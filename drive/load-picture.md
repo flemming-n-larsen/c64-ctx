@@ -14,13 +14,13 @@ Eight balls move over a text and a tune plays. Behind them a packed Koala pictur
 - The main program loads and unpacks. Everything that moves or sounds is in one raster interrupt below the picture, so it goes on in every frame.
 - The picture is unpacked into VIC bank 1, where nobody sees it. The text stays in bank 0 until the change.
 - There is only one color memory, and the running part uses it. The 1,000 colors of the picture wait in normal memory and are copied during the change.
-- The copy takes more than half a frame, so it follows the beam. Rows 0 to 11 and the registers are ready before the beam is back at line 51, and the other rows before it is at row 12, line 147.
+- The copy takes more than half a frame, so the main program does it behind the beam. It starts at line 115 of the last old frame, when the beam has drawn the upper rows, and each row is ready long before the beam comes back to it. The interrupt then only changes the registers, below the picture.
 - The parts of a Koala file are not where the VIC-II needs them. Put them in the right order before you pack, and the unpacker leaves each part in its place.
 - How far apart the sectors of the file lie on the disk decides the loading time. The right distance depends on how much time your effect takes.
 
 ## lookup
 ### Time from start to picture, PAL
-The effect takes 1,100 cycles per frame.
+The effect takes 1,100 cycles per frame. On NTSC the packed picture took 1.52 s to load and 0.59 s to unpack.
 
 | file | bytes | load | unpack | picture after |
 |---|---:|---:|---:|---:|
@@ -60,7 +60,7 @@ If the next sector passes the head before the C64 has fetched the last one, the 
 ### Memory
 | address | what |
 |---|---|
-| `$0810`–`$11D6` | program, loader, unpacker and test |
+| `$0810`–`$1298` | program, loader, unpacker and test |
 | `$4340` | the ball once more, for VIC bank 1 |
 | `$5800` | 1,000 colors for `$D800`, then the background color |
 | `$5C00` | screen of the picture, sprite pointers at `$5FF8` |
@@ -115,18 +115,10 @@ Kick Assembler writes the disk, with the distance you choose:
     .import binary "picture.zx0"
 ```
 
-The interrupt calls this once, when the picture is ready:
+The interrupt calls `show`, and the main program calls `copy_colors` when the picture is unpacked:
 
 ```kickass excerpt
-show: {
-    ldx #0
-!:  .for (var i = 0; i < 4; i++) {
-        lda COLORS + i*120,x
-        sta $d800 + i*120,x
-    }
-    inx
-    cpx #120
-    bne !-
+show: {                         // bank and registers, in the first lines below the picture
 // ...
     lda BACK
     sta $d021
@@ -138,26 +130,48 @@ show: {
     sta $d016
     lda #$3b                    // bitmap
     sta $d011
-    ldx #0
-!:  .for (var i = 0; i < 4; i++) {
-        lda COLORS + 480 + i*130,x
-        sta $d800 + 480 + i*130,x
+    inc part
+    lda #0
+    sta ready
+    rts
+}
+// There is only one color memory, so it is copied behind the beam: each row after the beam has drawn it for the
+// last time in the old picture, and before the beam comes back to it in the new one. The interrupt goes on meanwhile
+copy_colors: {
+!:  lda $d012
+    sec
+    sbc #START
+    cmp #16                     // a few lines later will do: a long interrupt can hide the first ones
+    bcs !-
+    inc ready                   // the interrupt on line 251 shows the picture
+    .for (var block = 0; block < 5; block++) {
+        ldx #39
+!:      .for (var row = 0; row < 5; row++) {
+            lda COLORS + (block*5 + row)*40,x
+            sta $d800 + (block*5 + row)*40,x
+        }
+        dex
+        bpl !-
+// ...
     }
+    rts
+}
 ```
 
 ## constraints
-- The registers MUST be written before line 48. Here they are written in lines 38 to 40, so the interrupt can do only a little more before it calls `show`. If your effect takes longer, call `show` first. An effect of 10,400 cycles then still works: the registers change in line 23, and the music comes half a frame late once.
-- PAL only. NTSC has fewer lines below the picture, and there the registers change in line 87, in the middle of the picture.
+- The interrupt MUST call `show` before it does anything else, so that the registers are written between the last line of the picture, 250, and line 48.
+- The interrupt MUST be over by line 130, or `copy_colors` never finds its start. An effect that took 11,400 cycles below the picture worked on PAL, and one of 7,500 on PAL and NTSC.
+- The rows that are copied in the old frame MUST be drawn by then. Start the copy later if you make it faster.
 - The program and the effect MUST NOT use `$5800`–`$7FFF` or the place of the packed file while the picture is loaded.
 - Sprites need their data and pointers in the new bank too.
 - Measure the distance again when your effect changes, and take one that is a step or two above the limit in the table. Each step costs less than a tenth of a second.
 
 ## verification
-- Covers: PAL in VICE with a 1541. Real hardware has not been run, and a real drive at another speed has not been tested.
-- The program saves the packed picture on an empty disk, loads it, unpacks it, and shows it. Then it compares two sums for each page of memory and all 1,000 colors with the original. It also demands at most 82 frames to load and 32 to unpack, the registers before line 48 and the colors before line 147.
+- Covers: PAL and NTSC in VICE with a 1541. Real hardware has not been run, and a real drive at another speed has not been tested.
+- The program saves the packed picture on an empty disk, loads it, unpacks it, and shows it. Then it compares two sums for each page of memory and all 1,000 colors with the original. It also demands at most 82 frames to load and 32 to unpack (98 and 38 on NTSC), and that the registers change in lines 251 to 254.
 - A timer counts frames, and the interrupt counts too. Both must agree, so no frame was lost.
-- In a copy without sprites, the last frame before the change, the first one after it and a later one were saved as pictures. The first one has the text only. The other two are equal, and all 64,000 pixels are those of the Koala file.
-- A copy whose interrupt does 2,574 cycles more before `show` has 9,846 wrong pixels in that frame, and the test fails, as it should. So does a copy with a distance of 10.
+- In a copy without sprites, the last frame before the change and the first five after it were compared with the Koala file, on PAL and NTSC. The first has the text only. In each of the others all 64,000 pixels are right, also with the longer effects above.
+- In a copy that starts at line 60, colors of the picture can be seen in the old text on the last frame. A copy with a distance of 10 fails the test, as it should.
 - The times come from the cycle counter of VICE. The disk image was made with [picture-disk.asm](../examples/drive/picture-disk.asm), and the program loaded from it. The picture with more detail is the one in [packers.md](../algorithms/packers.md).
 - `scripts/test-vice.ps1` runs the program. It only reaches `passed:` when all this is right. Measured with VICE 3.11 x64sc and Kick Assembler 5.25.
 

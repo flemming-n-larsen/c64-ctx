@@ -7,35 +7,9 @@ Scope: the original C64 with a disk drive. Out of scope: special features of the
 ## Disk drive
 | topic | what a tested page would show | where to start |
 |---|---|---|
-| The first `LOAD` that never returns | in about 1 of 100 runs in VICE the KERNAL waits for ever when the drive is used right after the start; where it waits, and if a real C64 does it too | — |
 | Known loaders measured | Spindle, Krill, Sparkle and Bitfire with the same data: seconds, and how much time is left for the effect | [tools/irq-loaders.md](tools/irq-loaders.md) has what each one needs |
-| A picture from disk on NTSC | fewer lines below the picture: the colors split in another way, or two steps with the text already black | [drive/load-picture.md](drive/load-picture.md) |
 
 ## Screen tricks
 | topic | what a tested page would show | where to start |
 |---|---|---|
 | A whole program that survives the VSP crash | code, music and graphics arranged so that the bytes at `7` and `F` are safe, run with VICE's model of the crash and on real machines | [effects/dma-delay.md](effects/dma-delay.md) |
-| VSP, line crunch and AGSP on NTSC | 65 cycles per line | [effects/agsp.md](effects/agsp.md) |
-| TRIFLI, MRFLI, ASSLACE, Megatext, MUCSU, MUCSUH, MUCSUFLI, AH, PRS | what these graphics modes do: only the names were found. George Taylor describes TRI-FLI in 1996 as an idea, not as a finished mode ([disC=overy 1](http://www.devili.iki.fi/pub/Commodore/docs/magazines/discovery/issue1.txt)) | a program that shows them, taken apart |
-| Sprites in the open border on NTSC | the frame has 263 lines: which Y comes twice, and what is left of a sprite at the bottom; first and last line that can be seen on real screens | [effects/open-borders.md](effects/open-borders.md) |
-
-## Sound
-| topic | what a tested page would show | where to start |
-|---|---|---|
-| Samples with 8 bits on NTSC or with many sprites | lines of 65 cycles. With 8 sprites and a bad line the processor stands still into the next line, so the NMI has no time to take its jitter away. It probably needs a part of the screen without bad lines | [sid/samples-8bit.md](sid/samples-8bit.md) |
-
-## Hardware
-| topic | what a tested page would show | where to start |
-|---|---|---|
-| PAL-M, the C64 of Brazil | lines, cycles and frame rate. The chip is the 6573, and no source with its timing was found | [vic/variants.md](vic/variants.md) |
-
-## Tools
-| topic | what a tested page would show | where to start |
-|---|---|---|
-| Image converters | the same picture through png2prg, Mufflon and others, checked with RECOIL | [tools/graphics-converters.md](tools/graphics-converters.md) |
-
-## Games and programs
-| topic | what a tested page would show | where to start |
-|---|---|---|
-| Noise from the audio input of the SID | what `$D417` does about it, heard on a real machine | [sid/registers.md](sid/registers.md) |
-| Programs in Buddy Assembler | how to know them, and their directives in Kick Assembler. Its manual was not found | [asm/rosetta.md](asm/rosetta.md) |

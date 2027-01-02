@@ -54,6 +54,7 @@ start:
     jmp *
 
 irq:                            //! pal: line=249 hits>=100
+                                //! ntsc: line=249 hits>=100
     asl $d019
     lda #$13                    // 24 rows: line 251 no longer closes the border
     sta $d011
@@ -63,6 +64,8 @@ irq:                            //! pal: line=249 hits>=100
     lda #$1b                    // 25 rows again, before line 247 of the next frame
     sta $d011
 finished:                       //! pal: line=252 hits>=100
+                                //! ntsc: line=252 hits>=100
                                 //! image: pal=13eeeb364371b54e
+                                //! image: ntsc=aa289d76fb1c3735
                                 //! picture: images/open-borders-top-bottom.png
     jmp $ea81

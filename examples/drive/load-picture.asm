@@ -15,6 +15,7 @@ BasicUpstart2(start)
 .const ROW     = 12             // the line of text
 .const LEFT    = 11
 .const WIDTH   = 18
+.const START   = 115            // the copy of the colors starts here, and stays behind the beam
 
 * = $0810
 #import "loader.asm"
@@ -23,6 +24,7 @@ BasicUpstart2(start)
 // ---- the main program ----
 start:
     jsr save_picture            // only here: the test begins with an empty disk
+    jsr detect
     jsr loader.install          // the last time that we need the KERNAL
     jsr setup                   // from now on the interrupt runs the effect and the music
     ldx #<name
@@ -46,9 +48,7 @@ loaded:
     dex
     bpl !-
     jsr test_unpacked
-    inc ready                   // the interrupt shows the picture in the next frame
-!:  lda ready
-    bne !-
+    jsr copy_colors
     jmp test
 
 // ---- once per frame, below the picture ----
@@ -64,14 +64,14 @@ irq: {                          //! picture: images/load-picture-1.png cycles=13
     inc frames
     bne !+
     inc frames+1
+!:  lda ready
+    beq !+
+    jsr show
 !:  jsr music
     jsr balls
     lda part
     bne !+
     jsr light
-!:  lda ready
-    beq !+
-    jsr show
 !:  pla
     tay
     pla
@@ -79,17 +79,7 @@ irq: {                          //! picture: images/load-picture-1.png cycles=13
     pla
     rti
 }
-// There is only one color memory, so it is copied while the beam is somewhere else: rows 0 to 11 and the
-// registers before the beam is back at the first row (line 51), the other rows before it is at row 12 (line 147)
-show: {
-    ldx #0
-!:  .for (var i = 0; i < 4; i++) {
-        lda COLORS + i*120,x
-        sta $d800 + i*120,x
-    }
-    inx
-    cpx #120
-    bne !-
+show: {                         // bank and registers, in the first lines below the picture
     lda $d012
     sta line_registers          // for the test
     lda BACK
@@ -102,19 +92,31 @@ show: {
     sta $d016
     lda #$3b                    // bitmap
     sta $d011
-    ldx #0
-!:  .for (var i = 0; i < 4; i++) {
-        lda COLORS + 480 + i*130,x
-        sta $d800 + 480 + i*130,x
-    }
-    inx
-    cpx #130
-    bne !-
-    lda $d012
-    sta line_copied
     inc part
     lda #0
     sta ready
+    rts
+}
+// There is only one color memory, so it is copied behind the beam: each row after the beam has drawn it for the
+// last time in the old picture, and before the beam comes back to it in the new one. The interrupt goes on meanwhile
+copy_colors: {
+!:  lda $d012
+    sec
+    sbc #START
+    cmp #16                     // a few lines later will do: a long interrupt can hide the first ones
+    bcs !-
+    inc ready                   // the interrupt on line 251 shows the picture
+    .for (var block = 0; block < 5; block++) {
+        ldx #39
+!:      .for (var row = 0; row < 5; row++) {
+            lda COLORS + (block*5 + row)*40,x
+            sta $d800 + (block*5 + row)*40,x
+        }
+        dex
+        bpl !-
+        lda $d012
+        sta line_block + block  // for the test
+    }
     rts
 }
 ready:  .byte 0
@@ -229,6 +231,20 @@ freq_high: .fill 48, >round(440*pow(2, (i - 33)/12)*16777216/985248)
 sid:     .byte 0,0, 0,8, $41, $09,$00,  0,0, 0,4, $41, $00,$60,  0,0, 0,0, 0, 0,0,  0,0, 0, 15
 }
 
+detect: {                       // the last line has the number 311 on PAL and 262 on NTSC
+    ldx #0
+!:  bit $d011                   // wait for line 256
+    bpl !-
+!:  cpx $d012                   // the highest low byte until the next frame
+    bcs !+
+    ldx $d012
+!:  bit $d011
+    bmi !--
+    cpx #$30
+    bcs !+
+    inc ntsc
+!:  rts
+}
 setup: {
     sei
     lda #$35                    // all RAM but the I/O area
@@ -317,8 +333,6 @@ wave:   .fill 256, round(160 + 40*sin(toRadians(i*360/256)))
 .const DISTANCE = 13            // from one sector of the file to the next
 .const sum = $02
 .const at  = $fb
-.const LOADED   = 82            // frames, at most
-.const UNPACKED = 32
 .const PAGES = (>END) - >COLORS // the last 64 bytes are not in the sums
 .const packed = LoadBinary("picture.zx0")
 .const kla = LoadBinary("picture.kla", BF_KOALA)
@@ -357,9 +371,10 @@ test_start:                     // CIA 1: timer A is one PAL frame, timer B coun
     lda #$ff
     sta $dc06
     sta $dc07
-    lda #<19655
+    ldx ntsc
+    lda frame_low,x
     sta $dc04
-    lda #>19655
+    lda frame_high,x
     sta $dc05
     lda #%01010001
     sta $dc0f
@@ -383,11 +398,12 @@ bad:
     sta $d020
     jmp bad
 test:
+    ldx ntsc
     lda time_loaded
-    cmp #LOADED
+    cmp limit,x
     bcs bad
     lda time_unpacked
-    cmp #UNPACKED
+    cmp limit_unpack,x
     bcs bad
     ldx #0                      // the color memory holds the colors of the picture
 !:  .for (var i = 0; i < 4; i++) {
@@ -436,13 +452,11 @@ page:
     clc
     adc #2
     cmp #3
-    bcc frame
-    jmp bad
-    lda line_registers          // all in time?
-    cmp #48
     bcs late
-    lda line_copied
-    cmp #147
+    lda line_registers          // right below the old picture?
+    cmp #251
+    bcc late
+    cmp #255
     bcs late
 frame:
     lda #249
@@ -452,13 +466,19 @@ frame:
 !:  cmp $d012
     bne !-
 passed:                         //! pal: line=250 hits>=50
+                                //! ntsc: line=250 hits>=50
     jmp frame
 late:
     jmp bad
 time_loaded:   .byte 0          // in frames
 time_unpacked: .byte 0
 line_registers: .byte 0
-line_copied:    .byte 0
+line_block:     .fill 5, 0
+ntsc:           .byte 0         // 0 = PAL, 1 = NTSC
+frame_low:      .byte <19655, <17094    // cycles of a frame, less one
+frame_high:     .byte >19655, >17094
+limit:          .byte 82, 98    // frames to load, at most
+limit_unpack:   .byte 32, 38
 
 .var s1 = List()
 .var s2 = List()
