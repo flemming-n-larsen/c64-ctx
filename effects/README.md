@@ -27,7 +27,7 @@ If this is your first effect, try [raster bars](rasterbars.md) or [a scroller](s
 | Scroller where each letter has its own height (DYCP) | [dycp.md](dycp.md) | Wave scroller; glyphs redrawn into a charset every frame |
 | Scroller with large letters on a wave | [sprite-wave.md](sprite-wave.md) | 15 sprites from 8 |
 | Water, fire and a pulsing menu line | [text-animation.md](text-animation.md) | Two writes per frame: `$D018` and `$D022` |
-| Fade in pixel by pixel | [blending.md](blending.md) | Character set filled in scattered order |
+| Fade in pixel by pixel | [blending.md](blending.md) | Character set filled in scattered order, or turned into another |
 
 ### Color and plasma
 | topic | page | what you get |

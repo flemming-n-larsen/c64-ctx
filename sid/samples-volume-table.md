@@ -8,7 +8,7 @@ keywords: [digi, samples, D418, filter bits, volume table, 6 bit samples, lookup
 ---
 
 # Samples with about 6 bits through the volume register
-The volume has 16 levels, but `$D418` has 256 values. With the right setting of the voices, the other four bits also move the sound, and a table finds the value that fits each sample. The noise is then 12 to 18 dB lower than with [4 bits](digi-samples.md), for 22 cycles more per sample.
+The volume has 16 levels, but `$D418` has 256 values. With the right setting of the voices, the other four bits also move the sound, and a table finds the value that fits each sample. The noise is then 12 to 18 dB lower than with [4 bits](digi-samples.md), for 22 cycles more per sample. The method and the setting of the chip are Mahoney's, from the demo *Musik Run/Stop* of 2014.
 
 ## facts
 - Three voices stand still at full level. Voices 1 and 2 go through the filter, which is wide open, and voice 3 goes past it.
@@ -79,7 +79,7 @@ voices: {
 The two tables in the example were made that way from VICE: [volume-6581.bin](../examples/sid/volume-6581.bin) and [volume-8580.bin](../examples/sid/volume-8580.bin).
 
 ## constraints
-- The tables are right for the two models in VICE. The filter of a real 6581 differs from chip to chip, so expect more noise there, or record your own.
+- The tables are right for the two models in VICE. The filter of a real 6581 differs from chip to chip, so expect more noise there, or record your own. Mahoney measured several real chips of both models and made one table for each model. He found that the 6581 differ more from each other than the 8580 do.
 - All three voices and the filter are taken. Music must be part of the sample.
 - The sample MUST end at the end of a page, and the KERNAL ROM is off while it plays, as in [digi-samples.md](digi-samples.md).
 - Bad lines and sprites delay some writes, which can be heard as noise.
@@ -101,4 +101,5 @@ The two tables in the example were made that way from VICE: [volume-6581.bin](..
 
 ## sources
 - measurement: [../scripts/test-vice.ps1](../scripts/test-vice.ps1) run against the examples of this page.
-- The code is this repository's own.
+- method: Pex "Mahoney" Tufvesson, [Technical details of Musik Run/Stop](https://livet.se/mahoney/c64-files/Musik_RunStop_Technical_Details_by_Pex_Mahoney_Tufvesson_v2.pdf). It also has a loop that plays 44,100 samples per second.
+- The code and the tables are this repository's own.

@@ -120,6 +120,7 @@ Every site cited in a page's `## sources` MUST have a row here; `scripts/audit.p
 | `midi.teragonaudio.com` | `check` | Jeff Glatt's explanation of the MIDI specification. |
 | `ist.uwaterloo.ca` | `check` | Peter Schepers' collection of texts about drives and file formats. |
 | `www.zimmers.net` | `check` | Old archive of Commodore documents and programs, by many authors. |
+| `livet.se` | `primary` | Mahoney's own papers about his demos, with measurements of real SID chips. |
 | `forum.midibox.org` | `check` | Forum. Used for its copy of an article from a disk magazine. |
 | `deepsid.chordian.net` | `check` | Online SID player. |
 | `codebase64.net` | `unreliable` | Wiki with many authors and no common review. Most used source in this repository. |

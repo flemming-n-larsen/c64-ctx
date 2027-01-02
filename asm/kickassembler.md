@@ -58,7 +58,7 @@ What each directive of Kick Assembler makes, byte by byte. Use the tables to loo
 | `.enum { UP, DOWN, FIRE = 16 }` | 0, 1 and 16 |
 | `<address`, `>address` | low and high byte |
 | `[2 + 3] * 4` | `[ ]` and `( )` both group. Around a whole operand, `( )` means indirect |
-| `mod(17, 5)`, `floor(x)`, `sin(x)`, `toRadians(x)` | functions. There are many more, as in Java |
+| `mod(17, 5)`, `floor(x)`, `sin(x)`, `toRadians(x)` | functions. There are many more, as in Java. `mod` cuts both numbers to whole ones first |
 | `LDA_IMM`, `RTS`, `STA_ABSX` | the opcode as a number, for speed code |
 | `asmCommandSize(STA_ABSX)` | 3, its length |
 | `List().add(9, 8)`, `Hashtable().put("a", 4)` | lists and tables. Read with `.get(n)` |
